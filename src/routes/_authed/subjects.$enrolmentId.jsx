@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, ExternalLink, Layers, L
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { asItems, daysUntil, formatDate, progressPercent } from "@/lib/study";
+import { filterBySpecialism } from "@/lib/specialisms";
 import { QualificationPill, SpecPill, TopicStatusBadge } from "@/components/app/Badges";
 import ProgressBar from "@/components/app/ProgressBar";
 import ExamCard from "@/components/app/ExamCard";
@@ -50,7 +51,8 @@ function SubjectPage() {
     );
   }
 
-  const { enrolment, specification, components, topics, progress, exams, resources } = data;
+  const { enrolment, specification, components, topics: allTopics, progress, exams, resources } = data;
+  const topics = filterBySpecialism(allTopics, [specification].filter(Boolean), [enrolment]);
   const byTopic = {};
   progress.forEach((p) => {
     byTopic[p.topic_id] = p;
@@ -64,7 +66,9 @@ function SubjectPage() {
     .sort((a, b) => a.exam_date.localeCompare(b.exam_date))[0];
 
   const groups = components.length
-    ? components.map((c) => ({ component: c, topics: topics.filter((t) => t.component_id === c.id) }))
+    ? components
+        .map((c) => ({ component: c, topics: topics.filter((t) => t.component_id === c.id) }))
+        .filter((g) => g.topics.length || topics.length === 0)
     : [{ component: null, topics }];
 
   const loose = topics.filter((t) => !t.component_id || !components.some((c) => c.id === t.component_id));

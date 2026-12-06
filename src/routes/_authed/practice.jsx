@@ -6,6 +6,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems } from "@/lib/study";
+import { filterBySpecialism } from "@/lib/specialisms";
 import { recordAnswer } from "@/lib/practice";
 import QuestionRunner from "@/components/app/QuestionRunner";
 import { Button } from "@/components/ui/button";
@@ -49,11 +50,16 @@ function PracticePage() {
     queryFn: async () => {
       const filter = { specification_id: { $in: specIds } };
       if (topicId) filter.topic_id = topicId;
-      const [questionPage, topicPage] = await Promise.all([
+      const [questionPage, topicPage, specPage] = await Promise.all([
         base44.entities.Question.filter(filter, { limit: 200 }),
         base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { sort: "sort_order", limit: 300 }),
+        base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 40 }),
       ]);
-      return { questions: asItems(questionPage), topics: asItems(topicPage) };
+      return {
+        questions: asItems(questionPage),
+        topics: asItems(topicPage),
+        specs: asItems(specPage),
+      };
     },
   });
 
@@ -62,10 +68,16 @@ function PracticePage() {
     if (search.topic) setTopicId(search.topic);
   }, [search.enrolment, search.topic]);
 
+  const topics = useMemo(
+    () => filterBySpecialism(data?.topics || [], data?.specs || [], enrolments),
+    [data, enrolments],
+  );
+
   const questions = useMemo(() => {
-    const list = data?.questions || [];
+    const visible = new Set(topics.map((t) => t.id));
+    const list = (data?.questions || []).filter((q) => visible.has(q.topic_id));
     return mixed ? shuffle(list) : list;
-  }, [data, mixed]);
+  }, [data, mixed, topics]);
 
   const reset = () => {
     setAnswers([]);
@@ -142,7 +154,7 @@ function PracticePage() {
             className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="">All topics</option>
-            {(data?.topics || []).map((t) => (
+            {topics.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.title}
               </option>

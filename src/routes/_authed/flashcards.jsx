@@ -6,6 +6,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
+import { filterBySpecialism } from "@/lib/specialisms";
 import { buildQueue, recordReview } from "@/lib/practice";
 import FlashcardRunner from "@/components/app/FlashcardRunner";
 import { Button } from "@/components/ui/button";
@@ -44,12 +45,18 @@ function FlashcardsPage() {
     queryFn: async () => {
       const filter = { specification_id: { $in: specIds } };
       if (topicId) filter.topic_id = topicId;
-      const [cardPage, reviewPage, topicPage] = await Promise.all([
+      const [cardPage, reviewPage, topicPage, specPage] = await Promise.all([
         base44.entities.Flashcard.filter(filter, { limit: 400 }),
         base44.entities.CardReview.filter({ user_id: user.id }, { limit: 500 }),
         base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { sort: "sort_order", limit: 300 }),
+        base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 40 }),
       ]);
-      return { cards: asItems(cardPage), reviews: asItems(reviewPage), topics: asItems(topicPage) };
+      return {
+        cards: asItems(cardPage),
+        reviews: asItems(reviewPage),
+        topics: asItems(topicPage),
+        specs: asItems(specPage),
+      };
     },
   });
 
@@ -57,8 +64,9 @@ function FlashcardsPage() {
     if (data) setReviews(data.reviews);
   }, [data]);
 
-  const cards = data?.cards || [];
-  const topics = data?.topics || [];
+  const topics = filterBySpecialism(data?.topics || [], data?.specs || [], enrolments);
+  const visibleTopicIds = new Set(topics.map((t) => t.id));
+  const cards = (data?.cards || []).filter((c) => visibleTopicIds.has(c.topic_id));
   const queue = useMemo(() => buildQueue(cards, reviews), [cards, reviews]);
   const myCards = cards.filter((c) => c.is_custom);
   const reviewedToday = reviews.filter((r) => (r.last_reviewed || "").slice(0, 10) === todayISO()).length;
