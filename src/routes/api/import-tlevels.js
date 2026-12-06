@@ -3,10 +3,14 @@ import { requireUserRoute } from "@/lib/auth-middleware";
 import { importTLevelCourse } from "@/lib/importTLevel.server";
 import { managementAndAdministration } from "@/lib/content/tlevel-management";
 import { accounting } from "@/lib/content/tlevel-accounting";
+import { digitalSoftwareDevelopment } from "@/lib/content/digital/software-development";
+import { digitalDataAnalytics } from "@/lib/content/digital/data-analytics";
 
 const COURSES = {
   "management-and-administration": managementAndAdministration,
   accounting,
+  "digital-software-development": digitalSoftwareDevelopment,
+  "digital-data-analytics": digitalDataAnalytics,
 };
 
 /**
