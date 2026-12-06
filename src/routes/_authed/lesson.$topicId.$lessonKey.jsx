@@ -11,6 +11,7 @@ import { logStudy } from "@/lib/session";
 import { findLesson, lessonList, nextLesson } from "@/lib/lessons";
 import Notes from "@/components/app/Notes";
 import LessonCheck from "@/components/app/LessonCheck";
+import LessonPractise from "@/components/app/LessonPractise";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authed/lesson/$topicId/$lessonKey")({
@@ -246,12 +247,7 @@ function LessonPage() {
           </div>
         )}
 
-        {step === "practise" && (
-          <div>
-            <h2 className="mb-3 text-base font-semibold text-slate-900">Your turn</h2>
-            <Notes>{lesson.practise}</Notes>
-          </div>
-        )}
+        {step === "practise" && <LessonPractise markdown={lesson.practise} />}
 
         {step === "check" && (
           <LessonCheck questions={lesson.check || []} onComplete={finish} />

@@ -1,9 +1,12 @@
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const components = {
   h1: ({ children }) => <h3>{children}</h3>,
   h2: ({ children }) => <h3>{children}</h3>,
   h3: ({ children }) => <h4>{children}</h4>,
+  // Pipe tables only render as tables with GitHub-flavoured markdown, and they
+  // need a scroll container so a wide table never breaks the mobile layout.
   table: ({ children }) => (
     <div className="my-4 w-full overflow-x-auto">
       <table>{children}</table>
@@ -20,7 +23,9 @@ export default function Notes({ children }) {
   if (!children) return null;
   return (
     <div className="prose-notes">
-      <ReactMarkdown components={components}>{children}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+        {children}
+      </ReactMarkdown>
     </div>
   );
 }
