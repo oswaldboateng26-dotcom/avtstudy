@@ -28,6 +28,24 @@ export async function importTLevelCourse(base44, course) {
   };
 
   let subject = items(await base44.entities.Subject.filter({ slug: course.slug }))[0];
+
+  // The catalogue seeds a placeholder subject for every planned T Level. Reuse
+  // it by name rather than creating a second "Accounting" in the catalogue.
+  if (!subject) {
+    const tLevelSubjects = items(await base44.entities.Subject.filter({ qualification_type: "t_level" }));
+    const wanted = (course.subjectName || "").trim().toLowerCase();
+    const match = tLevelSubjects.find((s) => (s.name || "").trim().toLowerCase() === wanted);
+    if (match) {
+      subject = await base44.entities.Subject.update(match.id, {
+        slug: course.slug,
+        status: "active",
+        summary: course.summary,
+        route_area: course.routeArea || match.route_area || "",
+        sort_order: course.sortOrder || match.sort_order || 30,
+      });
+    }
+  }
+
   if (!subject) {
     subject = await base44.entities.Subject.create({
       name: course.subjectName || course.title.replace("T Level Technical Qualification in ", ""),
@@ -218,13 +236,29 @@ export async function importTLevelCourse(base44, course) {
   counts.resourcesCreated = resourceRows.length;
 
   // Assessment structure: recorded with no dates. Dates are never invented.
-  const seenPapers = new Set(
-    items(await base44.entities.ExamEntry.filter({ specification_id: spec.id }, { limit: 50 })).map((e) => e.paper),
-  );
+  // The content file is the source of truth, so an entry that no longer exists
+  // in the definition (a superseded paper name) is removed rather than kept.
+  const existingExams = items(await base44.entities.ExamEntry.filter({ specification_id: spec.id }, { limit: 50 }));
+  const definedPapers = new Set((course.assessments || []).map((a) => a.paper));
+  const staleExams = existingExams.filter((e) => !definedPapers.has(e.paper)).map((e) => e.id);
+  if (staleExams.length) await base44.entities.ExamEntry.deleteMany({ id: { $in: staleExams } });
+
+  const examByPaper = {};
+  existingExams.forEach((e) => {
+    if (definedPapers.has(e.paper)) examByPaper[e.paper] = e;
+  });
   const assessmentRows = [];
   for (const a of course.assessments || []) {
-    if (seenPapers.has(a.paper)) continue;
-    seenPapers.add(a.paper);
+    const existingExam = examByPaper[a.paper];
+    if (existingExam) {
+      await base44.entities.ExamEntry.update(existingExam.id, {
+        duration_minutes: a.duration_minutes || existingExam.duration_minutes || 0,
+        paper_code: a.paper_code || existingExam.paper_code || "",
+        assessment_type: a.assessment_type || existingExam.assessment_type || "other",
+        source_url: course.specUrl || existingExam.source_url || "",
+      });
+      continue;
+    }
     assessmentRows.push({
       specification_id: spec.id,
       qualification_type: "t_level",
@@ -236,7 +270,7 @@ export async function importTLevelCourse(base44, course) {
       paper_code: a.paper_code || "",
       assessment_type: a.assessment_type || "other",
       exam_date: "",
-      duration_minutes: 0,
+      duration_minutes: a.duration_minutes || 0,
       timezone: "Europe/London",
       status: "not_confirmed",
       source_url: course.specUrl || "",

@@ -37,9 +37,9 @@
     --chart-4: 32 95% 44%;
     --chart-5: 215 16% 47%;
 
-    --font-heading: "Outfit", ui-sans-serif, system-ui, sans-serif;
-    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+    --font-body: "Work Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
     --sidebar-background: 0 0% 100%;

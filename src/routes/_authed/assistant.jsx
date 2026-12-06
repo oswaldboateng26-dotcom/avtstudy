@@ -10,6 +10,7 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems } from "@/lib/study";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import AssistantMessage from "@/components/app/AssistantMessage";
 
 export const Route = createFileRoute("/_authed/assistant")({
   validateSearch: (search) => ({
@@ -96,7 +97,7 @@ function AssistantPage() {
           topic: topic?.title,
           specRef: topic?.spec_ref,
           notes: topic?.notes ? topic.notes.slice(0, 4000) : undefined,
-          history: next.slice(-8).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) })),
+          history: next.slice(0, -1).slice(-10).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) })),
           question,
         },
       });
@@ -228,7 +229,7 @@ function AssistantPage() {
                   (m.role === "user" ? "bg-primary text-white" : "bg-slate-50 text-slate-800")
                 }
               >
-                {m.content}
+                {m.role === "user" ? m.content : <AssistantMessage content={m.content} />}
               </div>
               {m.role === "user" && (
                 <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white">

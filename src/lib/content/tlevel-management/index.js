@@ -1,5 +1,6 @@
 import { coreMeta, coreTopics } from "./core";
 import { coreTopics2 } from "./core2";
+import { coreTopics3 } from "./finance";
 import { specialismTopics, specialisms } from "./specialisms";
 
 /**
@@ -44,21 +45,34 @@ export const managementAndAdministration = {
       description: "Occupational specialism: leading, delegating and developing a team.",
     },
   ],
+  // Verified against specification v1.5 and the City & Guilds introduction
+  // document: the core is assessed by TWO knowledge-test papers (100 marks,
+  // 2.5 hours each, 30% of the core grade each) plus the employer-set project
+  // (100 marks, 25 hours, 40% of the core grade). Dates are never invented.
   assessments: [
     {
-      paper: "Core component — knowledge tests",
+      paper: "Core Paper 1 — knowledge test",
       assessment_type: "core_exam",
-      note: "Externally assessed knowledge tests covering the core content. Dates are set by the awarding organisation.",
+      duration_minutes: 150,
+      note: "100 marks, 2.5 hours, 30% of the core grade. Externally set and marked; sat in the same assessment window as Paper 2.",
+    },
+    {
+      paper: "Core Paper 2 — knowledge test",
+      assessment_type: "core_exam",
+      duration_minutes: 150,
+      note: "100 marks, 2.5 hours, 30% of the core grade. Externally set and marked.",
     },
     {
       paper: "Employer-set project",
       assessment_type: "esp",
-      description: "Industry-set project assessed as part of the core component.",
+      duration_minutes: 1500,
+      note: "100 marks, 25 hours, 40% of the core grade. Externally set, marked and moderated.",
     },
     {
-      paper: "Occupational specialism assessment",
+      paper: "Occupational specialism — practical assignment",
       assessment_type: "other",
-      note: "Externally assessed synoptic assessment of the chosen occupational specialism.",
+      duration_minutes: 1920,
+      note: "60 marks, 32 hours. Externally set, marked and moderated, mapped to the performance outcomes of the chosen specialism.",
     },
   ],
   resources: [
@@ -75,5 +89,5 @@ export const managementAndAdministration = {
       note: "Department for Education overview of the core content and the occupational specialisms.",
     },
   ],
-  topics: [...coreTopics, ...coreTopics2, ...specialismTopics],
+  topics: [...coreTopics, ...coreTopics2, ...coreTopics3, ...specialismTopics],
 };

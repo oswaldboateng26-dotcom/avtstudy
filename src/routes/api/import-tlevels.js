@@ -2,9 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { requireUserRoute } from "@/lib/auth-middleware";
 import { importTLevelCourse } from "@/lib/importTLevel.server";
 import { managementAndAdministration } from "@/lib/content/tlevel-management";
+import { accounting } from "@/lib/content/tlevel-accounting";
 
 const COURSES = {
   "management-and-administration": managementAndAdministration,
+  accounting,
 };
 
 /**
