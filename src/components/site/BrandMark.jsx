@@ -1,38 +1,21 @@
 import { Link } from "@tanstack/react-router";
 
 /**
- * AVT Study identity: a Solar Yellow tile carrying a charcoal "A" built from an
- * ascending stroke, with an Amber dot. Charcoal on yellow, never white on yellow.
+ * AVT Study identity: the angular Solar Yellow "A" with a charcoal stepped base,
+ * locked up with the two-line AVT / Study wordmark. Charcoal on yellow, never white.
  */
-export default function BrandMark({ tone = "dark", compact = false }) {
+export default function BrandMark({ tone = "dark" }) {
+  const ink = tone === "light" ? "text-white" : "text-ink";
+
   return (
-    <Link to="/" className="flex items-center gap-2.5">
-      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-          <path d="M4 19.5 12 4.5l8 15" stroke="#211F18" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M8.6 14.2h6.8" stroke="#211F18" strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="18.6" cy="5.4" r="1.7" fill="#E9A928" />
-        </svg>
-      </span>
-      <span className="flex flex-col">
-        <span
-          className={
-            "text-[1.125rem] font-semibold leading-none tracking-tight " +
-            (tone === "light" ? "text-white" : "text-ink")
-          }
-        >
-          AVT Study
-        </span>
-        {!compact && (
-          <span
-            className={
-              "mt-1 text-[0.58rem] font-semibold uppercase leading-none tracking-[0.16em] " +
-              (tone === "light" ? "text-white/70" : "text-slate-500")
-            }
-          >
-            Revision, redesigned
-          </span>
-        )}
+    <Link to="/" className="flex items-center gap-2.5" aria-label="AVT Study home">
+      <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0" role="img" aria-hidden="true">
+        <path d="M6 94 40 6h20l34 88H66L50 44 34 94Z" fill="#F5C928" />
+        <path d="M4 94V80h13V66h13V52h12v42Z" fill="#211F18" />
+      </svg>
+      <span className="flex flex-col justify-center">
+        <span className={`text-[1.0625rem] font-bold leading-[0.86] tracking-[-0.03em] ${ink}`}>AVT</span>
+        <span className={`text-[1.0625rem] font-bold leading-[0.86] tracking-[-0.03em] ${ink}`}>Study</span>
       </span>
     </Link>
   );

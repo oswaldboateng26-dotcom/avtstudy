@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   BookOpen,
+  CalendarClock,
   CalendarDays,
   Flame,
   LayoutDashboard,
@@ -22,7 +23,7 @@ const PRIMARY = [
   { label: "Flashcards", to: "/flashcards", icon: Layers },
   { label: "Practice", to: "/practice", icon: Sparkles },
   { label: "Planner", to: "/planner", icon: CalendarDays },
-  { label: "Exams", to: "/exams", icon: CalendarDays },
+  { label: "Exams", to: "/exams", icon: CalendarClock },
   { label: "Assistant", to: "/assistant", icon: MessageSquare },
   { label: "Progress", to: "/progress", icon: TrendingUp },
 ];
@@ -32,6 +33,7 @@ const MOBILE = [
   { label: "Subjects", to: "/my-qualifications", icon: BookOpen },
   { label: "Cards", to: "/flashcards", icon: Layers },
   { label: "Planner", to: "/planner", icon: CalendarDays },
+  { label: "Exams", to: "/exams", icon: CalendarClock },
   { label: "Ask", to: "/assistant", icon: MessageSquare },
 ];
 
