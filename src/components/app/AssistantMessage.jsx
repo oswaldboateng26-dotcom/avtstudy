@@ -19,9 +19,9 @@ const COMPONENTS = {
   code: ({ children }) => (
     <code className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[0.85em] text-slate-800">{children}</code>
   ),
-  pre: ({ children }) => <pre className="mb-2.5 overflow-x-auto rounded-lg bg-slate-900 p-3 text-[0.8rem] text-slate-50">{children}</pre>,
+  pre: ({ children }) => <pre className="mb-2.5 overflow-x-auto rounded-md bg-ink p-3 text-[0.8rem] text-slate-100">{children}</pre>,
   a: ({ href, children }) => (
-    <a href={href} target="_blank" rel="noreferrer" className="font-medium text-primary underline underline-offset-2">
+    <a href={href} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-primary decoration-2 underline-offset-2">
       {children}
     </a>
   ),

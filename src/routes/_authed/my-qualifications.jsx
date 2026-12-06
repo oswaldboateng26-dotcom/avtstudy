@@ -108,13 +108,14 @@ function MyQualificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[1.5rem] font-semibold text-slate-900">My qualifications</h1>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Your study</p>
+          <h1 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">My qualifications</h1>
           <p className="mt-1 text-[0.875rem] text-slate-600">
             Everything you are studying, with the exact specification for each subject.
           </p>
         </div>
         {!editing && (
-          <Button onClick={startEditing} variant="outline" className="h-10 rounded-full">
+          <Button onClick={startEditing} variant="outline" className="h-10 rounded-md">
             <Settings2 className="mr-1.5 h-4 w-4" aria-hidden="true" />
             {enrolments.length ? "Add or edit subjects" : "Add subjects"}
           </Button>
@@ -122,8 +123,8 @@ function MyQualificationsPage() {
       </div>
 
       {editing ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <div className="flex gap-1.5 rounded-xl bg-slate-100 p-1">
+        <div className="border border-border bg-card p-5">
+          <div className="flex gap-1 rounded-md border border-border bg-surface p-1">
             {TYPES.map((t) => (
               <button
                 key={t.key}
@@ -132,7 +133,7 @@ function MyQualificationsPage() {
                 onClick={() => setType(t.key)}
                 className={
                   "flex-1 rounded-lg px-3 py-2 text-[0.8125rem] font-semibold transition-colors " +
-                  (type === t.key ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800") +
+                  (type === t.key ? "bg-card text-ink shadow-sm" : "text-slate-500 hover:text-ink") +
                   (t.disabled ? " cursor-not-allowed opacity-50" : "")
                 }
                 title={t.disabled ? "V Levels are not available to select yet — first teaching September 2027" : undefined}
@@ -163,15 +164,15 @@ function MyQualificationsPage() {
             )}
           </div>
 
-          <div className="mt-6 border-t border-slate-200 pt-5">
+          <div className="mt-6 border-t border-border pt-5">
             <SelectionList selections={selections} onChange={setSelections} />
           </div>
 
           <div className="mt-5 flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setEditing(false)} className="h-10 rounded-full">
+            <Button variant="ghost" onClick={() => setEditing(false)} className="h-10 rounded-md">
               Cancel
             </Button>
-            <Button onClick={save} disabled={saving} className="h-10 rounded-full px-5">
+            <Button onClick={save} disabled={saving} className="h-10 rounded-md px-5">
               {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
               Save subjects
             </Button>
@@ -193,20 +194,20 @@ function MyQualificationsPage() {
             ))}
           </div>
 
-          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 border border-border bg-card p-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vlevel/10 text-vlevel">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[0.9375rem] font-semibold text-slate-900">V Levels arrive in September 2027</p>
+                <p className="font-display text-[0.9375rem] font-semibold text-ink">V Levels arrive in September 2027</p>
                 <p className="mt-0.5 max-w-xl text-[0.8125rem] text-slate-600">
                   Accounting and Finance, Digital Systems and Data, and Education. You can register interest now — they cannot be
                   selected as an active qualification until the specifications are accredited.
                 </p>
               </div>
             </div>
-            <Button asChild variant="outline" className="shrink-0 rounded-full">
+            <Button asChild variant="outline" className="shrink-0 rounded-md">
               <Link to="/qualifications/v-level">See V Levels</Link>
             </Button>
           </div>

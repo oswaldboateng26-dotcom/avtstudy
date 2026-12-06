@@ -115,9 +115,9 @@ function FlashcardsPage() {
 
   if (!enrolments.length) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-card p-8 text-center">
         <Layers className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
-        <p className="mt-2 text-[0.9375rem] font-semibold text-slate-900">Add a subject first</p>
+        <p className="mt-2 text-[0.9375rem] font-semibold text-ink">Add a subject first</p>
         <p className="mt-1 text-[0.8125rem] text-slate-600">Flashcards are tied to your specifications.</p>
       </div>
     );
@@ -127,12 +127,13 @@ function FlashcardsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[1.5rem] font-semibold text-slate-900">Flashcards</h1>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Active recall</p>
+          <h1 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">Flashcards</h1>
           <p className="mt-1 text-[0.875rem] text-slate-600">
             Retrieve before you reveal. Your ratings decide when each card comes back.
           </p>
         </div>
-        <Button onClick={() => setShowForm((v) => !v)} variant="outline" className="h-10 rounded-full">
+        <Button onClick={() => setShowForm((v) => !v)} variant="outline" className="h-10 rounded-md">
           {showForm ? <X className="mr-1.5 h-4 w-4" aria-hidden="true" /> : <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />}
           {showForm ? "Close" : "Add your own card"}
         </Button>
@@ -147,7 +148,7 @@ function FlashcardsPage() {
               setEnrolmentId(e.target.value);
               setTopicId("");
             }}
-            className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="mt-1 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             {enrolments.map((e) => (
               <option key={e.id} value={e.id}>
@@ -163,7 +164,7 @@ function FlashcardsPage() {
           <select
             value={topicId}
             onChange={(e) => setTopicId(e.target.value)}
-            className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="mt-1 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="">All topics</option>
             {topics.map((t) => (
@@ -176,8 +177,8 @@ function FlashcardsPage() {
       </div>
 
       {showForm && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="text-[0.9375rem] font-semibold text-slate-900">New card</h2>
+        <div className="rounded-2xl border border-border bg-card p-5">
+          <h2 className="text-[0.9375rem] font-semibold text-ink">New card</h2>
           <div className="mt-3 grid gap-3">
             <div>
               <Label htmlFor="card-topic">Topic</Label>
@@ -185,7 +186,7 @@ function FlashcardsPage() {
                 id="card-topic"
                 value={form.topicId}
                 onChange={(e) => setForm({ ...form, topicId: e.target.value })}
-                className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="mt-1.5 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
               >
                 <option value="">Choose a topic</option>
                 {topics.map((t) => (
@@ -204,7 +205,7 @@ function FlashcardsPage() {
               <Textarea id="card-back" value={form.back} onChange={(e) => setForm({ ...form, back: e.target.value })} className="mt-1.5" />
             </div>
             <div className="flex justify-end">
-              <Button onClick={addCard} disabled={saving || !form.front.trim() || !form.back.trim() || !form.topicId} className="h-10 rounded-full px-5">
+              <Button onClick={addCard} disabled={saving || !form.front.trim() || !form.back.trim() || !form.topicId} className="h-10 rounded-md px-5">
                 {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
                 Add card
               </Button>
@@ -225,15 +226,15 @@ function FlashcardsPage() {
         </div>
 
         <aside className="space-y-4 lg:col-span-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <div className="rounded-2xl border border-border bg-card p-4">
             <p className="label-meta">Today</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <div className="rounded-xl bg-slate-50 p-3">
-                <p className="font-display text-xl font-semibold text-slate-900">{queue.length}</p>
+              <div className="rounded-xl bg-surface p-3">
+                <p className="font-display text-xl font-semibold text-ink">{queue.length}</p>
                 <p className="text-[11px] text-slate-500">cards due</p>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3">
-                <p className="font-display text-xl font-semibold text-slate-900">{reviewedToday}</p>
+              <div className="rounded-xl bg-surface p-3">
+                <p className="font-display text-xl font-semibold text-ink">{reviewedToday}</p>
                 <p className="text-[11px] text-slate-500">reviewed today</p>
               </div>
             </div>
@@ -243,12 +244,12 @@ function FlashcardsPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <div className="rounded-2xl border border-border bg-card p-4">
             <p className="label-meta">Your own cards ({myCards.length})</p>
             {myCards.length ? (
               <ul className="mt-2 space-y-1.5">
                 {myCards.map((c) => (
-                  <li key={c.id} className="flex items-start justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-2">
+                  <li key={c.id} className="flex items-start justify-between gap-2 rounded-lg bg-surface px-2.5 py-2">
                     <div className="min-w-0">
                       <p className="truncate text-[0.8125rem] font-medium text-slate-800">{c.front}</p>
                       <p className="truncate text-[11px] text-slate-500">{c.topic_title || "No topic"}</p>

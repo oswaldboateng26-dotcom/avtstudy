@@ -4,9 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Flame, Layers, Loader2, Sparkles, Target, Timer } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
-import { useAuth } from "@/lib/AuthContext";
 import { asItems, progressPercent, todayISO } from "@/lib/study";
-import { buildPlan } from "@/lib/plan";
 import { logStudy } from "@/lib/session";
 import ExamCard from "@/components/app/ExamCard";
 import SubjectCard from "@/components/app/SubjectCard";
@@ -190,67 +188,74 @@ function DashboardPage() {
   const weekBars = data?.stats?.week || [];
   const maxMinutes = Math.max(1, ...weekBars.map((d) => d.minutes));
 
+  const summary = [
+    { label: "Revision time", value: `${data?.stats?.minutes || 0}`, unit: "min", icon: Timer },
+    { label: "Topics studied", value: data?.stats?.studied || 0, icon: Target },
+    { label: "Cards reviewed", value: data?.stats?.cards || 0, icon: Layers },
+    { label: "Questions done", value: data?.stats?.attempted || 0, icon: Sparkles },
+    { label: "Accuracy", value: data?.stats?.accuracy == null ? "—" : `${data.stats.accuracy}%`, icon: Target },
+  ];
+
   return (
-    <div className="space-y-6">
-      <section className="overflow-hidden rounded-2xl border border-slate-200">
-        <div className="relative bg-slate-900 px-6 py-7 sm:px-8">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden="true" />
-          <div className="relative flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" })}
-              </p>
-              <h1 className="mt-1 font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight text-white">
-                {greeting}, {name}
-              </h1>
-              <p className="mt-1.5 max-w-md text-[0.875rem] text-slate-300">{message}</p>
-            </div>
-            <div className="flex gap-2">
-              <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center">
-                <p className="flex items-center justify-center gap-1 font-display text-xl font-semibold text-white">
-                  <Flame className="h-4 w-4 text-amber-400" aria-hidden="true" />
-                  {profile?.streak_count || 0}
-                </p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">day streak</p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center">
-                <p className="font-display text-xl font-semibold text-white">{profile?.xp || 0}</p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">XP</p>
-              </div>
-            </div>
+    <div className="space-y-8">
+      <section className="grid gap-6 border-b border-border pb-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" })}
+          </p>
+          <h1 className="mt-2 font-display text-[clamp(1.75rem,3.2vw,2.35rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+            {greeting}, {name}
+          </h1>
+          <p className="mt-2 max-w-md text-[0.875rem] leading-relaxed text-slate-600">{message}</p>
+        </div>
+
+        <div className="flex divide-x divide-border border border-border bg-card">
+          <div className="px-4 py-3">
+            <p className="flex items-center gap-1.5 font-display text-[1.25rem] font-semibold leading-none text-ink">
+              <Flame className="h-4 w-4 text-deadline" aria-hidden="true" />
+              {profile?.streak_count || 0}
+            </p>
+            <p className="mt-1.5 text-[10px] uppercase tracking-[0.1em] text-slate-500">day streak</p>
+          </div>
+          <div className="px-4 py-3">
+            <p className="font-display text-[1.25rem] font-semibold leading-none text-ink">{profile?.xp || 0}</p>
+            <p className="mt-1.5 text-[10px] uppercase tracking-[0.1em] text-slate-500">XP earned</p>
           </div>
         </div>
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-12">
-        <section className="space-y-5 lg:col-span-7">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[1.0625rem] font-semibold text-slate-900">Continue revising</h2>
-              <Link to="/my-qualifications" className="text-[11.5px] font-semibold text-primary hover:underline">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <section className="space-y-6 lg:col-span-7">
+          <div>
+            <div className="flex items-baseline justify-between border-b border-border pb-2.5">
+              <h2 className="font-display text-[1.0625rem] font-semibold text-ink">Continue revising</h2>
+              <Link
+                to="/my-qualifications"
+                className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500 hover:text-ink"
+              >
                 All subjects
               </Link>
             </div>
 
             {lastStudied ? (
-              <div className="mt-4">
-                <div className="flex items-center gap-1.5">
-                  <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+              <div className="pt-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-sm bg-primary px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.08em] text-ink">
                     {lastStudied.enrolment.awarding_body}
                     {lastStudied.enrolment.spec_code ? ` ${lastStudied.enrolment.spec_code}` : ""}
                   </span>
                   <span className="text-[11px] text-slate-500">{lastStudied.enrolment.subject_name}</span>
                 </div>
-                <p className="mt-2 text-[1.0625rem] font-semibold text-slate-900">{lastStudied.topic.title}</p>
-                <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-slate-600">{lastStudied.topic.summary}</p>
+                <p className="mt-2.5 font-display text-[1.125rem] font-semibold leading-snug text-ink">{lastStudied.topic.title}</p>
+                <p className="mt-1.5 line-clamp-2 text-[0.8125rem] leading-relaxed text-slate-600">{lastStudied.topic.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <Button asChild size="sm" className="rounded-full">
+                  <Button asChild size="sm" className="h-9 rounded-md px-4 font-semibold">
                     <Link to="/topics/$topicId" params={{ topicId: lastStudied.topic.id }}>
                       Resume topic
                       <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </Button>
-                  <Button asChild size="sm" variant="outline" className="rounded-full">
+                  <Button asChild size="sm" variant="outline" className="h-9 rounded-md border-border bg-card px-4 text-ink">
                     <Link to="/flashcards" search={{ enrolment: lastStudied.enrolment.id, topic: lastStudied.topic.id }}>
                       Active recall
                     </Link>
@@ -258,14 +263,17 @@ function DashboardPage() {
                 </div>
               </div>
             ) : (
-              <p className="mt-4 rounded-xl bg-slate-50 p-4 text-[0.8125rem] text-slate-600">
+              <p className="mt-3 border border-dashed border-slate-300 bg-surface p-4 text-[0.8125rem] leading-relaxed text-slate-600">
                 Open a subject and start a topic — it will appear here so you can pick up where you left off.
               </p>
             )}
           </div>
 
           <div>
-            <h2 className="text-[1.0625rem] font-semibold text-slate-900">Your subjects</h2>
+            <div className="flex items-baseline justify-between border-b border-border pb-2.5">
+              <h2 className="font-display text-[1.0625rem] font-semibold text-ink">Your subjects</h2>
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500">{enrolments.length} enrolled</span>
+            </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {enrolments.map((e) => (
                 <SubjectCard key={e.id} enrolment={e} stats={statsByEnrolment[e.id]} />
@@ -274,11 +282,11 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="space-y-5 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[1.0625rem] font-semibold text-slate-900">Upcoming exams</h2>
-              <Link to="/exams" className="text-[11.5px] font-semibold text-primary hover:underline">
+        <section className="space-y-6 lg:col-span-5">
+          <div>
+            <div className="flex items-baseline justify-between border-b border-border pb-2.5">
+              <h2 className="font-display text-[1.0625rem] font-semibold text-ink">Upcoming exams</h2>
+              <Link to="/exams" className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500 hover:text-ink">
                 Timetable
               </Link>
             </div>
@@ -286,7 +294,7 @@ function DashboardPage() {
               {upcoming.length ? (
                 upcoming.map((exam) => <ExamCard key={exam.id} exam={exam} showSubject />)
               ) : (
-                <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-[0.8125rem] text-slate-600">
+                <p className="border border-dashed border-slate-300 bg-surface p-4 text-[0.8125rem] leading-relaxed text-slate-600">
                   No exam entries have been recorded for your specifications yet. They appear here once an official timetable
                   entry is added.
                 </p>
@@ -294,72 +302,74 @@ function DashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[1.0625rem] font-semibold text-slate-900">Today&apos;s plan</h2>
-              <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+          <div>
+            <div className="flex items-baseline justify-between border-b border-border pb-2.5">
+              <h2 className="font-display text-[1.0625rem] font-semibold text-ink">Today&apos;s plan</h2>
+              <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500">
+                <Timer className="h-3 w-3" aria-hidden="true" />
                 {plan.reduce((s, p) => s + (p.minutes || 0), 0)} min
               </span>
             </div>
             <div className="mt-3">
               <PlanTaskList items={plan} onToggle={togglePlan} emptyMessage="Nothing planned for today. Plan your week whenever you like." />
             </div>
-            <Link to="/planner" className="mt-3 inline-block text-[11.5px] font-semibold text-primary hover:underline">
+            <Link
+              to="/planner"
+              className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500 hover:text-ink"
+            >
               Open the planner
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </Link>
           </div>
         </section>
       </div>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-[1.0625rem] font-semibold text-slate-900">Progress overview</h2>
-          <Link to="/progress" className="text-[11.5px] font-semibold text-primary hover:underline">
+      <section className="border-t border-border pt-6">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-display text-[1.0625rem] font-semibold text-ink">Progress overview</h2>
+          <Link to="/progress" className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500 hover:text-ink">
             Full progress
           </Link>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {[
-            { label: "Revision time", value: `${data?.stats?.minutes || 0} min`, icon: Timer },
-            { label: "Topics studied", value: data?.stats?.studied || 0, icon: Target },
-            { label: "Cards reviewed", value: data?.stats?.cards || 0, icon: Layers },
-            { label: "Questions done", value: data?.stats?.attempted || 0, icon: Sparkles },
-            { label: "Accuracy", value: data?.stats?.accuracy == null ? "—" : `${data.stats.accuracy}%`, icon: Target },
-          ].map((s) => {
+        <dl className="mt-4 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
+          {summary.map((s) => {
             const Icon = s.icon;
             return (
-              <div key={s.label} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
-                <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                <p className="mt-2 font-display text-xl font-semibold text-slate-900">{s.value}</p>
-                <p className="text-[11px] text-slate-500">{s.label}</p>
+              <div key={s.label} className="bg-card px-4 py-3.5">
+                <Icon className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                <dd className="mt-2 font-display text-[1.375rem] font-semibold leading-none text-ink">
+                  {s.value}
+                  {s.unit && <span className="ml-1 text-[11px] font-medium text-slate-500">{s.unit}</span>}
+                </dd>
+                <dt className="mt-1.5 text-[10.5px] uppercase tracking-[0.08em] text-slate-500">{s.label}</dt>
               </div>
             );
           })}
-        </div>
+        </dl>
 
-        <div className="mt-5">
-          <p className="label-meta">This week</p>
-          <div className="mt-2 flex items-end gap-2">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[0.4fr_1fr] lg:items-end">
+          <div>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">This week</p>
+            <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600">
+              Minutes studied each day. Percentages describe coverage of your specification — never a predicted grade.
+            </p>
+          </div>
+          <div className="flex items-end gap-1.5">
             {weekBars.map((d) => (
-              <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
-                <div className="flex h-16 w-full items-end rounded-md bg-slate-100">
+              <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
+                <div className="flex h-16 w-full items-end bg-secondary">
                   <div
-                    className="w-full rounded-md bg-primary/80"
+                    className="w-full bg-primary"
                     style={{ height: `${Math.round((d.minutes / maxMinutes) * 100)}%` }}
                     title={`${d.minutes} minutes`}
                   />
                 </div>
-                <span className="text-[10px] text-slate-500">{d.label}</span>
+                <span className="font-mono text-[9.5px] uppercase text-slate-500">{d.label}</span>
               </div>
             ))}
           </div>
         </div>
-
-        <p className="mt-4 text-[11px] text-slate-500">
-          Progress percentages describe how much of the specification you have studied. They are not a predicted grade.
-        </p>
       </section>
     </div>
   );

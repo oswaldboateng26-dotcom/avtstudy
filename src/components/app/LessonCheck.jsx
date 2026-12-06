@@ -14,11 +14,11 @@ export default function LessonCheck({ questions, onComplete }) {
   if (!questions.length) {
     return (
       <div>
-        <h2 className="text-base font-semibold text-slate-900">Check what you know</h2>
+        <h2 className="text-base font-semibold text-ink">Check what you know</h2>
         <p className="mt-2 text-sm text-slate-600">
           This lesson has no knowledge check yet. Read back through the explanation, then open the flashcards for this topic.
         </p>
-        <Button className="mt-4 rounded-full" disabled={saving} onClick={() => { setSaving(true); onComplete(0, 0); }}>
+        <Button className="mt-4 rounded-md" disabled={saving} onClick={() => { setSaving(true); onComplete(0, 0); }}>
           Mark lesson complete
         </Button>
       </div>
@@ -30,7 +30,7 @@ export default function LessonCheck({ questions, onComplete }) {
 
   return (
     <div>
-      <h2 className="text-base font-semibold text-slate-900">Check what you know</h2>
+      <h2 className="text-base font-semibold text-ink">Check what you know</h2>
       <p className="mt-1 text-[0.8125rem] text-slate-600">
         Answer all {questions.length} questions. You will get feedback straight away.
       </p>
@@ -41,15 +41,15 @@ export default function LessonCheck({ questions, onComplete }) {
           const done = chosen !== undefined;
           const correct = done && chosen === q.answer;
           return (
-            <li key={q.prompt} className="rounded-xl border border-slate-200 p-4">
-              <p className="text-[0.875rem] font-semibold text-slate-900">
+            <li key={q.prompt} className="rounded-xl border border-border p-4">
+              <p className="text-[0.875rem] font-semibold text-ink">
                 {i + 1}. {q.prompt}
               </p>
               <div className="mt-3 space-y-2">
                 {q.options.map((option) => {
                   const selected = chosen === option;
                   const isAnswer = option === q.answer;
-                  let tone = "border-slate-200 bg-white hover:border-slate-300";
+                  let tone = "border-border bg-card hover:border-slate-300";
                   if (done && isAnswer) tone = "border-emerald-300 bg-emerald-50";
                   else if (done && selected) tone = "border-red-300 bg-red-50";
                   return (
@@ -85,7 +85,7 @@ export default function LessonCheck({ questions, onComplete }) {
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <Button
-          className="rounded-full"
+          className="rounded-md"
           disabled={answered < questions.length || saving}
           onClick={() => {
             setSaving(true);

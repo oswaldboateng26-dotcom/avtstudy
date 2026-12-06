@@ -90,7 +90,7 @@ export default function SpecPicker({ qualificationType, catalogue, addedIds, onP
                 ) : (
                   <span
                     className={
-                      "shrink-0 text-[11px] font-semibold " + (availability.selectable ? "text-primary" : "text-slate-500")
+                      "shrink-0 text-[11px] font-semibold " + (availability.selectable ? "text-mastery" : "text-slate-500")
                     }
                   >
                     {availability.selectable ? "Select" : availability.label}

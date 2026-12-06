@@ -59,7 +59,7 @@ export function LoginPage() {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label htmlFor="login-password">Password</Label>
-            <AuthLink to="/forgot-password" returnTo={returnTo} className="text-xs text-primary hover:underline">
+            <AuthLink to="/forgot-password" returnTo={returnTo} className="text-xs text-ink underline decoration-primary decoration-2 underline-offset-4">
               Forgot password?
             </AuthLink>
           </div>

@@ -119,7 +119,7 @@ function AdminContent() {
             <select
               value={specFilter}
               onChange={(e) => setSpecFilter(e.target.value)}
-              className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+              className="mt-1 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
             >
               <option value="">All specifications</option>
               {(data?.specs || []).map((s) => (
@@ -135,7 +135,7 @@ function AdminContent() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+              className="mt-1 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
             >
               <option value="">All statuses</option>
               {STATUSES.map((s) => (
@@ -150,7 +150,7 @@ function AdminContent() {
             <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Topic title or reference" className="mt-1 h-10" />
           </label>
         </div>
-        <Button onClick={openNew} className="h-10 rounded-full px-4">
+        <Button onClick={openNew} className="h-10 rounded-md px-4">
           <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
           New topic
         </Button>
@@ -161,10 +161,10 @@ function AdminContent() {
           <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="w-full min-w-[720px] text-left text-[0.8125rem]">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-border bg-surface text-[11px] uppercase tracking-wider text-slate-500">
                 <th className="px-4 py-2.5 font-semibold">Topic</th>
                 <th className="px-4 py-2.5 font-semibold">Specification</th>
                 <th className="px-4 py-2.5 font-semibold">Reference</th>
@@ -176,9 +176,9 @@ function AdminContent() {
               {topics.map((t) => {
                 const spec = specById[t.specification_id];
                 return (
-                  <tr key={t.id} className="hover:bg-slate-50">
+                  <tr key={t.id} className="hover:bg-surface">
                     <td className="px-4 py-2.5">
-                      <p className="font-medium text-slate-900">{t.title}</p>
+                      <p className="font-medium text-ink">{t.title}</p>
                       <p className="text-[11px] text-slate-500">{t.component_name || "No component"}</p>
                     </td>
                     <td className="px-4 py-2.5 text-slate-600">
@@ -192,7 +192,7 @@ function AdminContent() {
                       <button
                         type="button"
                         onClick={() => openEdit(t)}
-                        className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[11.5px] font-semibold text-primary hover:bg-primary/5"
+                        className="inline-flex h-8 items-center gap-1 rounded-md border border-border px-2 text-[11.5px] font-semibold text-ink hover:bg-surface"
                       >
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         Edit
@@ -227,7 +227,7 @@ function AdminContent() {
                   <select
                     value={editing.specification_id}
                     onChange={(e) => setEditing({ ...editing, specification_id: e.target.value })}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+                    className="mt-1 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
                   >
                     <option value="">Choose</option>
                     {(data?.specs || []).map((s) => (
@@ -243,7 +243,7 @@ function AdminContent() {
                   <select
                     value={editing.status}
                     onChange={(e) => setEditing({ ...editing, status: e.target.value })}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+                    className="mt-1 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
                   >
                     {STATUSES.map((s) => (
                       <option key={s} value={s}>
@@ -320,10 +320,10 @@ function AdminContent() {
               </div>
 
               <div className="flex justify-end gap-2">
-                <Button variant="ghost" onClick={() => setEditing(null)} className="h-10 rounded-full">
+                <Button variant="ghost" onClick={() => setEditing(null)} className="h-10 rounded-md">
                   Cancel
                 </Button>
-                <Button onClick={save} disabled={saving || !editing.title} className="h-10 rounded-full px-5">
+                <Button onClick={save} disabled={saving || !editing.title} className="h-10 rounded-md px-5">
                   {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
                   Save topic
                 </Button>

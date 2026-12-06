@@ -78,9 +78,9 @@ function AdminOverview() {
         {cards.map((c) => {
           const Icon = c.icon;
           return (
-            <Link key={c.label} to={c.to} className="rounded-2xl border border-slate-200 bg-white p-4 hover:border-slate-300">
+            <Link key={c.label} to={c.to} className="rounded-2xl border border-border bg-card p-4 hover:border-slate-300">
               <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
-              <p className="mt-2 font-display text-2xl font-semibold text-slate-900">{c.value}</p>
+              <p className="mt-2 font-display text-2xl font-semibold text-ink">{c.value}</p>
               <p className="text-[11px] text-slate-500">{c.label}</p>
             </Link>
           );
@@ -88,8 +88,8 @@ function AdminOverview() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="flex items-center gap-2 text-[0.9375rem] font-semibold text-slate-900">
+        <section className="rounded-2xl border border-border bg-card p-5">
+          <h2 className="flex items-center gap-2 text-[0.9375rem] font-semibold text-ink">
             <AlertTriangle className="h-4 w-4 text-amber-500" aria-hidden="true" />
             Needs attention
           </h2>
@@ -106,13 +106,13 @@ function AdminOverview() {
             ))}
             {!data.needsAttention.length && <li className="py-2 text-[0.8125rem] text-slate-500">Everything is verified.</li>}
           </ul>
-          <Link to="/admin/content" className="mt-3 inline-block text-[11.5px] font-semibold text-primary hover:underline">
+          <Link to="/admin/content" className="mt-3 inline-block text-[11.5px] font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4">
             Open content management
           </Link>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="text-[0.9375rem] font-semibold text-slate-900">Topics by status</h2>
+        <section className="rounded-2xl border border-border bg-card p-5">
+          <h2 className="text-[0.9375rem] font-semibold text-ink">Topics by status</h2>
           <ul className="mt-3 space-y-2">
             {Object.entries(data.byStatus).map(([status, count]) => (
               <li key={status} className="flex items-center justify-between gap-2">
@@ -123,8 +123,8 @@ function AdminOverview() {
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2">
-          <h2 className="text-[0.9375rem] font-semibold text-slate-900">Latest enquiries</h2>
+        <section className="rounded-2xl border border-border bg-card p-5 lg:col-span-2">
+          <h2 className="text-[0.9375rem] font-semibold text-ink">Latest enquiries</h2>
           <p className="mt-1 text-[11.5px] text-slate-500">Messages sent from the contact and schools pages.</p>
           {data.enquiries.length ? (
             <ul className="mt-3 divide-y divide-slate-100">
@@ -147,8 +147,8 @@ function AdminOverview() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2">
-          <h2 className="text-[0.9375rem] font-semibold text-slate-900">Most studied specifications</h2>
+        <section className="rounded-2xl border border-border bg-card p-5 lg:col-span-2">
+          <h2 className="text-[0.9375rem] font-semibold text-ink">Most studied specifications</h2>
           {data.popular.length ? (
             <ul className="mt-3 divide-y divide-slate-100">
               {data.popular.map(({ spec, count }) => (

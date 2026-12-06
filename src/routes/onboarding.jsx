@@ -141,10 +141,10 @@ function OnboardingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-5">
           <Wordmark />
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Setting up your account</p>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">Setting up your account</p>
         </div>
       </header>
 
@@ -158,13 +158,13 @@ function OnboardingPage() {
               <li key={label} className="flex flex-1 items-center gap-2">
                 <span
                   className={
-                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold " +
-                    (done ? "bg-mastery text-white" : active ? "bg-primary text-white" : "bg-slate-200 text-slate-500")
+                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[12px] font-semibold " +
+                    (done ? "bg-mastery text-white" : active ? "bg-primary text-ink" : "bg-slate-200 text-slate-500")
                   }
                 >
                   {done ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : n}
                 </span>
-                <span className={"text-[0.8125rem] font-medium " + (active || done ? "text-slate-900" : "text-slate-400")}>
+                <span className={"text-[0.8125rem] font-medium " + (active || done ? "text-ink" : "text-slate-400")}>
                   {label}
                 </span>
               </li>
@@ -172,10 +172,10 @@ function OnboardingPage() {
           })}
         </ol>
 
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
           {step === 1 && (
             <>
-              <h1 className="text-[1.5rem] font-semibold text-slate-900">Tell us about you</h1>
+              <h1 className="font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">Tell us about you</h1>
               <p className="mt-1.5 text-[0.875rem] text-slate-600">
                 This personalises your dashboard. You can change any of it later in account settings.
               </p>
@@ -195,7 +195,7 @@ function OnboardingPage() {
                     id="country"
                     value={form.country}
                     onChange={(e) => set({ country: e.target.value })}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c}>{c}</option>
@@ -208,7 +208,7 @@ function OnboardingPage() {
                     id="study_year"
                     value={form.study_year}
                     onChange={(e) => set({ study_year: e.target.value })}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   >
                     {YEARS.map((y) => (
                       <option key={y}>{y}</option>
@@ -236,10 +236,10 @@ function OnboardingPage() {
                       type="button"
                       onClick={() => set({ daily_minutes: m })}
                       className={
-                        "h-10 rounded-full border px-4 text-[0.8125rem] font-semibold transition-colors " +
+                        "h-10 rounded-md border px-4 text-[0.8125rem] font-semibold transition-colors " +
                         (Number(form.daily_minutes) === m
-                          ? "border-primary bg-primary text-white"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")
+                          ? "border-primary bg-primary text-ink"
+                          : "border-border bg-card text-slate-700 hover:border-slate-300")
                       }
                     >
                       {m} min
@@ -252,7 +252,7 @@ function OnboardingPage() {
               </fieldset>
 
               <div className="mt-8 flex justify-end">
-                <Button onClick={() => setStep(2)} disabled={!canContinue} className="h-11 rounded-full px-6">
+                <Button onClick={() => setStep(2)} disabled={!canContinue} className="h-11 rounded-md px-6">
                   Continue
                   <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                 </Button>
@@ -262,7 +262,7 @@ function OnboardingPage() {
 
           {step === 2 && (
             <>
-              <h1 className="text-[1.5rem] font-semibold text-slate-900">What are you studying?</h1>
+              <h1 className="font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">What are you studying?</h1>
               <p className="mt-1.5 text-[0.875rem] text-slate-600">
                 Add every qualification you are sitting — you can mix A Levels and a T Level in one account.
               </p>
@@ -276,7 +276,7 @@ function OnboardingPage() {
                     onClick={() => setType(t.key)}
                     className={
                       "flex-1 rounded-lg px-3 py-2 text-[0.8125rem] font-semibold transition-colors " +
-                      (type === t.key ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800") +
+                      (type === t.key ? "bg-card text-ink shadow-sm" : "text-slate-500 hover:text-slate-800") +
                       (t.disabled ? " cursor-not-allowed opacity-50" : "")
                     }
                     title={t.disabled ? "V Levels are not available to select yet — first teaching September 2027" : undefined}
@@ -304,7 +304,7 @@ function OnboardingPage() {
 
               <div className="mt-7 border-t border-slate-200 pt-5">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[0.9375rem] font-semibold text-slate-900">Your qualifications</h2>
+                  <h2 className="text-[0.9375rem] font-semibold text-ink">Your qualifications</h2>
                   <span className="text-[11.5px] font-medium text-slate-500">{selections.length} added</span>
                 </div>
                 <div className="mt-3">
@@ -319,10 +319,10 @@ function OnboardingPage() {
               )}
 
               <div className="mt-8 flex items-center justify-between gap-3">
-                <Button variant="ghost" onClick={() => setStep(1)} className="h-11 rounded-full px-4">
+                <Button variant="ghost" onClick={() => setStep(1)} className="h-11 rounded-md px-4">
                   Back
                 </Button>
-                <Button onClick={finish} disabled={saving || selections.length === 0} className="h-11 rounded-full px-6">
+                <Button onClick={finish} disabled={saving || selections.length === 0} className="h-11 rounded-md px-6">
                   {saving ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" /> : <GraduationCap className="mr-1.5 h-4 w-4" aria-hidden="true" />}
                   {saving ? "Setting up…" : "Go to my dashboard"}
                 </Button>

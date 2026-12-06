@@ -13,7 +13,7 @@ const components = {
     </div>
   ),
   a: ({ href, children }) => (
-    <a href={href} target="_blank" rel="noreferrer" className="font-medium text-primary underline underline-offset-2">
+    <a href={href} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-primary decoration-2 underline-offset-2">
       {children}
     </a>
   ),

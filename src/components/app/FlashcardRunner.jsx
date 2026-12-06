@@ -19,9 +19,9 @@ export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessag
 
   if (!card) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-card p-8 text-center">
         <Sparkles className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
-        <p className="mt-2 text-[0.9375rem] font-semibold text-slate-900">Nothing due right now</p>
+        <p className="mt-2 text-[0.9375rem] font-semibold text-ink">Nothing due right now</p>
         <p className="mx-auto mt-1 max-w-sm text-[0.8125rem] text-slate-600">
           {emptyMessage || "Cards come back when they are due for review. Add your own cards or practise questions instead."}
         </p>
@@ -41,12 +41,12 @@ export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessag
         </div>
       </div>
 
-      <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="mt-3 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
         <p className="label-meta">{card.topic_title}</p>
-        <p className="mt-3 text-[1.125rem] font-semibold leading-snug text-slate-900 sm:text-[1.25rem]">{card.front}</p>
+        <p className="mt-3 text-[1.125rem] font-semibold leading-snug text-ink sm:text-[1.25rem]">{card.front}</p>
 
         {revealed ? (
-          <div className="mt-5 border-t border-slate-200 pt-5">
+          <div className="mt-5 border-t border-border pt-5">
             <p className="label-meta">Answer</p>
             <p className="mt-2 whitespace-pre-line text-[0.9375rem] leading-relaxed text-slate-700">{card.back}</p>
           </div>
@@ -58,7 +58,7 @@ export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessag
       </div>
 
       {!revealed ? (
-        <Button onClick={() => setRevealed(true)} className="mt-4 h-11 w-full rounded-full" size="lg">
+        <Button onClick={() => setRevealed(true)} className="mt-4 h-11 w-full rounded-md" size="lg">
           <Eye className="mr-1.5 h-4 w-4" aria-hidden="true" />
           Reveal answer
         </Button>

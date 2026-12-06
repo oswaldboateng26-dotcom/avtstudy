@@ -76,15 +76,15 @@ function SubjectPage() {
 
   return (
     <div className="space-y-6">
-      <Link to="/my-qualifications" className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-slate-600 hover:text-slate-900">
+      <Link to="/my-qualifications" className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-slate-600 hover:text-ink">
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         My subjects
       </Link>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <h1 className="text-[clamp(1.5rem,3vw,2rem)] font-semibold leading-tight text-slate-900">{enrolment.subject_name}</h1>
+            <h1 className="text-[clamp(1.5rem,3vw,2rem)] font-semibold leading-tight text-ink">{enrolment.subject_name}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <QualificationPill type={enrolment.qualification_type} />
               <SpecPill board={enrolment.awarding_body} code={enrolment.spec_code} />
@@ -104,17 +104,17 @@ function SubjectPage() {
 
           <div className="w-full max-w-[240px]">
             {nextExam ? (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div className="rounded-xl border border-slate-200 bg-surface p-3">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                   {nextExam.status === "confirmed" ? "Next paper" : "Next paper — date not yet confirmed"}
                 </p>
-                <p className="mt-1 text-[0.8125rem] font-semibold text-slate-900">{nextExam.paper}</p>
+                <p className="mt-1 text-[0.8125rem] font-semibold text-ink">{nextExam.paper}</p>
                 <p className="mt-0.5 text-[11.5px] text-slate-500">
                   {nextExam.exam_date ? `${formatDate(nextExam.exam_date)} · in ${daysUntil(nextExam.exam_date)} days` : nextExam.series}
                 </p>
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3">
+              <div className="rounded-xl border border-dashed border-slate-300 bg-surface p-3">
                 <p className="text-[11px] font-medium text-slate-600">No exam entries recorded for this specification yet.</p>
               </div>
             )}
@@ -124,7 +124,7 @@ function SubjectPage() {
         <div className="mt-5">
           <div className="flex items-baseline justify-between">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Topics studied</p>
-            <p className="text-[0.8125rem] font-semibold text-slate-900">
+            <p className="text-[0.8125rem] font-semibold text-ink">
               {studied} of {topics.length} · {percent}%
             </p>
           </div>
@@ -135,7 +135,7 @@ function SubjectPage() {
           <Link
             to="/flashcards"
             search={{ enrolment: enrolmentId }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[0.8125rem] font-semibold text-slate-700 hover:border-slate-300"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-card px-3.5 text-[0.8125rem] font-semibold text-slate-700 hover:border-slate-300"
           >
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             Flashcards
@@ -143,7 +143,7 @@ function SubjectPage() {
           <Link
             to="/practice"
             search={{ enrolment: enrolmentId }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[0.8125rem] font-semibold text-slate-700 hover:border-slate-300"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-card px-3.5 text-[0.8125rem] font-semibold text-slate-700 hover:border-slate-300"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Practice
@@ -151,7 +151,7 @@ function SubjectPage() {
           <Link
             to="/assistant"
             search={{ enrolment: enrolmentId }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[0.8125rem] font-semibold text-slate-700 hover:border-slate-300"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-card px-3.5 text-[0.8125rem] font-semibold text-slate-700 hover:border-slate-300"
           >
             <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
             Ask about this subject
@@ -170,10 +170,10 @@ function SubjectPage() {
 
       <div className="space-y-5">
         {groups.map((group, gi) => (
-          <section key={group.component?.id || `group-${gi}`} className="rounded-2xl border border-slate-200 bg-white">
+          <section key={group.component?.id || `group-${gi}`} className="rounded-2xl border border-border bg-card">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5">
               <div>
-                <h2 className="text-[0.9375rem] font-semibold text-slate-900">
+                <h2 className="text-[0.9375rem] font-semibold text-ink">
                   {group.component ? group.component.name : "All topics"}
                 </h2>
                 {group.component && (
@@ -199,13 +199,13 @@ function SubjectPage() {
                       <Link
                         to="/topics/$topicId"
                         params={{ topicId: topic.id }}
-                        className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50"
+                        className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-surface"
                       >
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
                           <BookOpen className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[0.875rem] font-medium text-slate-900">{topic.title}</p>
+                          <p className="truncate text-[0.875rem] font-medium text-ink">{topic.title}</p>
                           <p className="truncate text-[11.5px] text-slate-500">
                             {topic.spec_ref ? `${topic.spec_ref} · ` : ""}
                             {topic.summary || "Revision unit in progress"}
@@ -227,8 +227,8 @@ function SubjectPage() {
 
       {(exams.length > 0 || resources.length > 0) && (
         <section className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="flex items-center gap-2 text-[0.9375rem] font-semibold text-slate-900">
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="flex items-center gap-2 text-[0.9375rem] font-semibold text-ink">
               <CalendarClock className="h-4 w-4 text-slate-400" aria-hidden="true" />
               Exam timetable
             </h2>
@@ -241,8 +241,8 @@ function SubjectPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-[0.9375rem] font-semibold text-slate-900">Official resources</h2>
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-[0.9375rem] font-semibold text-ink">Official resources</h2>
             <p className="mt-1 text-[11.5px] text-slate-500">
               Published by the awarding organisation. These are official documents, not platform content.
             </p>
@@ -257,7 +257,7 @@ function SubjectPage() {
                       className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 hover:border-slate-300"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-[0.8125rem] font-medium text-slate-900">{r.title}</p>
+                        <p className="truncate text-[0.8125rem] font-medium text-ink">{r.title}</p>
                         <p className="text-[11px] text-slate-500">{r.kind.replace(/_/g, " ")}</p>
                       </div>
                       <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />

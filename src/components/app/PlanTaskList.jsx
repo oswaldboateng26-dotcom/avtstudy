@@ -6,43 +6,37 @@ import { ACTIVITY_LABELS } from "@/lib/study";
 export default function PlanTaskList({ items, onToggle, emptyMessage }) {
   if (!items || !items.length) {
     return (
-      <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-[0.8125rem] text-slate-600">
+      <p className="border border-dashed border-slate-300 bg-surface px-4 py-5 text-center text-[0.8125rem] text-slate-600">
         {emptyMessage || "Nothing scheduled yet."}
       </p>
     );
   }
 
   return (
-    <ul className="space-y-2">
+    <ul className="divide-y divide-border border-y border-border">
       {items.map((item) => {
         const href = ACTIVITY_HREF[item.activity]
           ? ACTIVITY_HREF[item.activity](item.enrolment_id, item.topic_id)
           : null;
 
         return (
-          <li
-            key={item.id}
-            className={
-              "flex items-start gap-3 rounded-xl border p-3 transition-colors " +
-              (item.done ? "border-slate-200 bg-slate-50" : "border-slate-200 bg-white hover:border-slate-300")
-            }
-          >
+          <li key={item.id} className="flex items-start gap-3 py-3">
             <button
               type="button"
               onClick={() => onToggle && onToggle(item)}
               className={
-                "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors " +
-                (item.done ? "border-mastery bg-mastery text-white" : "border-slate-300 bg-white hover:border-slate-400")
+                "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border transition-colors " +
+                (item.done ? "border-mastery bg-mastery text-white" : "border-slate-300 bg-card hover:border-slate-500")
               }
               aria-label={item.done ? "Mark as not done" : "Mark as done"}
               aria-pressed={!!item.done}
             >
-              {item.done ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : null}
+              {item.done ? <Check className="h-3 w-3" aria-hidden="true" /> : null}
             </button>
 
             <div className="min-w-0 flex-1">
-              <p className={"text-[0.8125rem] font-semibold " + (item.done ? "text-slate-500 line-through" : "text-slate-900")}>
-                {item.topic_title}
+              <p className={"text-[0.8125rem] font-semibold " + (item.done ? "text-slate-400 line-through" : "text-ink")}>
+                {item.title || item.topic_title}
               </p>
               <p className="mt-0.5 text-[11px] text-slate-500">
                 {item.subject_name} · {ACTIVITY_LABELS[item.activity] || item.activity} · {item.minutes} min
@@ -55,7 +49,7 @@ export default function PlanTaskList({ items, onToggle, emptyMessage }) {
                 to={href.to}
                 params={href.params}
                 search={href.search}
-                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-surface hover:text-ink"
                 aria-label="Open task"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />

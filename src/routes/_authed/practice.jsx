@@ -104,9 +104,9 @@ function PracticePage() {
 
   if (!enrolments.length) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-card p-8 text-center">
         <Sparkles className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
-        <p className="mt-2 text-[0.9375rem] font-semibold text-slate-900">Add a subject first</p>
+        <p className="mt-2 text-[0.9375rem] font-semibold text-ink">Add a subject first</p>
         <p className="mt-1 text-[0.8125rem] text-slate-600">Practice questions are tied to your specifications.</p>
       </div>
     );
@@ -117,7 +117,8 @@ function PracticePage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[1.5rem] font-semibold text-slate-900">Practice</h1>
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Question practice</p>
+        <h1 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">Practice</h1>
         <p className="mt-1 text-[0.875rem] text-slate-600">
           Low-stakes testing with feedback on every answer. Written answers show the points a strong response needs.
         </p>
@@ -133,7 +134,7 @@ function PracticePage() {
               setTopicId("");
               reset();
             }}
-            className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="mt-1 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             {enrolments.map((e) => (
               <option key={e.id} value={e.id}>
@@ -151,7 +152,7 @@ function PracticePage() {
               setTopicId(e.target.value);
               reset();
             }}
-            className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="mt-1 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="">All topics</option>
             {topics.map((t) => (
@@ -183,16 +184,16 @@ function PracticePage() {
           <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
         </div>
       ) : finished ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
+        <div className="rounded-2xl border border-border bg-card p-6 text-center">
           <p className="label-meta">Session complete</p>
-          <p className="mt-2 font-display text-3xl font-semibold text-slate-900">
+          <p className="mt-2 font-display text-3xl font-semibold text-ink">
             {correctCount} / {answers.length}
           </p>
           <p className="mt-1 text-[0.875rem] text-slate-600">
             {answers.length ? `${Math.round((correctCount / answers.length) * 100)}% correct in this session` : "No answers recorded"}
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <Button onClick={reset} className="h-10 rounded-full px-5">
+            <Button onClick={reset} className="h-10 rounded-md px-5">
               Practise again
             </Button>
           </div>

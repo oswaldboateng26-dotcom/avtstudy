@@ -39,10 +39,10 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
 
   if (status === "sent") {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-        <CheckCircle2 className="mx-auto h-6 w-6 text-mastery" aria-hidden="true" />
-        <p className="mt-2 text-[0.9375rem] font-semibold text-emerald-900">Message received</p>
-        <p className="mt-1 text-[0.8125rem] text-emerald-800">
+      <div className="border border-border bg-card p-6">
+        <CheckCircle2 className="h-5 w-5 text-mastery" aria-hidden="true" />
+        <p className="mt-3 font-display text-[1rem] font-semibold text-ink">Message received</p>
+        <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">
           Thanks — it is with the team. Replies go to the address you gave.
         </p>
       </div>
@@ -50,8 +50,8 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-      <h2 className="text-[1.0625rem] font-semibold text-slate-900">{title}</h2>
+    <form onSubmit={submit} className="border border-border bg-card p-5 sm:p-6">
+      <h2 className="font-display text-[1.0625rem] font-semibold text-ink">{title}</h2>
       {description && <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{description}</p>}
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -78,7 +78,7 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
               id="eq-role"
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="mt-1.5 h-11 w-full rounded-md border border-border bg-card px-3 text-[0.875rem] focus:border-ink focus:outline-none focus:ring-2 focus:ring-primary/40"
             >
               {roleOptions.map((r) => (
                 <option key={r.value} value={r.value}>
@@ -106,12 +106,12 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-[0.8125rem] text-red-700">
+        <p role="alert" className="mt-3 border border-red-200 bg-red-50 px-3 py-2 text-[0.8125rem] text-red-700">
           {error}
         </p>
       )}
 
-      <Button type="submit" disabled={status === "saving"} className="mt-4 h-11 rounded-full px-6">
+      <Button type="submit" disabled={status === "saving"} className="mt-4 h-10 rounded-md px-5 font-semibold">
         {status === "saving" && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
         Send message
       </Button>

@@ -103,9 +103,9 @@ function ProgressPage() {
 
   if (!enrolments.length) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-card p-8 text-center">
         <Target className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
-        <p className="mt-2 text-[0.9375rem] font-semibold text-slate-900">Nothing to show yet</p>
+        <p className="mt-2 text-[0.9375rem] font-semibold text-ink">Nothing to show yet</p>
         <p className="mt-1 text-[0.8125rem] text-slate-600">Add your subjects and start studying to build your progress record.</p>
       </div>
     );
@@ -125,7 +125,8 @@ function ProgressPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[1.5rem] font-semibold text-slate-900">Progress and achievements</h1>
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Your record</p>
+        <h1 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">Progress and achievements</h1>
         <p className="mt-1 text-[0.875rem] text-slate-600">
           Coverage of your specifications and the activity behind it. None of this predicts a grade.
         </p>
@@ -140,9 +141,9 @@ function ProgressPage() {
         ].map((s) => {
           const Icon = s.icon;
           return (
-            <div key={s.label} className="rounded-2xl border border-slate-200 bg-white p-4">
+            <div key={s.label} className="rounded-2xl border border-border bg-card p-4">
               <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
-              <p className="mt-2 font-display text-2xl font-semibold text-slate-900">{s.value}</p>
+              <p className="mt-2 font-display text-2xl font-semibold text-ink">{s.value}</p>
               <p className="text-[11px] text-slate-500">{s.label}</p>
             </div>
           );
@@ -150,8 +151,8 @@ function ProgressPage() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7">
-          <h2 className="text-[1.0625rem] font-semibold text-slate-900">Subject coverage</h2>
+        <section className="rounded-2xl border border-border bg-card p-5 lg:col-span-7">
+          <h2 className="text-[1.0625rem] font-semibold text-ink">Subject coverage</h2>
           <div className="mt-4 space-y-4">
             {stats.bySubject.map((s) => (
               <div key={s.enrolment.id}>
@@ -192,9 +193,9 @@ function ProgressPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5">
+        <section className="rounded-2xl border border-border bg-card p-5 lg:col-span-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-[1.0625rem] font-semibold text-slate-900">Achievements</h2>
+            <h2 className="text-[1.0625rem] font-semibold text-ink">Achievements</h2>
             <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-700">
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
               {stats.streak} day streak
@@ -208,7 +209,7 @@ function ProgressPage() {
                   key={a.key}
                   className={
                     "flex items-start gap-3 rounded-xl border p-3 " +
-                    (has ? "border-amber-200 bg-amber-50/60" : "border-slate-200 bg-slate-50/60")
+                    (has ? "border-amber-200 bg-amber-50/60" : "border-slate-200 bg-surface")
                   }
                 >
                   <span
@@ -234,8 +235,8 @@ function ProgressPage() {
         </section>
       </div>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="text-[1.0625rem] font-semibold text-slate-900">Recent activity</h2>
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="text-[1.0625rem] font-semibold text-ink">Recent activity</h2>
         {(data?.sessions || []).length ? (
           <ul className="mt-3 divide-y divide-slate-100">
             {data.sessions.slice(0, 12).map((s) => (

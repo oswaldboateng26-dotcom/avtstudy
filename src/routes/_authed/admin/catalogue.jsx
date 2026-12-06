@@ -124,7 +124,7 @@ function AdminCatalogue() {
               onClick={() => setTab(t.key)}
               className={
                 "rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold " +
-                (tab === t.key ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800")
+                (tab === t.key ? "bg-card text-ink shadow-sm" : "text-slate-500 hover:text-slate-800")
               }
             >
               {t.label}
@@ -135,7 +135,7 @@ function AdminCatalogue() {
         {tab === "subjects" ? (
           <Button
             onClick={() => setSubjectDialog({ name: "", qualification_type: "a_level", route_area: "", status: "active", summary: "", sort_order: 0 })}
-            className="h-10 rounded-full px-4"
+            className="h-10 rounded-md px-4"
           >
             <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
             Add subject
@@ -153,7 +153,7 @@ function AdminCatalogue() {
                 lifecycle: "active",
               })
             }
-            className="h-10 rounded-full px-4"
+            className="h-10 rounded-md px-4"
           >
             <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
             Add specification
@@ -162,10 +162,10 @@ function AdminCatalogue() {
       </div>
 
       {tab === "subjects" ? (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="w-full min-w-[680px] text-left text-[0.8125rem]">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-border bg-surface text-[11px] uppercase tracking-wider text-slate-500">
                 <th className="px-4 py-2.5 font-semibold">Subject</th>
                 <th className="px-4 py-2.5 font-semibold">Type</th>
                 <th className="px-4 py-2.5 font-semibold">Route / group</th>
@@ -175,8 +175,8 @@ function AdminCatalogue() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {(data?.subjects || []).map((s) => (
-                <tr key={s.id} className="hover:bg-slate-50">
-                  <td className="px-4 py-2.5 font-medium text-slate-900">{s.name}</td>
+                <tr key={s.id} className="hover:bg-surface">
+                  <td className="px-4 py-2.5 font-medium text-ink">{s.name}</td>
                   <td className="px-4 py-2.5">
                     <QualificationPill type={s.qualification_type} />
                   </td>
@@ -191,10 +191,10 @@ function AdminCatalogue() {
           </table>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="w-full min-w-[820px] text-left text-[0.8125rem]">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-border bg-surface text-[11px] uppercase tracking-wider text-slate-500">
                 <th className="px-4 py-2.5 font-semibold">Specification</th>
                 <th className="px-4 py-2.5 font-semibold">Code</th>
                 <th className="px-4 py-2.5 font-semibold">Content status</th>
@@ -203,9 +203,9 @@ function AdminCatalogue() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {(data?.specs || []).map((s) => (
-                <tr key={s.id} className="hover:bg-slate-50">
+                <tr key={s.id} className="hover:bg-surface">
                   <td className="px-4 py-2.5">
-                    <p className="font-medium text-slate-900">{s.subject_name}</p>
+                    <p className="font-medium text-ink">{s.subject_name}</p>
                     <p className="text-[11px] text-slate-500">
                       {s.awarding_body} · {s.title}
                     </p>
@@ -215,7 +215,7 @@ function AdminCatalogue() {
                     <select
                       value={s.verification_status}
                       onChange={(e) => setSpecStatus(s, { verification_status: e.target.value })}
-                      className="h-8 rounded-md border border-slate-200 bg-white px-2 text-[11.5px]"
+                      className="h-8 rounded-md border border-border bg-card px-2 text-[11.5px]"
                       aria-label={`Content status for ${s.subject_name}`}
                     >
                       {VERIF_STATUSES.map((v) => (
@@ -229,7 +229,7 @@ function AdminCatalogue() {
                     <select
                       value={s.lifecycle}
                       onChange={(e) => setSpecStatus(s, { lifecycle: e.target.value })}
-                      className="h-8 rounded-md border border-slate-200 bg-white px-2 text-[11.5px]"
+                      className="h-8 rounded-md border border-border bg-card px-2 text-[11.5px]"
                       aria-label={`Lifecycle for ${s.subject_name}`}
                     >
                       {LIFECYCLES.map((l) => (
@@ -264,7 +264,7 @@ function AdminCatalogue() {
                     id="s-type"
                     value={subjectDialog.qualification_type}
                     onChange={(e) => setSubjectDialog({ ...subjectDialog, qualification_type: e.target.value })}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
                   >
                     {Object.entries(QUALIFICATION_LABELS).map(([k, v]) => (
                       <option key={k} value={k}>
@@ -279,7 +279,7 @@ function AdminCatalogue() {
                     id="s-status"
                     value={subjectDialog.status}
                     onChange={(e) => setSubjectDialog({ ...subjectDialog, status: e.target.value })}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
                   >
                     {["active", "coming_soon", "final_enrolment", "closed"].map((s) => (
                       <option key={s} value={s}>
@@ -298,10 +298,10 @@ function AdminCatalogue() {
                 <Input id="s-summary" value={subjectDialog.summary || ""} onChange={(e) => setSubjectDialog({ ...subjectDialog, summary: e.target.value })} className="mt-1.5" />
               </div>
               <div className="flex justify-end gap-2">
-                <Button variant="ghost" onClick={() => setSubjectDialog(null)} className="h-10 rounded-full">
+                <Button variant="ghost" onClick={() => setSubjectDialog(null)} className="h-10 rounded-md">
                   Cancel
                 </Button>
-                <Button onClick={saveSubject} disabled={saving || !subjectDialog.name} className="h-10 rounded-full px-5">
+                <Button onClick={saveSubject} disabled={saving || !subjectDialog.name} className="h-10 rounded-md px-5">
                   {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
                   Save subject
                 </Button>
@@ -324,7 +324,7 @@ function AdminCatalogue() {
                   id="sp-subject"
                   value={specDialog.subject_id}
                   onChange={(e) => setSpecDialog({ ...specDialog, subject_id: e.target.value })}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
                 >
                   <option value="">Choose</option>
                   {(data?.subjects || []).map((s) => (
@@ -363,7 +363,7 @@ function AdminCatalogue() {
                     id="sp-content"
                     value={specDialog.verification_status}
                     onChange={(e) => setSpecDialog({ ...specDialog, verification_status: e.target.value })}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
                   >
                     {VERIF_STATUSES.map((v) => (
                       <option key={v} value={v}>
@@ -378,7 +378,7 @@ function AdminCatalogue() {
                     id="sp-life"
                     value={specDialog.lifecycle}
                     onChange={(e) => setSpecDialog({ ...specDialog, lifecycle: e.target.value })}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem]"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-border bg-card px-3 text-[0.8125rem]"
                   >
                     {LIFECYCLES.map((l) => (
                       <option key={l} value={l}>
@@ -393,10 +393,10 @@ function AdminCatalogue() {
                 <Input id="sp-url" value={specDialog.spec_url || ""} onChange={(e) => setSpecDialog({ ...specDialog, spec_url: e.target.value })} className="mt-1.5" />
               </div>
               <div className="flex justify-end gap-2">
-                <Button variant="ghost" onClick={() => setSpecDialog(null)} className="h-10 rounded-full">
+                <Button variant="ghost" onClick={() => setSpecDialog(null)} className="h-10 rounded-md">
                   Cancel
                 </Button>
-                <Button onClick={saveSpec} disabled={saving || !specDialog.subject_id || !specDialog.awarding_body} className="h-10 rounded-full px-5">
+                <Button onClick={saveSpec} disabled={saving || !specDialog.subject_id || !specDialog.awarding_body} className="h-10 rounded-md px-5">
                   {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
                   Save specification
                 </Button>

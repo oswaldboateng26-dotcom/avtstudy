@@ -26,7 +26,7 @@ export default function LessonPath({ topic, rows }) {
           <Link
             to="/lesson/$topicId/$lessonKey"
             params={{ topicId: topic.id, lessonKey: next.key }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[0.8125rem] font-semibold text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-[0.8125rem] font-semibold text-primary-foreground hover:opacity-90"
           >
             {done ? "Continue" : "Start"} lesson {lessons.findIndex((l) => l.key === next.key) + 1}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -44,13 +44,13 @@ export default function LessonPath({ topic, rows }) {
               <Link
                 to="/lesson/$topicId/$lessonKey"
                 params={{ topicId: topic.id, lessonKey: lesson.key }}
-                className="flex items-start gap-3 py-3 transition-colors hover:text-primary"
+                className="flex items-start gap-3 py-3 transition-colors hover:text-ink"
               >
                 <span className="mt-0.5 shrink-0">
                   {complete ? (
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                   ) : started ? (
-                    <PlayCircle className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <PlayCircle className="h-4 w-4 text-slate-400" aria-hidden="true" />
                   ) : (
                     <Circle className="h-4 w-4 text-slate-300" aria-hidden="true" />
                   )}

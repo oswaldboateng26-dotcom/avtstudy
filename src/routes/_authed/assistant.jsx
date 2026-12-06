@@ -134,9 +134,9 @@ function AssistantPage() {
 
   if (!enrolments.length) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-card p-8 text-center">
         <Bot className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
-        <p className="mt-2 text-[0.9375rem] font-semibold text-slate-900">Add a subject first</p>
+        <p className="mt-2 text-[0.9375rem] font-semibold text-ink">Add a subject first</p>
         <p className="mt-1 text-[0.8125rem] text-slate-600">The assistant answers within the context of your specification.</p>
       </div>
     );
@@ -145,7 +145,8 @@ function AssistantPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[1.5rem] font-semibold text-slate-900">Study assistant</h1>
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Scoped to your course</p>
+        <h1 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">Study assistant</h1>
         <p className="mt-1 text-[0.875rem] text-slate-600">
           It answers about your subject and topic, and is told to say when it is unsure rather than invent specification detail.
         </p>
@@ -160,7 +161,7 @@ function AssistantPage() {
               setEnrolmentId(e.target.value);
               setTopicId("");
             }}
-            className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="mt-1 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             {enrolments.map((e) => (
               <option key={e.id} value={e.id}>
@@ -176,7 +177,7 @@ function AssistantPage() {
           <select
             value={topicId}
             onChange={(e) => setTopicId(e.target.value)}
-            className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="mt-1 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="">No specific topic</option>
             {(data?.topics || []).map((t) => (
@@ -188,14 +189,14 @@ function AssistantPage() {
         </label>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white">
+      <div className="rounded-2xl border border-border bg-card">
         <div className="max-h-[52vh] min-h-[280px] space-y-4 overflow-y-auto p-4 sm:p-5">
           {messages.length === 0 && (
             <div className="py-6 text-center">
-              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-md bg-primary text-ink">
                 <Bot className="h-5 w-5" aria-hidden="true" />
               </span>
-              <p className="mt-3 text-[0.9375rem] font-semibold text-slate-900">
+              <p className="mt-3 text-[0.9375rem] font-semibold text-ink">
                 Ask about {topic ? topic.title : activeEnrolment.subject_name}
               </p>
               <p className="mx-auto mt-1 max-w-sm text-[0.8125rem] text-slate-600">
@@ -207,7 +208,7 @@ function AssistantPage() {
                     key={p}
                     type="button"
                     onClick={() => send(p)}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11.5px] font-medium text-slate-700 hover:border-primary/40 hover:text-primary"
+                    className="rounded-md border border-border bg-card px-3 py-1.5 text-[11.5px] font-medium text-slate-700 hover:border-ink hover:text-ink"
                   >
                     {p}
                   </button>
@@ -219,20 +220,20 @@ function AssistantPage() {
           {messages.map((m, i) => (
             <div key={i} className={"flex gap-2.5 " + (m.role === "user" ? "justify-end" : "")}>
               {m.role !== "user" && (
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary text-ink">
                   <Bot className="h-4 w-4" aria-hidden="true" />
                 </span>
               )}
               <div
                 className={
                   "max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-[0.875rem] leading-relaxed " +
-                  (m.role === "user" ? "bg-primary text-white" : "bg-slate-50 text-slate-800")
+                  (m.role === "user" ? "bg-primary text-white" : "bg-surface text-slate-800")
                 }
               >
                 {m.role === "user" ? m.content : <AssistantMessage content={m.content} />}
               </div>
               {m.role === "user" && (
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-ink text-white">
                   <User className="h-4 w-4" aria-hidden="true" />
                 </span>
               )}
@@ -268,7 +269,7 @@ function AssistantPage() {
               className="min-h-[52px] resize-none text-[0.875rem]"
               aria-label="Message the study assistant"
             />
-            <Button onClick={() => send()} disabled={busy || !input.trim()} className="h-11 shrink-0 rounded-full px-4">
+            <Button onClick={() => send()} disabled={busy || !input.trim()} className="h-11 shrink-0 rounded-md px-4">
               <Send className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only">Send</span>
             </Button>

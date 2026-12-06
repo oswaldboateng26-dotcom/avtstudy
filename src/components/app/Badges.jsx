@@ -6,7 +6,7 @@ export function Pill({ children, className }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset",
+        "inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[10.5px] font-semibold ring-1 ring-inset",
         className,
       )}
     >
@@ -52,7 +52,7 @@ export function QualificationPill({ type }) {
 
 export function SpecPill({ board, code }) {
   return (
-    <Pill className="bg-white text-slate-600 ring-slate-200">
+    <Pill className="bg-surface text-slate-600 ring-border">
       {board}
       {code ? ` ${code}` : ""}
     </Pill>

@@ -36,9 +36,9 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
 
   if (!q) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-card p-8 text-center">
         <Lightbulb className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
-        <p className="mt-2 text-[0.9375rem] font-semibold text-slate-900">No questions here yet</p>
+        <p className="mt-2 text-[0.9375rem] font-semibold text-ink">No questions here yet</p>
         <p className="mx-auto mt-1 max-w-sm text-[0.8125rem] text-slate-600">
           The question bank for this topic is still being written. Try a topic with published questions.
         </p>
@@ -76,9 +76,9 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
         </div>
       </div>
 
-      <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mt-3 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <p className="label-meta">{q.topic_title}</p>
-        <p className="mt-2 whitespace-pre-line text-[1rem] font-medium leading-relaxed text-slate-900">{q.prompt}</p>
+        <p className="mt-2 whitespace-pre-line text-[1rem] font-medium leading-relaxed text-ink">{q.prompt}</p>
 
         {isMcq ? (
           <div className="mt-4 space-y-2">
@@ -97,11 +97,11 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
                     correct && "border-emerald-300 bg-emerald-50",
                     wrong && "border-red-300 bg-red-50",
                     !revealed && chosen && "border-primary bg-primary/5",
-                    !revealed && !chosen && "border-slate-200 bg-white hover:border-slate-300",
-                    revealed && !correct && !wrong && "border-slate-200 bg-white opacity-70",
+                    !revealed && !chosen && "border-border bg-card hover:border-slate-300",
+                    revealed && !correct && !wrong && "border-border bg-card opacity-70",
                   )}
                 >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 text-[10px] font-bold text-slate-600">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-slate-300 text-[10px] font-bold text-slate-600">
                     {String.fromCharCode(65 + i)}
                   </span>
                   <span className="text-slate-800">{opt}</span>
@@ -129,14 +129,14 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
           <Button
             onClick={() => setRevealed(true)}
             disabled={isMcq && choice == null}
-            className="mt-4 h-10 rounded-full px-5"
+            className="mt-4 h-10 rounded-md px-5"
           >
             {isMcq ? "Check answer" : "Show model answer"}
           </Button>
         )}
 
         {revealed && (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="mt-4 rounded-xl border border-border bg-slate-50 p-4">
             <div className="flex items-center gap-2">
               {isMcq ? (
                 isCorrect ? (
@@ -151,7 +151,7 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
                   </>
                 )
               ) : (
-                <p className="text-[0.8125rem] font-semibold text-slate-900">Model answer</p>
+                <p className="text-[0.8125rem] font-semibold text-ink">Model answer</p>
               )}
             </div>
 
@@ -163,7 +163,7 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
                 <ul className="mt-1.5 space-y-1">
                   {q.mark_points.map((p) => (
                     <li key={p} className="flex gap-1.5 text-[0.8125rem] text-slate-700">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-md bg-slate-400" aria-hidden="true" />
                       {p}
                     </li>
                   ))}
@@ -180,15 +180,15 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
             </p>
 
             {isMcq ? (
-              <Button onClick={() => next(isCorrect)} className="mt-3 h-10 rounded-full px-5">
+              <Button onClick={() => next(isCorrect)} className="mt-3 h-10 rounded-md px-5">
                 Next question
               </Button>
             ) : (
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <Button onClick={() => next(true)} variant="outline" className="h-10 rounded-full border-emerald-300 text-emerald-800">
+                <Button onClick={() => next(true)} variant="outline" className="h-10 rounded-md border-emerald-300 text-emerald-800">
                   I covered these points
                 </Button>
-                <Button onClick={() => next(false)} variant="outline" className="h-10 rounded-full border-amber-300 text-amber-800">
+                <Button onClick={() => next(false)} variant="outline" className="h-10 rounded-md border-amber-300 text-amber-800">
                   I missed some points
                 </Button>
               </div>

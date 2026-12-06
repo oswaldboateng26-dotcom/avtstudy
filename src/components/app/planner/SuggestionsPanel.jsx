@@ -44,7 +44,7 @@ export default function SuggestionsPanel({ suggestions, days, onAccept }) {
         <ul className="divide-y divide-border">
           {suggestions.map((s) => (
             <li key={s.topic_id + s.activity} className="flex items-center gap-3 px-4 py-2.5">
-              <span className={"h-1.5 w-1.5 shrink-0 rounded-full " + subjectTone(s.subject_name)} aria-hidden="true" />
+              <span className={"h-1.5 w-1.5 shrink-0 rounded-md " + subjectTone(s.subject_name)} aria-hidden="true" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[0.8125rem] font-medium text-ink">{s.topic_title}</p>
                 <p className="text-[11px] text-slate-500">

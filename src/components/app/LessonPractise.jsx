@@ -28,7 +28,7 @@ export default function LessonPractise({ markdown }) {
 
   return (
     <div>
-      <h2 className="text-base font-semibold text-slate-900">Your turn</h2>
+      <h2 className="text-base font-semibold text-ink">Your turn</h2>
       <p className="mt-1 text-[0.8125rem] text-slate-600">
         Write your answer before revealing the model answer. Your notes here are not saved — this is practice for your own check.
       </p>
@@ -37,8 +37,8 @@ export default function LessonPractise({ markdown }) {
         {activities.map((activity, i) => {
           const shown = !!revealed[i];
           return (
-            <li key={activity.title + i} className="rounded-xl border border-slate-200 p-4">
-              <p className="text-[0.875rem] font-semibold text-slate-900">{activity.title}</p>
+            <li key={activity.title + i} className="rounded-xl border border-border p-4">
+              <p className="text-[0.875rem] font-semibold text-ink">{activity.title}</p>
               <div className="mt-1">
                 <Notes>{activity.task}</Notes>
               </div>
@@ -59,7 +59,7 @@ export default function LessonPractise({ markdown }) {
                   type="button"
                   variant={shown ? "outline" : "secondary"}
                   size="sm"
-                  className="rounded-full"
+                  className="rounded-md"
                   onClick={() => setRevealed((r) => ({ ...r, [i]: !shown }))}
                 >
                   {shown ? <RotateCcw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" /> : <Eye className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />}
@@ -88,8 +88,8 @@ export default function LessonPractise({ markdown }) {
                         type="button"
                         onClick={() => setMarks((m) => ({ ...m, [i]: mark.key }))}
                         className={
-                          "rounded-full px-2.5 py-1 text-[0.75rem] font-semibold ring-1 transition-colors " +
-                          (marks[i] === mark.key ? mark.tone : "bg-white text-slate-600 ring-slate-200 hover:bg-slate-50")
+                          "rounded-md px-2.5 py-1 text-[0.75rem] font-semibold ring-1 transition-colors " +
+                          (marks[i] === mark.key ? mark.tone : "bg-card text-slate-600 ring-slate-200 hover:bg-slate-50")
                         }
                         aria-pressed={marks[i] === mark.key}
                       >

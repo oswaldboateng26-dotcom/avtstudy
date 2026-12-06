@@ -90,7 +90,8 @@ function ExamsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[1.5rem] font-semibold text-ink">Examination timetable</h1>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Published papers</p>
+          <h1 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">Examination timetable</h1>
           <p className="mt-1 max-w-2xl text-[0.875rem] text-slate-600">
             Paper-specific dates for your specifications. A date appears as confirmed only when the awarding organisation
             has published it — nothing here is estimated.

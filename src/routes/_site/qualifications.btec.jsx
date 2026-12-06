@@ -28,36 +28,37 @@ function BtecCatalogue() {
         eyebrow="BTEC"
         title="BTEC is planned, not open"
         body="BTEC Nationals and Tech Awards are being mapped against the awarding specifications. Every subject below is coming soon: none can be added to a student account yet, and no lessons are written yet."
+        meta={`${subjects.length} subjects listed`}
       >
-        <div className="flex flex-wrap gap-2">
-          <Pill className="bg-slate-100 text-slate-600 ring-slate-200">Coming soon</Pill>
-          <Link
-            to="/qualifications/t-level"
-            className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
-          >
-            See the open T Level
-          </Link>
-        </div>
+        <Pill className="bg-surface text-slate-600 ring-border">Coming soon</Pill>
+        <Link
+          to="/qualifications/t-level"
+          className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-[0.8125rem] font-semibold text-ink transition-opacity hover:opacity-90"
+        >
+          See the open T Level
+        </Link>
       </PageHero>
 
-      <section className="stage py-10 lg:py-14">
+      <section className="stage py-10 lg:py-12">
         {isLoading ? (
           <div className="flex h-48 items-center justify-center">
             <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
           </div>
         ) : subjects.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-border bg-card p-6 text-center text-[0.875rem] text-slate-600">
+          <p className="border border-dashed border-border bg-card p-6 text-center text-[0.875rem] text-slate-600">
             The BTEC subject list is being recorded.
           </p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
             {subjects.map((subject) => (
-              <div key={subject.id} className="rounded-2xl border border-border bg-card p-5">
+              <div key={subject.id} className="border-b border-border py-5 sm:pr-8">
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-[1rem] font-semibold text-slate-900">{subject.name}</h2>
-                  <Pill className="shrink-0 bg-slate-100 text-slate-600 ring-slate-200">Coming soon</Pill>
+                  <h2 className="font-display text-[1rem] font-semibold leading-snug text-ink">{subject.name}</h2>
+                  <Pill className="shrink-0 bg-surface text-slate-600 ring-border">Coming soon</Pill>
                 </div>
-                <p className="mt-1 text-[11px] uppercase tracking-wider text-slate-500">{subject.route_area || "BTEC"}</p>
+                <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500">
+                  {subject.route_area || "BTEC"}
+                </p>
                 {subject.summary && (
                   <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate-600">{subject.summary}</p>
                 )}
@@ -66,9 +67,9 @@ function BtecCatalogue() {
           </div>
         )}
 
-        <p className="mt-8 text-[0.8125rem] leading-relaxed text-slate-600">
+        <p className="mt-8 max-w-2xl text-[0.8125rem] leading-relaxed text-slate-600">
           BTEC is listed so you can see it is planned. Nothing here can be added to an account yet.{" "}
-          <Link to="/info/contact" className="font-semibold text-slate-900 underline underline-offset-2">
+          <Link to="/info/contact" className="font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4">
             Tell us which BTEC course you need
           </Link>{" "}
           — demand decides what is built next.

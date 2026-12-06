@@ -112,7 +112,7 @@ function HomePage() {
           <div>
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
               <span className="h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
-              Controlled beta · Management and Administration open now
+              Management and Administration open now
             </p>
             <h1 className="mt-6 font-display text-[clamp(2.35rem,4.6vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink">
               All your qualifications.
@@ -152,11 +152,7 @@ function HomePage() {
             </dl>
           </div>
 
-          <div className="rounded-lg border border-border bg-card p-2">
-            <div className="flex items-center justify-between px-1.5 pb-2 pt-0.5">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Student dashboard</span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Preview</span>
-            </div>
+          <div className="rounded-md border border-border bg-card p-2">
             <DashboardPreview />
           </div>
         </div>

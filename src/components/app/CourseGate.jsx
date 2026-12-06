@@ -36,7 +36,7 @@ export default function CourseGate({ topicId, children }) {
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-ink">
           <Lock className="h-5 w-5" aria-hidden="true" />
         </span>
-        <h1 className="mt-4 text-[1.25rem] font-semibold text-slate-900">This course is coming soon</h1>
+        <h1 className="mt-4 font-display text-[1.25rem] font-semibold tracking-[-0.02em] text-ink">This course is coming soon</h1>
         <p className="mt-2 text-[0.875rem] leading-relaxed text-slate-600">
           {data.spec?.subject_name || data.topic?.title} is not part of the current beta. Management and Administration is
           the T Level course open right now — everything else is still being written.

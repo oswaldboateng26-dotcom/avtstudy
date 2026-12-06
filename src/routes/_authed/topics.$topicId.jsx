@@ -190,7 +190,7 @@ function TopicPage() {
           <Link
             to="/subjects/$enrolmentId"
             params={{ enrolmentId: enrolment.id }}
-            className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-slate-600 hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             {enrolment.subject_name}
@@ -201,14 +201,15 @@ function TopicPage() {
         <TopicStatusBadge status={status} />
       </div>
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <header className="rounded-2xl border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <p className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+              <span className="h-1.5 w-2.5 shrink-0 bg-primary" aria-hidden="true" />
               {topic.component_name || "Topic"}
               {topic.spec_ref ? ` · ${topic.spec_ref}` : ""}
             </p>
-            <h1 className="mt-1 text-[clamp(1.375rem,2.6vw,1.75rem)] font-semibold leading-tight text-slate-900">{topic.title}</h1>
+            <h1 className="mt-2 font-display text-[clamp(1.375rem,2.6vw,1.75rem)] font-bold leading-tight tracking-[-0.03em] text-ink">{topic.title}</h1>
             <p className="mt-1.5 max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">{topic.summary}</p>
             {enrolment && (
               <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -218,12 +219,12 @@ function TopicPage() {
               </div>
             )}
           </div>
-          <Button onClick={markStudied} className="h-10 shrink-0 rounded-full px-5">
+          <Button onClick={markStudied} className="h-10 shrink-0 rounded-md px-5">
             Log this study session
           </Button>
         </div>
 
-        <div className="mt-5 flex gap-1 overflow-x-auto border-b border-slate-200 pb-px">
+        <div className="mt-5 flex gap-1 overflow-x-auto border-b border-border pb-px">
           {TABS.map((t) => (
             <button
               key={t.key}
@@ -232,7 +233,7 @@ function TopicPage() {
               className={
                 "shrink-0 rounded-t-lg px-3.5 py-2.5 text-[0.8125rem] font-semibold transition-colors " +
                 (tab === t.key
-                  ? "border-b-2 border-primary text-primary"
+                  ? "border-b-2 border-primary text-ink"
                   : "text-slate-500 hover:text-slate-800")
               }
               aria-current={tab === t.key ? "page" : undefined}
@@ -261,7 +262,7 @@ function TopicPage() {
       {tab === "learn" && (
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+            <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
               {topic.notes ? (
                 <Notes>{topic.notes}</Notes>
               ) : (
@@ -272,7 +273,7 @@ function TopicPage() {
               )}
 
               {topic.notes && (
-                <p className="mt-5 border-t border-slate-200 pt-4 text-[10.5px] leading-relaxed text-slate-500">
+                <p className="mt-5 border-t border-border pt-4 text-[10.5px] leading-relaxed text-slate-500">
                   These notes are written by the platform and aligned to the specification reference shown. They are not an official
                   awarding organisation publication — always check the specification for the definitive wording.
                 </p>
@@ -281,7 +282,7 @@ function TopicPage() {
           </div>
 
           <aside className="space-y-4 lg:col-span-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="rounded-2xl border border-border bg-card p-4">
               <p className="label-meta">How well do you know this topic?</p>
               <div className="mt-2 space-y-1.5">
                 {STATUS_ORDER.map((s) => {
@@ -294,11 +295,11 @@ function TopicPage() {
                       onClick={() => saveStatus(s)}
                       className={
                         "flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-[0.8125rem] transition-colors " +
-                        (active ? "border-primary bg-primary/5 font-semibold text-primary" : "border-slate-200 text-slate-700 hover:border-slate-300")
+                        (active ? "border-ink bg-primary/10 font-semibold text-ink" : "border-border text-slate-700 hover:border-slate-400")
                       }
                       aria-pressed={active}
                     >
-                      <span className={"h-1.5 w-1.5 rounded-full " + meta.dot} aria-hidden="true" />
+                      <span className={"h-1.5 w-1.5 rounded-md " + meta.dot} aria-hidden="true" />
                       {meta.label}
                     </button>
                   );
@@ -310,12 +311,12 @@ function TopicPage() {
             </div>
 
             {topic.learning_objectives?.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <div className="rounded-2xl border border-border bg-card p-4">
                 <p className="label-meta">You should be able to</p>
                 <ul className="mt-2 space-y-1.5">
                   {topic.learning_objectives.map((o) => (
                     <li key={o} className="flex gap-2 text-[0.8125rem] leading-relaxed text-slate-700">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-md bg-primary" aria-hidden="true" />
                       {o}
                     </li>
                   ))}
@@ -324,7 +325,7 @@ function TopicPage() {
             )}
 
             {topic.key_terms?.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <div className="rounded-2xl border border-border bg-card p-4">
                 <p className="label-meta">Key terminology</p>
                 <ul className="mt-2 space-y-1.5">
                   {topic.key_terms.map((k) => (
@@ -351,12 +352,12 @@ function TopicPage() {
             )}
 
             {topic.exam_tips?.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <div className="rounded-2xl border border-border bg-card p-4">
                 <p className="label-meta">Exam technique</p>
                 <ul className="mt-2 space-y-1.5">
                   {topic.exam_tips.map((t) => (
                     <li key={t} className="flex gap-2 text-[0.8125rem] leading-relaxed text-slate-700">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-md bg-slate-400" aria-hidden="true" />
                       {t}
                     </li>
                   ))}
@@ -379,7 +380,7 @@ function TopicPage() {
             emptyMessage="Every card in this topic is scheduled for a future review. Come back when one is due, or practise questions instead."
           />
           <div className="mt-4 flex justify-center">
-            <Button asChild variant="outline" className="rounded-full">
+            <Button asChild variant="outline" className="rounded-md">
               <Link to="/flashcards" search={{ enrolment: enrolment?.id, topic: topic.id }}>
                 Open the full flashcard deck
               </Link>
@@ -399,13 +400,13 @@ function TopicPage() {
 
       {tab === "exam" && (
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-[0.9375rem] font-semibold text-slate-900">Your papers</h2>
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-[0.9375rem] font-semibold text-ink">Your papers</h2>
             <div className="mt-3 space-y-2">
               {exams.length ? (
                 exams.map((exam) => <ExamCard key={exam.id} exam={exam} showSubject={false} />)
               ) : (
-                <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-[0.8125rem] text-slate-600">
+                <p className="rounded-xl border border-dashed border-slate-300 bg-surface p-4 text-[0.8125rem] text-slate-600">
                   No papers have been recorded for this specification yet. When an official timetable entry is added, its date and
                   countdown appear here.
                 </p>
@@ -413,8 +414,8 @@ function TopicPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-[0.9375rem] font-semibold text-slate-900">Official resources</h2>
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-[0.9375rem] font-semibold text-ink">Official resources</h2>
             <p className="mt-1 text-[11.5px] text-slate-500">
               Past papers, mark schemes and examiner reports come from the awarding organisation — never reproduced here.
             </p>
@@ -426,10 +427,10 @@ function TopicPage() {
                       href={r.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 hover:border-slate-300"
+                      className="flex items-start justify-between gap-3 rounded-lg border border-border px-3 py-2.5 hover:border-slate-300"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-[0.8125rem] font-medium text-slate-900">{r.title}</p>
+                        <p className="truncate text-[0.8125rem] font-medium text-ink">{r.title}</p>
                         <p className="text-[11px] capitalize text-slate-500">{String(r.kind).replace(/_/g, " ")}</p>
                       </div>
                       <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
@@ -446,13 +447,13 @@ function TopicPage() {
 
       {tab === "progress" && (
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-[0.9375rem] font-semibold text-slate-900">Topic progress</h2>
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-[0.9375rem] font-semibold text-ink">Topic progress</h2>
             <div className="mt-4 space-y-4">
               <div>
                 <div className="flex items-baseline justify-between">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Question accuracy</p>
-                  <p className="text-[0.8125rem] font-semibold text-slate-900">{accuracy == null ? "No attempts yet" : `${accuracy}%`}</p>
+                  <p className="text-[0.8125rem] font-semibold text-ink">{accuracy == null ? "No attempts yet" : `${accuracy}%`}</p>
                 </div>
                 <ProgressBar value={accuracy || 0} className="mt-1.5" tone={accuracy >= 70 ? "bg-mastery" : "bg-primary"} />
                 <p className="mt-1.5 text-[11.5px] text-slate-500">
@@ -461,29 +462,29 @@ function TopicPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <p className="font-display text-lg font-semibold text-slate-900">{progressRow?.cards_reviewed || 0}</p>
+                <div className="rounded-xl bg-surface p-3">
+                  <p className="font-display text-lg font-semibold text-ink">{progressRow?.cards_reviewed || 0}</p>
                   <p className="text-[11px] text-slate-500">Cards reviewed</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <p className="font-display text-lg font-semibold text-slate-900">
+                <div className="rounded-xl bg-surface p-3">
+                  <p className="font-display text-lg font-semibold text-ink">
                     {progressRow?.last_studied ? formatDate(progressRow.last_studied.slice(0, 10)) : "—"}
                   </p>
                   <p className="text-[11px] text-slate-500">Last studied</p>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-slate-50 p-3">
+              <div className="rounded-xl bg-surface p-3">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Next review</p>
-                <p className="mt-0.5 text-[0.875rem] font-medium text-slate-900">
+                <p className="mt-0.5 text-[0.875rem] font-medium text-ink">
                   {progressRow?.review_due ? formatDate(progressRow.review_due) : "Not scheduled yet"}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-[0.9375rem] font-semibold text-slate-900">Review history</h2>
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-[0.9375rem] font-semibold text-ink">Review history</h2>
             {reviews.length ? (
               <ul className="mt-3 divide-y divide-slate-100">
                 {reviews.slice(0, 12).map((r) => (

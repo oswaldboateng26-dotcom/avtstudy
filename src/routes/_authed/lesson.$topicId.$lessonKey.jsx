@@ -170,8 +170,8 @@ function LessonPage() {
 
   if (!lesson) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h1 className="text-lg font-semibold text-slate-900">That lesson is not available</h1>
+      <div className="rounded-2xl border border-border bg-card p-6">
+        <h1 className="text-lg font-semibold text-ink">That lesson is not available</h1>
         <p className="mt-1 text-sm text-slate-600">
           It may have been replaced by a newer version of the course content.
         </p>
@@ -197,7 +197,7 @@ function LessonPage() {
         <Link
           to="/topics/$topicId"
           params={{ topicId }}
-          className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-ink"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           {data.topic.title}
@@ -207,12 +207,13 @@ function LessonPage() {
         </span>
       </div>
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+      <header className="rounded-2xl border border-border bg-card p-5">
+        <p className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <span className="h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden="true" />
           {data.topic.component_name || "Topic"}
           {data.topic.spec_ref ? ` · ${data.topic.spec_ref}` : ""}
         </p>
-        <h1 className="mt-1 text-[clamp(1.3rem,2.4vw,1.6rem)] font-semibold leading-tight text-slate-900">{lesson.title}</h1>
+        <h1 className="mt-2 font-display text-[clamp(1.3rem,2.4vw,1.6rem)] font-bold leading-tight tracking-[-0.03em] text-ink">{lesson.title}</h1>
         <p className="mt-1.5 max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">{lesson.objective}</p>
         <p className="mt-2 text-[0.75rem] font-medium text-slate-500">About {lesson.minutes || 15} minutes</p>
 
@@ -225,7 +226,7 @@ function LessonPage() {
                   type="button"
                   onClick={() => setStep(s.key)}
                   className={
-                    "rounded-full px-3 py-1.5 text-[0.75rem] font-semibold transition-colors " +
+                    "rounded-md px-3 py-1.5 text-[0.75rem] font-semibold transition-colors " +
                     (state === "current"
                       ? "bg-primary text-primary-foreground"
                       : state === "done"
@@ -242,17 +243,17 @@ function LessonPage() {
         </ol>
       </header>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
         {step === "understand" && (
           <div>
-            <h2 className="mb-3 text-base font-semibold text-slate-900">What you need to know</h2>
+            <h2 className="mb-3 text-base font-semibold text-ink">What you need to know</h2>
             <Notes>{lesson.understand}</Notes>
           </div>
         )}
 
         {step === "example" && (
           <div>
-            <h2 className="mb-3 text-base font-semibold text-slate-900">Worked example</h2>
+            <h2 className="mb-3 text-base font-semibold text-ink">Worked example</h2>
             <Notes>{lesson.example}</Notes>
           </div>
         )}
@@ -279,12 +280,12 @@ function LessonPage() {
             ) : null}
 
             {lesson.recap?.length ? (
-              <div className="mt-4 rounded-xl bg-slate-50 p-4">
+              <div className="mt-4 rounded-xl bg-surface p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Key takeaways</p>
                 <ul className="mt-2 space-y-1.5 text-[0.875rem] text-slate-700">
                   {lesson.recap.map((r) => (
                     <li key={r} className="flex gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-md bg-primary" aria-hidden="true" />
                       <span>{r}</span>
                     </li>
                   ))}
@@ -295,7 +296,7 @@ function LessonPage() {
             <div className="mt-5 flex flex-wrap gap-2">
               {following ? (
                 <Button
-                  className="rounded-full"
+                  className="rounded-md"
                   onClick={() =>
                     navigate({
                       to: "/lesson/$topicId/$lessonKey",
@@ -307,13 +308,13 @@ function LessonPage() {
                   <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                 </Button>
               ) : (
-                <Button asChild className="rounded-full">
+                <Button asChild className="rounded-md">
                   <Link to="/topics/$topicId" params={{ topicId }}>
                     Back to the topic
                   </Link>
                 </Button>
               )}
-              <Button asChild variant="outline" className="rounded-full">
+              <Button asChild variant="outline" className="rounded-md">
                 <Link to="/topics/$topicId" params={{ topicId }}>
                   Flashcards and practice
                 </Link>
@@ -327,7 +328,7 @@ function LessonPage() {
         <div className="flex items-center justify-between">
           <Button
             variant="ghost"
-            className="rounded-full"
+            className="rounded-md"
             disabled={stepIndex <= 0}
             onClick={() => setStep(STEPS[Math.max(0, stepIndex - 1)].key)}
           >
@@ -335,7 +336,7 @@ function LessonPage() {
             Back
           </Button>
           <Button
-            className="rounded-full"
+            className="rounded-md"
             onClick={() => setStep(STEPS[Math.min(STEPS.length - 1, stepIndex + 1)].key)}
           >
             {stepIndex === STEPS.length - 2 ? "Check what you know" : "Continue"}

@@ -211,7 +211,7 @@ export function ConsentPage() {
                 <li className="px-3 py-2">
                   <button
                     type="button"
-                    className="text-sm font-medium text-primary hover:underline"
+                    className="text-sm font-medium text-ink underline decoration-primary decoration-2 underline-offset-4"
                     onClick={() => setShowAllData((shown) => !shown)}
                   >
                     {showAllData ? "Show less" : `Show all ${data.length}`}

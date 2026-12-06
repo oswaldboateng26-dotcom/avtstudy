@@ -151,7 +151,8 @@ function PlannerPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[1.5rem] font-semibold text-ink">Your week</h1>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Study planner</p>
+          <h1 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">Your week</h1>
           <p className="mt-1 text-[0.875rem] text-slate-600">
             Plan any subject on any day. Add, move, edit or delete anything — suggestions are only ever suggestions.
           </p>

@@ -101,12 +101,13 @@ function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div>
-        <h1 className="text-[1.5rem] font-semibold text-slate-900">Account settings</h1>
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">Your account</p>
+        <h1 className="mt-1.5 font-display text-[1.5rem] font-bold tracking-[-0.03em] text-ink">Account settings</h1>
         <p className="mt-1 text-[0.875rem] text-slate-600">Your details, study preferences and privacy.</p>
       </div>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="text-[0.9375rem] font-semibold text-slate-900">Your details</h2>
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="text-[0.9375rem] font-semibold text-ink">Your details</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="first_name">First name</Label>
@@ -122,7 +123,7 @@ function SettingsPage() {
               id="country"
               value={form.country}
               onChange={(e) => setForm({ ...form, country: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="mt-1.5 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
               {COUNTRIES.map((c) => (
                 <option key={c}>{c}</option>
@@ -135,7 +136,7 @@ function SettingsPage() {
               id="study_year"
               value={form.study_year}
               onChange={(e) => setForm({ ...form, study_year: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="mt-1.5 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
               {YEARS.map((y) => (
                 <option key={y}>{y}</option>
@@ -154,8 +155,8 @@ function SettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="text-[0.9375rem] font-semibold text-slate-900">Study preferences</h2>
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="text-[0.9375rem] font-semibold text-ink">Study preferences</h2>
         <div className="mt-4 space-y-4">
           <div>
             <Label htmlFor="daily_minutes">Daily revision time</Label>
@@ -163,7 +164,7 @@ function SettingsPage() {
               id="daily_minutes"
               value={form.daily_minutes}
               onChange={(e) => setForm({ ...form, daily_minutes: Number(e.target.value) })}
-              className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:max-w-[220px]"
+              className="mt-1.5 h-11 w-full rounded-lg border border-border bg-card px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:max-w-[220px]"
             >
               {[15, 30, 45, 60, 90].map((m) => (
                 <option key={m} value={m}>
@@ -185,10 +186,10 @@ function SettingsPage() {
                   type="button"
                   onClick={() => setForm({ ...form, text_scale: opt.key })}
                   className={
-                    "h-10 rounded-full border px-4 text-[0.8125rem] font-semibold " +
+                    "h-10 rounded-md border px-4 text-[0.8125rem] font-semibold " +
                     (form.text_scale === opt.key
                       ? "border-primary bg-primary text-white"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")
+                      : "border-border bg-card text-slate-700 hover:border-slate-300")
                   }
                 >
                   {opt.label}
@@ -197,9 +198,9 @@ function SettingsPage() {
             </div>
           </div>
 
-          <div className="flex items-start justify-between gap-4 rounded-xl bg-slate-50 p-3.5">
+          <div className="flex items-start justify-between gap-4 rounded-xl bg-surface p-3.5">
             <div>
-              <p className="text-[0.8125rem] font-semibold text-slate-900">Show me on leaderboards</p>
+              <p className="text-[0.8125rem] font-semibold text-ink">Show me on leaderboards</p>
               <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-600">
                 Off by default. Your study data stays private unless you choose otherwise.
               </p>
@@ -211,9 +212,9 @@ function SettingsPage() {
             />
           </div>
 
-          <div className="flex items-start justify-between gap-4 rounded-xl bg-slate-50 p-3.5">
+          <div className="flex items-start justify-between gap-4 rounded-xl bg-surface p-3.5">
             <div>
-              <p className="text-[0.8125rem] font-semibold text-slate-900">Show my achievements</p>
+              <p className="text-[0.8125rem] font-semibold text-ink">Show my achievements</p>
               <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-600">
                 Turn off to keep streaks and achievements just for you.
               </p>
@@ -227,7 +228,7 @@ function SettingsPage() {
         </div>
 
         <div className="mt-5 flex items-center gap-3">
-          <Button onClick={save} disabled={saving} className="h-10 rounded-full px-5">
+          <Button onClick={save} disabled={saving} className="h-10 rounded-md px-5">
             {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
             Save changes
           </Button>
@@ -235,17 +236,17 @@ function SettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="text-[0.9375rem] font-semibold text-slate-900">Security</h2>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3.5">
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="text-[0.9375rem] font-semibold text-ink">Security</h2>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface p-3.5">
           <div className="flex items-start gap-2.5">
             <ShieldCheck className="mt-0.5 h-4 w-4 text-slate-500" aria-hidden="true" />
             <div>
-              <p className="text-[0.8125rem] font-semibold text-slate-900">Two-factor authentication</p>
+              <p className="text-[0.8125rem] font-semibold text-ink">Two-factor authentication</p>
               <p className="mt-0.5 text-[11.5px] text-slate-600">Add an authenticator app or text message as a second step.</p>
             </div>
           </div>
-          <Button asChild variant="outline" className="h-9 rounded-full">
+          <Button asChild variant="outline" className="h-9 rounded-md">
             <Link to="/mfa">Manage</Link>
           </Button>
         </div>
@@ -253,14 +254,14 @@ function SettingsPage() {
         <button
           type="button"
           onClick={() => logout()}
-          className="mt-3 flex w-full items-center gap-2 rounded-xl border border-slate-200 px-3.5 py-3 text-left text-[0.8125rem] font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-3 flex w-full items-center gap-2 rounded-xl border border-slate-200 px-3.5 py-3 text-left text-[0.8125rem] font-semibold text-slate-700 hover:bg-surface"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           Sign out
         </button>
       </section>
 
-      <section className="rounded-2xl border border-red-200 bg-white p-5">
+      <section className="rounded-2xl border border-red-200 bg-card p-5">
         <h2 className="text-[0.9375rem] font-semibold text-red-700">Delete my study data</h2>
         <p className="mt-1 max-w-xl text-[0.8125rem] leading-relaxed text-slate-600">
           This permanently removes your profile, subjects, progress, flashcard history, plans, achievements and assistant
@@ -269,7 +270,7 @@ function SettingsPage() {
 
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="outline" className="mt-3 h-10 rounded-full border-red-300 text-red-700 hover:bg-red-50">
+            <Button variant="outline" className="mt-3 h-10 rounded-md border-red-300 text-red-700 hover:bg-red-50">
               <Trash2 className="mr-1.5 h-4 w-4" aria-hidden="true" />
               Delete my data
             </Button>

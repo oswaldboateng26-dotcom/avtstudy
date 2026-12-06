@@ -25,32 +25,43 @@ const CARDS = [
     icon: BookOpenCheck,
     title: "A Levels",
     body: "Every subject with the awarding organisations and specification codes we have recorded, so you can choose the exact course you are sitting.",
-    accent: "text-primary",
-    chip: "bg-primary/10",
+    status: "Catalogue open",
   },
   {
     to: "/qualifications/t-level",
     icon: Compass,
     title: "T Levels",
     body: "The full current course list by route, with occupational specialisms, final-enrolment courses and the ones arriving in 2028.",
-    accent: "text-vlevel",
-    chip: "bg-vlevel/10",
+    status: "One course open",
   },
   {
     to: "/qualifications/btec",
     icon: GraduationCap,
     title: "BTEC",
     body: "Nationals and Tech Awards across the subjects we are preparing. Listed so you can see what is planned — all coming soon.",
-    accent: "text-deadline",
-    chip: "bg-deadline/10",
+    status: "Coming soon",
   },
   {
     to: "/qualifications/v-level",
     icon: Sparkles,
     title: "V Levels",
     body: "Accounting and Finance, Digital Systems and Data, and Education — first teaching September 2027.",
-    accent: "text-slate-700",
-    chip: "bg-slate-100",
+    status: "Coming soon",
+  },
+];
+
+const NOTES = [
+  {
+    title: "Recorded, not assumed",
+    body: "A specification is listed only when we have recorded its awarding organisation and code. Where a subject has fewer specifications, that is because we have not recorded the others yet.",
+  },
+  {
+    title: "Status is visible",
+    body: "Each specification shows whether it is open to new students, in final enrolment, or coming soon. Content that is still being written is labelled.",
+  },
+  {
+    title: "Expandable",
+    body: "Subjects, specifications, components and topics are all records, so new courses can be added without rebuilding the platform.",
   },
 ];
 
@@ -83,77 +94,74 @@ function QualificationsOverview() {
         eyebrow="Qualifications"
         title="Pick the qualification. Then the exact specification."
         body="Two students taking “Psychology” can be sitting entirely different courses. The catalogue is organised so you choose your awarding organisation and specification code, and everything you see after that matches that course."
+        meta="Specification-level catalogue"
       >
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to="/qualifications/a-level"
-            className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
-          >
-            Browse A Levels
-            <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link
-            to="/qualifications/t-level"
-            className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-5 text-[0.875rem] font-semibold text-slate-800 hover:border-slate-400"
-          >
-            Browse T Levels
-          </Link>
-        </div>
+        <Link
+          to="/qualifications/a-level"
+          className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-[0.8125rem] font-semibold text-ink transition-opacity hover:opacity-90"
+        >
+          Browse A Levels
+          <ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+        <Link
+          to="/qualifications/t-level"
+          className="inline-flex h-10 items-center rounded-md border border-border bg-card px-4 text-[0.8125rem] font-semibold text-ink hover:bg-secondary"
+        >
+          Browse T Levels
+        </Link>
       </PageHero>
 
       <section className="stage py-12 lg:py-16">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="border-t border-border">
           {CARDS.map((c) => {
             const Icon = c.icon;
             return (
-              <Link key={c.to} to={c.to} className="card-lift flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
-                <span className={"flex h-11 w-11 items-center justify-center rounded-xl " + c.chip + " " + c.accent}>
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h2 className="mt-4 text-[1.25rem] font-semibold text-slate-900">{c.title}</h2>
-                <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate-600">{c.body}</p>
-                <span className="mt-4 flex items-center gap-1.5 text-[0.8125rem] font-semibold text-primary">
-                  Open catalogue
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
+              <Link
+                key={c.to}
+                to={c.to}
+                className="group grid gap-2 border-b border-border py-6 transition-colors hover:bg-surface sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_auto] sm:items-start sm:gap-8"
+              >
+                <div className="flex items-center gap-3">
+                  <Icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                  <h2 className="font-display text-[1.25rem] font-semibold tracking-[-0.02em] text-ink">{c.title}</h2>
+                </div>
+                <p className="text-[0.8125rem] leading-relaxed text-slate-600">{c.body}</p>
+                <div className="flex items-center gap-3 sm:justify-end">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">
+                    {c.status}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden="true" />
+                </div>
               </Link>
             );
           })}
         </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
           {[
             { label: "A Level subjects", value: data?.aLevel ?? "—" },
             { label: "A Level specifications", value: data?.aLevelSpecs ?? "—" },
             { label: "T Level courses", value: data?.tLevel ?? "—" },
             { label: "V Levels planned", value: data?.vLevel ?? "—" },
           ].map((s) => (
-            <div key={s.label} className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="font-display text-2xl font-semibold text-slate-900">{s.value}</p>
-              <p className="mt-0.5 text-[11.5px] text-slate-500">{s.label}</p>
+            <div key={s.label} className="bg-card px-5 py-4">
+              <dd className="font-display text-[1.5rem] font-semibold leading-none text-ink">{s.value}</dd>
+              <dt className="mt-1.5 text-[11px] leading-snug text-slate-500">{s.label}</dt>
             </div>
           ))}
-        </div>
+        </dl>
 
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-[1.0625rem] font-semibold text-slate-900">How the catalogue is built</h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-3">
-            {[
-              {
-                title: "Recorded, not assumed",
-                body: "A specification is listed only when we have recorded its awarding organisation and code. Where a subject has fewer specifications, that is because we have not recorded the others yet.",
-              },
-              {
-                title: "Status is visible",
-                body: "Each specification shows whether it is open to new students, in final enrolment, or coming soon. Content that is still being written is labelled.",
-              },
-              {
-                title: "Expandable",
-                body: "Subjects, specifications, components and topics are all records, so new courses can be added without rebuilding the platform.",
-              },
-            ].map((item) => (
-              <div key={item.title}>
-                <p className="text-[0.875rem] font-semibold text-slate-900">{item.title}</p>
+        <div className="mt-12 grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Behind the catalogue</p>
+            <h2 className="mt-3 font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
+              How the catalogue is built
+            </h2>
+          </div>
+          <div className="border-t border-border">
+            {NOTES.map((item) => (
+              <div key={item.title} className="border-b border-border py-4">
+                <p className="text-[0.875rem] font-semibold text-ink">{item.title}</p>
                 <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
               </div>
             ))}

@@ -55,7 +55,7 @@ export default function WeekColumn({ label, dayNumber, isToday, items, onToggle,
 
             <button type="button" onClick={() => onEdit(item)} className="min-w-0 flex-1 text-left">
               <span className="flex items-start gap-1.5">
-                <span className={"mt-1 h-1.5 w-1.5 shrink-0 rounded-full " + subjectTone(item.subject_name)} aria-hidden="true" />
+                <span className={"mt-1 h-1.5 w-1.5 shrink-0 rounded-md " + subjectTone(item.subject_name)} aria-hidden="true" />
                 <span
                   className={
                     "text-[11.5px] font-medium leading-snug " +
