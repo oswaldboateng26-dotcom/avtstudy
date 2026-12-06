@@ -71,7 +71,10 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Ascend. An independent revision platform, not affiliated with any awarding organisation.</p>
+          <p>
+            © {new Date().getFullYear()} AVT Study. In controlled beta. An independent revision platform, not affiliated with any
+            awarding organisation.
+          </p>
           <p>Specification content is referenced from official awarding organisation publications.</p>
         </div>
       </div>

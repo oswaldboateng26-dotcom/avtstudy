@@ -9,13 +9,23 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
 import { logStudy } from "@/lib/session";
 import { findLesson, lessonList, nextLesson } from "@/lib/lessons";
+import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
 import LessonCheck from "@/components/app/LessonCheck";
 import LessonPractise from "@/components/app/LessonPractise";
 import { Button } from "@/components/ui/button";
 
+function GatedLessonPage() {
+  const { topicId, lessonKey } = Route.useParams();
+  return (
+    <CourseGate topicId={topicId}>
+      <LessonPage />
+    </CourseGate>
+  );
+}
+
 export const Route = createFileRoute("/_authed/lesson/$topicId/$lessonKey")({
-  component: LessonPage,
+  component: GatedLessonPage,
 });
 
 const STEPS = [

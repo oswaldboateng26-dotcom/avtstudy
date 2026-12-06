@@ -1,5 +1,26 @@
 import animate from "tailwindcss-animate";
 
+/**
+ * AVT Study palette.
+ *
+ * `slate` is remapped to a warm neutral ramp anchored on the brand's Charcoal
+ * (#211F18) and Warm Grey (#E7E2D6), so every existing component that uses
+ * slate reads as on-brand without being rewritten.
+ */
+const warmNeutral = {
+  50: "48 45% 97%",
+  100: "39 41% 93%",
+  200: "42 27% 88%",
+  300: "42 22% 80%",
+  400: "42 14% 68%",
+  500: "44 9% 44%",
+  600: "43 11% 34%",
+  700: "40 12% 24%",
+  800: "43 14% 16%",
+  900: "48 16% 11%",
+  950: "45 17% 8%",
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
     darkMode: ["class"],
@@ -13,6 +34,7 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			slate: warmNeutral,
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			ink: 'hsl(var(--ink))',

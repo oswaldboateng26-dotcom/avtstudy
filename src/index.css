@@ -2,76 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * AVT Study colour system.
+ * Solar Yellow is the signature and is only ever used with charcoal text on it.
+ * Warm White / Pale Sand are the reading backgrounds, White the cards,
+ * Warm Grey the borders, Forest the success colour and Amber the second accent.
+ */
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --background: 48 100% 98%; /* Warm White #FFFDF5 */
+    --foreground: 48 16% 11%; /* Charcoal #211F18 */
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 48 16% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 214 95% 93%;
-    --accent-foreground: 221 83% 40%;
-    --destructive: 0 72% 51%;
+    --popover-foreground: 48 16% 11%;
+    --primary: 47 91% 56%; /* Solar Yellow #F5C928 */
+    --primary-foreground: 48 16% 11%; /* charcoal, for accessible contrast */
+    --secondary: 39 41% 93%; /* Pale Sand #F5F1E7 */
+    --secondary-foreground: 48 16% 11%;
+    --muted: 39 41% 93%;
+    --muted-foreground: 44 9% 38%;
+    --accent: 46 75% 95%;
+    --accent-foreground: 48 16% 11%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    --border: 42 27% 88%; /* Warm Grey #E7E2D6 */
+    --input: 42 27% 88%;
+    --ring: 47 91% 56%;
     --radius: 0.875rem;
 
-    --ink: 222 47% 11%;
-    --surface: 210 40% 96%;
-    --violet: 262 83% 58%;
-    --mastery: 160 84% 30%;
-    --deadline: 32 95% 44%;
+    --ink: 48 16% 11%;
+    --surface: 39 41% 93%; /* Pale Sand #F5F1E7 */
+    --vlevel: 44 9% 44%; /* muted warm grey for "not open yet" */
+    --mastery: 153 51% 32%; /* Forest #287A55 */
+    --deadline: 35 82% 54%; /* Amber #E9A928 */
 
-    --chart-1: 221 83% 53%;
-    --chart-2: 262 83% 58%;
-    --chart-3: 160 84% 30%;
-    --chart-4: 32 95% 44%;
-    --chart-5: 215 16% 47%;
+    --chart-1: 47 91% 56%;
+    --chart-2: 35 82% 54%;
+    --chart-3: 153 51% 32%;
+    --chart-4: 48 16% 11%;
+    --chart-5: 44 9% 44%;
 
-    --font-heading: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
-    --font-body: "Work Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-display: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+    --font-heading: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 221 83% 53%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 221 83% 53%;
+    --sidebar-foreground: 48 16% 11%;
+    --sidebar-primary: 47 91% 56%;
+    --sidebar-primary-foreground: 48 16% 11%;
+    --sidebar-accent: 39 41% 93%;
+    --sidebar-accent-foreground: 48 16% 11%;
+    --sidebar-border: 42 27% 88%;
+    --sidebar-ring: 47 91% 56%;
   }
 
   .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
-    --card: 222 44% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 44% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 8%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 33% 20%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 217 33% 20%;
-    --input: 217 33% 20%;
-    --ring: 217 91% 60%;
+    --background: 45 17% 8%;
+    --foreground: 45 30% 96%;
+    --card: 45 14% 12%;
+    --card-foreground: 45 30% 96%;
+    --popover: 45 14% 12%;
+    --popover-foreground: 45 30% 96%;
+    --primary: 47 91% 56%;
+    --primary-foreground: 48 16% 11%;
+    --secondary: 45 12% 17%;
+    --secondary-foreground: 45 20% 96%;
+    --muted: 45 12% 17%;
+    --muted-foreground: 45 10% 66%;
+    --accent: 45 20% 20%;
+    --accent-foreground: 48 30% 96%;
+    --border: 45 14% 22%;
+    --input: 45 14% 22%;
+    --ring: 47 91% 56%;
+    --mastery: 153 45% 48%;
+    --deadline: 35 85% 60%;
+    --violet: 44 10% 70%;
   }
 }
 
@@ -92,13 +99,24 @@
   h1,
   h2,
   h3,
-  h4,
-  h5 {
-    @apply font-display tracking-tight;
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  h4 {
+    @apply font-heading;
   }
 
   ::selection {
-    @apply bg-primary/15;
+    @apply bg-primary/30 text-ink;
+  }
+
+  /* Charcoal on Solar Yellow — the brand's accessible pairing, applied wherever
+     a component still asks for white text on the yellow surface. */
+  .bg-primary.text-white,
+  .bg-primary .text-white {
+    color: hsl(var(--ink));
   }
 }
 
@@ -112,11 +130,11 @@
   }
 
   .hairline {
-    @apply border border-slate-200/90;
+    @apply border border-border;
   }
 
   .card-lift {
-    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-24px_rgba(15,23,42,0.35)];
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-28px_rgba(33,31,24,0.35)];
   }
 
   .prose-notes {
@@ -148,7 +166,7 @@
   }
 
   .prose-notes code {
-    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800;
+    @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800;
   }
 
   .prose-notes table {
@@ -156,10 +174,10 @@
   }
 
   .prose-notes th {
-    @apply border-b border-slate-200 bg-slate-50 px-3 py-2 text-left font-semibold text-slate-900;
+    @apply border-b border-border bg-secondary px-3 py-2 text-left font-semibold text-slate-900;
   }
 
   .prose-notes td {
-    @apply border-b border-slate-100 px-3 py-2 align-top;
+    @apply border-b border-border px-3 py-2 align-top;
   }
 }

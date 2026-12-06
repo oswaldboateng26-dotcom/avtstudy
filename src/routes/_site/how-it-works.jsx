@@ -5,7 +5,7 @@ import PageHero from "@/components/site/PageHero";
 export const Route = createFileRoute("/_site/how-it-works")({
   head: () => ({
     meta: [
-      { title: "How it works — from sign-up to your first study session | Ascend" },
+      { title: "How it works — from sign-up to your first study session | AVT Study" },
       {
         name: "description",
         content:

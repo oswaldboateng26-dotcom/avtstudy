@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/_site/qualifications/v-level")({
   head: () => ({
     meta: [
-      { title: "V Levels — coming soon, first teaching September 2027 | Ascend" },
+      { title: "V Levels — coming soon, first teaching September 2027 | AVT Study" },
       {
         name: "description",
         content:

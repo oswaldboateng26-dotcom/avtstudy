@@ -9,7 +9,7 @@ import { AvailabilityBadge, SpecPill } from "@/components/app/Badges";
 export const Route = createFileRoute("/_site/qualifications/a-level")({
   head: () => ({
     meta: [
-      { title: "A Level catalogue — subjects, boards and specification codes | Ascend" },
+      { title: "A Level catalogue — subjects, boards and specification codes | AVT Study" },
       {
         name: "description",
         content:

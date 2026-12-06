@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpenCheck, Compass, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Compass, GraduationCap, Sparkles } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { asItems } from "@/lib/study";
@@ -8,7 +8,7 @@ import PageHero from "@/components/site/PageHero";
 export const Route = createFileRoute("/_site/qualifications/")({
   head: () => ({
     meta: [
-      { title: "Qualifications — A Levels, T Levels and V Levels | Ascend" },
+      { title: "Qualifications — A Levels, T Levels, BTEC and V Levels | AVT Study" },
       {
         name: "description",
         content:
@@ -35,6 +35,14 @@ const CARDS = [
     body: "The full current course list by route, with occupational specialisms, final-enrolment courses and the ones arriving in 2028.",
     accent: "text-vlevel",
     chip: "bg-vlevel/10",
+  },
+  {
+    to: "/qualifications/btec",
+    icon: GraduationCap,
+    title: "BTEC",
+    body: "Nationals and Tech Awards across the subjects we are preparing. Listed so you can see what is planned — all coming soon.",
+    accent: "text-deadline",
+    chip: "bg-deadline/10",
   },
   {
     to: "/qualifications/v-level",
@@ -79,7 +87,7 @@ function QualificationsOverview() {
         <div className="flex flex-wrap gap-2">
           <Link
             to="/qualifications/a-level"
-            className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-white hover:bg-primary/90"
+            className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
           >
             Browse A Levels
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
@@ -94,7 +102,7 @@ function QualificationsOverview() {
       </PageHero>
 
       <section className="stage py-12 lg:py-16">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {CARDS.map((c) => {
             const Icon = c.icon;
             return (

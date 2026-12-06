@@ -9,6 +9,7 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems, formatDate, TOPIC_STATUS } from "@/lib/study";
 import { logStudy } from "@/lib/session";
 import { buildQueue, recordAnswer, recordReview } from "@/lib/practice";
+import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
 import LessonPath from "@/components/app/LessonPath";
 import FlashcardRunner from "@/components/app/FlashcardRunner";
@@ -18,8 +19,17 @@ import ProgressBar from "@/components/app/ProgressBar";
 import { QualificationPill, SpecPill, TopicStatusBadge, VerificationBadge } from "@/components/app/Badges";
 import { Button } from "@/components/ui/button";
 
+function GatedTopicPage() {
+  const { topicId } = Route.useParams();
+  return (
+    <CourseGate topicId={topicId}>
+      <TopicPage />
+    </CourseGate>
+  );
+}
+
 export const Route = createFileRoute("/_authed/topics/$topicId")({
-  component: TopicPage,
+  component: GatedTopicPage,
 });
 
 const TABS = [

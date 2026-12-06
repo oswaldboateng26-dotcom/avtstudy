@@ -3,7 +3,7 @@ export const INFO_PAGES = {
     eyebrow: "About",
     title: "A revision platform organised around specifications",
     intro:
-      "Ascend brings A Levels, T Levels and the V Levels arriving in 2027 into one place. The organising principle is simple: a student should see the content, papers and dates for the course they are actually sitting — not a generic version of the subject.",
+      "AVT Study brings A Levels, T Levels and the V Levels arriving in 2027 into one place. The organising principle is simple: a student should see the content, papers and dates for the course they are actually sitting — not a generic version of the subject.",
     sections: [
       {
         heading: "Why specifications, not subjects",
@@ -148,7 +148,7 @@ export const INFO_PAGES = {
   terms: {
     eyebrow: "Legal",
     title: "Terms of service",
-    intro: "The rules for using Ascend. Please read them before you rely on anything here for an exam.",
+    intro: "The rules for using AVT Study. Please read them before you rely on anything here for an exam.",
     sections: [
       {
         heading: "Using the service",

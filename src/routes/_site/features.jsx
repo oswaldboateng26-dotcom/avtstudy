@@ -16,7 +16,7 @@ import PageHero from "@/components/site/PageHero";
 export const Route = createFileRoute("/_site/features")({
   head: () => ({
     meta: [
-      { title: "Features — notes, flashcards, practice and exam countdowns | Ascend" },
+      { title: "Features — notes, flashcards, practice and exam countdowns | AVT Study" },
       {
         name: "description",
         content:

@@ -12,11 +12,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ascend — All your qualifications. One revision platform." },
+      { title: "AVT Study — Specification-aligned revision for post-16 students" },
       {
         name: "description",
         content:
-          "Specification-aligned revision for A Levels, T Levels and the V Levels arriving in 2027. Topics, flashcards, practice questions and per-paper exam countdowns in one dashboard.",
+          "AVT Study is in controlled beta. T Level Management and Administration is open now: specification-aligned topics, guided lessons, flashcards, practice questions and progress tracking. Other qualifications are coming soon.",
       },
     ],
     // No icon link: the platform adds the app's logo when serving.
@@ -25,7 +25,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Work+Sans:wght@400..700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
     ],

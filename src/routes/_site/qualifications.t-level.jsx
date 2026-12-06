@@ -9,7 +9,7 @@ import { AvailabilityBadge, Pill } from "@/components/app/Badges";
 export const Route = createFileRoute("/_site/qualifications/t-level")({
   head: () => ({
     meta: [
-      { title: "T Level catalogue — routes, courses and specialisms | Ascend" },
+      { title: "T Level catalogue — routes, courses and specialisms | AVT Study" },
       {
         name: "description",
         content:

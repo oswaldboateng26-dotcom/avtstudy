@@ -6,11 +6,11 @@ import EnquiryForm from "@/components/site/EnquiryForm";
 export const Route = createFileRoute("/_site/for-schools")({
   head: () => ({
     meta: [
-      { title: "For schools and colleges | Ascend" },
+      { title: "For schools and colleges | AVT Study" },
       {
         name: "description",
         content:
-          "Students can use Ascend independently today. Institution accounts for teachers and administrators are being prepared — register your interest.",
+          "Students can use AVT Study independently in the current beta. Institution accounts for teachers and administrators are being prepared — register your interest.",
       },
     ],
   }),
