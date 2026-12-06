@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Brain, CheckCircle2, ClipboardCheck, Layers, Repeat, Target } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
+import SectionHead from "@/components/site/SectionHead";
 
 export const Route = createFileRoute("/_site/how-it-works")({
   head: () => ({
@@ -43,31 +44,17 @@ const STEPS = [
 ];
 
 const METHODS = [
-  {
-    icon: Brain,
-    title: "Active recall",
-    body: "You retrieve the answer before you see it. Cards force retrieval; notes are there for reference, not for rereading.",
-  },
-  {
-    icon: Repeat,
-    title: "Spaced repetition",
-    body: "Each rating sets the next review date. Cards you find hard come back sooner; cards you know move further out.",
-  },
-  {
-    icon: Layers,
-    title: "Interleaving",
-    body: "Mixed practice draws questions from across topics so you practise choosing the right method, as an exam requires.",
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Practice testing",
-    body: "Low-stakes questions with feedback, before the exam is the one doing the testing.",
-  },
-  {
-    icon: Target,
-    title: "Feedback and reflection",
-    body: "Every answer explains why, lists the points a strong answer needs, and points to what to review next.",
-  },
+  { title: "Active recall", body: "You retrieve the answer before you see it. Cards force retrieval; notes are there for reference, not for rereading." },
+  { title: "Spaced repetition", body: "Each rating sets the next review date. Cards you find hard come back sooner; cards you know move further out." },
+  { title: "Interleaving", body: "Mixed practice draws questions from across topics so you practise choosing the right method, as an exam requires." },
+  { title: "Practice testing", body: "Low-stakes questions with feedback, before the exam is the one doing the testing." },
+  { title: "Feedback and reflection", body: "Every answer explains why, lists the points a strong answer needs, and points to what to review next." },
+];
+
+const PROMISES = [
+  { title: "No invented dates", body: "Exam dates come from published timetables. Until then a paper shows as not yet confirmed." },
+  { title: "No invented content", body: "Topics without finished notes are labelled, so you know what is still being written." },
+  { title: "No fake claims", body: "Progress shows coverage of your specification — never a predicted grade." },
 ];
 
 function HowItWorks() {
@@ -80,62 +67,70 @@ function HowItWorks() {
       >
         <Link
           to="/register"
-          className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-white hover:bg-primary/90"
+          className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
         >
           Start revising
           <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
         </Link>
       </PageHero>
 
-      <section className="stage py-12">
-        <ol className="space-y-4">
+      <section className="stage py-14 lg:py-16">
+        <ol className="border-t border-border">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="rounded-2xl border border-slate-200 bg-white p-6">
-              <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-display text-[0.9375rem] font-bold text-primary">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h2 className="text-[1.125rem] font-semibold text-slate-900">{step.title}</h2>
-                  <p className="mt-1.5 text-[0.875rem] leading-relaxed text-slate-700">{step.body}</p>
-                  <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate-500">{step.detail}</p>
-                </div>
+            <li key={step.title} className="grid gap-3 border-b border-border py-7 md:grid-cols-[auto_0.9fr_1.1fr] md:gap-10">
+              <span className="font-mono text-[11px] font-semibold text-slate-500">0{i + 1}</span>
+              <div>
+                <h2 className="font-display text-[1.15rem] font-semibold leading-snug tracking-[-0.01em] text-ink">{step.title}</h2>
+                <p className="mt-1.5 text-[0.875rem] leading-relaxed text-slate-700">{step.body}</p>
               </div>
+              <p className="max-w-xl text-[0.8125rem] leading-relaxed text-slate-500">{step.detail}</p>
             </li>
           ))}
         </ol>
+      </section>
 
-        <div className="mt-10 rounded-2xl bg-slate-900 p-6 sm:p-8">
-          <h2 className="text-[1.25rem] font-semibold text-white">The methods behind it</h2>
-          <p className="mt-1.5 max-w-2xl text-[0.875rem] leading-relaxed text-slate-300">
-            Rereading and highlighting feel productive and are among the least effective ways to revise. Five methods do the work
-            here instead.
-          </p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {METHODS.map((m) => {
-              const Icon = m.icon;
-              return (
-                <div key={m.title} className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                  <div className="flex items-center gap-2">
-                    <Icon className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                    <p className="text-[0.875rem] font-semibold text-white">{m.title}</p>
-                  </div>
-                  <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-300">{m.body}</p>
-                </div>
-              );
-            })}
+      <section className="bg-ink">
+        <div className="stage py-14 lg:py-16">
+          <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">The methods behind it</p>
+              <h2 className="mt-4 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+                Five methods do the work
+              </h2>
+            </div>
+            <p className="max-w-xl text-[0.875rem] leading-relaxed text-slate-300">
+              Rereading and highlighting feel productive and are among the least effective ways to revise. These are the
+              methods the platform is built around instead.
+            </p>
           </div>
-        </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[
-            { title: "No invented dates", body: "Exam dates come from published timetables. Until then a paper shows as not yet confirmed." },
-            { title: "No invented content", body: "Topics without finished notes are labelled, so you know what is still being written." },
-            { title: "No fake claims", body: "Progress shows coverage of your specification — never a predicted grade." },
-          ].map((c) => (
-            <div key={c.title} className="rounded-2xl border border-slate-200 bg-white p-5">
+          <ol className="mt-10 grid gap-x-10 sm:grid-cols-2">
+            {METHODS.map((m, i) => (
+              <li key={m.title} className="border-t border-white/15 py-4">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-[11px] font-semibold text-slate-500">0{i + 1}</span>
+                  <div>
+                    <p className="text-[0.9375rem] font-semibold text-white">{m.title}</p>
+                    <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-300">{m.body}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="stage py-14">
+        <SectionHead
+          label="What we will not do"
+          title="Three things this platform refuses to fake"
+          lede="A revision tool is only useful if you can trust what it shows you. These are the lines we hold."
+        />
+        <div className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+          {PROMISES.map((c) => (
+            <div key={c.title} className="border-t border-slate-300 pt-4">
               <CheckCircle2 className="h-4 w-4 text-mastery" aria-hidden="true" />
-              <p className="mt-2 text-[0.875rem] font-semibold text-slate-900">{c.title}</p>
+              <p className="mt-2 text-[0.9375rem] font-semibold text-ink">{c.title}</p>
               <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{c.body}</p>
             </div>
           ))}

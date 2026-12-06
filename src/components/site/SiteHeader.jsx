@@ -55,10 +55,10 @@ export default function SiteHeader() {
             </Button>
           ) : (
             <>
-              <Button asChild variant="ghost" size="sm" className="font-medium">
+              <Button asChild size="sm" className="rounded-md px-5 font-semibold">
                 <Link to="/login">Log in</Link>
               </Button>
-              <Button asChild size="sm" className="rounded-full px-5">
+              <Button asChild variant="outline" size="sm" className="rounded-md border-border px-5 font-semibold">
                 <Link to="/register">Sign up</Link>
               </Button>
             </>
@@ -91,21 +91,21 @@ export default function SiteHeader() {
             ))}
             <div className="mt-3 flex flex-col gap-2">
               {isAuthenticated ? (
-                <Button asChild className="rounded-full">
+                <Button asChild className="rounded-md">
                   <Link to="/dashboard" onClick={() => setOpen(false)}>
                     Go to dashboard
                   </Link>
                 </Button>
               ) : (
                 <>
-                  <Button asChild className="rounded-full">
-                    <Link to="/register" onClick={() => setOpen(false)}>
-                      Sign up
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline" className="rounded-full">
+                  <Button asChild className="rounded-md">
                     <Link to="/login" onClick={() => setOpen(false)}>
                       Log in
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" className="rounded-md">
+                    <Link to="/register" onClick={() => setOpen(false)}>
+                      Sign up
                     </Link>
                   </Button>
                 </>

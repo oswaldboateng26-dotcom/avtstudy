@@ -49,22 +49,22 @@ function ALevelCatalogue() {
         body={`${subjects.length} subjects and ${totalSpecs} recorded specifications. Open a subject to see the awarding organisations and codes we hold — AQA 7357 and OCR H240 are different courses, and you choose the one you are actually sitting.`}
       />
 
-      <section className="stage py-10">
-        <div className="flex flex-col gap-3 sm:flex-row">
+      <section className="stage py-10 lg:py-12">
+        <div className="flex flex-col gap-2.5 sm:flex-row">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search subjects — e.g. Mathematics, Psychology, Geography"
-              className="h-11 pl-9"
+              className="h-11 rounded-md border-border pl-9"
               aria-label="Search A Level subjects"
             />
           </div>
           <select
             value={board}
             onChange={(e) => setBoard(e.target.value)}
-            className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:w-56"
+            className="h-11 rounded-md border border-border bg-card px-3 text-[0.875rem] focus:border-slate-500 focus:outline-none sm:w-56"
             aria-label="Filter by awarding organisation"
           >
             <option value="">All awarding organisations</option>
@@ -81,20 +81,20 @@ function ALevelCatalogue() {
             <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
           </div>
         ) : subjects.length === 0 ? (
-          <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-[0.875rem] text-slate-600">
+          <p className="mt-6 border border-dashed border-border bg-card p-6 text-center text-[0.875rem] text-slate-600">
             No subjects match “{search}”. The catalogue covers the A Level subjects we have recorded; more are added over time.
           </p>
         ) : (
-          <ul className="mt-6 space-y-2">
+          <ul className="mt-6 border-t border-border">
             {subjects.map((subject) => {
               const specs = data.specsBySubject[subject.id] || [];
               return (
-                <li key={subject.id}>
-                  <details className="group rounded-xl border border-slate-200 bg-white">
-                    <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5">
+                <li key={subject.id} className="border-b border-border">
+                  <details className="group">
+                    <summary className="flex cursor-pointer list-none items-center gap-3 py-4 transition-colors hover:bg-card">
                       <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[0.9375rem] font-semibold text-slate-900">{subject.name}</p>
+                        <p className="text-[0.9375rem] font-semibold text-ink">{subject.name}</p>
                         <p className="text-[11.5px] text-slate-500">
                           {specs.length ? `${specs.length} specification${specs.length === 1 ? "" : "s"} recorded` : "Specifications being added"}
                         </p>
@@ -104,20 +104,20 @@ function ALevelCatalogue() {
                           <SpecPill key={s.id} board={s.awarding_body} code={s.code} />
                         ))}
                         {specs.length > 3 && (
-                          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                          <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold text-slate-600">
                             +{specs.length - 3}
                           </span>
                         )}
                       </div>
                     </summary>
 
-                    <div className="border-t border-slate-100 px-4 py-3">
+                    <div className="border-t border-border px-1 py-3 sm:px-7">
                       {specs.length ? (
-                        <ul className="space-y-2">
+                        <ul className="space-y-1.5">
                           {specs.map((s) => (
-                            <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2">
+                            <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 px-1 py-2 last:border-b-0">
                               <div className="min-w-0">
-                                <p className="text-[0.8125rem] font-medium text-slate-900">
+                                <p className="text-[0.8125rem] font-medium text-ink">
                                   {s.awarding_body}
                                   {s.code ? ` ${s.code}` : ""}
                                 </p>
@@ -145,22 +145,22 @@ function ALevelCatalogue() {
           </ul>
         )}
 
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-[1.0625rem] font-semibold text-slate-900">Which specification am I sitting?</h2>
-          <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600">
+        <div className="mt-10 border border-border bg-card p-6">
+          <h2 className="text-[1rem] font-semibold text-ink">Which specification am I sitting?</h2>
+          <p className="mt-1.5 max-w-2xl text-[0.8125rem] leading-relaxed text-slate-600">
             Your specification code is on your exam entry statement and on your class materials. If you are unsure, ask your
             teacher — choosing the wrong code means the wrong topic order, the wrong papers and the wrong exam dates.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2.5">
             <Link
               to="/register"
-              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-[0.8125rem] font-semibold text-white hover:bg-primary/90"
+              className="inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
             >
               Create an account
             </Link>
             <Link
               to="/qualifications/t-level"
-              className="inline-flex h-10 items-center rounded-full border border-slate-300 px-5 text-[0.8125rem] font-semibold text-slate-800"
+              className="inline-flex h-10 items-center rounded-md border border-border bg-card px-5 text-[0.8125rem] font-semibold text-ink hover:bg-secondary"
             >
               Studying a T Level?
             </Link>

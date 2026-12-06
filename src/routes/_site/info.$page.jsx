@@ -22,7 +22,7 @@ function InfoPage() {
       <section className="stage py-20 text-center">
         <h1 className="text-[1.75rem] font-semibold text-slate-900">Page not found</h1>
         <p className="mt-2 text-[0.875rem] text-slate-600">That information page does not exist.</p>
-        <Link to="/" className="mt-5 inline-flex h-10 items-center rounded-full bg-primary px-5 text-[0.8125rem] font-semibold text-ink">
+        <Link to="/" className="mt-5 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink">
           Back to home
         </Link>
       </section>

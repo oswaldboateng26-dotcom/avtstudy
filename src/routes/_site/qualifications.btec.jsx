@@ -29,35 +29,35 @@ function BtecCatalogue() {
         title="BTEC is planned, not open"
         body="BTEC Nationals and Tech Awards are being mapped against the awarding specifications. Every subject below is coming soon: none can be added to a student account yet, and no lessons are written yet."
       >
-        <div className="flex flex-wrap gap-2">
-          <Pill className="bg-slate-100 text-slate-600 ring-slate-200">Coming soon</Pill>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Pill className="bg-secondary text-slate-600 ring-border">Coming soon</Pill>
           <Link
             to="/qualifications/t-level"
-            className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
+            className="inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
           >
             See the open T Level
           </Link>
         </div>
       </PageHero>
 
-      <section className="stage py-10 lg:py-14">
+      <section className="stage py-12 lg:py-14">
         {isLoading ? (
           <div className="flex h-48 items-center justify-center">
             <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
           </div>
         ) : subjects.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-border bg-card p-6 text-center text-[0.875rem] text-slate-600">
+          <p className="border border-dashed border-border bg-card p-6 text-center text-[0.875rem] text-slate-600">
             The BTEC subject list is being recorded.
           </p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {subjects.map((subject) => (
-              <div key={subject.id} className="rounded-2xl border border-border bg-card p-5">
+              <div key={subject.id} className="border-t border-border py-5">
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-[1rem] font-semibold text-slate-900">{subject.name}</h2>
-                  <Pill className="shrink-0 bg-slate-100 text-slate-600 ring-slate-200">Coming soon</Pill>
+                  <h2 className="text-[0.9375rem] font-semibold leading-snug text-ink">{subject.name}</h2>
+                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">Coming soon</span>
                 </div>
-                <p className="mt-1 text-[11px] uppercase tracking-wider text-slate-500">{subject.route_area || "BTEC"}</p>
+                <p className="mt-1 text-[10.5px] uppercase tracking-[0.13em] text-slate-500">{subject.route_area || "BTEC"}</p>
                 {subject.summary && (
                   <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate-600">{subject.summary}</p>
                 )}
@@ -66,9 +66,9 @@ function BtecCatalogue() {
           </div>
         )}
 
-        <p className="mt-8 text-[0.8125rem] leading-relaxed text-slate-600">
+        <p className="mt-10 max-w-2xl border-t border-border pt-5 text-[0.8125rem] leading-relaxed text-slate-600">
           BTEC is listed so you can see it is planned. Nothing here can be added to an account yet.{" "}
-          <Link to="/info/contact" className="font-semibold text-slate-900 underline underline-offset-2">
+          <Link to="/info/contact" className="font-semibold text-ink underline underline-offset-2">
             Tell us which BTEC course you need
           </Link>{" "}
           — demand decides what is built next.

@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowRight,
   BookOpenCheck,
   Brain,
   CalendarClock,
@@ -12,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
+import SectionHead from "@/components/site/SectionHead";
 
 export const Route = createFileRoute("/_site/features")({
   head: () => ({
@@ -30,6 +30,7 @@ export const Route = createFileRoute("/_site/features")({
 const GROUPS = [
   {
     title: "Learning",
+    lede: "Retrieval, not rereading. Every tool here makes you produce an answer before it shows you one.",
     items: [
       {
         icon: BookOpenCheck,
@@ -55,6 +56,7 @@ const GROUPS = [
   },
   {
     title: "Planning",
+    lede: "What is coming, when it is, and what to do today — without inventing a single date.",
     items: [
       {
         icon: CalendarClock,
@@ -90,61 +92,77 @@ function FeaturesPage() {
       >
         <Link
           to="/register"
-          className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-white hover:bg-primary/90"
+          className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
         >
           Create your account
-          <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
         </Link>
       </PageHero>
 
-      <section className="stage py-12">
-        {GROUPS.map((group) => (
-          <div key={group.title} className="mb-10">
-            <h2 className="text-[1.0625rem] font-semibold text-slate-900">{group.title}</h2>
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+      {GROUPS.map((group, index) => (
+        <section
+          key={group.title}
+          className={index === 0 ? "stage py-14 lg:py-16" : "border-y border-border bg-surface"}
+        >
+          <div className={index === 0 ? "" : "stage py-14 lg:py-16"}>
+            <SectionHead label={`0${index + 1} · ${group.title}`} title={group.title} lede={group.lede} />
+            <div className="mt-10 grid gap-x-10 md:grid-cols-2">
               {group.items.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-3 text-[0.9375rem] font-semibold text-slate-900">{item.title}</h3>
-                    <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
+                  <div key={item.title} className="flex gap-3.5 border-t border-slate-300 py-5">
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    <div>
+                      <h3 className="text-[0.9375rem] font-semibold text-ink">{item.title}</h3>
+                      <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
+                    </div>
                   </div>
                 );
               })}
             </div>
           </div>
-        ))}
+        </section>
+      ))}
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vlevel/10 text-vlevel">
-              <MessageSquare className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="text-[1.0625rem] font-semibold text-slate-900">The AI study assistant, scoped to your course</h2>
-              <p className="mt-1.5 max-w-3xl text-[0.8125rem] leading-relaxed text-slate-600">
-                It answers within the subject, specification and topic you have open. Ask for a simpler explanation, a worked
-                example, or a test. It is instructed to say when it is unsure rather than invent a specification requirement, and
-                it never claims to give an official mark. Conversations are private to your account.
-              </p>
-            </div>
+      <section className="stage py-14 lg:py-16">
+        <div className="grid gap-8 border border-border bg-card p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:gap-10">
+          <MessageSquare className="h-6 w-6 text-slate-400" aria-hidden="true" />
+          <div>
+            <h2 className="font-display text-[1.25rem] font-semibold tracking-[-0.01em] text-ink">
+              The study assistant, scoped to your course
+            </h2>
+            <p className="mt-2 max-w-3xl text-[0.875rem] leading-relaxed text-slate-600">
+              It answers within the subject, specification and topic you have open. Ask for a simpler explanation, a worked
+              example, or a test. It is instructed to say when it is unsure rather than invent a specification requirement, and
+              it never claims to give an official mark. Conversations are private to your account.
+            </p>
           </div>
         </div>
+      </section>
 
-        <div className="mt-8 rounded-2xl bg-slate-900 p-6 text-center sm:p-10">
-          <h2 className="text-[1.375rem] font-semibold text-white">Ready to start with your own specification?</h2>
-          <p className="mx-auto mt-2 max-w-md text-[0.875rem] leading-relaxed text-slate-300">
-            Add your subjects and your dashboard is built around them in under a minute.
-          </p>
-          <Link
-            to="/register"
-            className="mt-5 inline-flex h-11 items-center rounded-full bg-white px-6 text-[0.875rem] font-semibold text-slate-900 hover:bg-slate-100"
-          >
-            Start revising
-          </Link>
+      <section className="bg-ink">
+        <div className="stage flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
+          <div className="max-w-xl">
+            <h2 className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+              Ready to start with your own specification?
+            </h2>
+            <p className="mt-3 text-[0.875rem] leading-relaxed text-slate-300">
+              Add your subjects and your dashboard is built around them in under a minute.
+            </p>
+          </div>
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
+            <Link
+              to="/register"
+              className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
+            >
+              Start revising
+            </Link>
+            <Link
+              to="/login"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-white/25 px-6 text-[0.875rem] font-semibold text-white hover:bg-white/10"
+            >
+              Log in
+            </Link>
+          </div>
         </div>
       </section>
     </>

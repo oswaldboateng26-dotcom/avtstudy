@@ -45,14 +45,14 @@ function TLevelCatalogue() {
         </div>
       </PageHero>
 
-      <section className="stage py-10">
-        <div className="relative mb-6 max-w-md">
+      <section className="stage py-10 lg:py-12">
+        <div className="relative mb-8 max-w-md">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search T Level courses or routes"
-            className="h-11 pl-9"
+            className="h-11 rounded-md border-border pl-9"
             aria-label="Search T Level courses"
           />
         </div>
@@ -62,30 +62,31 @@ function TLevelCatalogue() {
             <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
           </div>
         ) : subjects.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-[0.875rem] text-slate-600">
+          <p className="border border-dashed border-border bg-card p-6 text-center text-[0.875rem] text-slate-600">
             No T Level courses match “{search}”.
           </p>
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-10">
             {routes.map((route) => {
               const courses = subjects.filter((s) => s.route_area === route);
               return (
                 <div key={route}>
-                  <div className="flex items-center gap-3">
-                    <h2 className="text-[1.0625rem] font-semibold text-slate-900">{route}</h2>
-                    <span className="h-px flex-1 bg-slate-200" />
-                    <span className="text-[11px] font-medium text-slate-500">{courses.length} courses</span>
+                  <div className="flex items-center gap-3 border-b border-border pb-2">
+                    <h2 className="text-[1rem] font-semibold text-ink">{route}</h2>
+                    <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">
+                      {courses.length} course{courses.length === 1 ? "" : "s"}
+                    </span>
                   </div>
 
-                  <div className="mt-3 grid gap-3 md:grid-cols-2">
+                  <div className="grid gap-x-10 md:grid-cols-2">
                     {courses.map((course) => {
                       const specs = data.specsBySubject[course.id] || [];
                       const spec = specs[0];
                       const specialisms = spec?.occupational_specialisms || [];
                       return (
-                        <div key={course.id} className="rounded-2xl border border-slate-200 bg-white p-5">
-                          <div className="flex items-start justify-between gap-2">
-                            <h3 className="text-[0.9375rem] font-semibold leading-snug text-slate-900">{course.name}</h3>
+                        <div key={course.id} className="border-b border-border py-5">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="text-[0.9375rem] font-semibold leading-snug text-ink">{course.name}</h3>
                             <AvailabilityBadge spec={spec} />
                           </div>
 
@@ -101,7 +102,7 @@ function TLevelCatalogue() {
                               <p className="label-meta">Occupational specialisms</p>
                               <ul className="mt-1.5 flex flex-wrap gap-1.5">
                                 {specialisms.map((sp) => (
-                                  <li key={sp} className="rounded-md bg-slate-100 px-2 py-0.5 text-[10.5px] font-medium text-slate-700">
+                                  <li key={sp} className="rounded-md bg-secondary px-2 py-0.5 text-[10.5px] font-medium text-slate-700">
                                     {sp}
                                   </li>
                                 ))}
@@ -110,15 +111,15 @@ function TLevelCatalogue() {
                           )}
 
                           {course.status === "coming_soon" && (
-                            <p className="mt-3 rounded-lg bg-vlevel/5 px-3 py-2 text-[11px] leading-relaxed text-vlevel">
+                            <p className="mt-3 border-l-2 border-vlevel/50 pl-3 text-[11px] leading-relaxed text-slate-600">
                               First teaching September 2028. Not yet open for enrolment.
                             </p>
                           )}
 
                           {spec?.lifecycle === "final_enrolment" && (
-                            <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800">
-                              Final enrolment only — new students can no longer start this course. Learning resources stay available for
-                              students already enrolled.
+                            <p className="mt-3 border-l-2 border-deadline pl-3 text-[11px] leading-relaxed text-slate-600">
+                              Final enrolment only — new students can no longer start this course. Learning resources stay available
+                              for students already enrolled.
                             </p>
                           )}
                         </div>
@@ -131,18 +132,18 @@ function TLevelCatalogue() {
           </div>
         )}
 
-        <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-[1.0625rem] font-semibold text-slate-900">About this catalogue</h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">
-            <div>
-              <p className="text-[0.875rem] font-semibold text-slate-900">Status is stated, not implied</p>
+        <div className="mt-10 border border-border bg-card p-6">
+          <h2 className="text-[1rem] font-semibold text-ink">About this catalogue</h2>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            <div className="border-t border-border pt-3">
+              <p className="text-[0.875rem] font-semibold text-ink">Status is stated, not implied</p>
               <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">
                 Courses that are no longer open to new students are marked. Future courses are shown as coming soon and cannot be
                 selected as an active qualification.
               </p>
             </div>
-            <div>
-              <p className="text-[0.875rem] font-semibold text-slate-900">Awarding organisations</p>
+            <div className="border-t border-border pt-3">
+              <p className="text-[0.875rem] font-semibold text-ink">Awarding organisations</p>
               <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">
                 T Levels are awarded by different organisations. We record the awarding organisation per course and mark it for
                 verification — always confirm against your college&apos;s registration.
@@ -151,7 +152,7 @@ function TLevelCatalogue() {
           </div>
           <Link
             to="/register"
-            className="mt-5 inline-flex h-10 items-center rounded-full bg-primary px-5 text-[0.8125rem] font-semibold text-white hover:bg-primary/90"
+            className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
           >
             Add a T Level to your account
           </Link>

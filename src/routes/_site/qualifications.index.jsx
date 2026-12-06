@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpenCheck, Compass, GraduationCap, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { asItems } from "@/lib/study";
 import PageHero from "@/components/site/PageHero";
+import SectionHead from "@/components/site/SectionHead";
 
 export const Route = createFileRoute("/_site/qualifications/")({
   head: () => ({
@@ -19,38 +20,49 @@ export const Route = createFileRoute("/_site/qualifications/")({
   component: QualificationsOverview,
 });
 
-const CARDS = [
+const CATALOGUES = [
   {
     to: "/qualifications/a-level",
-    icon: BookOpenCheck,
     title: "A Levels",
+    meta: "AQA · Pearson Edexcel · OCR · WJEC · CCEA",
     body: "Every subject with the awarding organisations and specification codes we have recorded, so you can choose the exact course you are sitting.",
-    accent: "text-primary",
-    chip: "bg-primary/10",
+    status: "Catalogue open",
   },
   {
     to: "/qualifications/t-level",
-    icon: Compass,
     title: "T Levels",
+    meta: "Core · Employer-set project · Occupational specialism",
     body: "The full current course list by route, with occupational specialisms, final-enrolment courses and the ones arriving in 2028.",
-    accent: "text-vlevel",
-    chip: "bg-vlevel/10",
+    status: "One course open",
   },
   {
     to: "/qualifications/btec",
-    icon: GraduationCap,
     title: "BTEC",
-    body: "Nationals and Tech Awards across the subjects we are preparing. Listed so you can see what is planned — all coming soon.",
-    accent: "text-deadline",
-    chip: "bg-deadline/10",
+    meta: "Nationals · Tech Awards",
+    body: "The subjects we are preparing, listed so you can see what is planned. All BTEC courses are coming soon.",
+    status: "Coming soon",
   },
   {
     to: "/qualifications/v-level",
-    icon: Sparkles,
     title: "V Levels",
-    body: "Accounting and Finance, Digital Systems and Data, and Education — first teaching September 2027.",
-    accent: "text-slate-700",
-    chip: "bg-slate-100",
+    meta: "First teaching September 2027",
+    body: "Accounting and Finance, Digital Systems and Data, and Education — the first three V Levels.",
+    status: "Coming soon",
+  },
+];
+
+const BUILD_NOTES = [
+  {
+    title: "Recorded, not assumed",
+    body: "A specification is listed only when we have recorded its awarding organisation and code. Where a subject has fewer specifications, that is because we have not recorded the others yet.",
+  },
+  {
+    title: "Status is visible",
+    body: "Each specification shows whether it is open to new students, in final enrolment, or coming soon. Content that is still being written is labelled.",
+  },
+  {
+    title: "Expandable",
+    body: "Subjects, specifications, components and topics are all records, so new courses can be added without rebuilding the platform.",
   },
 ];
 
@@ -84,80 +96,93 @@ function QualificationsOverview() {
         title="Pick the qualification. Then the exact specification."
         body="Two students taking “Psychology” can be sitting entirely different courses. The catalogue is organised so you choose your awarding organisation and specification code, and everything you see after that matches that course."
       >
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col gap-2.5 sm:flex-row">
           <Link
             to="/qualifications/a-level"
-            className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
+            className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
           >
             Browse A Levels
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             to="/qualifications/t-level"
-            className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-5 text-[0.875rem] font-semibold text-slate-800 hover:border-slate-400"
+            className="inline-flex h-11 items-center justify-center rounded-md border border-border bg-card px-5 text-[0.875rem] font-semibold text-ink hover:bg-secondary"
           >
             Browse T Levels
           </Link>
         </div>
       </PageHero>
 
-      <section className="stage py-12 lg:py-16">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {CARDS.map((c) => {
-            const Icon = c.icon;
-            return (
-              <Link key={c.to} to={c.to} className="card-lift flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
-                <span className={"flex h-11 w-11 items-center justify-center rounded-xl " + c.chip + " " + c.accent}>
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h2 className="mt-4 text-[1.25rem] font-semibold text-slate-900">{c.title}</h2>
-                <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate-600">{c.body}</p>
-                <span className="mt-4 flex items-center gap-1.5 text-[0.8125rem] font-semibold text-primary">
-                  Open catalogue
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </Link>
-            );
-          })}
+      <section className="stage py-14 lg:py-16">
+        <div className="border-t border-border">
+          {CATALOGUES.map((c) => (
+            <Link
+              key={c.to}
+              to={c.to}
+              className="group grid gap-2 border-b border-border py-6 transition-colors hover:bg-card md:grid-cols-[0.9fr_1.8fr_auto] md:items-center md:gap-10"
+            >
+              <div>
+                <p className="font-display text-[1.3rem] font-semibold tracking-[-0.01em] text-ink">{c.title}</p>
+                <p className="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-slate-500">{c.meta}</p>
+              </div>
+              <p className="max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">{c.body}</p>
+              <span className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-slate-600 md:justify-self-end">
+                {c.status}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
         </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid gap-px sm:grid-cols-2 lg:grid-cols-4">
           {[
             { label: "A Level subjects", value: data?.aLevel ?? "—" },
             { label: "A Level specifications", value: data?.aLevelSpecs ?? "—" },
             { label: "T Level courses", value: data?.tLevel ?? "—" },
             { label: "V Levels planned", value: data?.vLevel ?? "—" },
           ].map((s) => (
-            <div key={s.label} className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="font-display text-2xl font-semibold text-slate-900">{s.value}</p>
-              <p className="mt-0.5 text-[11.5px] text-slate-500">{s.label}</p>
+            <div key={s.label} className="border-l-2 border-primary/60 pl-4">
+              <dt className="font-display text-2xl font-semibold text-ink">{s.value}</dt>
+              <dd className="mt-0.5 text-[11.5px] text-slate-500">{s.label}</dd>
             </div>
           ))}
-        </div>
+        </dl>
+      </section>
 
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-[1.0625rem] font-semibold text-slate-900">How the catalogue is built</h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-3">
-            {[
-              {
-                title: "Recorded, not assumed",
-                body: "A specification is listed only when we have recorded its awarding organisation and code. Where a subject has fewer specifications, that is because we have not recorded the others yet.",
-              },
-              {
-                title: "Status is visible",
-                body: "Each specification shows whether it is open to new students, in final enrolment, or coming soon. Content that is still being written is labelled.",
-              },
-              {
-                title: "Expandable",
-                body: "Subjects, specifications, components and topics are all records, so new courses can be added without rebuilding the platform.",
-              },
-            ].map((item) => (
-              <div key={item.title}>
-                <p className="text-[0.875rem] font-semibold text-slate-900">{item.title}</p>
-                <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
+      <section className="border-y border-border bg-surface">
+        <div className="stage py-14 lg:py-16">
+          <SectionHead
+            label="How the catalogue is built"
+            title="A set of records, not a hard-coded list"
+            lede="That is what lets subjects, specifications, components and topics be added without rebuilding the platform — and what lets old content stay identifiable when a specification changes."
+          />
+          <div className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+            {BUILD_NOTES.map((item, i) => (
+              <div key={item.title} className="border-t border-slate-300 pt-4">
+                <span className="font-mono text-[11px] font-semibold text-slate-500">0{i + 1}</span>
+                <h3 className="mt-2 text-[0.9375rem] font-semibold text-ink">{item.title}</h3>
+                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="stage py-12">
+        <div className="flex flex-col items-start justify-between gap-5 border border-border bg-card p-6 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="text-[1rem] font-semibold text-ink">Not sure which specification you are sitting?</h2>
+            <p className="mt-1 max-w-xl text-[0.8125rem] leading-relaxed text-slate-600">
+              Your code is on your exam entry statement and your class materials. If it is still unclear, ask your teacher
+              before you choose — the wrong code means the wrong topics, papers and exam dates.
+            </p>
+          </div>
+          <Link
+            to="/info/qualification-information"
+            className="inline-flex h-10 shrink-0 items-center rounded-md border border-border bg-card px-4 text-[0.8125rem] font-semibold text-ink hover:bg-secondary"
+          >
+            How the catalogue works
+          </Link>
         </div>
       </section>
     </>
