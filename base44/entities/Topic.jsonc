@@ -51,6 +51,53 @@
       "type": "string",
       "description": "Student-facing revision notes (markdown)"
     },
+    "lessons": {
+      "type": "array",
+      "description": "Ascend teaching lessons for this topic, in learning order. Each lesson follows Understand, Example, Practise, Check.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable identifier, unique within the topic, e.g. l1"
+          },
+          "title": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "understand": {
+            "type": "string",
+            "description": "Taught explanation (markdown)"
+          },
+          "example": {
+            "type": "string",
+            "description": "Worked example or scenario with reasoning (markdown)"
+          },
+          "practise": {
+            "type": "string",
+            "description": "Practice activity with model answers (markdown)"
+          },
+          "check": {
+            "type": "array",
+            "description": "Knowledge-check questions with feedback",
+            "items": {
+              "type": "object"
+            }
+          },
+          "recap": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
     "learning_objectives": {
       "type": "array",
       "items": {

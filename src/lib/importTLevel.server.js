@@ -132,6 +132,7 @@ export async function importTLevelCourse(base44, course) {
       status: "published",
       summary: source.summary || "",
       notes: source.notes || "",
+      lessons: source.lessons || [],
       learning_objectives: source.objectives || [],
       key_terms: source.keyTerms || [],
       misconceptions: source.misconceptions || [],

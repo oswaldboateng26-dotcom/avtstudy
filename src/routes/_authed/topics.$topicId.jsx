@@ -10,6 +10,7 @@ import { asItems, formatDate, TOPIC_STATUS } from "@/lib/study";
 import { logStudy } from "@/lib/session";
 import { buildQueue, recordAnswer, recordReview } from "@/lib/practice";
 import Notes from "@/components/app/Notes";
+import LessonPath from "@/components/app/LessonPath";
 import FlashcardRunner from "@/components/app/FlashcardRunner";
 import QuestionRunner from "@/components/app/QuestionRunner";
 import ExamCard from "@/components/app/ExamCard";
@@ -47,13 +48,14 @@ function TopicPage() {
     queryFn: async () => {
       const topic = await base44.entities.Topic.get(topicId);
       const specId = topic.specification_id;
-      const [cardPage, questionPage, reviewPage, progressPage, examPage, resourcePage] = await Promise.all([
+      const [cardPage, questionPage, reviewPage, progressPage, examPage, resourcePage, lessonPage] = await Promise.all([
         base44.entities.Flashcard.filter({ topic_id: topicId }, { limit: 200 }),
         base44.entities.Question.filter({ topic_id: topicId }, { limit: 100 }),
         base44.entities.CardReview.filter({ user_id: user.id, topic_id: topicId }, { limit: 200 }),
         base44.entities.TopicProgress.filter({ user_id: user.id, topic_id: topicId }, { limit: 1 }),
         base44.entities.ExamEntry.filter({ specification_id: specId }, { sort: "sort_order", limit: 20 }),
         base44.entities.OfficialResource.filter({ specification_id: specId }, { limit: 20 }),
+        base44.entities.LessonProgress.filter({ user_id: user.id, topic_id: topicId }, { limit: 100 }),
       ]);
       return {
         topic,
@@ -63,6 +65,7 @@ function TopicPage() {
         progress: asItems(progressPage)[0] || null,
         exams: asItems(examPage),
         resources: asItems(resourcePage),
+        lessonProgress: asItems(lessonPage),
       };
     },
   });
@@ -229,6 +232,8 @@ function TopicPage() {
           ))}
         </div>
       </header>
+
+      <LessonPath topic={topic} rows={data.lessonProgress} />
 
       {inProgress && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">

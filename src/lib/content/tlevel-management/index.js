@@ -2,6 +2,15 @@ import { coreMeta, coreTopics } from "./core";
 import { coreTopics2 } from "./core2";
 import { coreTopics3 } from "./finance";
 import { specialismTopics, specialisms } from "./specialisms";
+import { lessonsByRef } from "./lessons";
+
+/**
+ * Attaches Ascend lessons to their topic by specification reference. Topics
+ * without authored lessons keep their revision notes only, so nothing is
+ * presented as a lesson until it has been written.
+ */
+const withLessons = (topics) =>
+  topics.map((topic) => (lessonsByRef[topic.ref] ? { ...topic, lessons: lessonsByRef[topic.ref] } : topic));
 
 /**
  * T Level Management and Administration (City & Guilds 8715).
@@ -89,5 +98,5 @@ export const managementAndAdministration = {
       note: "Department for Education overview of the core content and the occupational specialisms.",
     },
   ],
-  topics: [...coreTopics, ...coreTopics2, ...coreTopics3, ...specialismTopics],
+  topics: [...withLessons([...coreTopics, ...coreTopics2, ...coreTopics3]), ...specialismTopics],
 };
