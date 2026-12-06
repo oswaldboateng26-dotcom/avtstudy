@@ -70,6 +70,9 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
           <Pill className="bg-slate-100 text-slate-600 ring-slate-200">{q.difficulty}</Pill>
           {q.marks ? <Pill className="bg-slate-100 text-slate-600 ring-slate-200">{q.marks} marks</Pill> : null}
           {q.spec_ref ? <Pill className="bg-slate-100 text-slate-600 ring-slate-200">{q.spec_ref}</Pill> : null}
+          {q.source === "platform_written" ? (
+            <Pill className="bg-slate-100 text-slate-600 ring-slate-200">Platform-written</Pill>
+          ) : null}
         </div>
       </div>
 
