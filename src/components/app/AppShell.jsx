@@ -9,7 +9,6 @@ import {
   LogOut,
   MessageSquare,
   Settings,
-  Shield,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
@@ -42,7 +41,6 @@ export default function AppShell() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const isAdmin = user?.role === "admin";
   const needsOnboarding = !isLoading && data && !profile?.onboarding_complete;
 
   useEffect(() => {
@@ -87,16 +85,6 @@ export default function AppShell() {
             );
           })}
 
-          {isAdmin && (
-            <Link
-              to="/admin"
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[0.8125rem] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
-              activeProps={{ className: "bg-slate-900 text-white hover:bg-slate-900 hover:text-white" }}
-            >
-              <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Admin
-            </Link>
-          )}
         </nav>
 
         <div className="border-t border-slate-200 p-3">

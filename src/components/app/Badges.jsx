@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { EXAM_STATUS, LIFECYCLE, QUALIFICATION_LABELS, QUALIFICATION_TONE, TOPIC_STATUS, VERIFICATION } from "@/lib/study";
+import { AVAILABILITY, specAvailability } from "@/lib/catalogue";
 
 export function Pill({ children, className }) {
   return (
@@ -32,6 +33,12 @@ export function VerificationBadge({ status }) {
 export function LifecycleBadge({ status }) {
   const s = LIFECYCLE[status] || LIFECYCLE.active;
   return <Pill className={s.tone}>{s.label}</Pill>;
+}
+
+/** Available, In development, Coming soon or Closed — the student-facing course status. */
+export function AvailabilityBadge({ spec }) {
+  const a = AVAILABILITY[specAvailability(spec)];
+  return <Pill className={a.tone}>{a.label}</Pill>;
 }
 
 export function ExamStatusBadge({ status }) {

@@ -4,7 +4,7 @@ import { ChevronDown, Loader2, Search } from "lucide-react";
 import { useCatalogue } from "@/hooks/useStudy";
 import { Input } from "@/components/ui/input";
 import PageHero from "@/components/site/PageHero";
-import { LifecycleBadge, SpecPill } from "@/components/app/Badges";
+import { AvailabilityBadge, SpecPill } from "@/components/app/Badges";
 
 export const Route = createFileRoute("/_site/qualifications/a-level")({
   head: () => ({
@@ -123,7 +123,7 @@ function ALevelCatalogue() {
                                 </p>
                                 <p className="truncate text-[11px] text-slate-500">{s.title}</p>
                               </div>
-                              <LifecycleBadge status={s.lifecycle} />
+                              <AvailabilityBadge spec={s} />
                             </li>
                           ))}
                         </ul>

@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, Check, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { LifecycleBadge, Pill } from "@/components/app/Badges";
+import { AvailabilityBadge, Pill } from "@/components/app/Badges";
+import { AVAILABILITY, isSpecSelectable, specAvailability } from "@/lib/catalogue";
 
 export default function SpecPicker({ qualificationType, catalogue, addedIds, onPick }) {
   const [search, setSearch] = useState("");
@@ -44,12 +45,18 @@ export default function SpecPicker({ qualificationType, catalogue, addedIds, onP
           </div>
         )}
 
+        {specs.length > 0 && !specs.some((sp) => isSpecSelectable(sp)) && (
+          <p className="mt-3 rounded-xl bg-amber-50 px-3.5 py-2.5 text-[11.5px] leading-relaxed text-amber-900">
+            These specifications are recorded, but the revision content is still being written. You can add this course once it
+            is available.
+          </p>
+        )}
+
         <div className="mt-3 space-y-2">
           {specs.map((spec) => {
             const added = addedIds.includes(spec.id);
-            const unavailable = spec.lifecycle === "coming_soon";
-            const closed = spec.lifecycle === "closed";
-            const disabled = added || unavailable || closed;
+            const availability = AVAILABILITY[specAvailability(spec)];
+            const disabled = added || !availability.selectable;
             return (
               <button
                 key={spec.id}
@@ -70,9 +77,9 @@ export default function SpecPicker({ qualificationType, catalogue, addedIds, onP
                   </p>
                   <p className="truncate text-[11.5px] text-slate-500">{spec.title}</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    <LifecycleBadge status={spec.lifecycle} />
-                    {spec.verification_status !== "published" && (
-                      <Pill className="bg-slate-100 text-slate-600 ring-slate-200">Content in progress</Pill>
+                    <AvailabilityBadge spec={spec} />
+                    {spec.lifecycle === "final_enrolment" && (
+                      <Pill className="bg-amber-50 text-amber-800 ring-amber-200">Final enrolment</Pill>
                     )}
                   </div>
                 </div>
@@ -81,7 +88,13 @@ export default function SpecPicker({ qualificationType, catalogue, addedIds, onP
                     <Check className="h-3.5 w-3.5" aria-hidden="true" /> Added
                   </span>
                 ) : (
-                  <span className="shrink-0 text-[11px] font-semibold text-primary">{unavailable ? "Coming soon" : "Select"}</span>
+                  <span
+                    className={
+                      "shrink-0 text-[11px] font-semibold " + (availability.selectable ? "text-primary" : "text-slate-500")
+                    }
+                  >
+                    {availability.selectable ? "Select" : availability.label}
+                  </span>
                 )}
               </button>
             );
@@ -112,7 +125,9 @@ export default function SpecPicker({ qualificationType, catalogue, addedIds, onP
 
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {subjects.map((s) => {
-          const count = (catalogue.specsBySubject[s.id] || []).length;
+          const specs = catalogue.specsBySubject[s.id] || [];
+          const count = specs.length;
+          const openCount = specs.filter((sp) => isSpecSelectable(sp)).length;
           return (
             <button
               key={s.id}
@@ -123,7 +138,8 @@ export default function SpecPicker({ qualificationType, catalogue, addedIds, onP
               <div className="min-w-0">
                 <p className="truncate text-[0.8125rem] font-semibold text-slate-900">{s.name}</p>
                 <p className="truncate text-[11px] text-slate-500">
-                  {s.route_area || "A Level"} · {count} {count === 1 ? "specification" : "specifications"}
+                  {s.route_area || "A Level"} · {count} {count === 1 ? "specification" : "specifications"} ·{" "}
+                  {openCount ? `${openCount} available` : s.status === "coming_soon" ? "coming soon" : "in development"}
                 </p>
               </div>
               {s.status === "coming_soon" && (

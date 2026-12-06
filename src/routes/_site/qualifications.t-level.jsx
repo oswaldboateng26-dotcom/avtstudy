@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Loader2 } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { useCatalogue } from "@/hooks/useStudy";
 import PageHero from "@/components/site/PageHero";
-import { LifecycleBadge, Pill } from "@/components/app/Badges";
+import { AvailabilityBadge, Pill } from "@/components/app/Badges";
 
 export const Route = createFileRoute("/_site/qualifications/t-level")({
   head: () => ({
@@ -20,8 +22,13 @@ export const Route = createFileRoute("/_site/qualifications/t-level")({
 
 function TLevelCatalogue() {
   const { data, isLoading } = useCatalogue();
+  const [search, setSearch] = useState("");
 
-  const subjects = (data?.subjects || []).filter((s) => s.qualification_type === "t_level");
+  const allSubjects = (data?.subjects || []).filter((s) => s.qualification_type === "t_level");
+  const q = search.trim().toLowerCase();
+  const subjects = q
+    ? allSubjects.filter((s) => s.name.toLowerCase().includes(q) || (s.route_area || "").toLowerCase().includes(q))
+    : allSubjects;
   const routes = Array.from(new Set(subjects.map((s) => s.route_area))).sort();
 
   return (
@@ -32,18 +39,32 @@ function TLevelCatalogue() {
         body="A T Level is a core component, an employer-set project and an occupational specialism — not a list of topics borrowed from a related A Level. Each course below shows the specialisms recorded for it and its current enrolment status."
       >
         <div className="flex flex-wrap gap-2">
-          <Pill className="bg-emerald-50 text-emerald-800 ring-emerald-200">Open to new students</Pill>
-          <Pill className="bg-amber-50 text-amber-800 ring-amber-200">Final enrolment</Pill>
-          <Pill className="bg-slate-100 text-slate-600 ring-slate-200">Closed to new students</Pill>
+          <Pill className="bg-emerald-50 text-emerald-800 ring-emerald-200">Available</Pill>
+          <Pill className="bg-amber-50 text-amber-800 ring-amber-200">In development</Pill>
           <Pill className="bg-vlevel/10 text-vlevel ring-vlevel/20">Coming soon</Pill>
         </div>
       </PageHero>
 
       <section className="stage py-10">
+        <div className="relative mb-6 max-w-md">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search T Level courses or routes"
+            className="h-11 pl-9"
+            aria-label="Search T Level courses"
+          />
+        </div>
+
         {isLoading ? (
           <div className="flex h-48 items-center justify-center">
             <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
           </div>
+        ) : subjects.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-[0.875rem] text-slate-600">
+            No T Level courses match “{search}”.
+          </p>
         ) : (
           <div className="space-y-8">
             {routes.map((route) => {
@@ -65,7 +86,7 @@ function TLevelCatalogue() {
                         <div key={course.id} className="rounded-2xl border border-slate-200 bg-white p-5">
                           <div className="flex items-start justify-between gap-2">
                             <h3 className="text-[0.9375rem] font-semibold leading-snug text-slate-900">{course.name}</h3>
-                            {spec ? <LifecycleBadge status={spec.lifecycle} /> : <LifecycleBadge status={course.status === "coming_soon" ? "coming_soon" : "active"} />}
+                            <AvailabilityBadge spec={spec} />
                           </div>
 
                           {spec && (
