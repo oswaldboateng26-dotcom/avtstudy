@@ -24,6 +24,10 @@
     "topic_title": {
       "type": "string"
     },
+    "title": {
+      "type": "string",
+      "description": "What the student wants to do. Defaults to the topic title, but they can write their own, e.g. a past paper."
+    },
     "activity": {
       "type": "string",
       "enum": [

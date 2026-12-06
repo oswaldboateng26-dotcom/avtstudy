@@ -109,26 +109,13 @@ function DashboardPage() {
     },
   });
 
+  // The plan belongs to the student: the dashboard shows what they planned in
+  // the planner, and never writes tasks on their behalf.
   useEffect(() => {
     if (!data || planInit.current) return;
-    if (data.planItems.length) {
-      setPlan(data.planItems);
-      planInit.current = true;
-      return;
-    }
-    if (!data.topics.length) return;
     planInit.current = true;
-    const built = buildPlan({
-      enrolments,
-      topics: data.topics,
-      progress: data.progress,
-      dailyMinutes: profile?.daily_minutes || 30,
-    });
-    if (!built.length) return;
-    base44.entities.PlanItem.bulkCreate(built.map((b) => ({ ...b, user_id: user.id }))).then((rows) => {
-      setPlan(Array.isArray(rows) ? rows : []);
-    });
-  }, [data, enrolments, profile, user]);
+    setPlan(data.planItems);
+  }, [data]);
 
   const upcoming = useMemo(() => {
     const list = data?.exams || [];
@@ -207,10 +194,7 @@ function DashboardPage() {
     <div className="space-y-6">
       <section className="overflow-hidden rounded-2xl border border-slate-200">
         <div className="relative bg-slate-900 px-6 py-7 sm:px-8">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_120%_at_80%_0%,rgba(37,99,235,0.35),transparent_70%)]"
-            aria-hidden="true"
-          />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden="true" />
           <div className="relative flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -319,7 +303,7 @@ function DashboardPage() {
               </span>
             </div>
             <div className="mt-3">
-              <PlanTaskList items={plan} onToggle={togglePlan} emptyMessage="Add subjects to generate a plan." />
+              <PlanTaskList items={plan} onToggle={togglePlan} emptyMessage="Nothing planned for today. Plan your week whenever you like." />
             </div>
             <Link to="/planner" className="mt-3 inline-block text-[11.5px] font-semibold text-primary hover:underline">
               Open the planner
