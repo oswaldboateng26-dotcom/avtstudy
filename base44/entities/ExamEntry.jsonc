@@ -1,0 +1,126 @@
+{
+  "name": "ExamEntry",
+  "type": "object",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "qualification_type": {
+      "type": "string",
+      "enum": [
+        "a_level",
+        "t_level",
+        "v_level"
+      ]
+    },
+    "subject_name": {
+      "type": "string"
+    },
+    "awarding_body": {
+      "type": "string"
+    },
+    "spec_code": {
+      "type": "string"
+    },
+    "series": {
+      "type": "string",
+      "description": "e.g. Summer 2027"
+    },
+    "paper": {
+      "type": "string",
+      "description": "Paper or component name"
+    },
+    "paper_code": {
+      "type": "string"
+    },
+    "assessment_type": {
+      "type": "string",
+      "enum": [
+        "written_exam",
+        "core_exam",
+        "esp",
+        "nea",
+        "practical",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "green",
+        "gray"
+      ],
+      "default": "written_exam"
+    },
+    "exam_date": {
+      "type": "string",
+      "description": "YYYY-MM-DD, empty when not published"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Official start time, e.g. 09:00"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Europe/London"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "provisional",
+        "not_confirmed"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "not_confirmed"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Record of date changes"
+    },
+    "sort_order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "specification_id",
+    "paper",
+    "series"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

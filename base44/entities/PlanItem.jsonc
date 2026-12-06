@@ -1,0 +1,100 @@
+{
+  "name": "PlanItem",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "plan_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "enrolment_id": {
+      "type": "string"
+    },
+    "specification_id": {
+      "type": "string"
+    },
+    "topic_id": {
+      "type": "string"
+    },
+    "subject_name": {
+      "type": "string"
+    },
+    "topic_title": {
+      "type": "string"
+    },
+    "activity": {
+      "type": "string",
+      "enum": [
+        "learn",
+        "flashcards",
+        "practice",
+        "assistant"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "pink"
+      ]
+    },
+    "minutes": {
+      "type": "number",
+      "default": 10
+    },
+    "reason": {
+      "type": "string",
+      "description": "Why this task was scheduled"
+    },
+    "done": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "plan_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

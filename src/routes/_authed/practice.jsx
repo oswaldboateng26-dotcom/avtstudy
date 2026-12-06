@@ -1,0 +1,205 @@
+import { useEffect, useMemo, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { Loader2, Shuffle, Sparkles, Timer } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+import { useStudy } from "@/hooks/useStudy";
+import { asItems } from "@/lib/study";
+import { recordAnswer } from "@/lib/practice";
+import QuestionRunner from "@/components/app/QuestionRunner";
+import { Button } from "@/components/ui/button";
+
+export const Route = createFileRoute("/_authed/practice")({
+  validateSearch: (search) => ({
+    enrolment: search.enrolment || undefined,
+    topic: search.topic || undefined,
+  }),
+  component: PracticePage,
+});
+
+function shuffle(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function PracticePage() {
+  const search = Route.useSearch();
+  const { user } = useAuth();
+  const { enrolments } = useStudy();
+
+  const [enrolmentId, setEnrolmentId] = useState(search.enrolment || "");
+  const [topicId, setTopicId] = useState(search.topic || "");
+  const [mixed, setMixed] = useState(false);
+  const [answers, setAnswers] = useState([]);
+  const [finished, setFinished] = useState(false);
+  const [seed, setSeed] = useState(0);
+
+  const activeEnrolment = enrolments.find((e) => e.id === enrolmentId) || enrolments[0];
+  const specIds = enrolmentId ? [activeEnrolment?.specification_id].filter(Boolean) : enrolments.map((e) => e.specification_id);
+  const specKey = specIds.join(",");
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["question-bank", user?.id, specKey, topicId, seed],
+    enabled: !!user && specIds.length > 0,
+    queryFn: async () => {
+      const filter = { specification_id: { $in: specIds } };
+      if (topicId) filter.topic_id = topicId;
+      const [questionPage, topicPage] = await Promise.all([
+        base44.entities.Question.filter(filter, { limit: 200 }),
+        base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { sort: "sort_order", limit: 300 }),
+      ]);
+      return { questions: asItems(questionPage), topics: asItems(topicPage) };
+    },
+  });
+
+  useEffect(() => {
+    if (search.enrolment) setEnrolmentId(search.enrolment);
+    if (search.topic) setTopicId(search.topic);
+  }, [search.enrolment, search.topic]);
+
+  const questions = useMemo(() => {
+    const list = data?.questions || [];
+    return mixed ? shuffle(list) : list;
+  }, [data, mixed]);
+
+  const reset = () => {
+    setAnswers([]);
+    setFinished(false);
+    setSeed((s) => s + 1);
+  };
+
+  const onAnswered = async (question, correct) => {
+    setAnswers((a) => [...a, { questionId: question.id, correct }]);
+    const progressPage = await base44.entities.TopicProgress.filter(
+      { user_id: user.id, topic_id: question.topic_id },
+      { limit: 1 },
+    );
+    const existing = asItems(progressPage)[0] || null;
+    await recordAnswer({
+      userId: user.id,
+      question,
+      correct,
+      enrolmentId: activeEnrolment?.id,
+      topicId: question.topic_id,
+      progress: existing,
+    });
+  };
+
+  if (!enrolments.length) {
+    return (
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <Sparkles className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
+        <p className="mt-2 text-[0.9375rem] font-semibold text-slate-900">Add a subject first</p>
+        <p className="mt-1 text-[0.8125rem] text-slate-600">Practice questions are tied to your specifications.</p>
+      </div>
+    );
+  }
+
+  const correctCount = answers.filter((a) => a.correct).length;
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-[1.5rem] font-semibold text-slate-900">Practice</h1>
+        <p className="mt-1 text-[0.875rem] text-slate-600">
+          Low-stakes testing with feedback on every answer. Written answers show the points a strong response needs.
+        </p>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="block">
+          <span className="label-meta">Subject</span>
+          <select
+            value={activeEnrolment?.id || ""}
+            onChange={(e) => {
+              setEnrolmentId(e.target.value);
+              setTopicId("");
+              reset();
+            }}
+            className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          >
+            {enrolments.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.subject_name} — {e.awarding_body}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="block">
+          <span className="label-meta">Topic</span>
+          <select
+            value={topicId}
+            onChange={(e) => {
+              setTopicId(e.target.value);
+              reset();
+            }}
+            className="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.875rem] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          >
+            <option value="">All topics</option>
+            {(data?.topics || []).map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.title}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <div className="flex items-end gap-2">
+          <Button
+            type="button"
+            variant={mixed ? "default" : "outline"}
+            onClick={() => {
+              setMixed((m) => !m);
+              setSeed((s) => s + 1);
+            }}
+            className="h-11 flex-1 rounded-lg"
+          >
+            <Shuffle className="mr-1.5 h-4 w-4" aria-hidden="true" />
+            {mixed ? "Mixed" : "In order"}
+          </Button>
+        </div>
+      </div>
+
+      {isLoading ? (
+        <div className="flex h-48 items-center justify-center">
+          <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
+        </div>
+      ) : finished ? (
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
+          <p className="label-meta">Session complete</p>
+          <p className="mt-2 font-display text-3xl font-semibold text-slate-900">
+            {correctCount} / {answers.length}
+          </p>
+          <p className="mt-1 text-[0.875rem] text-slate-600">
+            {answers.length ? `${Math.round((correctCount / answers.length) * 100)}% correct in this session` : "No answers recorded"}
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <Button onClick={reset} className="h-10 rounded-full px-5">
+              Practise again
+            </Button>
+          </div>
+          <p className="mt-4 text-[11px] text-slate-500">
+            Accuracy here reflects your answers to platform-written questions — not an exam grade.
+          </p>
+        </div>
+      ) : (
+        <div className="mx-auto max-w-2xl">
+          <div className="mb-3 flex items-center justify-between text-[11.5px] text-slate-500">
+            <span>{questions.length} questions available</span>
+            <span className="flex items-center gap-1">
+              <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+              {answers.length} answered
+            </span>
+          </div>
+          <QuestionRunner questions={questions} onAnswered={onAnswered} onFinished={() => setFinished(true)} />
+        </div>
+      )}
+    </div>
+  );
+}

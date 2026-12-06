@@ -1,0 +1,70 @@
+{
+  "name": "SpecComponent",
+  "type": "object",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "e.g. Paper 1, Core component, Occupational specialism"
+    },
+    "code": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "exam",
+        "core_exam",
+        "esp",
+        "nea",
+        "occupational_specialism",
+        "practical",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "default": "exam"
+    },
+    "weight": {
+      "type": "string",
+      "description": "Assessment weight, e.g. 33.3%"
+    },
+    "description": {
+      "type": "string"
+    },
+    "sort_order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "specification_id",
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

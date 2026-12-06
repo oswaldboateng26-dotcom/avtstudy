@@ -1,0 +1,129 @@
+export const QUALIFICATION_LABELS = {
+  a_level: "A Level",
+  t_level: "T Level",
+  v_level: "V Level",
+};
+
+export const QUALIFICATION_TONE = {
+  a_level: "bg-primary/10 text-primary ring-primary/20",
+  t_level: "bg-vlevel/10 text-vlevel ring-vlevel/20",
+  v_level: "bg-slate-100 text-slate-600 ring-slate-200",
+};
+
+export const TOPIC_STATUS = {
+  not_started: { label: "Not started", tone: "bg-slate-100 text-slate-600 ring-slate-200", dot: "bg-slate-300" },
+  learning: { label: "Learning", tone: "bg-blue-50 text-blue-700 ring-blue-200", dot: "bg-blue-500" },
+  needs_practice: { label: "Needs practice", tone: "bg-amber-50 text-amber-800 ring-amber-200", dot: "bg-amber-500" },
+  confident: { label: "Confident", tone: "bg-emerald-50 text-emerald-800 ring-emerald-200", dot: "bg-emerald-500" },
+  mastered: { label: "Mastered", tone: "bg-emerald-600/10 text-emerald-900 ring-emerald-300", dot: "bg-emerald-700" },
+};
+
+export const VERIFICATION = {
+  not_researched: { label: "Not researched", tone: "bg-slate-100 text-slate-600 ring-slate-200" },
+  research_in_progress: { label: "Research in progress", tone: "bg-amber-50 text-amber-800 ring-amber-200" },
+  draft_created: { label: "Draft created", tone: "bg-amber-50 text-amber-800 ring-amber-200" },
+  awaiting_verification: { label: "Awaiting verification", tone: "bg-amber-50 text-amber-800 ring-amber-200" },
+  verified: { label: "Verified", tone: "bg-blue-50 text-blue-700 ring-blue-200" },
+  published: { label: "Published", tone: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
+  needs_updating: { label: "Needs updating", tone: "bg-red-50 text-red-700 ring-red-200" },
+};
+
+export const LIFECYCLE = {
+  active: { label: "Open to new students", tone: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
+  final_enrolment: { label: "Final enrolment", tone: "bg-amber-50 text-amber-800 ring-amber-200" },
+  closed: { label: "Closed to new students", tone: "bg-slate-100 text-slate-600 ring-slate-200" },
+  coming_soon: { label: "Coming soon", tone: "bg-vlevel/10 text-vlevel ring-vlevel/20" },
+};
+
+export const EXAM_STATUS = {
+  confirmed: { label: "Confirmed", tone: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
+  provisional: { label: "Provisional", tone: "bg-amber-50 text-amber-800 ring-amber-200" },
+  not_confirmed: { label: "Not yet confirmed", tone: "bg-slate-100 text-slate-600 ring-slate-200" },
+};
+
+export const ACTIVITY_LABELS = {
+  learn: "Reading notes",
+  flashcards: "Flashcards",
+  practice: "Practice questions",
+  assistant: "Study assistant",
+};
+
+export function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function addDaysISO(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+export function daysUntil(dateStr) {
+  if (!dateStr) return null;
+  const target = new Date(dateStr + "T00:00:00");
+  if (Number.isNaN(target.getTime())) return null;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((target - today) / 86400000);
+}
+
+export function formatDate(dateStr, opts) {
+  if (!dateStr) return "—";
+  const d = new Date(dateStr.length > 10 ? dateStr : dateStr + "T00:00:00");
+  if (Number.isNaN(d.getTime())) return "—";
+  return d.toLocaleDateString("en-GB", opts || { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" });
+}
+
+/** Simplified SM-2 scheduling for flashcard reviews. */
+export function scheduleNext(rating, prev = {}) {
+  let ease = typeof prev.ease === "number" ? prev.ease : 2.5;
+  let interval = typeof prev.interval_days === "number" ? prev.interval_days : 0;
+
+  if (rating === "again") {
+    interval = 0;
+    ease = Math.max(1.3, ease - 0.2);
+  } else if (rating === "hard") {
+    interval = Math.max(1, Math.round((interval || 1) * 1.2));
+    ease = Math.max(1.3, ease - 0.15);
+  } else if (rating === "good") {
+    interval = interval ? Math.max(1, Math.round(interval * ease)) : 1;
+  } else {
+    interval = interval ? Math.max(2, Math.round(interval * ease * 1.3)) : 3;
+    ease = Math.min(3.2, ease + 0.15);
+  }
+
+  return { interval_days: interval, ease: Number(ease.toFixed(2)), due_date: addDaysISO(interval) };
+}
+
+export function computeStreak(sessionDates) {
+  const set = new Set(sessionDates);
+  let streak = 0;
+  const d = new Date();
+  for (let i = 0; i < 400; i += 1) {
+    const key = d.toISOString().slice(0, 10);
+    if (set.has(key)) {
+      streak += 1;
+    } else if (i === 0) {
+      // today not studied yet — start counting from yesterday
+    } else {
+      break;
+    }
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+}
+
+export function xpForActivity(activity, amount) {
+  const base = { learn: 10, flashcards: 1, practice: 2, assistant: 2 }[activity] || 1;
+  return Math.max(1, Math.round(base * (amount || 1)));
+}
+
+export function progressPercent(studied, total) {
+  if (!total) return 0;
+  return Math.min(100, Math.round((studied / total) * 100));
+}
+
+export function asItems(page) {
+  if (!page) return [];
+  return Array.isArray(page) ? page : page.items || [];
+}

@@ -1,0 +1,114 @@
+{
+  "name": "Topic",
+  "type": "object",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "component_id": {
+      "type": "string"
+    },
+    "component_name": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Official topic title"
+    },
+    "spec_ref": {
+      "type": "string",
+      "description": "Official specification section reference"
+    },
+    "sort_order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_researched",
+        "research_in_progress",
+        "draft_created",
+        "awaiting_verification",
+        "verified",
+        "published",
+        "needs_updating"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "yellow",
+        "yellow",
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "draft_created"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Student-facing revision notes (markdown)"
+    },
+    "learning_objectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "key_terms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "misconceptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exam_tips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assessment_objectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "estimated_minutes": {
+      "type": "number"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "specification_id",
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

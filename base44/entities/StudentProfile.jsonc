@@ -1,0 +1,105 @@
+{
+  "name": "StudentProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "study_year": {
+      "type": "string",
+      "description": "e.g. Year 12, Year 13, College year 1"
+    },
+    "school": {
+      "type": "string"
+    },
+    "daily_minutes": {
+      "type": "number",
+      "default": 30
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "default": false
+    },
+    "xp": {
+      "type": "number",
+      "default": 0
+    },
+    "streak_count": {
+      "type": "number",
+      "default": 0
+    },
+    "last_study_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "leaderboard_opt_in": {
+      "type": "boolean",
+      "default": false
+    },
+    "achievements_visible": {
+      "type": "boolean",
+      "default": true
+    },
+    "text_scale": {
+      "type": "string",
+      "enum": [
+        "default",
+        "large"
+      ],
+      "default": "default"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

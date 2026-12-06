@@ -1,0 +1,276 @@
+export const INFO_PAGES = {
+  about: {
+    eyebrow: "About",
+    title: "A revision platform organised around specifications",
+    intro:
+      "Ascend brings A Levels, T Levels and the V Levels arriving in 2027 into one place. The organising principle is simple: a student should see the content, papers and dates for the course they are actually sitting — not a generic version of the subject.",
+    sections: [
+      {
+        heading: "Why specifications, not subjects",
+        paragraphs: [
+          "Two students taking A Level Psychology can be sitting entirely different courses. The topic order, the assessment structure and the exam papers differ between awarding organisations. A revision site that pools all Psychology content together cannot tell you which topic belongs to your paper.",
+          "So the platform is built as a catalogue of specifications. Each one has its awarding organisation, code, version and status, and each topic carries its official title and section reference.",
+        ],
+      },
+      {
+        heading: "How content is produced",
+        paragraphs: [
+          "Revision units are written by the platform against the specification reference shown on each topic. They are original explanations, worked examples and questions — not copies of specification documents or past papers.",
+          "Every topic has a content status. Topics that are still being written are labelled as such rather than presented as complete, and the admin tools exist so content can be drafted, checked, verified and published deliberately.",
+        ],
+      },
+      {
+        heading: "What this platform is not",
+        bullets: [
+          "It is not affiliated with, endorsed by or approved by any awarding organisation.",
+          "It does not reproduce past papers or mark schemes — it links to the official sources.",
+          "It does not predict grades, and progress percentages describe coverage of a specification.",
+          "It does not publish exam dates that have not been published by the awarding organisation.",
+        ],
+      },
+    ],
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Get in touch",
+    intro:
+      "Questions about a specification, a correction to content, a problem with your account, or interest from a school or college — send a message and it reaches the team.",
+    form: { topic: "general", title: "Send a message" },
+    sections: [
+      {
+        heading: "Reporting a content problem",
+        paragraphs: [
+          "If something does not match your specification, tell us the subject, the awarding organisation and the specification code, plus the topic title. That is enough for us to check it against the official document and correct it.",
+        ],
+      },
+    ],
+  },
+  help: {
+    eyebrow: "Help centre",
+    title: "Common questions",
+    intro: "Short answers to the things students ask most often.",
+    sections: [
+      {
+        heading: "Getting started",
+        bullets: [
+          "Sign up with any email address — a school or college address is not required.",
+          "After verifying your email, onboarding asks for your year group and then your qualifications.",
+          "You can add several qualifications, including a mix of A Levels and a T Level.",
+          "Change your subjects at any time from My qualifications.",
+        ],
+      },
+      {
+        heading: "Choosing a specification",
+        bullets: [
+          "Your specification code is on your exam entry statement and usually on your class materials.",
+          "If you are unsure, ask your teacher before choosing — the code determines your topics, papers and exam dates.",
+          "If a specification you need is missing, send us a message and we will add it.",
+        ],
+      },
+      {
+        heading: "Exam dates",
+        bullets: [
+          "Each paper has its own entry, with a status: confirmed, provisional, or not yet confirmed.",
+          "A date appears only once it has been published by the awarding organisation.",
+          "If a date changes, the entry is updated and the change is recorded.",
+        ],
+      },
+      {
+        heading: "Content status",
+        bullets: [
+          "Published means the revision unit is written and available.",
+          "Draft, awaiting verification or in progress means the topic structure exists but the notes, cards or questions are still being written.",
+          "We label these rather than presenting unfinished content as complete.",
+        ],
+      },
+      {
+        heading: "Your data",
+        bullets: [
+          "Your notes, flashcard history, answers and progress are visible only to you.",
+          "You can delete your study data from Account settings at any time.",
+          "Leaderboards are off by default.",
+        ],
+      },
+    ],
+  },
+  privacy: {
+    eyebrow: "Legal",
+    title: "Privacy policy",
+    intro:
+      "This policy explains what we collect, why, and what you can ask us to do with it. It is written to be read, not to hide things.",
+    sections: [
+      {
+        heading: "What we collect",
+        bullets: [
+          "Account details: your email address, and the password you set (stored by the authentication service, not by us in readable form).",
+          "Profile details you provide: name, country, year group, and optionally your school or college.",
+          "Study data: the qualifications and specifications you add, your topic progress, flashcard ratings, answers, study sessions, plans, achievements and assistant conversations.",
+          "Enquiry details: if you send a message, the name, email and content you provide.",
+        ],
+      },
+      {
+        heading: "Why we use it",
+        paragraphs: [
+          "To provide the service you asked for: showing your specification content, scheduling your reviews, and displaying your progress. Our lawful basis is performance of a contract with you for the service, and legitimate interests for improving it.",
+          "We do not sell your data, and we do not use your study data to advertise to you.",
+        ],
+      },
+      {
+        heading: "Who can see it",
+        paragraphs: [
+          "Your study data is visible to you. Platform administrators can access records where needed to operate and support the service, including content and account administration.",
+          "Institution accounts are not yet available. If they are introduced, no student data will be shared with an institution without clear notice.",
+        ],
+      },
+      {
+        heading: "Storage and retention",
+        paragraphs: [
+          "Data is stored in the platform's managed database and file storage. We keep study data while your account is active. Deleting your study data from account settings removes your profile, subjects, progress, reviews, sessions, plans, achievements and conversations.",
+        ],
+      },
+      {
+        heading: "Cookies and tracking",
+        paragraphs: [
+          "We do not set advertising or third-party tracking cookies. The app stores what it needs to keep you signed in and to remember your preferences.",
+        ],
+      },
+      {
+        heading: "Your rights",
+        bullets: [
+          "Ask for a copy of your data.",
+          "Correct anything inaccurate.",
+          "Delete your study data from account settings.",
+          "Object to how we process your data.",
+        ],
+      },
+    ],
+  },
+  terms: {
+    eyebrow: "Legal",
+    title: "Terms of service",
+    intro: "The rules for using Ascend. Please read them before you rely on anything here for an exam.",
+    sections: [
+      {
+        heading: "Using the service",
+        bullets: [
+          "You need an account, and you are responsible for keeping your sign-in details secure.",
+          "Use the platform for your own study. Do not share your account, scrape the content, or attempt to access another student's data.",
+          "You must be able to form a binding contract in your jurisdiction to create an account.",
+        ],
+      },
+      {
+        heading: "Content and accuracy",
+        paragraphs: [
+          "Revision notes, flashcards, questions and explanations are written by the platform and are not official awarding organisation materials. We take care to align them to the specification reference shown, but errors are possible and specifications change.",
+          "Exam dates are recorded from published awarding organisation timetables. Always confirm dates, times and venues with your school or college and the official timetable. We are not responsible for decisions made on the basis of a date shown here.",
+          "Nothing on the platform is a prediction of a grade.",
+        ],
+      },
+      {
+        heading: "Intellectual property",
+        paragraphs: [
+          "Specification titles, codes and references belong to the relevant awarding organisations and are used for identification. Past papers, mark schemes and examiner reports are not reproduced — we link to the official sources.",
+          "The platform's own notes, questions and software remain ours. Cards you write yourself remain yours.",
+        ],
+      },
+      {
+        heading: "Availability and changes",
+        paragraphs: [
+          "We aim to keep the service available but do not guarantee uninterrupted access. Features may change as the platform develops, and we may suspend accounts that breach these terms.",
+        ],
+      },
+      {
+        heading: "Liability",
+        paragraphs: [
+          "The service is provided as is. To the extent permitted by law, we are not liable for indirect or consequential loss arising from use of the platform. Nothing in these terms limits liability that cannot be limited by law.",
+        ],
+      },
+    ],
+  },
+  accessibility: {
+    eyebrow: "Accessibility",
+    title: "Accessibility",
+    intro:
+      "The platform is used by students with a wide range of needs. Accessibility is treated as part of building it, not as a later fix.",
+    sections: [
+      {
+        heading: "What is implemented",
+        bullets: [
+          "Every interactive control is reachable and operable by keyboard, with a visible focus state.",
+          "Body text meets a 4.5:1 contrast ratio against its background; large display text meets 3:1.",
+          "Status is never communicated by colour alone — every status also has a text label.",
+          "A larger text option is available in account settings.",
+          "Form fields have associated labels, and errors are announced inline next to the field.",
+          "Layouts are responsive from small phones to wide desktops, with a bottom navigation bar on mobile.",
+        ],
+      },
+      {
+        heading: "Known limitations",
+        bullets: [
+          "Some mathematical notation in revision notes is written as plain text rather than rendered typesetting.",
+          "Charts and progress bars provide a text value alongside the visual.",
+          "The AI study assistant produces free text, which may not always be structured for screen readers.",
+        ],
+      },
+      {
+        heading: "Telling us about a barrier",
+        paragraphs: [
+          "If something is difficult to use with your setup, send a message through the contact page describing the page and what happened. That is the fastest route to a fix.",
+        ],
+      },
+    ],
+  },
+  "qualification-information": {
+    eyebrow: "Qualification information",
+    title: "How the qualification catalogue works",
+    intro:
+      "The catalogue is a set of records, not a hard-coded list. That is what lets subjects, specifications, components and topics be added without rebuilding the platform — and what lets old content stay identifiable when a specification changes.",
+    sections: [
+      {
+        heading: "The structure",
+        bullets: [
+          "Qualification type: A Level, T Level or V Level.",
+          "Subject: for example Mathematics, or Management and Administration.",
+          "Specification: the awarding organisation's course, with its code, version and exam series.",
+          "Component: a paper, core component, employer-set project, non-exam assessment or occupational specialism.",
+          "Topic and subtopic: the specification's own section titles, with their reference numbers.",
+          "Learning content: notes, flashcards, questions and official resource links attached to a topic.",
+        ],
+      },
+      {
+        heading: "Content statuses",
+        bullets: [
+          "Not researched — recorded but not yet worked on.",
+          "Research in progress — being checked against the specification.",
+          "Draft created — written but not checked.",
+          "Awaiting verification — written and queued for review.",
+          "Verified — checked against the specification.",
+          "Published — available to students.",
+          "Needs updating — the specification has changed.",
+        ],
+      },
+      {
+        heading: "Why some subjects have fewer specifications",
+        paragraphs: [
+          "A specification is listed only when its awarding organisation and code have been recorded. If a subject shows one or two boards where you expected four, the others have not been recorded yet — they are not being implied to be identical.",
+        ],
+      },
+      {
+        heading: "Official content versus platform content",
+        paragraphs: [
+          "Specification titles, codes, assessment structures and exam dates come from the awarding organisations. Revision notes, flashcards and practice questions are written by the platform and clearly labelled as such.",
+          "Past papers and mark schemes are never reproduced. Where they exist, the platform links to the awarding organisation's own page.",
+        ],
+      },
+      {
+        heading: "Course lifecycle",
+        bullets: [
+          "Active — open to new students.",
+          "Final enrolment — no new students, but resources remain for those already enrolled.",
+          "Closed — no longer available.",
+          "Coming soon — announced but not yet available, and not selectable in the app.",
+        ],
+      },
+    ],
+  },
+};

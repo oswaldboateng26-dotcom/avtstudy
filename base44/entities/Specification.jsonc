@@ -1,0 +1,128 @@
+{
+  "name": "Specification",
+  "type": "object",
+  "properties": {
+    "subject_id": {
+      "type": "string"
+    },
+    "subject_name": {
+      "type": "string"
+    },
+    "qualification_type": {
+      "type": "string",
+      "enum": [
+        "a_level",
+        "t_level",
+        "v_level"
+      ]
+    },
+    "awarding_body": {
+      "type": "string",
+      "description": "AQA, Pearson Edexcel, OCR, WJEC/Eduqas, CCEA, City & Guilds, NCFE"
+    },
+    "code": {
+      "type": "string",
+      "description": "Official specification code where one exists"
+    },
+    "title": {
+      "type": "string",
+      "description": "Official specification title"
+    },
+    "version": {
+      "type": "string"
+    },
+    "first_teaching": {
+      "type": "string"
+    },
+    "exam_series": {
+      "type": "string",
+      "description": "Series this version is examined in, e.g. Summer 2027"
+    },
+    "spec_url": {
+      "type": "string",
+      "description": "Official specification page"
+    },
+    "content_url": {
+      "type": "string",
+      "description": "Official subject content page"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "not_researched",
+        "research_in_progress",
+        "draft_created",
+        "awaiting_verification",
+        "verified",
+        "published",
+        "needs_updating"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "yellow",
+        "yellow",
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "not_researched"
+    },
+    "lifecycle": {
+      "type": "string",
+      "enum": [
+        "active",
+        "final_enrolment",
+        "closed",
+        "coming_soon"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray",
+        "blue"
+      ],
+      "default": "active"
+    },
+    "occupational_specialisms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "content_note": {
+      "type": "string",
+      "description": "Honest status note shown to students"
+    }
+  },
+  "required": [
+    "subject_name",
+    "qualification_type",
+    "awarding_body"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

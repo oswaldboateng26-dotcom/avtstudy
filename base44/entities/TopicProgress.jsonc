@@ -1,0 +1,108 @@
+{
+  "name": "TopicProgress",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "enrolment_id": {
+      "type": "string"
+    },
+    "specification_id": {
+      "type": "string"
+    },
+    "topic_id": {
+      "type": "string"
+    },
+    "topic_title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "learning",
+        "needs_practice",
+        "confident",
+        "mastered"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "green",
+        "green"
+      ],
+      "default": "not_started"
+    },
+    "questions_attempted": {
+      "type": "number",
+      "default": 0
+    },
+    "questions_correct": {
+      "type": "number",
+      "default": 0
+    },
+    "cards_reviewed": {
+      "type": "number",
+      "default": 0
+    },
+    "minutes_studied": {
+      "type": "number",
+      "default": 0
+    },
+    "last_studied": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_due": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "user_id",
+    "topic_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

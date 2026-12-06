@@ -1,0 +1,69 @@
+{
+  "name": "OfficialResource",
+  "type": "object",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "specification",
+        "past_paper",
+        "mark_scheme",
+        "examiner_report",
+        "specimen",
+        "sample_material",
+        "guidance",
+        "timetable"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "purple",
+        "yellow",
+        "yellow",
+        "pink",
+        "red"
+      ],
+      "default": "specification"
+    },
+    "url": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "specification_id",
+    "title",
+    "url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

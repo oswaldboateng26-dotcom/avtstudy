@@ -1,0 +1,73 @@
+{
+  "name": "Subject",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Official subject or course name"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-safe identifier"
+    },
+    "qualification_type": {
+      "type": "string",
+      "enum": [
+        "a_level",
+        "t_level",
+        "v_level"
+      ],
+      "description": "A Level, T Level or V Level"
+    },
+    "route_area": {
+      "type": "string",
+      "description": "T Level route or A Level subject group"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "coming_soon",
+        "final_enrolment",
+        "closed"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "gray"
+      ],
+      "default": "active"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Short student-facing description"
+    },
+    "sort_order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name",
+    "slug",
+    "qualification_type"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

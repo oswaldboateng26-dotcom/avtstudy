@@ -1,0 +1,101 @@
+{
+  "name": "CardReview",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "flashcard_id": {
+      "type": "string"
+    },
+    "topic_id": {
+      "type": "string"
+    },
+    "enrolment_id": {
+      "type": "string"
+    },
+    "specification_id": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "string",
+      "enum": [
+        "again",
+        "hard",
+        "good",
+        "easy"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "blue",
+        "green"
+      ]
+    },
+    "interval_days": {
+      "type": "number",
+      "default": 1
+    },
+    "ease": {
+      "type": "number",
+      "default": 2.5
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_count": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "required": [
+    "user_id",
+    "flashcard_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

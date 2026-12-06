@@ -1,0 +1,124 @@
+{
+  "name": "Question",
+  "type": "object",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "topic_id": {
+      "type": "string"
+    },
+    "topic_title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "mcq",
+        "short_answer",
+        "explain",
+        "compare",
+        "apply",
+        "analyse",
+        "evaluate",
+        "calculation",
+        "scenario"
+      ],
+      "enumColors": [
+        "blue",
+        "blue",
+        "purple",
+        "purple",
+        "green",
+        "green",
+        "pink",
+        "yellow",
+        "yellow"
+      ],
+      "default": "short_answer"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "medium"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Multiple-choice options, if any"
+    },
+    "answer": {
+      "type": "string",
+      "description": "Model answer or correct option"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "mark_points": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key points an effective answer should contain"
+    },
+    "marks": {
+      "type": "number"
+    },
+    "assessment_objective": {
+      "type": "string"
+    },
+    "spec_ref": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "platform_written",
+        "official"
+      ],
+      "enumColors": [
+        "blue",
+        "gray"
+      ],
+      "default": "platform_written"
+    }
+  },
+  "required": [
+    "specification_id",
+    "topic_id",
+    "prompt",
+    "answer"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
