@@ -45,6 +45,22 @@ export function GoogleButton({ returnTo, onError }) {
   );
 }
 
+export function AppleButton({ returnTo, onError }) {
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      className="h-12 w-full bg-ink text-sm font-medium text-white hover:text-white hover:opacity-90"
+      onClick={() => signInWithProvider("apple", returnTo).catch((err) => onError(err.message || "Unable to sign in with Apple"))}
+    >
+      <svg viewBox="0 0 24 24" className="mr-2 h-5 w-5" fill="currentColor" aria-hidden="true">
+        <path d="M16.37 1.43c0 1.14-.42 2.2-1.26 3.02-.9.88-2.03 1.4-3.1 1.31-.13-1.09.4-2.22 1.2-3.01.9-.9 2.18-1.45 3.16-1.32ZM20.5 17.2c-.5 1.15-.74 1.66-1.38 2.68-.9 1.42-2.17 3.2-3.74 3.21-1.4.01-1.76-.92-3.66-.91-1.9.01-2.3.93-3.7.92-1.57-.01-2.77-1.61-3.67-3.03-2.51-3.99-2.77-8.67-1.22-11.16 1.1-1.77 2.83-2.8 4.46-2.8 1.66 0 2.7.91 4.07.91 1.33 0 2.14-.91 4.06-.91 1.45 0 2.99.79 4.09 2.16-3.6 1.97-3.02 7.11.29 8.53Z" />
+      </svg>
+      Continue with Apple
+    </Button>
+  );
+}
+
 export function OrDivider() {
   return (
     <div className="relative mb-6">

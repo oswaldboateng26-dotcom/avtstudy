@@ -1,17 +1,61 @@
-// Full-screen card shared by the auth pages; it sets its own color tokens so it stays readable under any theme.
-export function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
+import { Link } from "@tanstack/react-router";
+import { Check } from "lucide-react";
+import BrandMark from "@/components/site/BrandMark";
+
+// Full-screen split layout shared by the auth pages: brand panel on the left,
+// form on the right. Sets its own colour tokens so it stays readable in any theme.
+export function AuthLayout({ title, subtitle, footer, children }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-8 text-foreground">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">
-            <Icon className="h-7 w-7 text-primary-foreground" aria-hidden="true" />
-          </div>
-          <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
-          {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
+    <div className="grid min-h-screen bg-background text-foreground lg:grid-cols-[1.05fr_1fr]">
+      <aside className="hidden flex-col justify-between bg-ink p-10 lg:flex xl:p-14">
+        <BrandMark tone="light" />
+        <div className="max-w-md">
+          <p className="font-display text-[clamp(1.6rem,2vw,2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+            Revision that follows the specification you are actually sitting.
+          </p>
+          <ul className="mt-8 space-y-3">
+            {[
+              "Specification-level content for A Levels and T Levels",
+              "Lessons, flashcards and questions that check recall",
+              "Per-paper exam dates from official timetables",
+            ].map((point) => (
+              <li key={point} className="flex gap-3 text-[0.8125rem] leading-relaxed text-slate-300">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-8 text-card-foreground shadow-sm">{children}</div>
-        {footer && <p className="mt-6 text-center text-sm text-muted-foreground">{footer}</p>}
+        <p className="max-w-sm text-[11px] leading-relaxed text-slate-500">
+          T Level Management and Administration is open in controlled beta. Every other qualification is coming soon.
+        </p>
+      </aside>
+
+      <div className="flex min-h-screen flex-col justify-center bg-background px-5 py-10 sm:px-8">
+        <div className="mx-auto w-full max-w-sm">
+          <div className="mb-8 lg:hidden">
+            <BrandMark />
+          </div>
+
+          <h1 className="font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{title}</h1>
+          {subtitle && <p className="mt-1.5 text-[0.875rem] text-slate-600">{subtitle}</p>}
+
+          <div className="mt-8">{children}</div>
+
+          {footer && <p className="mt-6 text-center text-sm text-slate-600">{footer}</p>}
+
+          <p className="mt-8 border-t border-border pt-4 text-[11px] leading-relaxed text-slate-500">
+            By continuing you agree to the{" "}
+            <Link to="/info/terms" className="font-medium text-ink underline underline-offset-2">
+              terms of service
+            </Link>{" "}
+            and{" "}
+            <Link to="/info/privacy" className="font-medium text-ink underline underline-offset-2">
+              privacy policy
+            </Link>
+            .
+          </p>
+        </div>
       </div>
     </div>
   );

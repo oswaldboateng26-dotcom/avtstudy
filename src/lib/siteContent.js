@@ -98,7 +98,15 @@ export const INFO_PAGES = {
     title: "Privacy policy",
     intro:
       "This policy explains what we collect, why, and what you can ask us to do with it. It is written to be read, not to hide things.",
+    updated: "6 December 2026",
     sections: [
+      {
+        heading: "Who we are",
+        paragraphs: [
+          "AVT Study is an independent revision platform for post-16 students in England. We are not affiliated with, endorsed by, or acting on behalf of any awarding organisation.",
+          "For the purposes of UK data protection law, AVT Study is the data controller for the account and study data described on this page. Any request about your data can be sent through the contact page.",
+        ],
+      },
       {
         heading: "What we collect",
         bullets: [
@@ -141,6 +149,42 @@ export const INFO_PAGES = {
           "Correct anything inaccurate.",
           "Delete your study data from account settings.",
           "Object to how we process your data.",
+          "Ask us to restrict what we do with it while a question is being resolved.",
+        ],
+      },
+      {
+        heading: "Who processes it for us",
+        paragraphs: [
+          "Our hosting, database and file storage, email delivery, and the model provider that answers study assistant messages process data on our instructions so the service can run. They are not permitted to use it for their own purposes.",
+          "We do not use advertising networks, and we do not sell or rent personal data.",
+        ],
+      },
+      {
+        heading: "Where it is stored",
+        paragraphs: [
+          "Data is held in managed infrastructure in the UK or European Economic Area. Where a provider processes data outside those areas, it is covered by an appropriate transfer safeguard such as the UK International Data Transfer Addendum.",
+        ],
+      },
+      {
+        heading: "How long we keep it",
+        bullets: [
+          "Account and study data: while your account is active, and removed when you delete your study data from account settings.",
+          "Enquiry messages: up to twelve months after the conversation ends.",
+          "Records we must keep for legal or accounting reasons: for as long as the law requires.",
+        ],
+      },
+      {
+        heading: "Students under 18",
+        paragraphs: [
+          "The platform is designed for students aged 16 and over. If you are under 16, please use it only with the agreement of a parent or guardian, and do not add personal details you would not want them to see.",
+          "The platform is not intended for children under 13, and accounts for under-13s are not accepted.",
+        ],
+      },
+      {
+        heading: "Changes and complaints",
+        paragraphs: [
+          "If this policy changes, the date at the top of the page changes with it, and material changes are described on the page rather than made quietly.",
+          "If you are unhappy with how we have handled your data, contact us first so we can put it right. You also have the right to complain to the Information Commissioner's Office at ico.org.uk.",
         ],
       },
     ],
@@ -149,7 +193,15 @@ export const INFO_PAGES = {
     eyebrow: "Legal",
     title: "Terms of service",
     intro: "The rules for using AVT Study. Please read them before you rely on anything here for an exam.",
+    updated: "6 December 2026",
     sections: [
+      {
+        heading: "Beta status",
+        paragraphs: [
+          "AVT Study is in controlled beta. Accounts are free while the beta runs. Only T Level Management and Administration is open; every other qualification is shown as coming soon and is not yet usable.",
+          "Because it is a beta, content and features change as we build them. Nothing here is a finished, guaranteed product, and no payment is being taken.",
+        ],
+      },
       {
         heading: "Using the service",
         bullets: [
@@ -180,9 +232,38 @@ export const INFO_PAGES = {
         ],
       },
       {
+        heading: "Acceptable use",
+        bullets: [
+          "Do not copy, scrape or republish the platform's notes, flashcards or questions, or use automated tools to pull content or hammer the service.",
+          "Do not attempt to reach another student's records, or to test the platform's security without asking us first.",
+          "Do not use the study assistant to produce work you then present as your own in a controlled assessment or exam.",
+        ],
+      },
+      {
+        heading: "Ending access",
+        paragraphs: [
+          "You can stop using the platform at any time and delete your study data from account settings.",
+          "We may suspend or close an account that breaches these terms, that we are legally required to close, or where keeping it open would put other students at risk. Where it is reasonable to do so, we will tell you why.",
+        ],
+      },
+      {
+        heading: "Third-party links",
+        paragraphs: [
+          "Links to awarding organisations, JCQ and other official sources point to pages we do not control. Their content, availability and accuracy are their responsibility, not ours.",
+        ],
+      },
+      {
         heading: "Liability",
         paragraphs: [
-          "The service is provided as is. To the extent permitted by law, we are not liable for indirect or consequential loss arising from use of the platform. Nothing in these terms limits liability that cannot be limited by law.",
+          "The service is provided as is. To the extent permitted by law, we are not liable for indirect or consequential loss arising from use of the platform, or for exam outcomes. Nothing in these terms limits liability that cannot be limited by law.",
+          "If you are a consumer, these terms do not affect your statutory rights.",
+        ],
+      },
+      {
+        heading: "Governing law and changes",
+        paragraphs: [
+          "These terms are governed by the law of England and Wales, and disputes are subject to the courts of England and Wales.",
+          "If we change these terms, we will update the date at the top of this page. Continuing to use the platform after a change means you accept the updated terms.",
         ],
       },
     ],
@@ -192,7 +273,15 @@ export const INFO_PAGES = {
     title: "Accessibility",
     intro:
       "The platform is used by students with a wide range of needs. Accessibility is treated as part of building it, not as a later fix.",
+    updated: "6 December 2026",
     sections: [
+      {
+        heading: "The standard we aim for",
+        paragraphs: [
+          "We build towards WCAG 2.2 level AA: readable contrast, full keyboard operation, meaningful headings and labels, and no information carried by colour alone.",
+          "The platform is not yet formally audited against that standard. Where we know something falls short, it is listed under known limitations below rather than left unsaid.",
+        ],
+      },
       {
         heading: "What is implemented",
         bullets: [
@@ -215,7 +304,8 @@ export const INFO_PAGES = {
       {
         heading: "Telling us about a barrier",
         paragraphs: [
-          "If something is difficult to use with your setup, send a message through the contact page describing the page and what happened. That is the fastest route to a fix.",
+          "If something is difficult to use with your setup, send a message through the contact page describing the page, the device or assistive technology you were using, and what happened. That is the fastest route to a fix.",
+          "We will reply as soon as we can, tell you what we are doing about it, and give you a workaround where one exists. If you need a page in another format in the meantime, ask through the same page.",
         ],
       },
     ],

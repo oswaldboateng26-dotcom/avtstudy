@@ -42,6 +42,11 @@ function InfoPage() {
             {content.title}
           </h1>
           <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-slate-600">{content.intro}</p>
+          {content.updated && (
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+              Last updated {content.updated}
+            </p>
+          )}
         </div>
       </section>
 
