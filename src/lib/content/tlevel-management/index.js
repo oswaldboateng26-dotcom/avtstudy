@@ -3,6 +3,23 @@ import { coreTopics2 } from "./core2";
 import { coreTopics3 } from "./finance";
 import { specialismTopics, specialisms } from "./specialisms";
 import { lessonsByRef } from "./lessons";
+import { projectLessons } from "./lessons-core-projects";
+import { peopleLessons } from "./lessons-core-people";
+import { projectFinanceLessons } from "./lessons-project-finance";
+import { specialismLessons } from "./lessons-specialisms";
+
+/**
+ * All Ascend lessons for this course, keyed by specification reference.
+ * Core content is taught in the examined core lessons; each occupational
+ * specialism has its own lessons so specialism teaching stays separate.
+ */
+const allLessons = {
+  ...lessonsByRef,
+  ...projectLessons,
+  ...peopleLessons,
+  ...projectFinanceLessons,
+  ...specialismLessons,
+};
 
 /**
  * Attaches Ascend lessons to their topic by specification reference. Topics
@@ -10,7 +27,7 @@ import { lessonsByRef } from "./lessons";
  * presented as a lesson until it has been written.
  */
 const withLessons = (topics) =>
-  topics.map((topic) => (lessonsByRef[topic.ref] ? { ...topic, lessons: lessonsByRef[topic.ref] } : topic));
+  topics.map((topic) => (allLessons[topic.ref] ? { ...topic, lessons: allLessons[topic.ref] } : topic));
 
 /**
  * T Level Management and Administration (City & Guilds 8715).
@@ -98,5 +115,5 @@ export const managementAndAdministration = {
       note: "Department for Education overview of the core content and the occupational specialisms.",
     },
   ],
-  topics: [...withLessons([...coreTopics, ...coreTopics2, ...coreTopics3]), ...specialismTopics],
+  topics: withLessons([...coreTopics, ...coreTopics2, ...coreTopics3, ...specialismTopics]),
 };

@@ -21,7 +21,11 @@ export function nextLesson(topic, key) {
 }
 
 export function rowFor(rows, key) {
-  return (rows || []).find((r) => r.lesson_key === key) || null;
+  const matches = (rows || []).filter((r) => r.lesson_key === key);
+  if (!matches.length) return null;
+  // A lesson can only be completed once. If an earlier "in progress" row is still
+  // present, the completed record is the one that describes the student's position.
+  return matches.find((r) => r.status === "completed") || matches[0];
 }
 
 /** Completed lessons, total lessons and percentage for one topic. */

@@ -8,7 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
 import { logStudy } from "@/lib/session";
-import { findLesson, lessonList, nextLesson, rowFor } from "@/lib/lessons";
+import { findLesson, lessonList, nextLesson } from "@/lib/lessons";
 import Notes from "@/components/app/Notes";
 import LessonCheck from "@/components/app/LessonCheck";
 import { Button } from "@/components/ui/button";
@@ -57,27 +57,38 @@ function LessonPage() {
   useEffect(() => {
     if (!data || !lesson || opened.current) return;
     opened.current = true;
-    const existing = rowFor(data.rows, lessonKey);
-    if (existing) {
-      base44.entities.LessonProgress.update(existing.id, { last_opened: new Date().toISOString() });
-      return;
-    }
-    base44.entities.LessonProgress.create({
-      user_id: user.id,
-      enrolment_id: enrolment?.id || "",
-      specification_id: data.topic.specification_id,
-      topic_id: data.topic.id,
-      topic_title: data.topic.title,
-      lesson_key: lessonKey,
-      lesson_title: lesson.title,
-      status: "in_progress",
-      minutes: lesson.minutes || 0,
-      last_opened: new Date().toISOString(),
-    });
+    // Check the database rather than the cached list: a second visit to the same
+    // lesson must reuse its row instead of creating a duplicate.
+    const track = async () => {
+      const rows = asItems(
+        await base44.entities.LessonProgress.filter({ user_id: user.id, topic_id: topicId, lesson_key: lessonKey }, { limit: 5 }),
+      );
+      const existing = rows.find((r) => r.status === "completed") || rows[0];
+      if (existing) {
+        await base44.entities.LessonProgress.update(existing.id, { last_opened: new Date().toISOString() });
+        return;
+      }
+      await base44.entities.LessonProgress.create({
+        user_id: user.id,
+        enrolment_id: enrolment?.id || "",
+        specification_id: data.topic.specification_id,
+        topic_id: data.topic.id,
+        topic_title: data.topic.title,
+        lesson_key: lessonKey,
+        lesson_title: lesson.title,
+        status: "in_progress",
+        minutes: lesson.minutes || 0,
+        last_opened: new Date().toISOString(),
+      });
+    };
+    track();
   }, [data, lesson, lessonKey, enrolment, user]);
 
   const finish = async (score, total) => {
-    const existing = rowFor(data.rows, lessonKey);
+    const saved = asItems(
+      await base44.entities.LessonProgress.filter({ user_id: user.id, topic_id: topicId, lesson_key: lessonKey }, { limit: 5 }),
+    );
+    const existing = saved.find((r) => r.status === "completed") || saved[0];
     const payload = {
       status: "completed",
       check_score: score,
