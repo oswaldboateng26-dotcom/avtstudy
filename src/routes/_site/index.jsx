@@ -6,8 +6,8 @@ import {
   CheckCircle2,
   MessageSquare,
   ShieldCheck,
-  Users,
-} from "lucide-react";
+  Users } from
+"lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import DashboardPreview from "@/components/site/DashboardPreview";
@@ -21,74 +21,74 @@ import HomeFeatures from "@/components/site/HomeFeatures";
 import { useAuth } from "@/lib/AuthContext";
 
 const QUALIFICATIONS = [
-  {
-    name: "T Levels",
-    to: "/qualifications/t-level",
-    meta: "Core · Employer-set project · Occupational specialism",
-    detail:
-      "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration and Accounting and Finance are open now.",
-    status: "Two courses open",
-    tone: "open",
-  },
-  {
-    name: "A Levels",
-    to: "/qualifications/a-level",
-    meta: "AQA · Pearson Edexcel · OCR · WJEC · CCEA",
-    detail:
-      "Pick your exact board and specification code — AQA 7357 is not the same course as OCR H240 — and every topic carries its official title and reference.",
-    status: "Catalogue open",
-    tone: "soon",
-  },
-  {
-    name: "BTEC",
-    to: "/qualifications/btec",
-    meta: "Nationals · Tech Awards",
-    detail:
-      "BTEC Nationals and Tech Awards are being written now. The subjects we are preparing are listed in the catalogue, marked coming soon until their content is finished.",
-    status: "Coming soon",
-    tone: "soon",
-  },
-  {
-    name: "V Levels",
-    to: "/qualifications/v-level",
-    meta: "First teaching September 2027",
-    detail:
-      "Accounting and Finance, Digital Systems and Data, and Education. Register your interest and we will tell you when revision material opens.",
-    status: "Coming soon",
-    tone: "soon",
-  },
-];
+{
+  name: "T Levels",
+  to: "/qualifications/t-level",
+  meta: "Core · Employer-set project · Occupational specialism",
+  detail:
+  "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration and Accounting and Finance are open now.",
+  status: "Two courses open",
+  tone: "open"
+},
+{
+  name: "A Levels",
+  to: "/qualifications/a-level",
+  meta: "AQA · Pearson Edexcel · OCR · WJEC · CCEA",
+  detail:
+  "Pick your exact board and specification code — AQA 7357 is not the same course as OCR H240 — and every topic carries its official title and reference.",
+  status: "Catalogue open",
+  tone: "soon"
+},
+{
+  name: "BTEC",
+  to: "/qualifications/btec",
+  meta: "Nationals · Tech Awards",
+  detail:
+  "BTEC Nationals and Tech Awards are being written now. The subjects we are preparing are listed in the catalogue, marked coming soon until their content is finished.",
+  status: "Coming soon",
+  tone: "soon"
+},
+{
+  name: "V Levels",
+  to: "/qualifications/v-level",
+  meta: "First teaching September 2027",
+  detail:
+  "Accounting and Finance, Digital Systems and Data, and Education. Register your interest and we will tell you when revision material opens.",
+  status: "Coming soon",
+  tone: "soon"
+}];
+
 
 const FACTS = [
-  { value: "Specification-level", label: "Board, code and version, not a generic course" },
-  { value: "Per paper", label: "Exam countdowns from published timetables" },
-  { value: "Mixed routes", label: "A Levels, BTEC and a T Level in one account" },
-];
+{ value: "Specification-level", label: "Board, code and version, not a generic course" },
+{ value: "Per paper", label: "Exam countdowns from published timetables" },
+{ value: "Mixed routes", label: "A Levels, BTEC and a T Level in one account" }];
+
 
 const MIX = [
-  { label: "A Level Mathematics", code: "AQA 7357" },
-  { label: "BTEC National Business", code: "Pearson" },
-  { label: "T Level Management and Administration", code: "City & Guilds 8715" },
-];
+{ label: "A Level Mathematics", code: "AQA 7357" },
+{ label: "BTEC National Business", code: "Pearson" },
+{ label: "T Level Management and Administration", code: "City & Guilds 8715" }];
+
 
 const MIX_STATS = [
-  { label: "Topics studied", value: "25" },
-  { label: "Cards reviewed", value: "412" },
-  { label: "Accuracy", value: "74%" },
-];
+{ label: "Topics studied", value: "25" },
+{ label: "Cards reviewed", value: "412" },
+{ label: "Accuracy", value: "74%" }];
+
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
     meta: [
-      { title: "AVT Study — Specification-aligned revision for A Levels, T Levels and BTEC" },
-      {
-        name: "description",
-        content:
-          "Revision built around the exact specification you are sitting. Lessons, flashcards, interleaved practice and per-paper exam countdowns for T Levels now, with A Levels and BTEC following.",
-      },
-    ],
+    { title: "AVT Study — Specification-aligned revision for A Levels, T Levels and BTEC" },
+    {
+      name: "description",
+      content:
+      "Revision built around the exact specification you are sitting. Lessons, flashcards, interleaved practice and per-paper exam countdowns for T Levels now, with A Levels and BTEC following."
+    }]
+
   }),
-  component: HomePage,
+  component: HomePage
 });
 
 function HomePage() {
@@ -100,16 +100,16 @@ function HomePage() {
       <section className="relative overflow-hidden border-b border-border bg-background">
         <div
           className="pointer-events-none absolute -left-32 top-8 h-72 w-72 animate-drift rounded-full bg-primary/25 blur-3xl"
-          aria-hidden="true"
-        />
+          aria-hidden="true" />
+        
         <div
           className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 animate-float rounded-full bg-primary/10 blur-3xl"
-          aria-hidden="true"
-        />
+          aria-hidden="true" />
+        
         <div
           className="pointer-events-none absolute right-1/4 top-1/2 h-40 w-40 animate-float rounded-full bg-primary/15 blur-2xl [animation-delay:1.5s]"
-          aria-hidden="true"
-        />
+          aria-hidden="true" />
+        
         <div className="stage relative grid gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
             <p className="flex animate-rise items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
@@ -124,10 +124,10 @@ function HomePage() {
                 <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
-            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">
-              Two T Level courses are open now — Management and Administration and Accounting and Finance — organised
-              around the specification you are actually sitting, with the topics, cards, questions and exam dates that
-              belong to it. A Levels and BTEC follow, subject by subject.
+            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Two T Level courses are open now — Management and Administration and Accounting and Finance — organised around the specification you are actually sitting, with the topics, cards, questions and exam dates that belong to it. A Levels and BTEC follow, subject by subject.
+
+
+
             </p>
             <div className="mt-8 flex animate-rise flex-col gap-2.5 [animation-delay:240ms] sm:flex-row">
               <Button asChild className="h-11 rounded-md px-6 text-[0.9375rem] font-semibold">
@@ -139,19 +139,19 @@ function HomePage() {
               <Button
                 asChild
                 variant="outline"
-                className="h-11 rounded-md border-border bg-card px-6 text-[0.9375rem] font-semibold text-ink hover:bg-secondary"
-              >
+                className="h-11 rounded-md border-border bg-card px-6 text-[0.9375rem] font-semibold text-ink hover:bg-secondary">
+                
                 <Link to="/qualifications">Browse qualifications</Link>
               </Button>
             </div>
 
             <dl className="mt-10 grid gap-px border-t border-border pt-5 sm:grid-cols-3">
-              {FACTS.map((fact) => (
-                <div key={fact.value} className="pr-4">
+              {FACTS.map((fact) =>
+              <div key={fact.value} className="pr-4">
                   <dt className="text-[0.8125rem] font-semibold text-ink">{fact.value}</dt>
                   <dd className="mt-0.5 text-[11.5px] leading-snug text-slate-500">{fact.label}</dd>
                 </div>
-              ))}
+              )}
             </dl>
           </div>
 
@@ -159,8 +159,8 @@ function HomePage() {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-lg border border-border bg-card p-2 shadow-[0_30px_60px_-40px_rgba(33,31,24,0.45)]"
-          >
+            className="rounded-lg border border-border bg-card p-2 shadow-[0_30px_60px_-40px_rgba(33,31,24,0.45)]">
+            
             <div className="flex items-center justify-between px-1.5 pb-2 pt-0.5">
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Student dashboard</span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Preview</span>
@@ -173,8 +173,8 @@ function HomePage() {
           animate={{ y: [0, 7, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
           className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400 lg:flex"
-          aria-hidden="true"
-        >
+          aria-hidden="true">
+          
           <span className="h-8 w-px bg-border" />
           Scroll
         </motion.div>
@@ -217,8 +217,8 @@ function HomePage() {
           </div>
           <Link
             to="/qualifications/t-level"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-semibold text-ink hover:underline"
-          >
+            className="inline-flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-semibold text-ink hover:underline">
+            
             See the courses
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
@@ -246,34 +246,34 @@ function HomePage() {
         </Reveal>
 
         <div className="mt-10 border-t border-border">
-          {QUALIFICATIONS.map((q, i) => (
-            <motion.div
-              key={q.name}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.45, delay: i * 0.06 }}
-            >
+          {QUALIFICATIONS.map((q, i) =>
+          <motion.div
+            key={q.name}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.45, delay: i * 0.06 }}>
+            
               <Link
-                to={q.to}
-                className="group grid gap-2 border-b border-border py-6 transition-colors hover:bg-card md:grid-cols-[0.9fr_1.8fr_auto] md:items-center md:gap-10"
-              >
+              to={q.to}
+              className="group grid gap-2 border-b border-border py-6 transition-colors hover:bg-card md:grid-cols-[0.9fr_1.8fr_auto] md:items-center md:gap-10">
+              
                 <div>
                   <p className="font-display text-[1.3rem] font-semibold tracking-[-0.01em] text-ink">{q.name}</p>
                   <p className="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-slate-500">{q.meta}</p>
                 </div>
                 <p className="max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">{q.detail}</p>
                 <span
-                  className={`flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] md:justify-self-end ${
-                    q.tone === "open" ? "text-mastery" : "text-slate-600"
-                  }`}
-                >
+                className={`flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] md:justify-self-end ${
+                q.tone === "open" ? "text-mastery" : "text-slate-600"}`
+                }>
+                
                   {q.status}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </Link>
             </motion.div>
-          ))}
+          )}
         </div>
       </section>
 
@@ -298,15 +298,15 @@ function HomePage() {
             </p>
             <ul className="mt-6 space-y-2.5">
               {[
-                "One dashboard for every subject, whichever qualification it belongs to.",
-                "Separate topic structures — T Level core content is never squeezed into an A Level layout.",
-                "Exam countdowns per paper, per board, per series.",
-              ].map((item) => (
-                <li key={item} className="flex gap-3 text-[0.8125rem] leading-relaxed text-slate-300">
+              "One dashboard for every subject, whichever qualification it belongs to.",
+              "Separate topic structures — T Level core content is never squeezed into an A Level layout.",
+              "Exam countdowns per paper, per board, per series."].
+              map((item) =>
+              <li key={item} className="flex gap-3 text-[0.8125rem] leading-relaxed text-slate-300">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sun" aria-hidden="true" />
                   {item}
                 </li>
-              ))}
+              )}
             </ul>
             <Button asChild className="mt-8 h-11 rounded-md px-6 font-semibold">
               <Link to="/register">
@@ -321,22 +321,22 @@ function HomePage() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Example account</p>
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">3 qualifications</span>
             </div>
-            {MIX.map((m) => (
-              <div key={m.label} className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5">
+            {MIX.map((m) =>
+            <div key={m.label} className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5">
                 <div className="min-w-0">
                   <p className="truncate text-[0.8125rem] font-semibold text-white">{m.label}</p>
                   <p className="mt-0.5 text-[11px] text-slate-400">{m.code}</p>
                 </div>
                 <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Enrolled</span>
               </div>
-            ))}
+            )}
             <div className="grid grid-cols-3">
-              {MIX_STATS.map((s) => (
-                <div key={s.label} className="border-r border-white/10 px-4 py-3 last:border-r-0">
+              {MIX_STATS.map((s) =>
+              <div key={s.label} className="border-r border-white/10 px-4 py-3 last:border-r-0">
                   <p className="font-display text-lg font-semibold text-white">{s.value}</p>
                   <p className="text-[10px] leading-tight text-slate-400">{s.label}</p>
                 </div>
-              ))}
+              )}
             </div>
             <p className="border-t border-white/10 px-4 py-3 text-[10.5px] leading-relaxed text-slate-400">
               Example account. Coverage figures describe study, not predicted grades.
@@ -364,8 +364,8 @@ function HomePage() {
             </div>
             <Link
               to="/qualifications/btec"
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border border-border bg-background px-4 text-[0.8125rem] font-semibold text-ink hover:bg-secondary"
-            >
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border border-border bg-background px-4 text-[0.8125rem] font-semibold text-ink hover:bg-secondary">
+              
               See what is planned
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
@@ -401,22 +401,22 @@ function HomePage() {
       <section className="border-y border-border bg-surface">
         <div className="stage grid gap-6 py-10 sm:grid-cols-3">
           {[
-            {
-              icon: CalendarClock,
-              title: "No invented dates",
-              body: "A paper shows a date only once the awarding organisation has published it.",
-            },
-            {
-              icon: MessageSquare,
-              title: "Answers marked honestly",
-              body: "Marks come from the points your answer made — never a percentage of recognition.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "Private by default",
-              body: "Your notes, answers and progress are visible only to you. Leaderboards are opt-in.",
-            },
-          ].map((item, i) => {
+          {
+            icon: CalendarClock,
+            title: "No invented dates",
+            body: "A paper shows a date only once the awarding organisation has published it."
+          },
+          {
+            icon: MessageSquare,
+            title: "Answers marked honestly",
+            body: "Marks come from the points your answer made — never a percentage of recognition."
+          },
+          {
+            icon: ShieldCheck,
+            title: "Private by default",
+            body: "Your notes, answers and progress are visible only to you. Leaderboards are opt-in."
+          }].
+          map((item, i) => {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={i * 0.08}>
@@ -427,8 +427,8 @@ function HomePage() {
                     <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
                   </div>
                 </div>
-              </Reveal>
-            );
+              </Reveal>);
+
           })}
         </div>
       </section>
@@ -455,13 +455,13 @@ function HomePage() {
             <Button
               asChild
               variant="outline"
-              className="h-11 rounded-md border-white/25 bg-transparent px-6 font-semibold text-white hover:bg-white/10 hover:text-white"
-            >
+              className="h-11 rounded-md border-white/25 bg-transparent px-6 font-semibold text-white hover:bg-white/10 hover:text-white">
+              
               <Link to="/qualifications">Browse the catalogue</Link>
             </Button>
           </div>
         </div>
       </section>
-    </>
-  );
+    </>);
+
 }
