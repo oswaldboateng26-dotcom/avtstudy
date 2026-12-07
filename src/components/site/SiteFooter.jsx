@@ -59,7 +59,7 @@ export default function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       to={link.to}
-                      className="text-sm text-slate-600 transition-colors hover:text-primary"
+                      className="text-sm text-slate-600 transition-colors hover:text-ink"
                     >
                       {link.label}
                     </Link>

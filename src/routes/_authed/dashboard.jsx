@@ -6,7 +6,7 @@ import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { useAuth } from "@/lib/AuthContext";
 import { asItems, progressPercent, todayISO } from "@/lib/study";
-import { buildPlan } from "@/lib/plan";
+import { ACTIVITY_HREF, buildPlan } from "@/lib/plan";
 import { logStudy } from "@/lib/session";
 import ExamCard from "@/components/app/ExamCard";
 import SubjectCard from "@/components/app/SubjectCard";
@@ -124,6 +124,18 @@ function DashboardPage() {
     return [...withDate, ...without].slice(0, 3);
   }, [data]);
 
+  // "Start with" — the first things to do, drawn from this student's own
+  // specifications and progress: overdue reviews, weak topics, then new material.
+  const starters = useMemo(() => {
+    if (!data) return [];
+    return buildPlan({
+      enrolments,
+      topics: data.topics,
+      progress: data.progress,
+      dailyMinutes: profile?.daily_minutes || 30,
+    }).slice(0, 3);
+  }, [data, enrolments, profile?.daily_minutes]);
+
   const lastStudied = useMemo(() => {
     if (!data?.topics) return null;
     const withTopic = enrolments.find((e) => e.last_topic_id);
@@ -221,6 +233,36 @@ function DashboardPage() {
           </div>
         </div>
       </section>
+
+      {starters.length > 0 && (
+        <section className="rounded-lg border border-border bg-card p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-[1.0625rem] font-semibold text-ink">Start with</h2>
+            <span className="text-[11px] font-medium text-slate-600">
+              Chosen from your specifications and your progress so far
+            </span>
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            {starters.map((s) => (
+              <Link
+                key={s.topic_id + s.activity}
+                {...ACTIVITY_HREF[s.activity](s.enrolment_id, s.topic_id)}
+                className="group rounded-md border border-border bg-surface/70 p-3 transition-colors hover:border-ink"
+              >
+                <p className="label-meta">{s.subject_name}</p>
+                <p className="mt-1 text-[0.8125rem] font-semibold leading-snug text-ink">{s.topic_title}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                  {s.reason} · {s.minutes} min
+                </p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-ink">
+                  Start
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="grid gap-5 lg:grid-cols-12">
         <section className="space-y-5 lg:col-span-7">

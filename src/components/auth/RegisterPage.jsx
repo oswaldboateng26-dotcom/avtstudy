@@ -35,7 +35,10 @@ const isAlreadyVerified = (err) => err?.status === 400 && /already verified/i.te
  * skipped and loginViaEmailPassword is never called right after register.
  */
 export function RegisterPage() {
-  const returnTo = safeReturnTo();
+  // A brand-new account goes straight into onboarding; a carried ?returnTo=
+  // still wins, except when it is the dashboard a login link left behind.
+  const carried = safeReturnTo(undefined, "/onboarding");
+  const returnTo = carried === "/dashboard" ? "/onboarding" : carried;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");

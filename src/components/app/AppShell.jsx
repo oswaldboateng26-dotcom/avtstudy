@@ -12,6 +12,7 @@ import {
   Settings,
   Sparkles,
   TrendingUp,
+  Trophy,
 } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
@@ -25,6 +26,7 @@ const PRIMARY = [
   { label: "Planner", to: "/planner", icon: CalendarDays },
   { label: "Exams", to: "/exams", icon: CalendarClock },
   { label: "Assistant", to: "/assistant", icon: MessageSquare },
+  { label: "Leaderboard", to: "/leaderboard/$scope", params: { scope: "global" }, icon: Trophy },
   { label: "Progress", to: "/progress", icon: TrendingUp },
 ];
 
@@ -35,6 +37,7 @@ const MOBILE = [
   { label: "Planner", to: "/planner", icon: CalendarDays },
   { label: "Exams", to: "/exams", icon: CalendarClock },
   { label: "Ask", to: "/assistant", icon: MessageSquare },
+  { label: "Ranks", to: "/leaderboard/$scope", params: { scope: "global" }, icon: Trophy },
 ];
 
 export default function AppShell() {
@@ -75,10 +78,11 @@ export default function AppShell() {
             const Icon = item.icon;
             return (
               <Link
-                key={item.to}
+                key={item.label}
                 to={item.to}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[0.8125rem] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
-                activeProps={{ className: "bg-primary/10 text-primary hover:bg-primary/10 hover:text-primary" }}
+                params={item.params}
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[0.8125rem] font-medium text-slate-700 transition-colors hover:bg-secondary hover:text-ink"
+                activeProps={{ className: "bg-primary/25 text-ink hover:bg-primary/25 hover:text-ink" }}
                 activeOptions={{ exact: item.to === "/dashboard" }}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -123,16 +127,27 @@ export default function AppShell() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200 lg:hidden">
+            <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-300 lg:hidden">
               <Flame className="h-3 w-3" aria-hidden="true" />
               {profile?.streak_count || 0}
             </span>
             <Link
+              to="/leaderboard/$scope"
+              params={{ scope: "global" }}
+              className="rounded-full bg-secondary px-2.5 py-1 text-[11px] font-semibold text-ink ring-1 ring-border lg:hidden"
+            >
+              {profile?.xp || 0} XP
+            </Link>
+            <Link
               to="/settings"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-[13px] font-semibold text-white"
+              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-ink text-[13px] font-semibold text-white"
               aria-label="Account settings"
             >
-              {(profile?.first_name || user?.full_name || "S").slice(0, 1).toUpperCase()}
+              {profile?.avatar_url ? (
+                <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" />
+              ) : (
+                (profile?.first_name || user?.full_name || "S").slice(0, 1).toUpperCase()
+              )}
             </Link>
           </div>
         </header>
@@ -150,10 +165,11 @@ export default function AppShell() {
           const Icon = item.icon;
           return (
             <Link
-              key={item.to}
+              key={item.label}
               to={item.to}
-              className="flex flex-1 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500"
-              activeProps={{ className: "text-primary" }}
+              params={item.params}
+              className="flex flex-1 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-600"
+              activeProps={{ className: "text-ink font-semibold" }}
               activeOptions={{ exact: item.to === "/dashboard" }}
             >
               <Icon className="h-5 w-5" aria-hidden="true" />

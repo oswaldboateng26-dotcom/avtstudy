@@ -6,7 +6,7 @@ import BrandMark from "@/components/site/BrandMark";
 // form on the right. Sets its own colour tokens so it stays readable in any theme.
 export function AuthLayout({ title, subtitle, footer, children }) {
   return (
-    <div className="grid min-h-screen bg-background text-foreground lg:grid-cols-[1.05fr_1fr]">
+    <div className="grid min-h-screen overflow-x-hidden bg-background text-foreground lg:grid-cols-[1.05fr_1fr]">
       <aside className="hidden flex-col justify-between bg-ink p-10 lg:flex xl:p-14">
         <BrandMark tone="light" />
         <div className="max-w-md">
@@ -20,7 +20,7 @@ export function AuthLayout({ title, subtitle, footer, children }) {
               "Per-paper exam dates from official timetables",
             ].map((point) => (
               <li key={point} className="flex gap-3 text-[0.8125rem] leading-relaxed text-slate-300">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-sun" aria-hidden="true" />
                 {point}
               </li>
             ))}
@@ -31,9 +31,9 @@ export function AuthLayout({ title, subtitle, footer, children }) {
         </p>
       </aside>
 
-      <div className="flex min-h-screen flex-col justify-center bg-background px-5 py-10 sm:px-8">
+      <div className="flex min-h-screen flex-col justify-center bg-background px-4 py-8 sm:px-8 sm:py-10">
         <div className="mx-auto w-full max-w-sm">
-          <div className="mb-8 lg:hidden">
+          <div className="mb-6 lg:hidden">
             <BrandMark />
           </div>
 

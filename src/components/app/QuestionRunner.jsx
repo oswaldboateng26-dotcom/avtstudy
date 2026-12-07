@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, Lightbulb, XCircle } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { AlertCircle, ArrowRight, CheckCircle2, Lightbulb, Loader2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Pill } from "@/components/app/Badges";
+import { markAnswer } from "@/lib/server-fns";
 import { cn } from "@/lib/utils";
 
 const TYPE_LABELS = {
@@ -21,24 +23,28 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState(null);
   const [written, setWritten] = useState("");
-  const [revealed, setRevealed] = useState(false);
-  const [selfMarked, setSelfMarked] = useState(null);
+  const [mode, setMode] = useState("answer"); // answer | marked | revealed
+  const [result, setResult] = useState(null);
+  const [marking, setMarking] = useState(false);
+  const [markError, setMarkError] = useState("");
+  const runMark = useServerFn(markAnswer);
 
   useEffect(() => {
     setIndex(0);
     setChoice(null);
     setWritten("");
-    setRevealed(false);
-    setSelfMarked(null);
+    setMode("answer");
+    setResult(null);
+    setMarkError("");
   }, [questions]);
 
   const q = questions[index];
 
   if (!q) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-        <Lightbulb className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
-        <p className="mt-2 text-[0.9375rem] font-semibold text-slate-900">No questions here yet</p>
+      <div className="rounded-lg border border-dashed border-border bg-card p-8 text-center">
+        <Lightbulb className="mx-auto h-6 w-6 text-slate-500" aria-hidden="true" />
+        <p className="mt-2 text-[0.9375rem] font-semibold text-ink">No questions here yet</p>
         <p className="mx-auto mt-1 max-w-sm text-[0.8125rem] text-slate-600">
           The question bank for this topic is still being written. Try a topic with published questions.
         </p>
@@ -48,60 +54,85 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
 
   const isMcq = q.type === "mcq" && q.options && q.options.length > 0;
   const isCorrect = isMcq && choice != null && q.options[choice] === q.answer;
+  const total = q.marks || 4;
+  const passed = result ? result.awarded * 2 >= result.total : false;
 
   const next = (correct) => {
     onAnswered && onAnswered(q, correct);
     setChoice(null);
     setWritten("");
-    setRevealed(false);
-    setSelfMarked(null);
+    setMode("answer");
+    setResult(null);
+    setMarkError("");
     if (index + 1 >= questions.length) onFinished && onFinished();
     else setIndex(index + 1);
+  };
+
+  const submit = async () => {
+    setMarking(true);
+    setMarkError("");
+    try {
+      const marked = await runMark({
+        data: {
+          prompt: q.prompt,
+          answer: written.trim(),
+          modelAnswer: q.answer,
+          markPoints: q.mark_points || [],
+          marks: total,
+          type: q.type,
+          topic: q.topic_title,
+          specRef: q.spec_ref,
+        },
+      });
+      setResult(marked);
+      setMode("marked");
+    } catch (err) {
+      setMarkError(err?.message || "That answer could not be marked just now. Compare it with the model answer instead.");
+    } finally {
+      setMarking(false);
+    }
   };
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <p className="label-meta">
           Question {index + 1} of {questions.length}
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
-          <Pill className="bg-slate-100 text-slate-600 ring-slate-200">{TYPE_LABELS[q.type] || q.type}</Pill>
-          <Pill className="bg-slate-100 text-slate-600 ring-slate-200">{q.difficulty}</Pill>
-          {q.marks ? <Pill className="bg-slate-100 text-slate-600 ring-slate-200">{q.marks} marks</Pill> : null}
-          {q.spec_ref ? <Pill className="bg-slate-100 text-slate-600 ring-slate-200">{q.spec_ref}</Pill> : null}
-          {q.source === "platform_written" ? (
-            <Pill className="bg-slate-100 text-slate-600 ring-slate-200">Platform-written</Pill>
-          ) : null}
+          <Pill className="bg-secondary text-slate-600 ring-border">{TYPE_LABELS[q.type] || q.type}</Pill>
+          <Pill className="bg-secondary text-slate-600 ring-border">{q.difficulty}</Pill>
+          <Pill className="bg-secondary text-slate-600 ring-border">{total} marks</Pill>
+          {q.spec_ref ? <Pill className="bg-secondary text-slate-600 ring-border">{q.spec_ref}</Pill> : null}
         </div>
       </div>
 
-      <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mt-3 rounded-lg border border-border bg-card p-5 sm:p-6">
         <p className="label-meta">{q.topic_title}</p>
-        <p className="mt-2 whitespace-pre-line text-[1rem] font-medium leading-relaxed text-slate-900">{q.prompt}</p>
+        <p className="mt-2 whitespace-pre-line text-[1rem] font-medium leading-relaxed text-ink">{q.prompt}</p>
 
         {isMcq ? (
           <div className="mt-4 space-y-2">
             {q.options.map((opt, i) => {
               const chosen = choice === i;
-              const correct = revealed && opt === q.answer;
-              const wrong = revealed && chosen && opt !== q.answer;
+              const correct = mode !== "answer" && opt === q.answer;
+              const wrong = mode !== "answer" && chosen && opt !== q.answer;
               return (
                 <button
                   key={opt}
                   type="button"
-                  disabled={revealed}
+                  disabled={mode !== "answer"}
                   onClick={() => setChoice(i)}
                   className={cn(
-                    "flex w-full items-start gap-2.5 rounded-xl border px-3.5 py-3 text-left text-[0.875rem] transition-colors",
-                    correct && "border-emerald-300 bg-emerald-50",
-                    wrong && "border-red-300 bg-red-50",
-                    !revealed && chosen && "border-primary bg-primary/5",
-                    !revealed && !chosen && "border-slate-200 bg-white hover:border-slate-300",
-                    revealed && !correct && !wrong && "border-slate-200 bg-white opacity-70",
+                    "flex w-full items-start gap-2.5 rounded-md border px-3.5 py-3 text-left text-[0.875rem] transition-colors",
+                    correct && "border-mastery/40 bg-mastery/5",
+                    wrong && "border-destructive/40 bg-destructive/5",
+                    mode === "answer" && chosen && "border-ink bg-secondary",
+                    mode === "answer" && !chosen && "border-border bg-card hover:border-slate-400",
+                    mode !== "answer" && !correct && !wrong && "border-border bg-card opacity-60",
                   )}
                 >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 text-[10px] font-bold text-slate-600">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 text-[10px] font-bold text-slate-700">
                     {String.fromCharCode(65 + i)}
                   </span>
                   <span className="text-slate-800">{opt}</span>
@@ -118,77 +149,130 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
               id={`answer-${q.id}`}
               value={written}
               onChange={(e) => setWritten(e.target.value)}
-              placeholder="Write your answer, then compare it with the model answer."
-              className="mt-1.5 min-h-[110px] text-[0.875rem]"
-              disabled={revealed}
+              placeholder="Write your full answer. It is marked against what this question actually requires."
+              className="mt-1.5 min-h-[130px] text-[0.875rem]"
+              disabled={mode !== "answer"}
             />
+            <p className="mt-1.5 text-[11px] text-slate-500">
+              {written.trim().split(/\s+/).filter(Boolean).length} words · {total} marks available
+            </p>
           </div>
         )}
 
-        {!revealed && (
-          <Button
-            onClick={() => setRevealed(true)}
-            disabled={isMcq && choice == null}
-            className="mt-4 h-10 rounded-full px-5"
-          >
-            {isMcq ? "Check answer" : "Show model answer"}
-          </Button>
+        {mode === "answer" && (
+          <>
+            {isMcq ? (
+              <Button onClick={() => setMode("revealed")} disabled={choice == null} className="mt-4 h-10 px-5">
+                Check answer
+              </Button>
+            ) : (
+              <Button onClick={submit} disabled={marking || !written.trim()} className="mt-4 h-10 px-5">
+                {marking && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
+                {marking ? "Marking your answer…" : "Mark my answer"}
+              </Button>
+            )}
+            {markError && (
+              <div className="mt-3 flex items-start gap-2 rounded-md bg-destructive/10 px-3 py-2 text-[0.8125rem] text-destructive">
+                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <div>
+                  {markError}{" "}
+                  <button type="button" onClick={() => setMode("revealed")} className="font-semibold underline underline-offset-2">
+                    Show the model answer
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
         )}
 
-        {revealed && (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div className="flex items-center gap-2">
-              {isMcq ? (
-                isCorrect ? (
-                  <>
-                    <CheckCircle2 className="h-4 w-4 text-mastery" aria-hidden="true" />
-                    <p className="text-[0.8125rem] font-semibold text-emerald-800">Correct</p>
-                  </>
-                ) : (
-                  <>
-                    <XCircle className="h-4 w-4 text-red-600" aria-hidden="true" />
-                    <p className="text-[0.8125rem] font-semibold text-red-700">Not quite — the answer is {q.answer}</p>
-                  </>
-                )
-              ) : (
-                <p className="text-[0.8125rem] font-semibold text-slate-900">Model answer</p>
-              )}
+        {mode === "marked" && result && (
+          <div className="mt-4 space-y-4">
+            <div className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-surface px-4 py-3">
+              <p className="font-display text-2xl font-semibold text-ink">
+                {result.awarded}
+                <span className="text-slate-500"> / {result.total}</span>
+              </p>
+              <div className="min-w-0 flex-1">
+                <p className={cn("text-[0.8125rem] font-semibold", passed ? "text-mastery" : "text-deadline")}>
+                  {passed ? "On track" : "Marks lost"}
+                </p>
+                <p className="text-[0.8125rem] leading-relaxed text-slate-700">{result.verdict}</p>
+              </div>
             </div>
 
-            <p className="mt-2 whitespace-pre-line text-[0.875rem] leading-relaxed text-slate-700">{q.answer}</p>
-
-            {q.mark_points && q.mark_points.length > 0 && (
-              <div className="mt-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">A strong answer includes</p>
-                <ul className="mt-1.5 space-y-1">
-                  {q.mark_points.map((p) => (
-                    <li key={p} className="flex gap-1.5 text-[0.8125rem] text-slate-700">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
-                      {p}
+            {result.missed.length > 0 && (
+              <div className="rounded-md border border-deadline/40 bg-deadline/5 p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">Where marks were lost</p>
+                <ul className="mt-2 space-y-1.5">
+                  {result.missed.map((m) => (
+                    <li key={m} className="flex gap-2 text-[0.8125rem] leading-relaxed text-slate-800">
+                      <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-deadline" aria-hidden="true" />
+                      {m}
                     </li>
                   ))}
                 </ul>
               </div>
             )}
 
-            {q.explanation && (
-              <p className="mt-3 text-[0.8125rem] leading-relaxed text-slate-600">{q.explanation}</p>
+            {result.strengths.length > 0 && (
+              <div className="rounded-md border border-border p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">What you earned</p>
+                <ul className="mt-2 space-y-1.5">
+                  {result.strengths.map((s) => (
+                    <li key={s} className="flex gap-2 text-[0.8125rem] leading-relaxed text-slate-800">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mastery" aria-hidden="true" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
-            <p className="mt-3 text-[10.5px] text-slate-500">
-              This is platform-written guidance, not an official mark scheme or examiner mark.
-            </p>
+            {result.improve && (
+              <p className="border-l-2 border-ink pl-3 text-[0.8125rem] leading-relaxed text-slate-700">
+                <strong className="font-semibold text-ink">Next time:</strong> {result.improve}
+              </p>
+            )}
+
+            <ModelAnswer q={q} />
+
+            <Button onClick={() => next(passed)} className="h-10 px-5">
+              Next question
+              <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+        )}
+
+        {mode === "revealed" && (
+          <div className="mt-4 space-y-3">
+            {isMcq ? (
+              <div className="flex items-center gap-2">
+                {isCorrect ? (
+                  <>
+                    <CheckCircle2 className="h-4 w-4 text-mastery" aria-hidden="true" />
+                    <p className="text-[0.8125rem] font-semibold text-ink">Correct</p>
+                  </>
+                ) : (
+                  <>
+                    <XCircle className="h-4 w-4 text-destructive" aria-hidden="true" />
+                    <p className="text-[0.8125rem] font-semibold text-ink">Not quite — the answer is {q.answer}</p>
+                  </>
+                )}
+              </div>
+            ) : null}
+
+            <ModelAnswer q={q} />
 
             {isMcq ? (
-              <Button onClick={() => next(isCorrect)} className="mt-3 h-10 rounded-full px-5">
+              <Button onClick={() => next(isCorrect)} className="h-10 px-5">
                 Next question
               </Button>
             ) : (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <Button onClick={() => next(true)} variant="outline" className="h-10 rounded-full border-emerald-300 text-emerald-800">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button onClick={() => next(true)} variant="outline" className="h-10 border-mastery/40">
                   I covered these points
                 </Button>
-                <Button onClick={() => next(false)} variant="outline" className="h-10 rounded-full border-amber-300 text-amber-800">
+                <Button onClick={() => next(false)} variant="outline" className="h-10 border-deadline/50">
                   I missed some points
                 </Button>
               </div>
@@ -196,6 +280,35 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function ModelAnswer({ q }) {
+  return (
+    <div className="rounded-md border border-border bg-surface p-4">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">Model answer</p>
+      <p className="mt-2 whitespace-pre-line text-[0.875rem] leading-relaxed text-slate-800">{q.answer}</p>
+
+      {q.mark_points && q.mark_points.length > 0 && (
+        <div className="mt-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">A strong answer includes</p>
+          <ul className="mt-1.5 space-y-1">
+            {q.mark_points.map((p) => (
+              <li key={p} className="flex gap-1.5 text-[0.8125rem] leading-relaxed text-slate-700">
+                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-500" aria-hidden="true" />
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {q.explanation && <p className="mt-3 text-[0.8125rem] leading-relaxed text-slate-600">{q.explanation}</p>}
+
+      <p className="mt-3 text-[10.5px] text-slate-500">
+        Marked against this question&apos;s mark scheme points. It is practice guidance, not an official examiner mark.
+      </p>
     </div>
   );
 }

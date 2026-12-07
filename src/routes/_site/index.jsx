@@ -302,7 +302,7 @@ function HomePage() {
                 "Exam countdowns per paper, per board, per series.",
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-[0.8125rem] leading-relaxed text-slate-300">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sun" aria-hidden="true" />
                   {item}
                 </li>
               ))}
@@ -409,7 +409,7 @@ function HomePage() {
               Pick your board and specification, and your dashboard fills with the right topics, cards and papers.
             </p>
             <p className="mt-4 flex items-center gap-2 text-[11px] text-slate-400">
-              <CheckCircle2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-sun" aria-hidden="true" />
               Free to create an account. No school email required.
             </p>
           </div>

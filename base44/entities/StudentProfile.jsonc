@@ -11,6 +11,10 @@
     "last_name": {
       "type": "string"
     },
+    "avatar_url": {
+      "type": "string",
+      "description": "Profile picture shown on leaderboards"
+    },
     "country": {
       "type": "string"
     },
@@ -43,7 +47,7 @@
     },
     "leaderboard_opt_in": {
       "type": "boolean",
-      "default": false
+      "default": true
     },
     "achievements_visible": {
       "type": "boolean",

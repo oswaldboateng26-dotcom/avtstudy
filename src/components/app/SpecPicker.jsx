@@ -9,7 +9,13 @@ export default function SpecPicker({ qualificationType, catalogue, addedIds, onP
   const [subjectId, setSubjectId] = useState(null);
 
   const subjects = useMemo(() => {
-    const list = catalogue.subjects.filter((s) => s.qualification_type === qualificationType);
+    // Only courses a student can actually start. A subject with no published
+    // specification is left out of the picker entirely rather than shown disabled.
+    const list = catalogue.subjects.filter(
+      (s) =>
+        s.qualification_type === qualificationType &&
+        (catalogue.specsBySubject[s.id] || []).some((spec) => isSpecSelectable(spec)),
+    );
     const q = search.trim().toLowerCase();
     const filtered = q ? list.filter((s) => s.name.toLowerCase().includes(q) || (s.route_area || "").toLowerCase().includes(q)) : list;
     return filtered;

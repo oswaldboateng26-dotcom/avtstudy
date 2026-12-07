@@ -6,11 +6,10 @@ import { CalendarDays, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
-import { buildPlan } from "@/lib/plan";
+import { buildWeekPlan } from "@/lib/plan";
 import { logStudy } from "@/lib/session";
 import WeekColumn from "@/components/app/planner/WeekColumn";
 import PlanItemDialog from "@/components/app/planner/PlanItemDialog";
-import SuggestionsPanel from "@/components/app/planner/SuggestionsPanel";
 
 export const Route = createFileRoute("/_authed/planner")({
   component: PlannerPage,
@@ -78,17 +77,29 @@ function PlannerPage() {
   const planned = items.reduce((sum, i) => sum + (i.minutes || 0), 0);
   const completed = items.filter((i) => i.done).reduce((sum, i) => sum + (i.minutes || 0), 0);
 
-  const suggestions = useMemo(() => {
-    if (!data) return [];
-    const built = buildPlan({
+  // Suggestions are woven into the days of this week: the student adds the ones
+  // they want and then edits or deletes them like any other block.
+  const suggestionsByDay = useMemo(() => {
+    const map = {};
+    days.forEach((d) => {
+      map[d.iso] = [];
+    });
+    if (!data) return map;
+    const built = buildWeekPlan({
       enrolments,
       topics: data.topics,
       progress: data.progress,
-      dailyMinutes: 240,
+      dailyMinutes: profile?.daily_minutes || 30,
+      weekStart: days[0].iso,
     });
     const taken = new Set(items.map((i) => i.topic_id + "|" + i.activity));
-    return built.filter((s) => !taken.has(s.topic_id + "|" + s.activity));
-  }, [data, enrolments, items]);
+    built
+      .filter((s) => !taken.has(s.topic_id + "|" + s.activity))
+      .forEach((s) => {
+        if (map[s.plan_date]) map[s.plan_date].push(s);
+      });
+    return map;
+  }, [data, enrolments, items, days, profile?.daily_minutes]);
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["planner"] });
 
@@ -195,23 +206,26 @@ function PlannerPage() {
           <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
         </div>
       ) : (
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-7">
-          {days.map((day) => (
-            <WeekColumn
-              key={day.iso}
-              label={day.label}
-              dayNumber={day.dayNumber}
-              isToday={day.isToday}
-              items={byDay[day.iso] || []}
-              onToggle={toggle}
-              onEdit={(item) => setDialog(item)}
-              onAdd={() => setDialog({ plan_date: day.iso })}
-            />
-          ))}
+        <div className="overflow-hidden rounded-lg border border-border">
+          <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-7">
+            {days.map((day) => (
+              <WeekColumn
+                key={day.iso}
+                label={day.label}
+                dayNumber={day.dayNumber}
+                monthShort={format(day.date, "MMM")}
+                isToday={day.isToday}
+                items={byDay[day.iso] || []}
+                suggestions={suggestionsByDay[day.iso] || []}
+                onToggle={toggle}
+                onEdit={(item) => setDialog(item)}
+                onAdd={() => setDialog({ plan_date: day.iso })}
+                onAccept={(suggestion) => acceptSuggestion(suggestion, day.iso)}
+              />
+            ))}
+          </div>
         </div>
       )}
-
-      <SuggestionsPanel suggestions={suggestions} days={days} onAccept={acceptSuggestion} />
 
       {sessions.length > 0 && (
         <div className="rounded-lg border border-border bg-card px-4 py-3">

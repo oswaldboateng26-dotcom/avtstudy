@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Shuffle, Sparkles, Timer } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
-import { asItems } from "@/lib/study";
+import { asItems, xpForActivity } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import { recordAnswer } from "@/lib/practice";
+import { logStudy } from "@/lib/session";
+import { useActivityTimer } from "@/lib/timer";
 import QuestionRunner from "@/components/app/QuestionRunner";
 import { Button } from "@/components/ui/button";
 
@@ -31,7 +33,10 @@ function shuffle(list) {
 function PracticePage() {
   const search = Route.useSearch();
   const { user } = useAuth();
-  const { enrolments } = useStudy();
+  const { profile, enrolments } = useStudy();
+  const queryClient = useQueryClient();
+  const timer = useActivityTimer();
+  const answeredCount = useRef(0);
 
   const [enrolmentId, setEnrolmentId] = useState(search.enrolment || "");
   const [topicId, setTopicId] = useState(search.topic || "");
@@ -39,6 +44,7 @@ function PracticePage() {
   const [answers, setAnswers] = useState([]);
   const [finished, setFinished] = useState(false);
   const [seed, setSeed] = useState(0);
+  const [session, setSession] = useState(null);
 
   const activeEnrolment = enrolments.find((e) => e.id === enrolmentId) || enrolments[0];
   const specIds = enrolmentId ? [activeEnrolment?.specification_id].filter(Boolean) : enrolments.map((e) => e.specification_id);
@@ -82,10 +88,34 @@ function PracticePage() {
   const reset = () => {
     setAnswers([]);
     setFinished(false);
+    setSession(null);
+    answeredCount.current = 0;
+    timer.reset();
     setSeed((s) => s + 1);
   };
 
+  // The streak and XP are earned by finishing the session, and the minutes
+  // recorded are the time actually spent here — not the question's estimate.
+  const finishSession = async () => {
+    setFinished(true);
+    if (!user) return;
+    const minutes = timer.stop();
+    const xp = xpForActivity("practice", answeredCount.current);
+    setSession({ minutes, xp });
+    await logStudy({
+      userId: user.id,
+      profile,
+      enrolment: activeEnrolment,
+      topic: topicId ? { id: topicId } : null,
+      activity: "practice",
+      minutes,
+      xp,
+    });
+    queryClient.invalidateQueries({ queryKey: ["study"] });
+  };
+
   const onAnswered = async (question, correct) => {
+    answeredCount.current += 1;
     setAnswers((a) => [...a, { questionId: question.id, correct }]);
     const progressPage = await base44.entities.TopicProgress.filter(
       { user_id: user.id, topic_id: question.topic_id },
@@ -191,6 +221,11 @@ function PracticePage() {
           <p className="mt-1 text-[0.875rem] text-slate-600">
             {answers.length ? `${Math.round((correctCount / answers.length) * 100)}% correct in this session` : "No answers recorded"}
           </p>
+          {session && (
+            <p className="mt-2 text-[0.8125rem] font-semibold text-ink">
+              +{session.xp} XP · {session.minutes} min recorded
+            </p>
+          )}
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <Button onClick={reset} className="h-10 rounded-full px-5">
               Practise again
@@ -209,7 +244,7 @@ function PracticePage() {
               {answers.length} answered
             </span>
           </div>
-          <QuestionRunner questions={questions} onAnswered={onAnswered} onFinished={() => setFinished(true)} />
+          <QuestionRunner questions={questions} onAnswered={onAnswered} onFinished={finishSession} />
         </div>
       )}
     </div>

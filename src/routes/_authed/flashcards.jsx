@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Layers, Loader2, Plus, Trash2, X } from "lucide-react";
@@ -8,6 +8,8 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import { buildQueue, recordReview } from "@/lib/practice";
+import { logStudy } from "@/lib/session";
+import { useActivityTimer } from "@/lib/timer";
 import FlashcardRunner from "@/components/app/FlashcardRunner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,8 +27,10 @@ export const Route = createFileRoute("/_authed/flashcards")({
 function FlashcardsPage() {
   const search = Route.useSearch();
   const { user } = useAuth();
-  const { enrolments } = useStudy();
+  const { profile, enrolments } = useStudy();
   const queryClient = useQueryClient();
+  const timer = useActivityTimer();
+  const sessionLogged = useRef(false);
 
   const [enrolmentId, setEnrolmentId] = useState(search.enrolment || "");
   const [topicId, setTopicId] = useState(search.topic || "");
@@ -83,6 +87,22 @@ function FlashcardsPage() {
     });
     setReviews((list) => [...list.filter((r) => r.flashcard_id !== card.id), { ...(prev || {}), flashcard_id: card.id, due_date: next.due_date, rating }]);
     queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+
+    // One study session per deck visit, timed from when the deck opened, so the
+    // streak and XP come from real work rather than an estimate.
+    if (!sessionLogged.current && user) {
+      sessionLogged.current = true;
+      await logStudy({
+        userId: user.id,
+        profile,
+        enrolment: activeEnrolment,
+        topic: { id: card.topic_id },
+        activity: "flashcards",
+        minutes: timer.stop(),
+        xp: 10,
+      });
+      queryClient.invalidateQueries({ queryKey: ["study"] });
+    }
   };
 
   const addCard = async () => {

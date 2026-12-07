@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2, LogOut, ShieldCheck, Trash2 } from "lucide-react";
+import { Camera, Loader2, LogOut, ShieldCheck, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
@@ -37,12 +37,14 @@ function SettingsPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     if (profile && !form) {
       setForm({
         first_name: profile.first_name || "",
         last_name: profile.last_name || "",
+        avatar_url: profile.avatar_url || "",
         country: profile.country || "England",
         study_year: profile.study_year || "Year 12",
         school: profile.school || "",
@@ -67,6 +69,21 @@ function SettingsPage() {
       setSaved(true);
     } finally {
       setSaving(false);
+    }
+  };
+
+  const uploadAvatar = async (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    setUploading(true);
+    setSaved(false);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
+      setForm((f) => ({ ...f, avatar_url: file_url }));
+      await base44.entities.StudentProfile.update(profile.id, { avatar_url: file_url });
+      await queryClient.invalidateQueries({ queryKey: ["study"] });
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -107,6 +124,28 @@ function SettingsPage() {
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
         <h2 className="text-[0.9375rem] font-semibold text-slate-900">Your details</h2>
+
+        <div className="mt-4 flex items-center gap-4 border-b border-border pb-4">
+          {form.avatar_url ? (
+            <img src={form.avatar_url} alt="Your profile picture" className="h-14 w-14 rounded-full object-cover" />
+          ) : (
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary font-display text-lg font-semibold text-ink">
+              {(form.first_name || user?.full_name || "S").slice(0, 1).toUpperCase()}
+            </span>
+          )}
+          <div>
+            <label
+              htmlFor="avatar"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-3 py-2 text-[0.8125rem] font-semibold text-ink hover:border-slate-400"
+            >
+              {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Camera className="h-3.5 w-3.5" aria-hidden="true" />}
+              {uploading ? "Uploading…" : "Change photo"}
+            </label>
+            <input id="avatar" type="file" accept="image/*" onChange={uploadAvatar} className="sr-only" disabled={uploading} />
+            <p className="mt-1 text-[11px] text-slate-600">JPG or PNG. Shown next to your name on leaderboards.</p>
+          </div>
+        </div>
+
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="first_name">First name</Label>
@@ -201,7 +240,8 @@ function SettingsPage() {
             <div>
               <p className="text-[0.8125rem] font-semibold text-slate-900">Show me on leaderboards</p>
               <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-600">
-                Off by default. Your study data stays private unless you choose otherwise.
+                On by default: you appear on your school, year group and global boards with your first name and XP only. Turn it
+                off to disappear from all of them.
               </p>
             </div>
             <Switch

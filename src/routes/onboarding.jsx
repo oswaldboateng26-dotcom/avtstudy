@@ -28,7 +28,6 @@ const MINUTES = [15, 30, 45, 60];
 const TYPES = [
   { key: "a_level", label: "A Levels" },
   { key: "t_level", label: "T Levels" },
-  { key: "v_level", label: "V Levels", disabled: true },
 ];
 
 function OnboardingPage() {
@@ -119,7 +118,7 @@ function OnboardingPage() {
         school: form.school.trim(),
         daily_minutes: Number(form.daily_minutes),
         onboarding_complete: true,
-        leaderboard_opt_in: profile?.leaderboard_opt_in ?? false,
+        leaderboard_opt_in: profile?.leaderboard_opt_in ?? true,
         achievements_visible: profile?.achievements_visible ?? true,
         text_scale: profile?.text_scale || "default",
       };

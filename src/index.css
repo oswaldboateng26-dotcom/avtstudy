@@ -181,3 +181,18 @@
     @apply border-b border-border px-3 py-2 align-top;
   }
 }
+
+/*
+ * Solar Yellow is a surface colour, never a text colour. Yellow text on the
+ * warm-white or white surfaces is unreadable, so every `text-primary` renders
+ * as charcoal. Real yellow is available as `text-sun` for dark surfaces.
+ */
+@layer utilities {
+  .text-primary {
+    color: hsl(var(--ink));
+  }
+
+  .text-sun {
+    color: hsl(var(--primary));
+  }
+}

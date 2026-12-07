@@ -13,12 +13,12 @@
  * the single availability switch, so nothing can be enrolled in or opened while
  * its records, lessons and student progress stay untouched.
  */
-const BETA_COURSE_CODE = "8715";
-const BETA_COURSE_NAME = /management and administration/i;
+const OPEN_CODES = new Set(["8715", "610/0007/9"]);
+const OPEN_NAMES = /management and administration|accounting/i;
 
 export function isBetaCourse(spec) {
   if (!spec || spec.qualification_type !== "t_level") return false;
-  return spec.code === BETA_COURSE_CODE || BETA_COURSE_NAME.test(spec.subject_name || spec.title || "");
+  return OPEN_CODES.has(spec.code) || OPEN_NAMES.test(spec.subject_name || spec.title || "");
 }
 
 export const AVAILABILITY = {

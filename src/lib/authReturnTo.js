@@ -13,28 +13,28 @@
 // loop. `/oauth/consent` is a legitimate destination and is not in this set.
 const AUTH_PAGES = new Set(["/login", "/register", "/forgot-password", "/reset-password"]);
 
-export function safeReturnTo(search) {
-  if (typeof window === "undefined") return "/";
+export function safeReturnTo(search, fallback = "/") {
+  if (typeof window === "undefined") return fallback;
   const params = new URLSearchParams(search ?? window.location.search);
-  return sanitizeReturnTo(params.get("returnTo") || params.get("from_url"));
+  return sanitizeReturnTo(params.get("returnTo") || params.get("from_url"), fallback);
 }
 
-export function sanitizeReturnTo(raw) {
-  if (!raw || typeof window === "undefined") return "/";
+export function sanitizeReturnTo(raw, fallback = "/") {
+  if (!raw || typeof window === "undefined") return fallback;
   try {
     const url = new URL(raw, window.location.origin);
-    if (url.origin !== window.location.origin) return "/";
+    if (url.origin !== window.location.origin) return fallback;
     // Bootstrap params must never ride through a login round-trip and get
     // persisted into the fresh session. App-flow params (e.g. the consent ctx) stay.
     for (const p of ["access_token", "clear_access_token", "app_id", "app_base_url", "functions_version", "from_url", "returnTo"]) {
       url.searchParams.delete(p);
     }
-    if (AUTH_PAGES.has(url.pathname.replace(/\/+$/, "") || "/")) return "/";
+    if (AUTH_PAGES.has(url.pathname.replace(/\/+$/, "") || "/")) return fallback;
     const path = url.pathname + url.search;
-    if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return "/";
+    if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return fallback;
     return path;
   } catch {
-    return "/";
+    return fallback;
   }
 }
 
