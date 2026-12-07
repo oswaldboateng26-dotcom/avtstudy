@@ -3,7 +3,7 @@ import { CalendarClock, Clock } from "lucide-react";
 import { ExamStatusBadge, Pill } from "@/components/app/Badges";
 import { daysUntil, formatDate } from "@/lib/study";
 
-export default function ExamCard({ exam, showSubject = true, href }) {
+export default function ExamCard({ exam, showSubject = true }) {
   const days = daysUntil(exam.exam_date);
   const confirmed = exam.status === "confirmed" && exam.exam_date;
 
@@ -53,6 +53,9 @@ export default function ExamCard({ exam, showSubject = true, href }) {
     </div>
   );
 
-  if (href) return <Link to={href}>{inner}</Link>;
-  return inner;
+  return (
+    <Link to="/exams/$examId" params={{ examId: exam.id }} className="block">
+      {inner}
+    </Link>
+  );
 }

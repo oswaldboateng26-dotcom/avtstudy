@@ -4,6 +4,113 @@
  * topics where worked calculations carry the teaching.
  */
 export const accountingLessons = {
+  "AA 5 — Preparing computations for payroll": [
+    {
+      key: "l1",
+      title: "From gross pay to net pay, and the records behind it",
+      objective:
+        "Calculate gross pay for hourly and salaried staff, apply the main statutory deductions in the correct order, and explain the records and deadlines an employer must meet.",
+      minutes: 20,
+      understand: `## Gross pay
+
+| Basis | Calculation |
+| --- | --- |
+| Hourly | Hours worked × rate; overtime at the contractual or statutory premium |
+| Salaried | Annual salary ÷ periods per year (12 monthly, 52 weekly) |
+| Commission or bonus | Agreed percentage or amount, added to the period's pay |
+
+**Gross pay** is everything earned before deductions. **Net pay** — take-home — is what remains after statutory and voluntary deductions.
+
+## The deductions, in order
+
+1. **Income tax (PAYE)** — calculated on taxable pay using the employee's tax code, which reflects their personal allowance. A code of 1257L on a monthly payroll gives roughly £1,047.50 of tax-free pay each month.
+2. **National Insurance** — employee contributions above the primary threshold, at the rate for their category. Employer contributions are an additional cost to the business, not a deduction from the employee.
+3. **Pension** — the employee's contribution, plus the employer's own contribution, which is a business cost.
+4. **Voluntary and court-ordered deductions** — student loan, cycle to work, attachment of earnings. Deductions must be lawful or agreed in writing.
+
+**Net pay = gross pay − total deductions.**
+
+## What the employer must do
+
+- Pay at least the national minimum wage for the employee's age band.
+- Give a payslip showing gross pay and each deduction.
+- Report to HMRC on or before each payday (Real Time Information) and pay over PAYE and NI by the 22nd of the following month (19th if paid by post).
+- Keep payroll records — pay, deductions, tax codes, absence and hours — normally for three years after the tax year.
+- Auto-enrol eligible staff into a pension and pay the employer contribution.
+
+## Common misunderstandings
+
+- Deducting tax before NI or the other way round and arriving at the wrong net figure — follow the payroll software's order and show each line.
+- Treating employer NI and pension as employee deductions. They are additional employer costs.
+- Making a deduction the employee never agreed to, which is unlawful even if the employee "does not mind".`,
+      example: `## Example: a monthly payroll calculation
+
+**Scenario.** An employee earns £2,400 gross in the month, has tax code 1257L, pays 5% pension on gross pay, and has a £60 student loan deduction. Employee NI is £151.30 for the month (figures are illustrative).
+
+**Step 1 — Taxable pay.** Monthly allowance 12,570 ÷ 12 = £1,047.50. Taxable pay = 2,400 − 1,047.50 = £1,352.50. At 20% basic rate, PAYE = **£270.50**.
+
+**Step 2 — Pension.** 5% of £2,400 = **£120.00** employee contribution. The employer also contributes, for example 3% = £72.00, as a separate business cost.
+
+**Step 3 — Deductions total.** 270.50 + 151.30 + 120.00 + 60.00 = **£601.80**.
+
+**Step 4 — Net pay.** 2,400.00 − 601.80 = **£1,798.20**.
+
+**Employer's total cost.** Gross pay £2,400 + employer NI + employer pension £72 = more than the gross figure. This is why headcount costs exceed the salaries in the budget.
+
+**Judgement point.** Show every line. An examiner awards marks for the order and the labels, and the employer-cost line is the one most students omit.`,
+      practise: `## Activity 1 — Compute net pay
+
+An employee earns £3,000 gross. PAYE £420, employee NI £214, pension 4% of gross, and a £40 season ticket loan repayment.
+
+Calculate the pension deduction, total deductions and net pay, and state two employer costs not shown in the deductions.
+
+**Model answer**
+
+- Pension: 4% × 3,000 = **£120**.
+- Total deductions: 420 + 214 + 120 + 40 = **£794**.
+- Net pay: 3,000 − 794 = **£2,206**.
+- Employer costs not in the deductions: employer National Insurance and the employer pension contribution — both are paid by the business on top of gross pay.
+
+## Activity 2 — Records and deadlines
+
+Explain what the employer must report and by when, and why the payroll records matter. (4 marks)
+
+**Model answer**
+
+- Report the payroll to HMRC on or before each payday under Real Time Information, and pay over PAYE and NI by the 22nd of the following month.
+- Keep records of pay, deductions, tax codes and hours for at least three years after the tax year, because HMRC can check compliance and the employer must be able to evidence every deduction.
+- Deductions must be lawful or agreed in writing, so the agreement itself is part of the record.
+- The reasoning: the records are the evidence that the correct amount was paid to the employee, to HMRC and to the pension scheme — and an unexplained deduction is both a legal and a reputational risk.`,
+      check: [
+        {
+          prompt: "Which is not a statutory deduction from pay?",
+          options: ["PAYE income tax", "Employee National Insurance", "Employer pension contribution", "Student loan repayment"],
+          answer: "Employer pension contribution",
+          feedback:
+            "The employer contribution is an additional business cost, not money taken from the employee's pay. PAYE, NI and student loans are deducted from gross pay.",
+        },
+        {
+          prompt: "Gross pay £2,000, deductions £480. What is net pay, and what does it represent?",
+          options: [
+            "£1,520 — the amount the employee receives",
+            "£2,480 — the total cost to the employer",
+            "£480 — the amount paid to HMRC",
+            "£1,520 — the taxable pay",
+          ],
+          answer: "£1,520 — the amount the employee receives",
+          feedback:
+            "Net pay is gross pay less all deductions, and it is what reaches the employee. It is not the employer's cost, which also includes employer NI and pension.",
+        },
+      ],
+      recap: [
+        "Gross pay is earnings before deductions; net pay is what the employee receives.",
+        "Order: PAYE, National Insurance, pension, then voluntary or court-ordered deductions.",
+        "Employer NI and employer pension are extra business costs, not employee deductions.",
+        "Report to HMRC on or before payday and pay over PAYE and NI by the 22nd of the following month.",
+      ],
+    },
+  ],
+
   "Core 9 — Fundamentals of financial accounting": [
     {
       key: "l1",

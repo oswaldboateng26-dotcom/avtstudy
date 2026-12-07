@@ -127,13 +127,19 @@ function DashboardPage() {
   // "Start with" — the first things to do, drawn from this student's own
   // specifications and progress: overdue reviews, weak topics, then new material.
   const starters = useMemo(() => {
-    if (!data) return [];
-    return buildPlan({
-      enrolments,
-      topics: data.topics,
-      progress: data.progress,
-      dailyMinutes: profile?.daily_minutes || 30,
-    }).slice(0, 3);
+    if (!data?.topics?.length) return [];
+    try {
+      return buildPlan({
+        enrolments,
+        topics: data.topics,
+        progress: data.progress || [],
+        dailyMinutes: profile?.daily_minutes || 30,
+      })
+        .filter((s) => s && s.topic_id && ACTIVITY_HREF[s.activity])
+        .slice(0, 3);
+    } catch {
+      return [];
+    }
   }, [data, enrolments, profile?.daily_minutes]);
 
   const lastStudied = useMemo(() => {

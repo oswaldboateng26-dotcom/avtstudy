@@ -1,26 +1,34 @@
+import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Trophy } from "lucide-react";
 import { getLeaderboards } from "@/lib/server-fns";
+import { useStudy } from "@/hooks/useStudy";
 import LeaderboardTable from "@/components/app/LeaderboardTable";
-
-const SCOPES = [
-  { key: "global", label: "Global" },
-  { key: "school", label: "My school" },
-  { key: "year12", label: "Year 12" },
-  { key: "year13", label: "Year 13" },
-];
 
 const INTRO = {
   global: "Every student on the platform, ranked by XP earned from completed revision.",
-  school: "Students at your school or college. Add your school in account settings to appear here.",
+  school: "Students at your school or college.",
   year12: "Students in Year 12, across all subjects.",
   year13: "Students in Year 13, across all subjects.",
 };
 
 export default function LeaderboardPage({ scope = "global" }) {
-  const active = SCOPES.some((s) => s.key === scope) ? scope : "global";
+  const { profile } = useStudy();
+
+  // A student only ever sees the boards they actually belong to: their own year
+  // group, never the other one, and their school only once they have added it.
+  const scopes = useMemo(() => {
+    const list = [{ key: "global", label: "Global" }];
+    if ((profile?.school || "").trim()) list.push({ key: "school", label: "My school" });
+    const year = (profile?.study_year || "").toLowerCase();
+    if (year.startsWith("year 12")) list.push({ key: "year12", label: "Year 12" });
+    else if (year.startsWith("year 13")) list.push({ key: "year13", label: "Year 13" });
+    return list;
+  }, [profile?.school, profile?.study_year]);
+
+  const active = scopes.some((s) => s.key === scope) ? scope : "global";
   const fetchBoards = useServerFn(getLeaderboards);
 
   const { data, isLoading } = useQuery({
@@ -39,7 +47,7 @@ export default function LeaderboardPage({ scope = "global" }) {
       </div>
 
       <div className="flex flex-wrap gap-1.5">
-        {SCOPES.map((s) => (
+        {scopes.map((s) => (
           <Link
             key={s.key}
             to="/leaderboard/$scope"

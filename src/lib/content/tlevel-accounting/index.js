@@ -2,13 +2,16 @@ import { accountingCoreA } from "./core-a";
 import { accountingCoreB } from "./core-b";
 import { accountingSpecialismTopics } from "./specialism";
 import { accountingLessons } from "./lessons";
+import { accountingCoreLessons } from "./lessons-core";
 
 /**
  * Attaches Ascend lessons to their topic by specification reference. Topics
  * without authored lessons keep their revision notes only.
  */
+const allLessons = { ...accountingCoreLessons, ...accountingLessons };
+
 const withLessons = (topics) =>
-  topics.map((topic) => (accountingLessons[topic.ref] ? { ...topic, lessons: accountingLessons[topic.ref] } : topic));
+  topics.map((topic) => (allLessons[topic.ref] ? { ...topic, lessons: allLessons[topic.ref] } : topic));
 
 /**
  * T Level Accounting (Pearson, qualification number 610/0007/9).

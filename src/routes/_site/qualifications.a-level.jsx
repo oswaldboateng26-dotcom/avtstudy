@@ -81,9 +81,30 @@ function ALevelCatalogue() {
             <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
           </div>
         ) : subjects.length === 0 ? (
-          <p className="mt-6 border border-dashed border-border bg-card p-6 text-center text-[0.875rem] text-slate-600">
-            No subjects match “{search}”. The catalogue covers the A Level subjects we have recorded; more are added over time.
-          </p>
+          <div className="mt-6 border border-dashed border-border bg-card p-8 text-center">
+            {search || board ? (
+              <>
+                <p className="text-[0.9375rem] font-semibold text-ink">No subject matches that search</p>
+                <p className="mx-auto mt-1 max-w-md text-[0.8125rem] leading-relaxed text-slate-600">
+                  Try a different subject name, or clear the filter to see the whole catalogue.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-[0.9375rem] font-semibold text-ink">A Level revision is coming soon</p>
+                <p className="mx-auto mt-1 max-w-md text-[0.8125rem] leading-relaxed text-slate-600">
+                  We are building A Level subjects specification by specification. T Level Management and Administration is
+                  open now — register and we will tell you the moment your subject opens.
+                </p>
+                <Link
+                  to="/register"
+                  className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
+                >
+                  Create an account
+                </Link>
+              </>
+            )}
+          </div>
         ) : (
           <ul className="mt-6 border-t border-border">
             {subjects.map((subject) => {

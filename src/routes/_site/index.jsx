@@ -110,11 +110,11 @@ function HomePage() {
       <section className="border-b border-border bg-background">
         <div className="stage grid gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
-            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+            <p className="flex animate-rise items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
               <span className="h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
               Controlled beta · Management and Administration open now
             </p>
-            <h1 className="mt-6 font-display text-[clamp(2.35rem,4.6vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink">
+            <h1 className="mt-6 animate-rise font-display text-[clamp(2.35rem,4.6vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink [animation-delay:80ms]">
               All your qualifications.
               <br />
               <span className="relative inline-block">
@@ -122,11 +122,11 @@ function HomePage() {
                 <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-[0.9375rem] leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">
               A Levels, T Levels and the V Levels arriving in 2027 — organised around the specification you are actually
               sitting, with the topics, cards, questions and exam dates that belong to it.
             </p>
-            <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
+            <div className="mt-8 flex animate-rise flex-col gap-2.5 [animation-delay:240ms] sm:flex-row">
               <Button asChild className="h-11 rounded-md px-6 text-[0.9375rem] font-semibold">
                 <Link to={isAuthenticated ? "/dashboard" : "/register"}>
                   {isAuthenticated ? "Go to my dashboard" : "Start revising"}
@@ -152,7 +152,7 @@ function HomePage() {
             </dl>
           </div>
 
-          <div className="rounded-lg border border-border bg-card p-2">
+          <div className="animate-rise rounded-lg border border-border bg-card p-2 shadow-[0_30px_60px_-40px_rgba(33,31,24,0.45)] [animation-delay:320ms]">
             <div className="flex items-center justify-between px-1.5 pb-2 pt-0.5">
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Student dashboard</span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Preview</span>
