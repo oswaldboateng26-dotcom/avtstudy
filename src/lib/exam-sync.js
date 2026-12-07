@@ -35,7 +35,8 @@ export const syncExamDates = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44().asServiceRole;
     const spec = await base44.entities.Specification.get(data.specificationId);
-    const existing = await base44.entities.ExamEntry.filter({ specification_id: spec.id }, { limit: 100 });
+    const existingPage = await base44.entities.ExamEntry.filter({ specification_id: spec.id }, { limit: 100 });
+    const existing = Array.isArray(existingPage) ? existingPage : existingPage?.items || [];
     const today = new Date().toISOString().slice(0, 10);
 
     if (existing.some((e) => e.last_verified === today)) {

@@ -26,8 +26,9 @@ export function AuthLayout({ title, subtitle, footer, children }) {
             ))}
           </ul>
         </div>
-        <p className="max-w-sm text-[11px] leading-relaxed text-slate-500">
-          T Level Management and Administration is open in controlled beta. Every other qualification is coming soon.
+        <p className="max-w-sm text-[11px] leading-relaxed text-slate-400">
+          T Level Management and Administration and T Level Accounting are open in controlled beta. Every other
+          qualification is coming soon.
         </p>
       </aside>
 
