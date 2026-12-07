@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { useCatalogue } from "@/hooks/useStudy";
 import PageHero from "@/components/site/PageHero";
+import Reveal from "@/components/site/Reveal";
 import { Pill } from "@/components/app/Badges";
 
 export const Route = createFileRoute("/_site/qualifications/btec")({
@@ -51,17 +52,19 @@ function BtecCatalogue() {
           </p>
         ) : (
           <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {subjects.map((subject) => (
-              <div key={subject.id} className="border-t border-border py-5">
-                <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-[0.9375rem] font-semibold leading-snug text-ink">{subject.name}</h2>
-                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">Coming soon</span>
+            {subjects.map((subject, i) => (
+              <Reveal key={subject.id} delay={Math.min(i, 6) * 0.05}>
+                <div className="border-t border-border py-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h2 className="text-[0.9375rem] font-semibold leading-snug text-ink">{subject.name}</h2>
+                    <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">Coming soon</span>
+                  </div>
+                  <p className="mt-1 text-[10.5px] uppercase tracking-[0.13em] text-slate-500">{subject.route_area || "BTEC"}</p>
+                  {subject.summary && (
+                    <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate-600">{subject.summary}</p>
+                  )}
                 </div>
-                <p className="mt-1 text-[10.5px] uppercase tracking-[0.13em] text-slate-500">{subject.route_area || "BTEC"}</p>
-                {subject.summary && (
-                  <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate-600">{subject.summary}</p>
-                )}
-              </div>
+              </Reveal>
             ))}
           </div>
         )}

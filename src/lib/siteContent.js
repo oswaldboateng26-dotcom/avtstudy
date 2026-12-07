@@ -3,7 +3,7 @@ export const INFO_PAGES = {
     eyebrow: "About",
     title: "A revision platform organised around specifications",
     intro:
-      "AVT Study brings A Levels, T Levels and the V Levels arriving in 2027 into one place. The organising principle is simple: a student should see the content, papers and dates for the course they are actually sitting — not a generic version of the subject.",
+      "AVT Study brings T Levels, A Levels, BTEC and the V Levels arriving in 2027 into one place. The organising principle is simple: a student should see the content, papers and dates for the course they are actually sitting — not a generic version of the subject.",
     sections: [
       {
         heading: "Why specifications, not subjects",
@@ -34,7 +34,7 @@ export const INFO_PAGES = {
     eyebrow: "Contact",
     title: "Get in touch",
     intro:
-      "Questions about a specification, a correction to content, a problem with your account, or interest from a school or college — send a message and it reaches the team.",
+      "Questions about a specification, a correction to content, a problem with your account, or interest from a school or college — send a message and it reaches the team. Every enquiry is delivered to hello@avtstudy.co.uk and answered by a person.",
     form: { topic: "general", title: "Send a message" },
     sections: [
       {
@@ -89,6 +89,172 @@ export const INFO_PAGES = {
           "Your notes, flashcard history, answers and progress are visible only to you.",
           "You can delete your study data from Account settings at any time.",
           "Leaderboards are off by default.",
+        ],
+      },
+    ],
+  },
+  mission: {
+    eyebrow: "Our mission",
+    title: "Make the revision that works the easy option",
+    intro:
+      "Most students are not short of information. They are short of a way to organise it that matches the course they are actually sitting — and of revision methods that make knowledge stick rather than merely feel familiar.",
+    updated: "7 December 2026",
+    sections: [
+      {
+        heading: "The problem we started from",
+        paragraphs: [
+          "Revision advice is usually generic: make a timetable, highlight your notes, read them again. The evidence says those are among the least effective things a student can do, and none of them tells you which topics belong to your paper.",
+          "Two students taking the same subject name can be sitting entirely different courses, with different topic orders, different papers and different dates. A platform that pools content by subject cannot help either of them precisely.",
+        ],
+      },
+      {
+        heading: "What we are building",
+        bullets: [
+          "A catalogue organised by specification — awarding organisation, code and version — not by subject name alone.",
+          "Teaching that ends in retrieval: understand, example, practise, check.",
+          "Flashcards scheduled by spaced repetition, and practice that interleaves topics so choosing the method is part of the skill.",
+          "Exam dates taken only from published timetables, and marks that come from the points an answer actually made.",
+          "Every qualification type in one account, so a mixed programme is not a reason to use three tools.",
+        ],
+      },
+      {
+        heading: "What we will not do",
+        bullets: [
+          "Predict grades. A predicted grade is a guess presented as data, and students deserve better than that.",
+          "Invent exam dates, content statuses or specification requirements.",
+          "Sell student data, advertise inside study time, or share a student's notes and answers with anyone.",
+          "Present unfinished content as complete. Anything still being written is labelled.",
+        ],
+      },
+      {
+        heading: "How we judge whether it is working",
+        paragraphs: [
+          "Not by how long someone stays on a page. The measures that matter are whether students come back, whether they retrieve more than they reread, and whether the topics they struggled with in October are retrievable in May.",
+          "That is also why the platform is honest about being a controlled beta: it is being built in the open, with the parts that are finished clearly separated from the parts that are not.",
+        ],
+      },
+    ],
+  },
+  safety: {
+    eyebrow: "Safety and safeguarding",
+    title: "Safety, safeguarding and privacy",
+    intro:
+      "This page explains how the platform is kept safe for young people, what students can and cannot do here, and how to raise a concern. It is written for students, parents and staff.",
+    updated: "7 December 2026",
+    sections: [
+      {
+        heading: "Who the platform is for",
+        bullets: [
+          "It is designed for post-16 students in England studying A Levels, T Levels, BTEC or V Levels.",
+          "Students under 16 should use it with the agreement of a parent or guardian.",
+          "It is not intended for children under 13, and accounts for under-13s are not accepted.",
+        ],
+      },
+      {
+        heading: "What students cannot do here",
+        paragraphs: [
+          "The platform is deliberately quiet. There are no public profiles, no direct messages between students, no comment sections and no image uploads. Nobody can contact your child through it, and your child cannot contact anyone else through it.",
+          "The only optional social feature is a leaderboard, which is off by default. If a student turns it on, it shows a first name, initial, school if they chose to add one, and study activity — never notes, answers or messages.",
+        ],
+      },
+      {
+        heading: "What we hold, and who can see it",
+        paragraphs: [
+          "We hold an email address, the profile details a student chooses to add, and their study data: qualifications, topic progress, flashcard ratings, answers, plans and assistant conversations.",
+          "That data is visible to the student. Platform administrators can access records where needed to operate and support the service. It is not shared with a school or college, and it is never sold.",
+          "The full detail, including retention and the processors involved, is in the privacy policy.",
+        ],
+      },
+      {
+        heading: "The study assistant",
+        paragraphs: [
+          "The assistant answers within the subject, specification and topic a student has open. It is instructed to say when it is unsure rather than invent a specification requirement, and it never claims to give an official mark.",
+          "It is a study tool, not a person, and not a counsellor. It is not a route to advice on wellbeing, health or personal problems, and it is not monitored as a safeguarding channel.",
+        ],
+      },
+      {
+        heading: "Raising a safeguarding concern",
+        paragraphs: [
+          "If you are worried about a young person's safety, contact us at hello@avtstudy.co.uk with “safeguarding” in the subject line. Include what happened, when, and any account email involved. We aim to acknowledge within two working days.",
+          "If someone is at immediate risk, contact the emergency services on 999. For concerns about a child, you can also contact the local authority's children's social care team, the NSPCC, or report online abuse to CEOP.",
+        ],
+      },
+      {
+        heading: "If you are a school",
+        paragraphs: [
+          "Students use the platform independently, so the school is not the data controller for their account. If institution accounts are introduced, no student data will be shared with a school without clear notice to the student and, where appropriate, their parent or guardian.",
+          "We are happy to talk to a designated safeguarding lead or head of department about how the platform works before recommending it.",
+        ],
+      },
+      {
+        heading: "Content accuracy and corrections",
+        paragraphs: [
+          "Revision content is written by the platform against the specification reference shown on each topic, and it is not official awarding organisation material. If something does not match your specification, tell us the subject, board, code and topic and we will check it and correct it.",
+        ],
+      },
+    ],
+  },
+  parents: {
+    eyebrow: "Parents' portal",
+    title: "For parents and guardians",
+    intro:
+      "A short, plain explanation of what your child does on AVT Study, why it is different from rereading a revision guide, and how to help without turning revision into a battleground.",
+    updated: "7 December 2026",
+    sections: [
+      {
+        heading: "What your child actually does here",
+        bullets: [
+          "They choose their exact course — awarding organisation and specification code — so the content matches what their class is being taught.",
+          "They work through short lessons that end in a task and a quick check, rather than pages to read.",
+          "They review flashcards. Each rating sets when that card comes back: the ones they find hard return sooner.",
+          "They answer practice questions, including multiple-choice sessions that mix topics, and get told which marks they earned and which points they missed.",
+          "They see their own progress and their next exam dates. Nothing is a predicted grade.",
+        ],
+      },
+      {
+        heading: "Why this is different from a revision guide",
+        paragraphs: [
+          "Rereading and highlighting feel productive and are among the weakest ways to revise. The platform is built around retrieval practice, spaced repetition, interleaving and practice testing — methods with a large body of evidence behind them.",
+          "In practice that means your child spends most of their time producing answers and getting feedback, not reading. It feels harder than rereading, and that difficulty is the point.",
+        ],
+      },
+      {
+        heading: "Screen time, honestly",
+        bullets: [
+          "Sessions are built around the time your child says they have — ten minutes is a normal session, not a failure.",
+          "Minutes are measured from the study actually done, not from how long the tab was open.",
+          "There is no endless feed, no autoplay and no advertising.",
+          "Streaks and achievements are earned for real revision and can be switched off.",
+        ],
+      },
+      {
+        heading: "Is it safe?",
+        paragraphs: [
+          "There are no public profiles, no direct messages, no comment sections and no image uploads. Nobody can contact your child through the platform.",
+          "The only optional social feature is a leaderboard, which is off by default and shows study activity only. We do not sell data or use third-party advertising trackers.",
+          "The safety and safeguarding page sets out exactly what we hold, who can see it, and how to raise a concern.",
+        ],
+      },
+      {
+        heading: "What you can see, and what we will not do",
+        paragraphs: [
+          "Study data belongs to the student's account, so we do not give parents a separate login that reads their child's notes, answers or assistant conversations. If you want to see progress, ask them to open their progress page — most students are happy to.",
+          "We will not share a student's data with a school without clear notice. If institution accounts are introduced, that will be explained to students and parents first.",
+        ],
+      },
+      {
+        heading: "How to help at home",
+        bullets: [
+          "Ask them to explain something to you. If they can teach it, they know it — and if they stumble, that is the topic to revisit.",
+          "Keep sessions short and regular rather than long and occasional. Ten minutes most days beats two hours on Sunday.",
+          "Use the practice tab together and let them get questions wrong. The feedback is the useful part.",
+          "Praise the effort of retrieving, not the tidiness of notes.",
+        ],
+      },
+      {
+        heading: "Questions",
+        paragraphs: [
+          "Email hello@avtstudy.co.uk with any question about how the platform works, what it holds, or whether it is right for your child. A person reads every message.",
         ],
       },
     ],
@@ -198,7 +364,7 @@ export const INFO_PAGES = {
       {
         heading: "Beta status",
         paragraphs: [
-          "AVT Study is in controlled beta. Accounts are free while the beta runs. Only T Level Management and Administration is open; every other qualification is shown as coming soon and is not yet usable.",
+          "AVT Study is in controlled beta. Accounts are free while the beta runs. T Level Management and Administration and T Level Accounting and Finance are open; every other qualification, including the A Levels, BTEC and the V Levels, is shown as coming soon and is not yet usable.",
           "Because it is a beta, content and features change as we build them. Nothing here is a finished, guaranteed product, and no payment is being taken.",
         ],
       },

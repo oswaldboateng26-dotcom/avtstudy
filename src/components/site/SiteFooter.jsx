@@ -16,17 +16,25 @@ const GROUPS = [
     links: [
       { label: "A Levels", to: "/qualifications/a-level" },
       { label: "T Levels", to: "/qualifications/t-level" },
+      { label: "BTEC", to: "/qualifications/btec" },
       { label: "V Levels", to: "/qualifications/v-level" },
-      { label: "Qualification information", to: "/info/qualification-information" },
+    ],
+  },
+  {
+    title: "Who we are",
+    links: [
+      { label: "Our mission", to: "/info/mission" },
+      { label: "Safety & safeguarding", to: "/info/safety" },
+      { label: "Parents' portal", to: "/info/parents" },
+      { label: "About", to: "/info/about" },
     ],
   },
   {
     title: "Support",
     links: [
-      { label: "About", to: "/info/about" },
       { label: "Contact", to: "/info/contact" },
       { label: "Help centre", to: "/info/help" },
-      { label: "V Level updates", to: "/qualifications/v-level" },
+      { label: "Qualification information", to: "/info/qualification-information" },
     ],
   },
   {
@@ -43,12 +51,12 @@ export default function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white">
       <div className="stage py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_repeat(5,1fr)]">
           <div>
             <Wordmark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
-              All your qualifications. One revision platform. Built around the official specifications for A Levels, T
-              Levels and the V Levels arriving in 2027.
+              All your qualifications. One revision platform. Built around the official specifications for T Levels, A
+              Levels, BTEC and the V Levels arriving in 2027.
             </p>
           </div>
           {GROUPS.map((group) => (
@@ -75,7 +83,12 @@ export default function SiteFooter() {
             © {new Date().getFullYear()} AVT Study. In controlled beta. An independent revision platform, not affiliated with any
             awarding organisation.
           </p>
-          <p>Specification content is referenced from official awarding organisation publications.</p>
+          <p>
+            Questions, corrections and safeguarding concerns:{" "}
+            <a href="mailto:hello@avtstudy.co.uk" className="font-medium text-slate-700 hover:text-ink hover:underline">
+              hello@avtstudy.co.uk
+            </a>
+          </p>
         </div>
       </div>
     </footer>

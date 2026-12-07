@@ -27,7 +27,7 @@ export default function SiteHeader() {
       <div className="bg-primary">
         <p className="stage py-1.5 text-center text-[11px] font-medium leading-snug text-ink">
           <span className="font-semibold">Controlled beta</span> · T Level Management and Administration and T Level Accounting
-          are open now — every other qualification is coming soon.
+          and Finance are open now — BTEC, A Levels and V Levels are coming soon.
         </p>
       </div>
       <div className="stage flex h-16 items-center justify-between gap-4">

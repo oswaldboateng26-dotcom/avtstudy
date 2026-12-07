@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { GraduationCap, LayoutDashboard, ShieldCheck, Users } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import SectionHead from "@/components/site/SectionHead";
+import Reveal from "@/components/site/Reveal";
 import EnquiryForm from "@/components/site/EnquiryForm";
 
 export const Route = createFileRoute("/_site/for-schools")({
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/_site/for-schools")({
       {
         name: "description",
         content:
-          "Students can use AVT Study independently in the current beta. Institution accounts for teachers and administrators are being prepared — register your interest.",
+          "Students can use AVT Study independently in the current beta. Institution accounts for teachers and administrators are being prepared — register your interest, and read how the platform handles safeguarding.",
       },
     ],
   }),
@@ -22,7 +23,7 @@ const POINTS = [
   {
     icon: GraduationCap,
     title: "The right specification",
-    body: "Students choose their board and specification code, so the content they see matches what you teach.",
+    body: "Students choose their board and specification code, so the content they see matches what you teach — including T Level core, ESP and specialism.",
   },
   {
     icon: LayoutDashboard,
@@ -31,13 +32,13 @@ const POINTS = [
   },
   {
     icon: ShieldCheck,
-    title: "Private by design",
-    body: "A student's notes, answers, flashcard history and progress are visible only to them.",
+    title: "Private and safe by design",
+    body: "No public profiles, no messaging between students, no image uploads. Notes and answers are visible only to the student.",
   },
   {
     icon: Users,
     title: "Mixed cohorts supported",
-    body: "A Levels, T Levels and mixed programmes live in one account — useful for students on combined timetables.",
+    body: "A Levels, T Levels, BTEC and mixed programmes live in one account — useful for students on combined timetables.",
   },
 ];
 
@@ -48,6 +49,21 @@ const PLANNED = [
   "Role-based access: teacher, institution administrator, platform administrator.",
 ];
 
+const SAFEGUARDING = [
+  {
+    title: "No way to contact a student",
+    body: "There are no direct messages, no comment sections and no profiles students can browse. The only optional social feature is a leaderboard, off by default.",
+  },
+  {
+    title: "Data stays with the student",
+    body: "We hold an email address and their study data. It is not shared with a school without clear notice, and it is never sold.",
+  },
+  {
+    title: "A route to raise a concern",
+    body: "Safeguarding concerns go to hello@avtstudy.co.uk with “safeguarding” in the subject line, acknowledged within two working days.",
+  },
+];
+
 function ForSchools() {
   return (
     <>
@@ -56,57 +72,95 @@ function ForSchools() {
         title="Supporting students without adding to your workload"
         body="Students can create their own account today and choose their exact specification. Institution accounts — for teachers, heads of department and administrators — are being prepared."
       >
-        <Link
-          to="/info/contact"
-          className="inline-flex h-11 items-center rounded-md border border-border bg-card px-5 text-[0.875rem] font-semibold text-ink hover:bg-secondary"
-        >
-          Talk to us
-        </Link>
+        <div className="flex flex-col gap-2.5 sm:flex-row">
+          <Link
+            to="/info/contact"
+            className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
+          >
+            Talk to us
+          </Link>
+          <Link
+            to="/info/safety"
+            className="inline-flex h-11 items-center justify-center rounded-md border border-border bg-card px-5 text-[0.875rem] font-semibold text-ink hover:bg-secondary"
+          >
+            Safeguarding overview
+          </Link>
+        </div>
       </PageHero>
 
       <section className="stage py-14 lg:py-16">
         <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-          {POINTS.map((c) => {
+          {POINTS.map((c, i) => {
             const Icon = c.icon;
             return (
-              <div key={c.title} className="border-t border-border pt-4">
-                <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                <h2 className="mt-2 text-[0.9375rem] font-semibold text-ink">{c.title}</h2>
-                <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{c.body}</p>
-              </div>
+              <Reveal key={c.title} delay={i * 0.06}>
+                <div className="border-t border-border pt-4">
+                  <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <h2 className="mt-2 text-[0.9375rem] font-semibold text-ink">{c.title}</h2>
+                  <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{c.body}</p>
+                </div>
+              </Reveal>
             );
           })}
         </div>
       </section>
 
       <section className="border-y border-border bg-surface">
-        <div className="stage grid gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-16">
-          <div>
+        <div className="stage py-14 lg:py-16">
+          <Reveal>
             <SectionHead
-              label="Next"
-              title="What institution accounts will include"
-              lede="We are building this next. Nothing below is available yet — we would rather say so than describe a feature that does not exist."
+              label="Safeguarding"
+              title="What staff usually ask first"
+              lede="Students use the platform independently, so the practical questions are about contact, data and what happens if something goes wrong."
             />
-            <ul className="mt-6 border-t border-slate-300">
-              {PLANNED.map((item) => (
-                <li key={item} className="border-b border-slate-300 py-3 text-[0.8125rem] leading-relaxed text-slate-700">
-                  {item}
-                </li>
-              ))}
-            </ul>
+          </Reveal>
+          <div className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+            {SAFEGUARDING.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.07}>
+                <div className="border-t border-slate-300 pt-4">
+                  <h3 className="text-[0.9375rem] font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
-
-          <EnquiryForm
-            topic="schools"
-            title="Register your school's interest"
-            description="Tell us which qualifications you teach and we will contact you when institution accounts open."
-            roleOptions={[
-              { value: "teacher", label: "Teacher" },
-              { value: "institution", label: "Head of department or administrator" },
-              { value: "other", label: "Something else" },
-            ]}
-          />
+          <Reveal delay={0.2}>
+            <Link
+              to="/info/safety"
+              className="mt-7 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink hover:underline"
+            >
+              Read the full safety and safeguarding page
+            </Link>
+          </Reveal>
         </div>
+      </section>
+
+      <section className="stage grid gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-16">
+        <div>
+          <SectionHead
+            label="Next"
+            title="What institution accounts will include"
+            lede="We are building this next. Nothing below is available yet — we would rather say so than describe a feature that does not exist."
+          />
+          <ul className="mt-6 border-t border-slate-300">
+            {PLANNED.map((item) => (
+              <li key={item} className="border-b border-slate-300 py-3 text-[0.8125rem] leading-relaxed text-slate-700">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <EnquiryForm
+          topic="schools"
+          title="Register your school's interest"
+          description="Tell us which qualifications you teach and we will contact you when institution accounts open."
+          roleOptions={[
+            { value: "teacher", label: "Teacher" },
+            { value: "institution", label: "Head of department or administrator" },
+            { value: "other", label: "Something else" },
+          ]}
+        />
       </section>
     </>
   );

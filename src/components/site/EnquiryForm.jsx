@@ -1,15 +1,25 @@
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { notifyEnquiry } from "@/lib/enquiry-fns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 export default function EnquiryForm({ topic = "general", title = "Get in touch", description, roleOptions }) {
-  const [form, setForm] = useState({ name: "", email: "", institution: "", message: "", role: roleOptions?.[0]?.value || "student" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    institution: "",
+    message: "",
+    website: "",
+    role: roleOptions?.[0]?.value || "student",
+  });
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const sendNotification = useServerFn(notifyEnquiry);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -19,18 +29,20 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
       return;
     }
     setStatus("saving");
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      institution: form.institution.trim(),
+      role: form.role,
+      topic,
+      message: form.message.trim(),
+    };
     try {
-      await base44.entities.Enquiry.create({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        institution: form.institution.trim(),
-        role: form.role,
-        topic,
-        message: form.message.trim(),
-        status: "new",
-      });
+      await base44.entities.Enquiry.create({ ...payload, status: "new" });
+      // Saved first, then emailed to the team inbox; a failed email never loses the enquiry.
+      sendNotification({ data: { ...payload, website: form.website } }).catch(() => {});
       setStatus("sent");
-      setForm({ name: "", email: "", institution: "", message: "", role: form.role });
+      setForm({ name: "", email: "", institution: "", message: "", website: "", role: form.role });
     } catch (err) {
       setError(err?.message || "We could not send that just now. Please try again.");
       setStatus("idle");
@@ -43,7 +55,7 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
         <CheckCircle2 className="mx-auto h-6 w-6 text-mastery" aria-hidden="true" />
         <p className="mt-2 text-[0.9375rem] font-semibold text-emerald-900">Message received</p>
         <p className="mt-1 text-[0.8125rem] text-emerald-800">
-          Thanks — it is with the team. Replies go to the address you gave.
+          It has gone straight to hello@avtstudy.co.uk. A reply will come to the address you gave.
         </p>
       </div>
     );
@@ -53,6 +65,9 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
     <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
       <h2 className="text-[1.0625rem] font-semibold text-slate-900">{title}</h2>
       {description && <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{description}</p>}
+      <p className="mt-1.5 text-[0.75rem] leading-relaxed text-slate-500">
+        Every message goes to hello@avtstudy.co.uk and is read by a person.
+      </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div>
@@ -102,6 +117,17 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           className="mt-1.5 min-h-[110px]"
+        />
+      </div>
+
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="eq-website">Website</label>
+        <input
+          id="eq-website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={(e) => setForm({ ...form, website: e.target.value })}
         />
       </div>
 

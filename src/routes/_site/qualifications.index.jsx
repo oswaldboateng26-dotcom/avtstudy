@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { asItems } from "@/lib/study";
 import PageHero from "@/components/site/PageHero";
 import SectionHead from "@/components/site/SectionHead";
+import Reveal from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/_site/qualifications/")({
   head: () => ({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/_site/qualifications/")({
       {
         name: "description",
         content:
-          "Browse the A Level and T Level catalogue, including awarding organisations and specification codes, and see the first V Levels planned for 2027.",
+          "Browse the A Level and T Level catalogue, including awarding organisations and specification codes, and see the BTEC subjects and first V Levels planned.",
       },
     ],
   }),
@@ -33,7 +34,7 @@ const CATALOGUES = [
     title: "T Levels",
     meta: "Core · Employer-set project · Occupational specialism",
     body: "The full current course list by route, with occupational specialisms, final-enrolment courses and the ones arriving in 2028.",
-    status: "One course open",
+    status: "Two courses open",
   },
   {
     to: "/qualifications/btec",
@@ -82,6 +83,7 @@ function QualificationsOverview() {
       return {
         aLevel: count("a_level"),
         tLevel: count("t_level"),
+        btec: count("btec"),
         vLevel: count("v_level"),
         aLevelSpecs: specCount("a_level"),
         tLevelSpecs: specCount("t_level"),
@@ -115,9 +117,9 @@ function QualificationsOverview() {
 
       <section className="stage py-14 lg:py-16">
         <div className="border-t border-border">
-          {CATALOGUES.map((c) => (
+          {CATALOGUES.map((c, i) => (
+            <Reveal key={c.to} delay={i * 0.05}>
             <Link
-              key={c.to}
               to={c.to}
               className="group grid gap-2 border-b border-border py-6 transition-colors hover:bg-card md:grid-cols-[0.9fr_1.8fr_auto] md:items-center md:gap-10"
             >
@@ -131,20 +133,24 @@ function QualificationsOverview() {
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </Link>
+            </Reveal>
           ))}
         </div>
 
-        <dl className="mt-10 grid gap-px sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {[
             { label: "A Level subjects", value: data?.aLevel ?? "—" },
             { label: "A Level specifications", value: data?.aLevelSpecs ?? "—" },
             { label: "T Level courses", value: data?.tLevel ?? "—" },
+            { label: "BTEC subjects planned", value: data?.btec ?? "—" },
             { label: "V Levels planned", value: data?.vLevel ?? "—" },
-          ].map((s) => (
-            <div key={s.label} className="border-l-2 border-primary/60 pl-4">
-              <dt className="font-display text-2xl font-semibold text-ink">{s.value}</dt>
-              <dd className="mt-0.5 text-[11.5px] text-slate-500">{s.label}</dd>
-            </div>
+          ].map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.06}>
+              <div className="border-l-2 border-primary/60 pl-4">
+                <dt className="font-display text-2xl font-semibold text-ink">{s.value}</dt>
+                <dd className="mt-0.5 text-[11.5px] text-slate-500">{s.label}</dd>
+              </div>
+            </Reveal>
           ))}
         </dl>
       </section>
@@ -158,11 +164,13 @@ function QualificationsOverview() {
           />
           <div className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
             {BUILD_NOTES.map((item, i) => (
-              <div key={item.title} className="border-t border-slate-300 pt-4">
-                <span className="font-mono text-[11px] font-semibold text-slate-500">0{i + 1}</span>
-                <h3 className="mt-2 text-[0.9375rem] font-semibold text-ink">{item.title}</h3>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
-              </div>
+              <Reveal key={item.title} delay={i * 0.07}>
+                <div className="border-t border-slate-300 pt-4">
+                  <span className="font-mono text-[11px] font-semibold text-slate-500">0{i + 1}</span>
+                  <h3 className="mt-2 text-[0.9375rem] font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600">{item.body}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

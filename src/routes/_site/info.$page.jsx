@@ -4,12 +4,20 @@ import { INFO_PAGES } from "@/lib/siteContent";
 import EnquiryForm from "@/components/site/EnquiryForm";
 
 export const Route = createFileRoute("/_site/info/$page")({
-  head: () => ({
-    meta: [
-      { title: "Information | AVT Study" },
-      { name: "description", content: "About AVT Study, contact, help, privacy, terms and accessibility information." },
-    ],
-  }),
+  head: ({ params }) => {
+    const content = INFO_PAGES[params.page];
+    return {
+      meta: [
+        { title: content ? `${content.title} | AVT Study` : "Information | AVT Study" },
+        {
+          name: "description",
+          content:
+            content?.intro?.slice(0, 158) ||
+            "About AVT Study: our mission, safety and safeguarding, parents' portal, contact, help, privacy, terms and accessibility.",
+        },
+      ],
+    };
+  },
   component: InfoPage,
 });
 
