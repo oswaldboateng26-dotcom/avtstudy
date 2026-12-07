@@ -213,6 +213,36 @@ export async function importTLevelCourse(base44, course) {
         source: "platform_written",
       });
     }
+
+    // Every lesson's knowledge check is a real multiple-choice question, so
+    // Practice runs on exactly the material the lessons teach.
+    for (const lesson of source.lessons || []) {
+      for (const check of lesson.check || []) {
+        if (!check?.prompt || !Array.isArray(check.options) || check.options.length < 2) continue;
+        const key = `${topic.id}||${check.prompt}`;
+        if (seenQuestions.has(key)) {
+          counts.questionsKept += 1;
+          continue;
+        }
+        seenQuestions.add(key);
+        questionRows.push({
+          specification_id: spec.id,
+          topic_id: topic.id,
+          topic_title: topic.title,
+          type: "mcq",
+          difficulty: "easy",
+          prompt: check.prompt,
+          options: check.options,
+          answer: check.answer,
+          explanation: check.feedback || "",
+          mark_points: [],
+          marks: 1,
+          assessment_objective: "",
+          spec_ref: topic.spec_ref,
+          source: "platform_written",
+        });
+      }
+    }
   }
   if (questionRows.length) counts.questionsCreated += items(await base44.entities.Question.bulkCreate(questionRows)).length;
 

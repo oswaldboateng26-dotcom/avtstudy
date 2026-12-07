@@ -19,7 +19,7 @@ const TYPE_LABELS = {
   scenario: "Scenario",
 };
 
-export default function QuestionRunner({ questions, onAnswered, onFinished }) {
+export default function QuestionRunner({ questions, onAnswered, onMarked, onFinished }) {
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState(null);
   const [written, setWritten] = useState("");
@@ -86,6 +86,7 @@ export default function QuestionRunner({ questions, onAnswered, onFinished }) {
       });
       setResult(marked);
       setMode("marked");
+      onMarked && onMarked(q, marked);
     } catch (err) {
       setMarkError(err?.message || "That answer could not be marked just now. Compare it with the model answer instead.");
     } finally {

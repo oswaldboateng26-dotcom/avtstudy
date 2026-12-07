@@ -122,13 +122,28 @@ export default {
   			'rise': {
   				from: { opacity: '0', transform: 'translateY(10px)' },
   				to: { opacity: '1', transform: 'translateY(0)' }
+  			},
+  			marquee: {
+  				from: { transform: 'translateX(0)' },
+  				to: { transform: 'translateX(-50%)' }
+  			},
+  			float: {
+  				'0%, 100%': { transform: 'translateY(0)' },
+  				'50%': { transform: 'translateY(-10px)' }
+  			},
+  			drift: {
+  				'0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+  				'50%': { transform: 'translate(14px, -12px) scale(1.06)' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out',
   			'pulse-ring': 'pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-  			rise: 'rise 0.5s ease-out both'
+  			rise: 'rise 0.5s ease-out both',
+  			marquee: 'marquee 38s linear infinite',
+  			float: 'float 7s ease-in-out infinite',
+  			drift: 'drift 12s ease-in-out infinite'
   		}
   	}
   },

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CalendarClock, ExternalLink, Loader2, RefreshCw } from "lucide-react";
@@ -113,9 +113,18 @@ function ExamsPage() {
         </label>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        <Link
+          to="/exam-prep"
+          className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-[0.8125rem] font-semibold text-primary-foreground hover:bg-primary/90"
+        >
+          Exam preparation — marked exam-style questions and sample papers
+        </Link>
+      </div>
+
       {next && nextDays != null && (
-        <div className="rounded-lg bg-ink p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Next examination</p>
+        <Link to="/exams/$examId" params={{ examId: next.id }} className="block rounded-lg bg-ink p-6 hover:opacity-95">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Next examination · open for details</p>
           <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-display text-[1.5rem] font-semibold text-white">
@@ -132,7 +141,7 @@ function ExamsPage() {
               <p className="text-[10px] uppercase tracking-wider text-slate-300">days to go</p>
             </div>
           </div>
-        </div>
+        </Link>
       )}
 
       {isLoading ? (

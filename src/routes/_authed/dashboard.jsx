@@ -128,18 +128,41 @@ function DashboardPage() {
   // specifications and progress: overdue reviews, weak topics, then new material.
   const starters = useMemo(() => {
     if (!data?.topics?.length) return [];
+    let built = [];
     try {
-      return buildPlan({
+      built = buildPlan({
         enrolments,
         topics: data.topics,
         progress: data.progress || [],
         dailyMinutes: profile?.daily_minutes || 30,
-      })
-        .filter((s) => s && s.topic_id && ACTIVITY_HREF[s.activity])
-        .slice(0, 3);
+      }).filter((s) => s && s.topic_id && ACTIVITY_HREF[s.activity]);
     } catch {
-      return [];
+      built = [];
     }
+    if (built.length) return built.slice(0, 3);
+
+    // Never leave the student without a way in: fall back to the first topic of
+    // each of their courses.
+    const seen = new Set();
+    return data.topics
+      .filter((t) => {
+        if (seen.has(t.specification_id)) return false;
+        seen.add(t.specification_id);
+        return true;
+      })
+      .slice(0, 3)
+      .map((t) => {
+        const enrolment = enrolments.find((e) => e.specification_id === t.specification_id);
+        return {
+          topic_id: t.id,
+          enrolment_id: enrolment?.id || "",
+          subject_name: enrolment?.subject_name || t.component_name || "Your course",
+          topic_title: t.title,
+          activity: "learn",
+          reason: "Start this topic",
+          minutes: 15,
+        };
+      });
   }, [data, enrolments, profile?.daily_minutes]);
 
   const lastStudied = useMemo(() => {

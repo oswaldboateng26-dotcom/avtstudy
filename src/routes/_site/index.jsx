@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DashboardPreview from "@/components/site/DashboardPreview";
+import HeroMarquee from "@/components/site/HeroMarquee";
+import QuickQuiz from "@/components/site/QuickQuiz";
 import { useAuth } from "@/lib/AuthContext";
 
 const QUALIFICATIONS = [
@@ -30,8 +32,8 @@ const QUALIFICATIONS = [
     to: "/qualifications/t-level",
     meta: "Core · Employer-set project · Occupational specialism",
     detail:
-      "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — with Management and Administration open now.",
-    status: "One course open",
+      "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration and Accounting are open now.",
+    status: "Two courses open",
   },
   {
     name: "V Levels",
@@ -107,12 +109,20 @@ function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-border bg-background">
-        <div className="stage grid gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
+      <section className="relative overflow-hidden border-b border-border bg-background">
+        <div
+          className="pointer-events-none absolute -left-32 top-8 h-72 w-72 animate-drift rounded-full bg-primary/25 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 animate-float rounded-full bg-primary/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="stage relative grid gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
             <p className="flex animate-rise items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-              <span className="h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
-              Controlled beta · Management and Administration open now
+              <span className="h-2 w-2 shrink-0 animate-pulse bg-primary" aria-hidden="true" />
+              Controlled beta · Management and Administration and Accounting open now
             </p>
             <h1 className="mt-6 animate-rise font-display text-[clamp(2.35rem,4.6vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink [animation-delay:80ms]">
               All your qualifications.
@@ -123,8 +133,9 @@ function HomePage() {
               </span>
             </h1>
             <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">
-              A Levels, T Levels and the V Levels arriving in 2027 — organised around the specification you are actually
-              sitting, with the topics, cards, questions and exam dates that belong to it.
+              Two T Level courses are open now — Management and Administration and Accounting and Finance — organised
+              around the specification you are actually sitting, with the topics, cards, questions and exam dates that
+              belong to it. A Levels and V Levels follow, subject by subject.
             </p>
             <div className="mt-8 flex animate-rise flex-col gap-2.5 [animation-delay:240ms] sm:flex-row">
               <Button asChild className="h-11 rounded-md px-6 text-[0.9375rem] font-semibold">
@@ -162,6 +173,25 @@ function HomePage() {
         </div>
       </section>
 
+      <HeroMarquee />
+
+      {/* Try a question */}
+      <section className="stage grid gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14 lg:py-16">
+        <div>
+          <p className="label-meta">Feel it first</p>
+          <h2 className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
+            Answer one question. That is the whole idea.
+          </h2>
+          <p className="mt-3 max-w-md text-[0.875rem] leading-relaxed text-slate-600">
+            Every topic asks you to produce an answer before it shows you one, then tells you which marks you earned and
+            which you lost. Try a real question here — no account needed.
+          </p>
+        </div>
+        <div className="animate-rise">
+          <QuickQuiz />
+        </div>
+      </section>
+
       {/* Open now */}
       <section className="border-b border-border bg-surface">
         <div className="stage flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
@@ -169,10 +199,11 @@ function HomePage() {
             <span className="mt-1.5 h-2 w-2 shrink-0 bg-mastery" aria-hidden="true" />
             <div>
               <p className="text-[0.9375rem] font-semibold text-ink">
-                T Level Management and Administration — City &amp; Guilds 8715
+                Two T Level courses are open: Management and Administration, and Accounting and Finance
               </p>
               <p className="mt-0.5 max-w-2xl text-[0.8125rem] leading-relaxed text-slate-600">
-                Core content, employer-set project and occupational specialisms are written and open. Every other
+                Both are specification-aligned end to end — core content, employer-set project and occupational
+                specialisms, with lessons, flashcards, practice, exam-style marking and per-paper dates. Every other
                 qualification shows as coming soon until its content is finished.
               </p>
             </div>
@@ -181,7 +212,7 @@ function HomePage() {
             to="/qualifications/t-level"
             className="inline-flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-semibold text-ink hover:underline"
           >
-            See the course
+            See the courses
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>

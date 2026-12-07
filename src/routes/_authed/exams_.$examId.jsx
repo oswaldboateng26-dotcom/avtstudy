@@ -5,7 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { daysUntil, formatDate } from "@/lib/study";
 import { ExamStatusBadge, Pill } from "@/components/app/Badges";
 
-export const Route = createFileRoute("/_authed/exams/$examId")({
+export const Route = createFileRoute("/_authed/exams_/$examId")({
   component: ExamDetailPage,
 });
 
@@ -45,13 +45,23 @@ function ExamDetailPage() {
   }
 
   const days = daysUntil(exam.exam_date);
-  const duration =
-    exam.duration_minutes
-      ? `${Math.floor(exam.duration_minutes / 60)}h${exam.duration_minutes % 60 ? ` ${exam.duration_minutes % 60}m` : ""}`
-      : null;
+  const duration = exam.duration_minutes
+    ? `${Math.floor(exam.duration_minutes / 60)}h${exam.duration_minutes % 60 ? ` ${exam.duration_minutes % 60}m` : ""}`
+    : null;
 
   const rows = [
-    { label: "Date", value: exam.exam_date ? formatDate(exam.exam_date, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }) : "Not yet confirmed" },
+    {
+      label: "Date",
+      value: exam.exam_date
+        ? formatDate(exam.exam_date, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "Europe/London",
+          })
+        : "Not yet confirmed",
+    },
     { label: "Start time", value: exam.start_time || "Not published" },
     { label: "Duration", value: duration || "Not published" },
     { label: "Series", value: exam.series || "—" },
@@ -95,6 +105,13 @@ function ExamDetailPage() {
             </div>
           ))}
         </dl>
+
+        <Link
+          to="/exam-prep"
+          className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-primary-foreground hover:bg-primary/90"
+        >
+          Prepare for this paper
+        </Link>
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-6">

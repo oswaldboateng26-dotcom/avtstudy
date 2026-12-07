@@ -1,8 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronDown, Loader2, Search } from "lucide-react";
+import { ChevronDown, Loader2 } from "lucide-react";
 import { useCatalogue } from "@/hooks/useStudy";
-import { Input } from "@/components/ui/input";
 import PageHero from "@/components/site/PageHero";
 import { AvailabilityBadge, SpecPill } from "@/components/app/Badges";
 
@@ -22,22 +21,11 @@ export const Route = createFileRoute("/_site/qualifications/a-level")({
 
 function ALevelCatalogue() {
   const { data, isLoading } = useCatalogue();
-  const [search, setSearch] = useState("");
-  const [board, setBoard] = useState("");
 
-  const subjects = useMemo(() => {
-    const list = (data?.subjects || []).filter((s) => s.qualification_type === "a_level");
-    const q = search.trim().toLowerCase();
-    const filtered = q ? list.filter((s) => s.name.toLowerCase().includes(q)) : list;
-    if (!board) return filtered;
-    return filtered.filter((s) => (data?.specsBySubject[s.id] || []).some((sp) => sp.awarding_body === board));
-  }, [data, search, board]);
-
-  const boards = useMemo(() => {
-    const set = new Set();
-    (data?.specifications || []).filter((s) => s.qualification_type === "a_level").forEach((s) => set.add(s.awarding_body));
-    return Array.from(set).sort();
-  }, [data]);
+  const subjects = useMemo(
+    () => (data?.subjects || []).filter((s) => s.qualification_type === "a_level"),
+    [data],
+  );
 
   const totalSpecs = (data?.specifications || []).filter((s) => s.qualification_type === "a_level").length;
 
@@ -46,64 +34,36 @@ function ALevelCatalogue() {
       <PageHero
         eyebrow="A Levels"
         title="Every subject, with the specification behind it"
-        body={`${subjects.length} subjects and ${totalSpecs} recorded specifications. Open a subject to see the awarding organisations and codes we hold — AQA 7357 and OCR H240 are different courses, and you choose the one you are actually sitting.`}
+        body={`A Level revision opens subject by subject. ${totalSpecs} specifications are recorded and being built — AQA 7357 and OCR H240 are different courses, and each one gets its own topics, cards and papers when it opens.`}
       />
 
       <section className="stage py-10 lg:py-12">
-        <div className="flex flex-col gap-2.5 sm:flex-row">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search subjects — e.g. Mathematics, Psychology, Geography"
-              className="h-11 rounded-md border-border pl-9"
-              aria-label="Search A Level subjects"
-            />
-          </div>
-          <select
-            value={board}
-            onChange={(e) => setBoard(e.target.value)}
-            className="h-11 rounded-md border border-border bg-card px-3 text-[0.875rem] focus:border-slate-500 focus:outline-none sm:w-56"
-            aria-label="Filter by awarding organisation"
-          >
-            <option value="">All awarding organisations</option>
-            {boards.map((b) => (
-              <option key={b} value={b}>
-                {b}
-              </option>
-            ))}
-          </select>
-        </div>
-
         {isLoading ? (
           <div className="flex h-48 items-center justify-center">
             <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
           </div>
         ) : subjects.length === 0 ? (
           <div className="mt-6 border border-dashed border-border bg-card p-8 text-center">
-            {search || board ? (
-              <>
-                <p className="text-[0.9375rem] font-semibold text-ink">No subject matches that search</p>
-                <p className="mx-auto mt-1 max-w-md text-[0.8125rem] leading-relaxed text-slate-600">
-                  Try a different subject name, or clear the filter to see the whole catalogue.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="text-[0.9375rem] font-semibold text-ink">A Level revision is coming soon</p>
-                <p className="mx-auto mt-1 max-w-md text-[0.8125rem] leading-relaxed text-slate-600">
-                  We are building A Level subjects specification by specification. T Level Management and Administration is
-                  open now — register and we will tell you the moment your subject opens.
-                </p>
-                <Link
-                  to="/register"
-                  className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
-                >
-                  Create an account
-                </Link>
-              </>
-            )}
+            <p className="text-[0.9375rem] font-semibold text-ink">A Level revision is coming soon</p>
+            <p className="mx-auto mt-1 max-w-md text-[0.8125rem] leading-relaxed text-slate-600">
+              We are building A Level subjects specification by specification, so nothing here is half-finished. T Level
+              Management and Administration and T Level Accounting are open now — register and we will tell you the moment
+              your A Level subject opens.
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <Link
+                to="/register"
+                className="inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                Create an account
+              </Link>
+              <Link
+                to="/qualifications/t-level"
+                className="inline-flex h-10 items-center rounded-md border border-border bg-card px-5 text-[0.8125rem] font-semibold text-ink hover:bg-secondary"
+              >
+                See the open T Levels
+              </Link>
+            </div>
           </div>
         ) : (
           <ul className="mt-6 border-t border-border">

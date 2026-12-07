@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Shuffle, Sparkles, Timer } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -79,10 +79,15 @@ function PracticePage() {
     [data, enrolments],
   );
 
+  // Practice is quick retrieval only: multiple choice, at most ten a sitting.
+  // Written exam-style answers and whole papers live in Exam preparation.
   const questions = useMemo(() => {
     const visible = new Set(topics.map((t) => t.id));
-    const list = (data?.questions || []).filter((q) => visible.has(q.topic_id));
-    return mixed ? shuffle(list) : list;
+    const list = (data?.questions || []).filter(
+      (q) => visible.has(q.topic_id) && q.type === "mcq" && Array.isArray(q.options) && q.options.length > 0,
+    );
+    const ordered = mixed ? shuffle(list) : list;
+    return ordered.slice(0, 10);
   }, [data, mixed, topics]);
 
   const reset = () => {
@@ -148,8 +153,13 @@ function PracticePage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-[1.5rem] font-semibold text-slate-900">Practice</h1>
-        <p className="mt-1 text-[0.875rem] text-slate-600">
-          Low-stakes testing with feedback on every answer. Written answers show the points a strong response needs.
+        <p className="mt-1 max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">
+          Ten quick multiple-choice questions a session, with feedback on every answer. Written exam-style answers and
+          full marked papers live in{" "}
+          <Link to="/exam-prep" className="font-semibold text-ink underline underline-offset-2">
+            Exam preparation
+          </Link>
+          .
         </p>
       </div>
 

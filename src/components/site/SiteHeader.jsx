@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
 import BrandMark from "@/components/site/BrandMark";
+import ThemeToggle from "@/components/site/ThemeToggle";
 
 const NAV = [
   { label: "Home", to: "/" },
@@ -25,8 +26,8 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
       <div className="bg-primary">
         <p className="stage py-1.5 text-center text-[11px] font-medium leading-snug text-ink">
-          <span className="font-semibold">Controlled beta</span> · T Level Management and Administration is open now — every
-          other qualification is coming soon.
+          <span className="font-semibold">Controlled beta</span> · T Level Management and Administration and T Level Accounting
+          are open now — every other qualification is coming soon.
         </p>
       </div>
       <div className="stage flex h-16 items-center justify-between gap-4">
@@ -47,6 +48,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle className="mr-1" />
           {isLoadingAuth ? (
             <div className="h-9 w-40 animate-pulse rounded-lg bg-slate-100" />
           ) : isAuthenticated ? (
@@ -89,6 +91,10 @@ export default function SiteHeader() {
                 {item.label}
               </Link>
             ))}
+            <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
+              <span className="text-[12px] font-medium text-slate-600">Appearance</span>
+              <ThemeToggle />
+            </div>
             <div className="mt-3 flex flex-col gap-2">
               {isAuthenticated ? (
                 <Button asChild className="rounded-md">

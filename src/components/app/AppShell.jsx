@@ -15,6 +15,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
+import ThemeToggle from "@/components/site/ThemeToggle";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 
@@ -127,6 +128,7 @@ export default function AppShell() {
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <ThemeToggle className="hidden sm:inline-flex" />
             <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-300 lg:hidden">
               <Flame className="h-3 w-3" aria-hidden="true" />
               {profile?.streak_count || 0}

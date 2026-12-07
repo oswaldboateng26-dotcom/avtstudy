@@ -197,3 +197,97 @@
     color: hsl(var(--primary));
   }
 }
+
+/*
+ * Dark mode.
+ *
+ * The semantic tokens already flip, but much of the app is written with literal
+ * slate utilities. These rules remap those literals inside `.dark` so the whole
+ * product darkens coherently, instead of leaving white cards on a dark page.
+ */
+@layer utilities {
+  .dark .bg-white {
+    background-color: hsl(var(--card));
+  }
+  .dark .bg-white\/90,
+  .dark .bg-white\/95 {
+    background-color: hsl(var(--card) / 0.92);
+  }
+  .dark .bg-slate-50,
+  .dark .bg-slate-50\/60,
+  .dark .bg-slate-100 {
+    background-color: hsl(var(--muted));
+  }
+  .dark .bg-slate-900 {
+    background-color: hsl(45 14% 11%);
+  }
+  .dark .text-slate-900,
+  .dark .text-slate-800 {
+    color: hsl(var(--foreground));
+  }
+  .dark .text-slate-700 {
+    color: hsl(var(--foreground) / 0.84);
+  }
+  .dark .text-slate-600,
+  .dark .text-slate-500 {
+    color: hsl(var(--muted-foreground));
+  }
+  .dark .text-slate-400 {
+    color: hsl(var(--muted-foreground) / 0.8);
+  }
+  .dark .border-slate-100,
+  .dark .border-slate-200,
+  .dark .border-slate-300 {
+    border-color: hsl(var(--border));
+  }
+  .dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: hsl(var(--border));
+  }
+  .dark .bg-amber-50,
+  .dark .bg-amber-50\/60 {
+    background-color: rgb(146 64 14 / 0.22);
+  }
+  .dark .border-amber-200,
+  .dark .border-amber-300 {
+    border-color: rgb(180 83 9 / 0.45);
+  }
+  .dark .text-amber-900,
+  .dark .text-amber-800 {
+    color: rgb(253 230 138);
+  }
+  .dark .bg-emerald-50 {
+    background-color: rgb(6 78 59 / 0.28);
+  }
+  .dark .text-emerald-900,
+  .dark .text-emerald-800,
+  .dark .text-emerald-700 {
+    color: rgb(167 243 208);
+  }
+  .dark .bg-red-50 {
+    background-color: rgb(127 29 29 / 0.3);
+  }
+  .dark .bg-blue-50 {
+    background-color: rgb(30 58 138 / 0.28);
+  }
+  .dark .text-blue-700 {
+    color: rgb(191 219 254);
+  }
+  .dark .bg-primary\/5 {
+    background-color: hsl(var(--primary) / 0.1);
+  }
+  .dark .bg-primary\/10 {
+    background-color: hsl(var(--primary) / 0.16);
+  }
+  .dark .bg-primary\/25 {
+    background-color: hsl(var(--primary) / 0.28);
+  }
+  .dark .hover\:bg-slate-100:hover {
+    background-color: hsl(var(--muted));
+  }
+  .dark .hover\:text-slate-900:hover {
+    color: hsl(var(--foreground));
+  }
+  .dark .hover\:bg-secondary:hover {
+    background-color: hsl(var(--secondary));
+  }
+}

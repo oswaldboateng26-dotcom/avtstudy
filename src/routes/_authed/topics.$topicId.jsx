@@ -243,8 +243,6 @@ function TopicPage() {
         </div>
       </header>
 
-      <LessonPath topic={topic} rows={data.lessonProgress} />
-
       {inProgress && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
           <p className="flex items-center gap-1.5 text-[0.8125rem] font-semibold text-amber-900">
@@ -260,6 +258,10 @@ function TopicPage() {
 
       {tab === "learn" && (
         <div className="grid gap-5 lg:grid-cols-12">
+          <div className="lg:col-span-12">
+            <LessonPath topic={topic} rows={data.lessonProgress} />
+          </div>
+
           <div className="lg:col-span-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
               {topic.notes ? (
@@ -400,7 +402,16 @@ function TopicPage() {
       {tab === "exam" && (
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-[0.9375rem] font-semibold text-slate-900">Your papers</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[0.9375rem] font-semibold text-slate-900">Your papers</h2>
+              <Link
+                to="/exam-prep"
+                search={{ enrolment: enrolment?.id, topic: topic.id }}
+                className="text-[11.5px] font-semibold text-ink underline underline-offset-2"
+              >
+                Exam prep
+              </Link>
+            </div>
             <div className="mt-3 space-y-2">
               {exams.length ? (
                 exams.map((exam) => <ExamCard key={exam.id} exam={exam} showSubject={false} />)
