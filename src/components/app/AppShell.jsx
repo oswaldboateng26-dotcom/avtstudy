@@ -156,9 +156,7 @@ export default function AppShell() {
         </header>
 
         <main className="mx-auto w-full max-w-[1440px] px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-14">
-          <div key={pathname} className="animate-page-in">
-            <Outlet />
-          </div>
+          <Outlet />
         </main>
       </div>
 

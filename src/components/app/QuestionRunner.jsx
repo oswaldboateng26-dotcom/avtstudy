@@ -28,7 +28,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   const [result, setResult] = useState(null);
   const [marking, setMarking] = useState(false);
   const [markError, setMarkError] = useState("");
-  const [showPad, setShowPad] = useState(true);
+  const [showPad, setShowPad] = useState(false);
   const runMark = useServerFn(markAnswer);
 
   useEffect(() => {
@@ -107,20 +107,6 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
           <Pill className="bg-secondary text-slate-600 ring-border">{q.difficulty}</Pill>
           <Pill className="bg-secondary text-slate-600 ring-border">{total} marks</Pill>
           {q.spec_ref ? <Pill className="bg-secondary text-slate-600 ring-border">{q.spec_ref}</Pill> : null}
-          <button
-            type="button"
-            onClick={() => setShowPad((v) => !v)}
-            aria-pressed={showPad}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all active:scale-95",
-              showPad
-                ? "border-ink bg-ink text-white shadow-sm"
-                : "border-border bg-card text-slate-700 hover:border-ink hover:text-ink",
-            )}
-          >
-            <NotebookPen className="h-3.5 w-3.5" aria-hidden="true" />
-            Notepad
-          </button>
         </div>
       </div>
 
@@ -298,8 +284,8 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
         )}
 
         {showPad && (
-          <div key={q.id} className="mt-4 animate-pop lg:absolute lg:right-5 lg:top-5 lg:mt-0 lg:w-[300px]">
-            <Notepad />
+          <div className="mt-4 lg:absolute lg:right-5 lg:top-5 lg:mt-0 lg:w-[300px]">
+            <Notepad key={q.id} />
           </div>
         )}
       </div>
