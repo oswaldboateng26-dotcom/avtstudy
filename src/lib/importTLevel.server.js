@@ -27,12 +27,13 @@ export async function importTLevelCourse(base44, course) {
     assessmentsCreated: 0,
   };
 
+  const qt = course.qualificationType || "t_level";
   let subject = items(await base44.entities.Subject.filter({ slug: course.slug }))[0];
 
   // The catalogue seeds a placeholder subject for every planned T Level. Reuse
   // it by name rather than creating a second "Accounting" in the catalogue.
   if (!subject) {
-    const tLevelSubjects = items(await base44.entities.Subject.filter({ qualification_type: "t_level" }));
+    const tLevelSubjects = items(await base44.entities.Subject.filter({ qualification_type: qt }));
     const wanted = (course.subjectName || "").trim().toLowerCase();
     const match = tLevelSubjects.find((s) => (s.name || "").trim().toLowerCase() === wanted);
     if (match) {
@@ -50,7 +51,7 @@ export async function importTLevelCourse(base44, course) {
     subject = await base44.entities.Subject.create({
       name: course.subjectName || course.title.replace("T Level Technical Qualification in ", ""),
       slug: course.slug,
-      qualification_type: "t_level",
+      qualification_type: qt,
       route_area: course.routeArea || "",
       status: "active",
       summary: course.summary,
@@ -59,14 +60,25 @@ export async function importTLevelCourse(base44, course) {
     counts.subjectCreated += 1;
   }
 
+  // A catalogue placeholder (e.g. a BTEC subject seeded as coming soon) becomes
+  // the live subject once its content is loaded.
+  if (subject) {
+    subject = await base44.entities.Subject.update(subject.id, {
+      status: "active",
+      summary: course.summary,
+      route_area: course.routeArea || subject.route_area || "",
+      sort_order: course.sortOrder || subject.sort_order || 30,
+    });
+  }
+
   let spec = items(
     await base44.entities.Specification.filter({ awarding_body: course.awardingBody, code: course.code }),
-  ).find((s) => s.qualification_type === "t_level");
+  ).find((s) => s.qualification_type === qt);
 
   const specFields = {
     subject_id: subject.id,
     subject_name: subject.name,
-    qualification_type: "t_level",
+    qualification_type: qt,
     awarding_body: course.awardingBody,
     code: course.code,
     title: course.title,
@@ -204,7 +216,7 @@ export async function importTLevelCourse(base44, course) {
         difficulty: q.difficulty || "medium",
         prompt: q.prompt,
         options: q.options || [],
-        answer: q.answer,
+        answer: q.answer || (q.markPoints || []).join(" "),
         explanation: q.explanation || "",
         mark_points: q.markPoints || [],
         marks: q.marks || 0,
@@ -291,8 +303,8 @@ export async function importTLevelCourse(base44, course) {
       continue;
     }
     assessmentRows.push({
-      specification_id: spec.id,
-      qualification_type: "t_level",
+    specification_id: spec.id,
+      qualification_type: qt,
       subject_name: subject.name,
       awarding_body: course.awardingBody,
       spec_code: course.code,

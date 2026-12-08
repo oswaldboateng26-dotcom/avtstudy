@@ -13,12 +13,19 @@
       "enum": [
         "a_level",
         "t_level",
-        "v_level"
+        "v_level",
+        "btec"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "yellow"
       ]
     },
     "awarding_body": {
       "type": "string",
-      "description": "AQA, Pearson Edexcel, OCR, WJEC/Eduqas, CCEA, City & Guilds, NCFE"
+      "description": "AQA, Pearson Edexcel, OCR, WJEC/Eduqas, CCEA, City & Guilds, NCFE, Pearson"
     },
     "code": {
       "type": "string",
