@@ -28,7 +28,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   const [result, setResult] = useState(null);
   const [marking, setMarking] = useState(false);
   const [markError, setMarkError] = useState("");
-  const [showPad, setShowPad] = useState(false);
+  const [showPad, setShowPad] = useState(true);
   const runMark = useServerFn(markAnswer);
 
   useEffect(() => {
@@ -107,10 +107,32 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
           <Pill className="bg-secondary text-slate-600 ring-border">{q.difficulty}</Pill>
           <Pill className="bg-secondary text-slate-600 ring-border">{total} marks</Pill>
           {q.spec_ref ? <Pill className="bg-secondary text-slate-600 ring-border">{q.spec_ref}</Pill> : null}
+          <button
+            type="button"
+            onClick={() => setShowPad((value) => !value)}
+            aria-pressed={showPad}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 transition-colors",
+              showPad ? "bg-ink text-white ring-ink" : "bg-secondary text-slate-600 ring-border hover:text-ink",
+            )}
+          >
+            <NotebookPen className="h-3 w-3" aria-hidden="true" />
+            Notepad
+          </button>
         </div>
       </div>
 
-      <div className={cn("mt-3 rounded-lg border border-border bg-card p-5 sm:p-6", showPad && "relative lg:pr-[336px]")}>
+      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-secondary">
+        <div
+          className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
+          style={{ width: `${Math.round((index / questions.length) * 100)}%` }}
+        />
+      </div>
+
+      <div
+        key={q.id}
+        className={cn("mt-3 animate-rise rounded-lg border border-border bg-card p-5 sm:p-6", showPad && "relative xl:pr-[336px]")}
+      >
         <p className="label-meta">{q.topic_title}</p>
         <p className="mt-2 whitespace-pre-line text-[1rem] font-medium leading-relaxed text-ink">{q.prompt}</p>
 
@@ -284,7 +306,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
         )}
 
         {showPad && (
-          <div className="mt-4 lg:absolute lg:right-5 lg:top-5 lg:mt-0 lg:w-[300px]">
+          <div className="mt-4 xl:absolute xl:right-5 xl:top-5 xl:mt-0 xl:w-[300px]">
             <Notepad key={q.id} />
           </div>
         )}

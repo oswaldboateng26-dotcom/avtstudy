@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, Repeat, Shuffle, Timer } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import SectionHead from "@/components/site/SectionHead";
 import Reveal from "@/components/site/Reveal";
+import DiagramStrip from "@/components/site/Diagrams";
 
 export const Route = createFileRoute("/_site/how-it-works")({
   head: () => ({
@@ -179,6 +180,10 @@ function HowItWorks() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="stage pb-14">
+        <DiagramStrip />
       </section>
 
       <section className="bg-ink">

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Flame, Layers, Loader2, Sparkles, Target, Timer } from "lucide-react";
+import { ArrowRight, Layers, Loader2, Sparkles, Target, Timer } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { useAuth } from "@/lib/AuthContext";
@@ -14,6 +14,7 @@ import ExamCard from "@/components/app/ExamCard";
 import SubjectCard from "@/components/app/SubjectCard";
 import PlanTaskList from "@/components/app/PlanTaskList";
 import EmptyState from "@/components/app/EmptyState";
+import HeroStats from "@/components/app/dashboard/HeroStats";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authed/dashboard")({
@@ -193,6 +194,22 @@ function DashboardPage() {
     }
   };
 
+  // A finished plan is worth a small celebration — once per visit, not per click.
+  const planComplete = plan.length > 0 && plan.every((item) => item.done);
+  const celebrated = useRef(false);
+  useEffect(() => {
+    if (!planComplete || celebrated.current) return;
+    celebrated.current = true;
+    import("canvas-confetti").then(({ default: confetti }) => {
+      confetti({
+        particleCount: 90,
+        spread: 72,
+        origin: { y: 0.35 },
+        colors: ["#F5C928", "#287A55", "#E9A928", "#211F18"],
+      });
+    });
+  }, [planComplete]);
+
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const name = profile?.first_name || (user?.full_name || "").split(" ")[0] || "there";
@@ -256,29 +273,12 @@ function DashboardPage() {
               </h1>
               <p className="mt-1.5 max-w-md text-[0.875rem] text-slate-300">{message}</p>
             </div>
-            <div className="flex gap-2">
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.06, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center"
-              >
-                <p className="flex items-center justify-center gap-1 font-display text-xl font-semibold text-white">
-                  <Flame className={cn("h-4 w-4 text-amber-400", streak > 0 && "animate-float")} aria-hidden="true" />
-                  {streak}
-                </p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">day streak</p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.14, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center"
-              >
-                <p className="font-display text-xl font-semibold text-white">{profile?.xp || 0}</p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">XP</p>
-              </motion.div>
-            </div>
+            <HeroStats
+              xp={profile?.xp || 0}
+              streak={streak}
+              minutesToday={weekBars[weekBars.length - 1]?.minutes || 0}
+              goal={profile?.daily_minutes || 30}
+            />
           </div>
         </div>
       </section>
@@ -425,7 +425,7 @@ function DashboardPage() {
               <div
                 key={s.label}
                 style={{ animationDelay: `${i * 60}ms` }}
-                className="animate-rise rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition-colors hover:border-ink"
+                className="animate-rise rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_40px_-30px_rgba(33,31,24,0.45)]"
               >
                 <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
                 <p className="mt-2 font-display text-xl font-semibold text-slate-900">{s.value}</p>
@@ -440,12 +440,12 @@ function DashboardPage() {
           <div className="mt-2 flex items-end gap-2">
             {weekBars.map((d) => (
               <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
-                <div className="flex h-16 w-full items-end rounded-md bg-slate-100">
+                <div className="flex h-16 w-full items-end overflow-hidden rounded-md bg-slate-100">
                   <motion.div
                     initial={{ height: 0 }}
                     animate={{ height: `${Math.round((d.minutes / maxMinutes) * 100)}%` }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full rounded-md bg-primary/80"
+                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full rounded-t-md bg-gradient-to-t from-primary/50 via-primary/80 to-primary"
                     title={`${d.minutes} minutes`}
                   />
                 </div>

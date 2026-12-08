@@ -16,6 +16,7 @@ import QuickQuiz from "@/components/site/QuickQuiz";
 import QuickAnswers from "@/components/site/QuickAnswers";
 import Reveal from "@/components/site/Reveal";
 import ScienceSection from "@/components/site/ScienceSection";
+import DiagramStrip from "@/components/site/Diagrams";
 import ScrollStory from "@/components/site/ScrollStory";
 import HomeFeatures from "@/components/site/HomeFeatures";
 import { useAuth } from "@/lib/AuthContext";
@@ -281,6 +282,10 @@ function HomePage() {
       <HomeFeatures />
 
       {/* Science */}
+      <section className="stage pb-16">
+        <DiagramStrip />
+      </section>
+
       <ScienceSection />
 
       {/* Mixed qualifications */}
