@@ -81,17 +81,24 @@ export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal =
       </motion.div>
 
       {week.length > 0 && (
-        <div className="mt-1 flex w-full items-center gap-1.5">
-          {week.map((d, i) => (
-            <motion.span
-              key={d.date}
-              initial={{ scaleX: 0, opacity: 0 }}
-              animate={{ scaleX: 1, opacity: 1 }}
-              transition={{ delay: 0.3 + i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              title={`${d.label}: ${d.minutes} min`}
-              className={cn("h-1.5 flex-1 origin-left rounded-full", d.minutes > 0 ? "bg-primary" : "bg-white/15")}
-            />
-          ))}
+        <div className="mt-2 w-full">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+            This week · minutes studied
+          </p>
+          <div className="mt-1 flex items-start gap-1.5">
+            {week.map((d, i) => (
+              <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
+                <motion.span
+                  initial={{ scaleY: 0, opacity: 0 }}
+                  animate={{ scaleY: 1, opacity: 1 }}
+                  transition={{ delay: 0.3 + i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  title={`${d.label}: ${d.minutes} min`}
+                  className={cn("h-2 w-full origin-bottom rounded-full", d.minutes > 0 ? "bg-primary" : "bg-white/15")}
+                />
+                <span className="text-[8px] uppercase text-slate-400">{(d.label || "").slice(0, 2)}</span>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

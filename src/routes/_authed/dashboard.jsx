@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { motion } from "framer-motion";
 import { asItems, currentStreak, progressPercent, todayISO } from "@/lib/study";
 import { celebrate, celebrateBig } from "@/lib/celebrate";
+import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import { ACTIVITY_HREF, buildPlan } from "@/lib/plan";
 import { logStudy } from "@/lib/session";
 import ExamCard from "@/components/app/ExamCard";
@@ -267,15 +268,25 @@ function DashboardPage() {
               </h1>
               <p className="mt-1.5 max-w-md text-[0.875rem] text-slate-300">{message}</p>
             </div>
-            <HeroStats
-              xp={profile?.xp || 0}
-              streak={streak}
-              minutesToday={weekBars[weekBars.length - 1]?.minutes || 0}
-              goal={profile?.daily_minutes || 30}
-              week={weekBars}
-            />
+            <Link
+              to="/progress"
+              aria-label="Open your full progress: XP, level, streak and study time"
+              className="block rounded-2xl transition-transform hover:-translate-y-0.5"
+            >
+              <HeroStats
+                xp={profile?.xp || 0}
+                streak={streak}
+                minutesToday={weekBars[weekBars.length - 1]?.minutes || 0}
+                goal={profile?.daily_minutes || 30}
+                week={weekBars}
+              />
+            </Link>
           </div>
         </div>
+      </section>
+
+      <section>
+        <LiveDiagramStrip variant="student" />
       </section>
 
       {starters.length > 0 && (

@@ -174,7 +174,7 @@ function QualificationsOverview() {
       </section>
 
       <section className="stage py-12">
-        <LiveDiagramStrip />
+        <LiveDiagramStrip variant="catalogue" />
       </section>
 
       <section id="catalogue" className="border-y border-border bg-surface">

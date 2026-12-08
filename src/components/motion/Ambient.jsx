@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 export function AmbientBackdrop({ className }) {
   return (
     <div className={cn("pointer-events-none fixed inset-0 -z-10 overflow-hidden", className)} aria-hidden="true">
-      <div className="absolute -left-28 top-8 h-72 w-72 animate-drift rounded-full bg-primary/20 blur-3xl" />
-      <div className="absolute -right-24 top-1/3 h-80 w-80 animate-float rounded-full bg-mastery/10 blur-3xl [animation-delay:1.8s]" />
-      <div className="absolute -bottom-32 left-1/3 h-72 w-72 animate-drift rounded-full bg-deadline/10 blur-3xl [animation-delay:3.6s]" />
+      <div className="absolute -left-28 top-8 h-72 w-72 animate-drift rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.22),transparent_68%)]" />
+      <div className="absolute -right-24 top-1/3 h-80 w-80 animate-float rounded-full bg-[radial-gradient(circle,hsl(var(--mastery)/0.14),transparent_68%)] [animation-delay:1.8s]" />
+      <div className="absolute -bottom-32 left-1/3 h-72 w-72 animate-drift rounded-full bg-[radial-gradient(circle,hsl(var(--deadline)/0.14),transparent_68%)] [animation-delay:3.6s]" />
       <div className="absolute left-[18%] top-[22%] h-1.5 w-1.5 animate-twinkle rounded-full bg-primary" />
       <div className="absolute right-[24%] top-[14%] h-2 w-2 animate-twinkle rounded-full bg-deadline [animation-delay:0.9s]" />
       <div className="absolute bottom-[26%] left-[62%] h-1.5 w-1.5 animate-twinkle rounded-full bg-mastery [animation-delay:1.6s]" />

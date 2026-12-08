@@ -38,6 +38,9 @@ export async function logStudy({ userId, profile, enrolment, topic, activity, mi
  * question, card or knowledge check, so a day counts towards the streak only
  * when something was actually completed, and a missed day restarts it at 1.
  */
+export const XP_PER_LEVEL = 250;
+export const LEVEL_BONUS = 100;
+
 export async function awardXp({ userId, correct, xp: explicit }) {
   const xp = explicit ?? xpForResult(correct);
   if (!userId || !xp) return null;
@@ -53,13 +56,18 @@ export async function awardXp({ userId, correct, xp: explicit }) {
     streak = profile.last_study_date === addDaysISO(-1) ? streak + 1 : 1;
   }
 
+  // Crossing a level pays a 100 XP bonus on top, so progress always feels like it lands.
+  const before = profile.xp || 0;
+  const levelsGained = Math.floor((before + xp) / XP_PER_LEVEL) - Math.floor(before / XP_PER_LEVEL);
+  const bonus = levelsGained > 0 ? levelsGained * LEVEL_BONUS : 0;
+
   await base44.entities.StudentProfile.update(profile.id, {
-    xp: (profile.xp || 0) + xp,
+    xp: before + xp + bonus,
     streak_count: streak,
     last_study_date: today,
   });
 
-  return { xp, streak };
+  return { xp: xp + bonus, streak, levelledUp: levelsGained > 0, bonus };
 }
 
 /** Creates or updates the single TopicProgress row for a student and topic. */

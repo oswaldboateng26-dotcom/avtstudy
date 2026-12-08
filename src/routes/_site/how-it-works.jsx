@@ -184,7 +184,7 @@ function HowItWorks() {
       </section>
 
       <section className="stage pb-14">
-        <LiveDiagramStrip className="mb-4" />
+        <LiveDiagramStrip variant="method" className="mb-4" />
         <DiagramStrip />
       </section>
 

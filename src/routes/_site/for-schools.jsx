@@ -107,7 +107,7 @@ function ForSchools() {
       </section>
 
       <section className="stage py-12">
-        <LiveDiagramStrip />
+        <LiveDiagramStrip variant="cohort" />
       </section>
 
       <section className="border-y border-border bg-surface">

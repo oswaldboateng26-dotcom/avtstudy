@@ -284,7 +284,7 @@ function HomePage() {
 
       {/* Science */}
       <section className="stage pb-16">
-        <LiveDiagramStrip className="mb-4" />
+        <LiveDiagramStrip variant="home" className="mb-4" />
         <DiagramStrip />
       </section>
 
