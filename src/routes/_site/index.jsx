@@ -17,6 +17,7 @@ import QuickAnswers from "@/components/site/QuickAnswers";
 import Reveal from "@/components/site/Reveal";
 import ScienceSection from "@/components/site/ScienceSection";
 import DiagramStrip from "@/components/site/Diagrams";
+import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import ScrollStory from "@/components/site/ScrollStory";
 import HomeFeatures from "@/components/site/HomeFeatures";
 import { useAuth } from "@/lib/AuthContext";
@@ -283,6 +284,7 @@ function HomePage() {
 
       {/* Science */}
       <section className="stage pb-16">
+        <LiveDiagramStrip className="mb-4" />
         <DiagramStrip />
       </section>
 

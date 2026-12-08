@@ -4,6 +4,7 @@ import PageHero from "@/components/site/PageHero";
 import SectionHead from "@/components/site/SectionHead";
 import Reveal from "@/components/site/Reveal";
 import DiagramStrip from "@/components/site/Diagrams";
+import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 
 export const Route = createFileRoute("/_site/how-it-works")({
   head: () => ({
@@ -183,6 +184,7 @@ function HowItWorks() {
       </section>
 
       <section className="stage pb-14">
+        <LiveDiagramStrip className="mb-4" />
         <DiagramStrip />
       </section>
 

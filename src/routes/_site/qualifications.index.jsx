@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import { ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
@@ -170,6 +171,10 @@ function QualificationsOverview() {
             </Reveal>
           ))}
         </dl>
+      </section>
+
+      <section className="stage py-12">
+        <LiveDiagramStrip />
       </section>
 
       <section id="catalogue" className="border-y border-border bg-surface">

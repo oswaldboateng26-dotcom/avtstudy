@@ -134,6 +134,26 @@ export default {
   			drift: {
   				'0%, 100%': { transform: 'translate(0, 0) scale(1)' },
   				'50%': { transform: 'translate(14px, -12px) scale(1.06)' }
+  			},
+  			twinkle: {
+  				'0%, 100%': { opacity: '0.2', transform: 'scale(0.8) rotate(0deg)' },
+  				'50%': { opacity: '1', transform: 'scale(1.3) rotate(45deg)' }
+  			},
+  			bob: {
+  				'0%, 100%': { transform: 'translateY(0)' },
+  				'50%': { transform: 'translateY(-7px)' }
+  			},
+  			wiggle: {
+  				'0%, 100%': { transform: 'rotate(-3deg)' },
+  				'50%': { transform: 'rotate(3deg)' }
+  			},
+  			'spin-slow': {
+  				from: { transform: 'rotate(0deg)' },
+  				to: { transform: 'rotate(360deg)' }
+  			},
+  			sweep: {
+  				from: { backgroundPosition: '-200% 0' },
+  				to: { backgroundPosition: '200% 0' }
   			}
   		},
   		animation: {
@@ -143,7 +163,12 @@ export default {
   			rise: 'rise 0.5s ease-out both',
   			marquee: 'marquee 38s linear infinite',
   			float: 'float 7s ease-in-out infinite',
-  			drift: 'drift 12s ease-in-out infinite'
+  			drift: 'drift 12s ease-in-out infinite',
+  			twinkle: 'twinkle 3.4s ease-in-out infinite',
+  			bob: 'bob 3.6s ease-in-out infinite',
+  			wiggle: 'wiggle 2.6s ease-in-out infinite',
+  			'spin-slow': 'spin-slow 20s linear infinite',
+  			sweep: 'sweep 2.8s linear infinite'
   		}
   	}
   },

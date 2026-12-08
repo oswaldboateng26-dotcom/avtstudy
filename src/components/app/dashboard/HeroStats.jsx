@@ -5,11 +5,9 @@ import { cn } from "@/lib/utils";
 const XP_PER_LEVEL = 250;
 
 /** Level ring, streak flame and today's minutes — the "how am I doing" panel. */
-export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal = 30 }) {
+export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal = 30, week = [] }) {
   const level = Math.floor(xp / XP_PER_LEVEL) + 1;
   const into = xp % XP_PER_LEVEL;
-  const dayPercent = Math.min(100, Math.round((minutesToday / Math.max(1, goal)) * 100));
-  const done = todayMinutes => Math.min(100, Math.round((todayMinutes / Math.max(1, XP_PER_LEVEL)) * 100));
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -81,6 +79,21 @@ export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal =
           />
         </div>
       </motion.div>
+
+      {week.length > 0 && (
+        <div className="mt-1 flex w-full items-center gap-1.5">
+          {week.map((d, i) => (
+            <motion.span
+              key={d.date}
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ delay: 0.3 + i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              title={`${d.label}: ${d.minutes} min`}
+              className={cn("h-1.5 flex-1 origin-left rounded-full", d.minutes > 0 ? "bg-primary" : "bg-white/15")}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

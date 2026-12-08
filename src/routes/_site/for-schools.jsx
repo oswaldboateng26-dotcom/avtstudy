@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import { GraduationCap, LayoutDashboard, ShieldCheck, Users } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import SectionHead from "@/components/site/SectionHead";
@@ -103,6 +104,10 @@ function ForSchools() {
             );
           })}
         </div>
+      </section>
+
+      <section className="stage py-12">
+        <LiveDiagramStrip />
       </section>
 
       <section className="border-y border-border bg-surface">

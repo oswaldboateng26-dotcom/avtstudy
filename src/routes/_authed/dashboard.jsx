@@ -7,7 +7,7 @@ import { useStudy } from "@/hooks/useStudy";
 import { useAuth } from "@/lib/AuthContext";
 import { motion } from "framer-motion";
 import { asItems, currentStreak, progressPercent, todayISO } from "@/lib/study";
-import { cn } from "@/lib/utils";
+import { celebrate, celebrateBig } from "@/lib/celebrate";
 import { ACTIVITY_HREF, buildPlan } from "@/lib/plan";
 import { logStudy } from "@/lib/session";
 import ExamCard from "@/components/app/ExamCard";
@@ -191,23 +191,17 @@ function DashboardPage() {
         minutes: item.minutes,
       });
       queryClient.invalidateQueries({ queryKey: ["study"] });
+      celebrate({ particleCount: 50, spread: 62, origin: { y: 0.7 } });
     }
   };
 
-  // A finished plan is worth a small celebration — once per visit, not per click.
+  // Every ticked task gets a small burst; finishing the whole plan gets the big one.
   const planComplete = plan.length > 0 && plan.every((item) => item.done);
   const celebrated = useRef(false);
   useEffect(() => {
     if (!planComplete || celebrated.current) return;
     celebrated.current = true;
-    import("canvas-confetti").then(({ default: confetti }) => {
-      confetti({
-        particleCount: 90,
-        spread: 72,
-        origin: { y: 0.35 },
-        colors: ["#F5C928", "#287A55", "#E9A928", "#211F18"],
-      });
-    });
+    celebrateBig();
   }, [planComplete]);
 
   const hour = new Date().getHours();
@@ -278,6 +272,7 @@ function DashboardPage() {
               streak={streak}
               minutesToday={weekBars[weekBars.length - 1]?.minutes || 0}
               goal={profile?.daily_minutes || 30}
+              week={weekBars}
             />
           </div>
         </div>

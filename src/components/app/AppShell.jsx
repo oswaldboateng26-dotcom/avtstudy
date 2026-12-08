@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
 import ThemeToggle from "@/components/site/ThemeToggle";
+import { AmbientBackdrop } from "@/components/motion/Ambient";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { currentStreak } from "@/lib/study";
@@ -61,7 +62,8 @@ export default function AppShell() {
   }, [profile?.text_scale]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative isolate min-h-screen bg-background">
+      <AmbientBackdrop />
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-slate-200 bg-white lg:flex">
         <div className="flex h-16 items-center px-5">
           <Wordmark />

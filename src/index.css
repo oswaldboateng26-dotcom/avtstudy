@@ -448,4 +448,44 @@
   .contrast-high .underline {
     text-decoration-thickness: 2px;
   }
+
+  /*
+   * High contrast means one thing: text and its background must be sharply
+   * distinct. Every grey is pulled to the foreground colour and every tinted
+   * panel flattens to a plain card, so nothing relies on a subtle difference.
+   */
+  .contrast-high .text-slate-700,
+  .contrast-high .text-slate-800,
+  .contrast-high .text-slate-900,
+  .contrast-high .text-muted-foreground,
+  .contrast-high .text-primary,
+  .contrast-high .text-slate-500 {
+    color: hsl(var(--foreground));
+  }
+  .contrast-high .text-slate-400,
+  .contrast-high .text-slate-300 {
+    color: hsl(var(--foreground) / 0.85);
+  }
+  .contrast-high .bg-slate-50,
+  .contrast-high .bg-slate-50\/60,
+  .contrast-high .bg-slate-100,
+  .contrast-high .bg-surface,
+  .contrast-high .bg-secondary,
+  .contrast-high .bg-card {
+    background-color: hsl(var(--card));
+  }
+  .contrast-high .border-slate-100,
+  .contrast-high .border-slate-200,
+  .contrast-high .border-slate-300,
+  .contrast-high .border-border,
+  .contrast-high .border-dashed {
+    border-color: hsl(var(--border));
+  }
+  .contrast-high .shadow-sm,
+  .contrast-high .shadow,
+  .contrast-high .shadow-md,
+  .contrast-high .shadow-lg,
+  .contrast-high .shadow-xl {
+    box-shadow: none;
+  }
 }
