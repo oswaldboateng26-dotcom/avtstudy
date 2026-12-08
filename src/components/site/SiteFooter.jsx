@@ -1,5 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { Linkedin } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
+
+export const SOCIAL = [{ label: "LinkedIn", href: "https://www.linkedin.com/company/avtstudy/", icon: Linkedin }];
 
 const GROUPS = [
   {
@@ -7,7 +10,6 @@ const GROUPS = [
     links: [
       { label: "Qualifications", to: "/qualifications" },
       { label: "How it works", to: "/how-it-works" },
-      { label: "Features", to: "/features" },
       { label: "For schools and colleges", to: "/for-schools" },
     ],
   },
@@ -24,18 +26,12 @@ const GROUPS = [
     title: "Who we are",
     links: [
       { label: "Our mission", to: "/info/mission" },
-      { label: "Safety & safeguarding", to: "/info/safety" },
-      { label: "Parents' portal", to: "/info/parents" },
-      { label: "About", to: "/info/about" },
+      { label: "Safety, safeguarding and parents", to: "/info/safety" },
     ],
   },
   {
     title: "Support",
-    links: [
-      { label: "Contact", to: "/info/contact" },
-      { label: "Help centre", to: "/info/help" },
-      { label: "Qualification information", to: "/info/qualification-information" },
-    ],
+    links: [{ label: "Contact and help", to: "/info/contact" }],
   },
   {
     title: "Legal",
@@ -51,13 +47,31 @@ export default function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white">
       <div className="stage py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_repeat(5,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
             <Wordmark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
               All your qualifications. One revision platform. Built around the official specifications for T Levels, A
               Levels, BTEC and the V Levels arriving in 2027.
             </p>
+            <ul className="mt-5 flex items-center gap-2">
+              {SOCIAL.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`AVT Study on ${item.label}`}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-slate-600 transition-colors hover:border-ink hover:bg-primary hover:text-ink"
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
           {GROUPS.map((group) => (
             <div key={group.title}>
@@ -65,10 +79,7 @@ export default function SiteFooter() {
               <ul className="mt-4 space-y-2.5">
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      to={link.to}
-                      className="text-sm text-slate-600 transition-colors hover:text-ink"
-                    >
+                    <Link to={link.to} className="text-sm text-slate-600 transition-colors hover:text-ink">
                       {link.label}
                     </Link>
                   </li>

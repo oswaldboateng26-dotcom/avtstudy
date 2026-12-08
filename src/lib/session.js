@@ -1,12 +1,12 @@
 import { base44 } from "@/api/base44Client";
-import { addDaysISO, todayISO } from "@/lib/study";
+import { addDaysISO, asItems, todayISO, xpForResult } from "@/lib/study";
 
 /**
- * Records a completed study activity: the session itself, the XP it earns and
- * the streak on the student's profile. Called only after real work — opening a
- * page does not log anything.
+ * Records the time spent on an activity. The minutes are the time actually
+ * measured on the page, never an estimate. A session on its own earns no XP and
+ * does not move the streak — those come from the items completed inside it.
  */
-export async function logStudy({ userId, profile, enrolment, topic, activity, minutes = 0, xp = 0 }) {
+export async function logStudy({ userId, profile, enrolment, topic, activity, minutes = 0 }) {
   if (!userId) return null;
 
   const today = todayISO();
@@ -19,7 +19,7 @@ export async function logStudy({ userId, profile, enrolment, topic, activity, mi
     subject_name: enrolment?.subject_name || "",
     activity,
     minutes,
-    xp,
+    xp: 0,
     session_date: today,
   });
 
@@ -30,18 +30,34 @@ export async function logStudy({ userId, profile, enrolment, topic, activity, mi
     });
   }
 
-  let streak = profile?.streak_count || 0;
+  return { minutes };
+}
 
-  if (profile?.id) {
-    if (profile.last_study_date !== today) {
-      streak = profile.last_study_date === addDaysISO(-1) ? streak + 1 : 1;
-    }
-    await base44.entities.StudentProfile.update(profile.id, {
-      xp: (profile.xp || 0) + xp,
-      streak_count: streak,
-      last_study_date: today,
-    });
+/**
+ * Awards XP for one completed item and moves the streak on. Called once per
+ * question, card or knowledge check, so a day counts towards the streak only
+ * when something was actually completed, and a missed day restarts it at 1.
+ */
+export async function awardXp({ userId, correct, xp: explicit }) {
+  const xp = explicit ?? xpForResult(correct);
+  if (!userId || !xp) return null;
+
+  const page = await base44.entities.StudentProfile.filter({ user_id: userId }, { limit: 1 });
+  const profile = asItems(page)[0];
+  if (!profile?.id) return null;
+
+  const today = todayISO();
+  let streak = profile.streak_count || 0;
+
+  if (profile.last_study_date !== today) {
+    streak = profile.last_study_date === addDaysISO(-1) ? streak + 1 : 1;
   }
+
+  await base44.entities.StudentProfile.update(profile.id, {
+    xp: (profile.xp || 0) + xp,
+    streak_count: streak,
+    last_study_date: today,
+  });
 
   return { xp, streak };
 }

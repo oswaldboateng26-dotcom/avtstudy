@@ -130,7 +130,7 @@ function PlannerPage() {
         enrolment: enrolments.find((e) => e.id === item.enrolment_id),
         topic: { id: item.topic_id },
         activity: item.activity,
-        minutes: item.minutes,
+        minutes: 0,
         xp: 10,
       });
       queryClient.invalidateQueries({ queryKey: ["study"] });

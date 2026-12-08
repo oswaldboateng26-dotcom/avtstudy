@@ -75,8 +75,12 @@ function VLevelPage() {
 
       <section className="stage py-12 lg:py-14">
         <div className="border-t border-border">
-          {(subjects.length ? subjects : [{ id: "af", name: "Accounting and Finance" }, { id: "ds", name: "Digital Systems and Data" }, { id: "ed", name: "Education" }]).map((s) => (
-            <div key={s.id} className="grid gap-2 border-b border-border py-6 md:grid-cols-[0.9fr_1.8fr_auto] md:items-start md:gap-10">
+          {(subjects.length ? subjects : [{ id: "af", name: "Accounting and Finance" }, { id: "ds", name: "Digital Systems and Data" }, { id: "ed", name: "Education" }]).map((s, i) => (
+            <div
+              key={s.id}
+              style={{ animationDelay: `${Math.min(i, 6) * 70}ms` }}
+              className="animate-rise grid gap-2 border-b border-border py-6 md:grid-cols-[0.9fr_1.8fr_auto] md:items-start md:gap-10"
+            >
               <div>
                 <h2 className="font-display text-[1.25rem] font-semibold text-ink">{s.name}</h2>
                 <p className="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-slate-500">

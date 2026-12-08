@@ -8,7 +8,7 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import { buildQueue, recordReview } from "@/lib/practice";
-import { logStudy } from "@/lib/session";
+import { awardXp, logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
 import FlashcardRunner from "@/components/app/FlashcardRunner";
 import { Button } from "@/components/ui/button";
@@ -88,8 +88,12 @@ function FlashcardsPage() {
     setReviews((list) => [...list.filter((r) => r.flashcard_id !== card.id), { ...(prev || {}), flashcard_id: card.id, due_date: next.due_date, rating }]);
     queryClient.invalidateQueries({ queryKey: ["dashboard"] });
 
+    // Each card earns XP on its own rating — 10 for knowing it, 5 for needing it
+    // again — and that is also what keeps the streak alive.
+    if (user) await awardXp({ userId: user.id, correct: rating === "good" || rating === "easy" });
+
     // One study session per deck visit, timed from when the deck opened, so the
-    // streak and XP come from real work rather than an estimate.
+    // minutes recorded are the minutes actually spent here.
     if (!sessionLogged.current && user) {
       sessionLogged.current = true;
       await logStudy({
@@ -99,7 +103,6 @@ function FlashcardsPage() {
         topic: { id: card.topic_id },
         activity: "flashcards",
         minutes: timer.stop(),
-        xp: 10,
       });
       queryClient.invalidateQueries({ queryKey: ["study"] });
     }

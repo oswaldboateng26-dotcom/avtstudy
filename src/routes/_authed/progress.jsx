@@ -5,7 +5,7 @@ import { Award, Flame, Layers, Loader2, Sparkles, Target, Timer } from "lucide-r
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
-import { asItems, formatDate, progressPercent } from "@/lib/study";
+import { asItems, currentStreak, formatDate, progressPercent } from "@/lib/study";
 import ProgressBar from "@/components/app/ProgressBar";
 
 export const Route = createFileRoute("/_authed/progress")({
@@ -65,7 +65,7 @@ function ProgressPage() {
       cards: progress.reduce((s, p) => s + (p.cards_reviewed || 0), 0),
       attempted,
       accuracy: attempted ? Math.round((correct / attempted) * 100) : 0,
-      streak: profile?.streak_count || 0,
+      streak: currentStreak(profile),
       bySubject: enrolments.map((e) => {
         const list = topics.filter((t) => t.specification_id === e.specification_id);
         const done = list.filter((t) => byTopic[t.id] && byTopic[t.id].status !== "not_started").length;

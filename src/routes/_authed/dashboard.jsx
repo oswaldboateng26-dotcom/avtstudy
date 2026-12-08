@@ -5,7 +5,9 @@ import { ArrowRight, Flame, Layers, Loader2, Sparkles, Target, Timer } from "luc
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { useAuth } from "@/lib/AuthContext";
-import { asItems, progressPercent, todayISO } from "@/lib/study";
+import { motion } from "framer-motion";
+import { asItems, currentStreak, progressPercent, todayISO } from "@/lib/study";
+import { cn } from "@/lib/utils";
 import { ACTIVITY_HREF, buildPlan } from "@/lib/plan";
 import { logStudy } from "@/lib/session";
 import ExamCard from "@/components/app/ExamCard";
@@ -186,7 +188,6 @@ function DashboardPage() {
         topic: { id: item.topic_id },
         activity: item.activity,
         minutes: item.minutes,
-        xp: 10,
       });
       queryClient.invalidateQueries({ queryKey: ["study"] });
     }
@@ -230,14 +231,23 @@ function DashboardPage() {
   const statsByEnrolment = data?.statsByEnrolment || {};
   const weekBars = data?.stats?.week || [];
   const maxMinutes = Math.max(1, ...weekBars.map((d) => d.minutes));
+  const streak = currentStreak(profile);
 
   return (
     <div className="space-y-6">
       <section className="overflow-hidden rounded-2xl border border-slate-200">
-        <div className="relative bg-slate-900 px-6 py-7 sm:px-8">
+        <div className="relative overflow-hidden bg-slate-900 px-6 py-7 sm:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 animate-drift rounded-full bg-primary/20 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-24 left-1/3 h-44 w-44 animate-float rounded-full bg-primary/10 blur-3xl"
+            aria-hidden="true"
+          />
           <div className="relative flex flex-wrap items-start justify-between gap-4">
-            <div>
+            <div className="animate-rise">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" })}
               </p>
@@ -247,17 +257,27 @@ function DashboardPage() {
               <p className="mt-1.5 max-w-md text-[0.875rem] text-slate-300">{message}</p>
             </div>
             <div className="flex gap-2">
-              <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.06, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center"
+              >
                 <p className="flex items-center justify-center gap-1 font-display text-xl font-semibold text-white">
-                  <Flame className="h-4 w-4 text-amber-400" aria-hidden="true" />
-                  {profile?.streak_count || 0}
+                  <Flame className={cn("h-4 w-4 text-amber-400", streak > 0 && "animate-float")} aria-hidden="true" />
+                  {streak}
                 </p>
                 <p className="text-[10px] uppercase tracking-wider text-slate-400">day streak</p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center">
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.14, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center"
+              >
                 <p className="font-display text-xl font-semibold text-white">{profile?.xp || 0}</p>
                 <p className="text-[10px] uppercase tracking-wider text-slate-400">XP</p>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -272,11 +292,12 @@ function DashboardPage() {
             </span>
           </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            {starters.map((s) => (
+            {starters.map((s, i) => (
               <Link
                 key={s.topic_id + s.activity}
                 {...ACTIVITY_HREF[s.activity](s.enrolment_id, s.topic_id)}
-                className="group rounded-md border border-border bg-surface/70 p-3 transition-colors hover:border-ink"
+                style={{ animationDelay: `${i * 80}ms` }}
+                className="group animate-rise rounded-md border border-border bg-surface/70 p-3 transition-all hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_40px_-28px_rgba(33,31,24,0.35)]"
               >
                 <p className="label-meta">{s.subject_name}</p>
                 <p className="mt-1 text-[0.8125rem] font-semibold leading-snug text-ink">{s.topic_title}</p>
@@ -398,10 +419,14 @@ function DashboardPage() {
             { label: "Cards reviewed", value: data?.stats?.cards || 0, icon: Layers },
             { label: "Questions done", value: data?.stats?.attempted || 0, icon: Sparkles },
             { label: "Accuracy", value: data?.stats?.accuracy == null ? "—" : `${data.stats.accuracy}%`, icon: Target },
-          ].map((s) => {
+          ].map((s, i) => {
             const Icon = s.icon;
             return (
-              <div key={s.label} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
+              <div
+                key={s.label}
+                style={{ animationDelay: `${i * 60}ms` }}
+                className="animate-rise rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition-colors hover:border-ink"
+              >
                 <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
                 <p className="mt-2 font-display text-xl font-semibold text-slate-900">{s.value}</p>
                 <p className="text-[11px] text-slate-500">{s.label}</p>
@@ -416,9 +441,11 @@ function DashboardPage() {
             {weekBars.map((d) => (
               <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
                 <div className="flex h-16 w-full items-end rounded-md bg-slate-100">
-                  <div
+                  <motion.div
+                    initial={{ height: 0 }}
+                    animate={{ height: `${Math.round((d.minutes / maxMinutes) * 100)}%` }}
+                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full rounded-md bg-primary/80"
-                    style={{ height: `${Math.round((d.minutes / maxMinutes) * 100)}%` }}
                     title={`${d.minutes} minutes`}
                   />
                 </div>

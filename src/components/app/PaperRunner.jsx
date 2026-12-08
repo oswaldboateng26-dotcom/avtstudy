@@ -8,12 +8,13 @@ import { Button } from "@/components/ui/button";
  * the student ends with a mark for the whole paper and a list of what cost them
  * marks — the same thing a real paper gives back, minus the waiting.
  */
-export default function PaperRunner({ questions, paperTitle, onFinished }) {
+export default function PaperRunner({ questions, paperTitle, onMarked: onMarkedProp, onFinished }) {
   const [results, setResults] = useState([]);
   const [done, setDone] = useState(false);
 
-  const onMarked = (question, result) => {
+  const handleMarked = async (question, result) => {
     setResults((list) => [...list, { id: question.id, prompt: question.prompt, ...result }]);
+    if (onMarkedProp) await onMarkedProp(question, result);
   };
 
   const finish = () => {
@@ -96,7 +97,7 @@ export default function PaperRunner({ questions, paperTitle, onFinished }) {
           {results.length > 0 ? ` · ${awarded} / ${total} so far` : ""}
         </span>
       </div>
-      <QuestionRunner questions={questions} onMarked={onMarked} onFinished={finish} />
+      <QuestionRunner questions={questions} onMarked={handleMarked} onFinished={finish} />
     </div>
   );
 }

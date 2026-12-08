@@ -67,10 +67,14 @@ function TLevelCatalogue() {
           </p>
         ) : (
           <div className="space-y-10">
-            {routes.map((route) => {
+            {routes.map((route, i) => {
               const courses = subjects.filter((s) => s.route_area === route);
               return (
-                <div key={route}>
+                <div
+                  key={route}
+                  style={{ animationDelay: `${Math.min(i, 6) * 70}ms` }}
+                  className="animate-rise"
+                >
                   <div className="flex items-center gap-3 border-b border-border pb-2">
                     <h2 className="text-[1rem] font-semibold text-ink">{route}</h2>
                     <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">

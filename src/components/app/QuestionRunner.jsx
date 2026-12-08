@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { AlertCircle, ArrowRight, CheckCircle2, Lightbulb, Loader2, XCircle } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Lightbulb, Loader2, NotebookPen, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Pill } from "@/components/app/Badges";
+import Notepad from "@/components/app/Notepad";
 import { markAnswer } from "@/lib/server-fns";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +28,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   const [result, setResult] = useState(null);
   const [marking, setMarking] = useState(false);
   const [markError, setMarkError] = useState("");
+  const [showPad, setShowPad] = useState(false);
   const runMark = useServerFn(markAnswer);
 
   useEffect(() => {
@@ -57,8 +59,8 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   const total = q.marks || 4;
   const passed = result ? result.awarded * 2 >= result.total : false;
 
-  const next = (correct) => {
-    onAnswered && onAnswered(q, correct);
+  const next = async (correct) => {
+    if (onAnswered) await onAnswered(q, correct);
     setChoice(null);
     setWritten("");
     setMode("answer");
@@ -86,7 +88,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
       });
       setResult(marked);
       setMode("marked");
-      onMarked && onMarked(q, marked);
+      if (onMarked) await onMarked(q, marked);
     } catch (err) {
       setMarkError(err?.message || "That answer could not be marked just now. Compare it with the model answer instead.");
     } finally {
@@ -108,7 +110,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
         </div>
       </div>
 
-      <div className="mt-3 rounded-lg border border-border bg-card p-5 sm:p-6">
+      <div className={cn("mt-3 rounded-lg border border-border bg-card p-5 sm:p-6", showPad && "relative lg:pr-[336px]")}>
         <p className="label-meta">{q.topic_title}</p>
         <p className="mt-2 whitespace-pre-line text-[1rem] font-medium leading-relaxed text-ink">{q.prompt}</p>
 
@@ -278,6 +280,12 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
                 </Button>
               </div>
             )}
+          </div>
+        )}
+
+        {showPad && (
+          <div className="mt-4 lg:absolute lg:right-5 lg:top-5 lg:mt-0 lg:w-[300px]">
+            <Notepad key={q.id} />
           </div>
         )}
       </div>

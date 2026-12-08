@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown, Loader2 } from "lucide-react";
 import { useCatalogue } from "@/hooks/useStudy";
 import PageHero from "@/components/site/PageHero";
+import Reveal from "@/components/site/Reveal";
 import { AvailabilityBadge, SpecPill } from "@/components/app/Badges";
 
 export const Route = createFileRoute("/_site/qualifications/a-level")({
@@ -67,10 +68,10 @@ function ALevelCatalogue() {
           </div>
         ) : (
           <ul className="mt-6 border-t border-border">
-            {subjects.map((subject) => {
+            {subjects.map((subject, i) => {
               const specs = data.specsBySubject[subject.id] || [];
               return (
-                <li key={subject.id} className="border-b border-border">
+                <Reveal as="li" key={subject.id} delay={Math.min(i, 6) * 0.04} className="border-b border-border">
                   <details className="group">
                     <summary className="flex cursor-pointer list-none items-center gap-3 py-4 transition-colors hover:bg-card">
                       <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -120,7 +121,7 @@ function ALevelCatalogue() {
                       </p>
                     </div>
                   </details>
-                </li>
+                </Reveal>
               );
             })}
           </ul>

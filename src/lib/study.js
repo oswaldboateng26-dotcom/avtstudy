@@ -95,27 +95,28 @@ export function scheduleNext(rating, prev = {}) {
   return { interval_days: interval, ease: Number(ease.toFixed(2)), due_date: addDaysISO(interval) };
 }
 
-export function computeStreak(sessionDates) {
-  const set = new Set(sessionDates);
-  let streak = 0;
-  const d = new Date();
-  for (let i = 0; i < 400; i += 1) {
-    const key = d.toISOString().slice(0, 10);
-    if (set.has(key)) {
-      streak += 1;
-    } else if (i === 0) {
-      // today not studied yet — start counting from yesterday
-    } else {
-      break;
-    }
-    d.setDate(d.getDate() - 1);
-  }
-  return streak;
+/**
+ * The streak a student actually holds today. It survives only if something was
+ * completed yesterday or today — one missed day and it is back to zero.
+ */
+export function currentStreak(profile) {
+  const last = profile?.last_study_date;
+  if (!last) return 0;
+  const today = todayISO();
+  if (last === today || last === addDaysISO(-1)) return profile.streak_count || 0;
+  return 0;
 }
 
-export function xpForActivity(activity, amount) {
-  const base = { learn: 10, flashcards: 1, practice: 2, assistant: 2 }[activity] || 1;
-  return Math.max(1, Math.round(base * (amount || 1)));
+export const XP_CORRECT = 10;
+export const XP_ATTEMPT = 5;
+
+/**
+ * XP is earned per completed item — a question, a flashcard, a knowledge check.
+ * A correct answer is worth double an attempt. Logging a session on its own
+ * earns nothing, so XP reflects work done rather than time on a page.
+ */
+export function xpForResult(correct) {
+  return correct ? XP_CORRECT : XP_ATTEMPT;
 }
 
 export function progressPercent(studied, total) {

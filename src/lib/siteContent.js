@@ -43,6 +43,38 @@ export const INFO_PAGES = {
           "If something does not match your specification, tell us the subject, the awarding organisation and the specification code, plus the topic title. That is enough for us to check it against the official document and correct it.",
         ],
       },
+      {
+        heading: "What people ask before signing up",
+        bullets: [
+          "Sign up with any email address — a school or college address is not required.",
+          "Your specification code is on your exam entry statement and usually on your class materials.",
+          "You can add several qualifications, including a mix of A Levels and a T Level.",
+          "A paper shows a date only once the awarding organisation has published it.",
+          "Your notes, answers and progress are visible only to you.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Do I need a school email address?",
+        a: "No. Any email address works, and students use the platform independently. After verifying your email, onboarding asks for your year group and then your qualifications.",
+      },
+      {
+        q: "How do I find my specification code?",
+        a: "It is on your exam entry statement and usually on your class materials. If you are unsure, ask your teacher before choosing — the code decides your topics, papers and exam dates.",
+      },
+      {
+        q: "Why is a paper showing no date?",
+        a: "Dates are added only once the awarding organisation has published them. Until then the paper shows as not yet confirmed, and the entry is updated when the timetable is released.",
+      },
+      {
+        q: "Can I study A Levels and a T Level together?",
+        a: "Yes. Add each qualification separately and they share one dashboard, one plan and one set of exam countdowns.",
+      },
+      {
+        q: "Who can see my answers and notes?",
+        a: "Only you. There are no public profiles, no messaging and no comment sections, and you can delete your study data from account settings at any time.",
+      },
     ],
   },
   help: {
@@ -127,6 +159,20 @@ export const INFO_PAGES = {
         ],
       },
       {
+        heading: "Why specifications, not subjects",
+        paragraphs: [
+          "Two students taking A Level Psychology can be sitting entirely different courses. The topic order, the assessment structure and the exam papers differ between awarding organisations. A revision site that pools all Psychology content together cannot tell you which topic belongs to your paper.",
+          "So the platform is built as a catalogue of specifications. Each one has its awarding organisation, code, version and status, and each topic carries its official title and section reference.",
+        ],
+      },
+      {
+        heading: "How content is produced",
+        paragraphs: [
+          "Revision units are written by the platform against the specification reference shown on each topic. They are original explanations, worked examples and questions — not copies of specification documents or past papers.",
+          "Every topic has a content status. Topics that are still being written are labelled as such rather than presented as complete, and the admin tools exist so content can be drafted, checked, verified and published deliberately.",
+        ],
+      },
+      {
         heading: "How we judge whether it is working",
         paragraphs: [
           "Not by how long someone stays on a page. The measures that matter are whether students come back, whether they retrieve more than they reread, and whether the topics they struggled with in October are retrievable in May.",
@@ -184,6 +230,19 @@ export const INFO_PAGES = {
         paragraphs: [
           "Students use the platform independently, so the school is not the data controller for their account. If institution accounts are introduced, no student data will be shared with a school without clear notice to the student and, where appropriate, their parent or guardian.",
           "We are happy to talk to a designated safeguarding lead or head of department about how the platform works before recommending it.",
+        ],
+      },
+      {
+        heading: "For parents and guardians",
+        paragraphs: [
+          "Your child chooses their exact specification, works through lessons that end in a task and a check, reviews flashcards scheduled by their own ratings, and answers practice questions marked against what a strong answer needs. Nothing here is a predicted grade.",
+          "Minutes are measured from the study actually done, not from how long the tab was open. There is no endless feed, no autoplay and no advertising.",
+        ],
+        bullets: [
+          "Sessions are built around the time your child says they have — ten minutes is a normal session.",
+          "There are no public profiles, no direct messages, no comment sections and no image uploads.",
+          "Study data belongs to the student's account; we do not give parents a separate login that reads their notes.",
+          "How to help at home: ask them to explain something to you, keep sessions short and regular, and let them get questions wrong — the feedback is the useful part.",
         ],
       },
       {
@@ -530,3 +589,9 @@ export const INFO_PAGES = {
     ],
   },
 };
+
+// Pages merged in December 2026. The old addresses keep working and show the
+// merged page, so no link anywhere — or in a search result — breaks.
+INFO_PAGES.about = INFO_PAGES.mission;
+INFO_PAGES.parents = INFO_PAGES.safety;
+INFO_PAGES.help = INFO_PAGES.contact;

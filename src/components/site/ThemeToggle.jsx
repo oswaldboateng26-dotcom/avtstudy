@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Contrast, Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -9,13 +9,13 @@ const OPTIONS = [
 ];
 
 export default function ThemeToggle({ className }) {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, contrast, toggleContrast } = useTheme();
 
   return (
     <div
       className={cn("inline-flex items-center gap-0.5 rounded-full border border-border bg-card p-0.5", className)}
       role="group"
-      aria-label="Colour theme"
+      aria-label="Colour theme and contrast"
     >
       {OPTIONS.map((option) => {
         const Icon = option.icon;
@@ -37,6 +37,20 @@ export default function ThemeToggle({ className }) {
           </button>
         );
       })}
+      <span className="mx-0.5 h-4 w-px bg-border" aria-hidden="true" />
+      <button
+        type="button"
+        onClick={toggleContrast}
+        aria-pressed={contrast === "high"}
+        title="High contrast"
+        className={cn(
+          "flex h-7 w-7 items-center justify-center rounded-full transition-colors",
+          contrast === "high" ? "bg-ink text-white" : "text-slate-500 hover:bg-secondary hover:text-ink",
+        )}
+      >
+        <Contrast className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="sr-only">High contrast</span>
+      </button>
     </div>
   );
 }

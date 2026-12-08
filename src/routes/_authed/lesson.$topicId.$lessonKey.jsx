@@ -7,7 +7,8 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
-import { logStudy } from "@/lib/session";
+import { awardXp, logStudy } from "@/lib/session";
+import { useActivityTimer } from "@/lib/timer";
 import { findLesson, lessonList, nextLesson } from "@/lib/lessons";
 import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
@@ -41,6 +42,7 @@ function LessonPage() {
   const { profile, enrolments } = useStudy();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const timer = useActivityTimer();
 
   const [step, setStep] = useState("understand");
   const [result, setResult] = useState(null);
@@ -88,7 +90,7 @@ function LessonPage() {
         lesson_key: lessonKey,
         lesson_title: lesson.title,
         status: "in_progress",
-        minutes: lesson.minutes || 0,
+        minutes: 0,
         last_opened: new Date().toISOString(),
       });
     };
@@ -96,6 +98,7 @@ function LessonPage() {
   }, [data, lesson, lessonKey, enrolment, user]);
 
   const finish = async (score, total) => {
+    const minutes = timer.stop();
     const saved = asItems(
       await base44.entities.LessonProgress.filter({ user_id: user.id, topic_id: topicId, lesson_key: lessonKey }, { limit: 5 }),
     );
@@ -104,7 +107,7 @@ function LessonPage() {
       status: "completed",
       check_score: score,
       check_total: total,
-      minutes: lesson.minutes || 15,
+      minutes,
       completed_date: todayISO(),
       last_opened: new Date().toISOString(),
     };
@@ -129,9 +132,11 @@ function LessonPage() {
       enrolment,
       topic: data.topic,
       activity: "learn",
-      minutes: lesson.minutes || 15,
-      xp: 20,
+      minutes,
     });
+
+    // Each knowledge-check question earns XP: 10 when correct, 5 for the attempt.
+    if (total) await awardXp({ userId: user.id, xp: score * 10 + (total - score) * 5 });
 
     // Completing a lesson is evidence of study, not proof of understanding, so it
     // moves a topic to "learning" at most — practice and flashcards take it further.
@@ -144,13 +149,13 @@ function LessonPage() {
         topic_id: data.topic.id,
         topic_title: data.topic.title,
         status: "learning",
-        minutes_studied: lesson.minutes || 15,
+        minutes_studied: minutes,
         last_studied: new Date().toISOString(),
       });
     } else if (progress.status === "not_started") {
       await base44.entities.TopicProgress.update(progress.id, {
         status: "learning",
-        minutes_studied: (progress.minutes_studied || 0) + (lesson.minutes || 15),
+        minutes_studied: (progress.minutes_studied || 0) + minutes,
         last_studied: new Date().toISOString(),
       });
     }
@@ -214,7 +219,7 @@ function LessonPage() {
         </p>
         <h1 className="mt-1 text-[clamp(1.3rem,2.4vw,1.6rem)] font-semibold leading-tight text-slate-900">{lesson.title}</h1>
         <p className="mt-1.5 max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">{lesson.objective}</p>
-        <p className="mt-2 text-[0.75rem] font-medium text-slate-500">About {lesson.minutes || 15} minutes</p>
+        <p className="mt-2 text-[0.75rem] font-medium text-slate-500">Your time is measured as you work</p>
 
         <ol className="mt-4 flex flex-wrap gap-1.5" aria-label="Lesson steps">
           {STEPS.map((s, i) => {

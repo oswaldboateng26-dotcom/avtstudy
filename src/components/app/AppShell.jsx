@@ -18,6 +18,7 @@ import { Wordmark } from "@/components/site/SiteHeader";
 import ThemeToggle from "@/components/site/ThemeToggle";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
+import { currentStreak } from "@/lib/study";
 
 const PRIMARY = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
@@ -69,7 +70,7 @@ export default function AppShell() {
         <div className="mx-3 mb-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
           <div className="flex items-center gap-2">
             <Flame className="h-4 w-4 text-amber-500" aria-hidden="true" />
-            <p className="text-sm font-semibold text-slate-900">{profile?.streak_count || 0} day streak</p>
+            <p className="text-sm font-semibold text-slate-900">{currentStreak(profile)} day streak</p>
           </div>
           <p className="mt-0.5 text-[11px] text-slate-500">{profile?.xp || 0} XP earned</p>
         </div>
@@ -131,7 +132,7 @@ export default function AppShell() {
             <ThemeToggle className="hidden sm:inline-flex" />
             <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-300 lg:hidden">
               <Flame className="h-3 w-3" aria-hidden="true" />
-              {profile?.streak_count || 0}
+              {currentStreak(profile)}
             </span>
             <Link
               to="/leaderboard/$scope"

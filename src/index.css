@@ -85,6 +85,56 @@
     --sidebar-foreground: 45 30% 96%;
     --sidebar-border: 45 14% 22%;
   }
+
+  /*
+   * High contrast mode, toggled next to the theme switch. Pure black on white
+   * (and the reverse in dark), heavier borders and a strong focus ring, so body
+   * text clears WCAG AAA contrast and structure is visible without relying on
+   * subtle grey differences.
+   */
+  .contrast-high {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 45 100% 45%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 93%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 14%;
+    --accent: 0 0% 88%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 38%;
+    --input: 0 0% 38%;
+    --ring: 0 0% 0%;
+    --ink: 0 0% 0%;
+    --surface: 0 0% 95%;
+    --mastery: 153 90% 21%;
+    --deadline: 32 95% 30%;
+  }
+
+  .dark.contrast-high {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 100%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 92%;
+    --accent: 0 0% 24%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 72%;
+    --input: 0 0% 72%;
+    --ring: 0 0% 100%;
+    --ink: 0 0% 14%;
+    --surface: 0 0% 12%;
+  }
 }
 
 @layer base {
@@ -373,5 +423,29 @@
   }
   .dark .text-white\/70 {
     color: rgb(255 255 255 / 0.78);
+  }
+
+  /* High contrast: the muted greys are pulled to the foreground, borders keep
+     their weight, and focus is unmistakable. */
+  .contrast-high .text-slate-400,
+  .contrast-high .text-slate-500,
+  .contrast-high .text-slate-600 {
+    color: hsl(var(--foreground) / 0.9);
+  }
+  .contrast-high .text-muted-foreground {
+    color: hsl(var(--muted-foreground));
+  }
+  .contrast-high .border-slate-100,
+  .contrast-high .border-slate-200,
+  .contrast-high .border-slate-300,
+  .contrast-high .border-border {
+    border-color: hsl(var(--border));
+  }
+  .contrast-high :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .contrast-high .underline {
+    text-decoration-thickness: 2px;
   }
 }

@@ -5,10 +5,10 @@ import { Loader2, Shuffle, Sparkles, Timer } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
-import { asItems, xpForActivity } from "@/lib/study";
+import { asItems, xpForResult } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import { recordAnswer } from "@/lib/practice";
-import { logStudy } from "@/lib/session";
+import { awardXp, logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
 import QuestionRunner from "@/components/app/QuestionRunner";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,7 @@ function PracticePage() {
   const queryClient = useQueryClient();
   const timer = useActivityTimer();
   const answeredCount = useRef(0);
+  const earnedXp = useRef(0);
 
   const [enrolmentId, setEnrolmentId] = useState(search.enrolment || "");
   const [topicId, setTopicId] = useState(search.topic || "");
@@ -95,18 +96,19 @@ function PracticePage() {
     setFinished(false);
     setSession(null);
     answeredCount.current = 0;
+    earnedXp.current = 0;
     timer.reset();
     setSeed((s) => s + 1);
   };
 
-  // The streak and XP are earned by finishing the session, and the minutes
-  // recorded are the time actually spent here — not the question's estimate.
+  // The minutes recorded are the time actually spent on this screen. XP and the
+  // streak come from the answers themselves — each correct answer 10, each
+  // attempt 5 — never from logging the session.
   const finishSession = async () => {
     setFinished(true);
     if (!user) return;
     const minutes = timer.stop();
-    const xp = xpForActivity("practice", answeredCount.current);
-    setSession({ minutes, xp });
+    setSession({ minutes, xp: earnedXp.current });
     await logStudy({
       userId: user.id,
       profile,
@@ -114,7 +116,6 @@ function PracticePage() {
       topic: topicId ? { id: topicId } : null,
       activity: "practice",
       minutes,
-      xp,
     });
     queryClient.invalidateQueries({ queryKey: ["study"] });
   };
@@ -122,6 +123,8 @@ function PracticePage() {
   const onAnswered = async (question, correct) => {
     answeredCount.current += 1;
     setAnswers((a) => [...a, { questionId: question.id, correct }]);
+    const award = await awardXp({ userId: user.id, correct });
+    if (award) earnedXp.current += award.xp;
     const progressPage = await base44.entities.TopicProgress.filter(
       { user_id: user.id, topic_id: question.topic_id },
       { limit: 1 },
@@ -148,6 +151,7 @@ function PracticePage() {
   }
 
   const correctCount = answers.filter((a) => a.correct).length;
+  const liveXp = answers.reduce((sum, a) => sum + xpForResult(a.correct), 0);
 
   return (
     <div className="space-y-5">
@@ -246,12 +250,15 @@ function PracticePage() {
           </p>
         </div>
       ) : (
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-4xl">
           <div className="mb-3 flex items-center justify-between text-[11.5px] text-slate-500">
             <span>{questions.length} questions available</span>
-            <span className="flex items-center gap-1">
-              <Timer className="h-3.5 w-3.5" aria-hidden="true" />
-              {answers.length} answered
+            <span className="flex items-center gap-3">
+              <span className="flex items-center gap-1">
+                <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+                {answers.length} answered
+              </span>
+              <span className="font-semibold text-ink">+{liveXp} XP</span>
             </span>
           </div>
           <QuestionRunner questions={questions} onAnswered={onAnswered} onFinished={finishSession} />

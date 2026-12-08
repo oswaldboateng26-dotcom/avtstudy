@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { INFO_PAGES } from "@/lib/siteContent";
 import EnquiryForm from "@/components/site/EnquiryForm";
+import Reveal from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/_site/info/$page")({
   head: ({ params }) => {
@@ -61,8 +62,8 @@ function InfoPage() {
       <section className="stage py-10">
         <div className={content.form ? "grid gap-8 lg:grid-cols-[1.2fr_1fr]" : "max-w-3xl"}>
           <div className="space-y-7">
-            {content.sections.map((section) => (
-              <div key={section.heading}>
+            {content.sections.map((section, i) => (
+              <Reveal key={section.heading} delay={Math.min(i, 4) * 0.05}>
                 <h2 className="text-[1.0625rem] font-semibold text-slate-900">{section.heading}</h2>
                 {(section.paragraphs || []).map((p) => (
                   <p key={p} className="mt-2 text-[0.875rem] leading-relaxed text-slate-600">
@@ -79,8 +80,24 @@ function InfoPage() {
                     ))}
                   </ul>
                 )}
-              </div>
+              </Reveal>
             ))}
+
+            {content.faq && (
+              <Reveal>
+                <div>
+                  <h2 className="text-[1.0625rem] font-semibold text-slate-900">Common questions</h2>
+                  <dl className="mt-3 divide-y divide-border border-t border-border">
+                    {content.faq.map((item) => (
+                      <div key={item.q} className="py-3">
+                        <dt className="text-[0.875rem] font-semibold text-slate-900">{item.q}</dt>
+                        <dd className="mt-1 text-[0.875rem] leading-relaxed text-slate-600">{item.a}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </Reveal>
+            )}
           </div>
 
           {content.form && (

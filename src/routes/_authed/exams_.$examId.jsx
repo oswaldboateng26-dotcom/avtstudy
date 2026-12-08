@@ -108,6 +108,7 @@ function ExamDetailPage() {
 
         <Link
           to="/exam-prep"
+          search={{ spec: exam.specification_id, paper: exam.paper }}
           className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-primary-foreground hover:bg-primary/90"
         >
           Prepare for this paper

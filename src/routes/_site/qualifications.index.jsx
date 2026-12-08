@@ -67,6 +67,23 @@ const BUILD_NOTES = [
   },
 ];
 
+const STRUCTURE = [
+  { label: "Qualification type", body: "A Level, T Level, BTEC or V Level." },
+  { label: "Subject", body: "For example Mathematics, or Management and Administration." },
+  { label: "Specification", body: "The awarding organisation's course, with its code, version and exam series." },
+  { label: "Component", body: "A paper, core component, employer-set project, non-exam assessment or occupational specialism." },
+  { label: "Topic and subtopic", body: "The specification's own section titles, with their reference numbers." },
+  { label: "Learning content", body: "Notes, flashcards, questions and official resource links attached to a topic." },
+];
+
+const STATUSES = [
+  { label: "Open to new students", body: "The course is live and can be added to an account." },
+  { label: "Final enrolment", body: "No new students, but resources stay for those already enrolled." },
+  { label: "Coming soon", body: "Announced but not yet selectable — the topics are still being written." },
+  { label: "Closed", body: "No longer available." },
+  { label: "Content status", body: "Every topic also shows whether its notes, cards and questions are drafted, awaiting verification or published." },
+];
+
 function QualificationsOverview() {
   const { data } = useQuery({
     queryKey: ["public-catalogue-counts"],
@@ -155,7 +172,7 @@ function QualificationsOverview() {
         </dl>
       </section>
 
-      <section className="border-y border-border bg-surface">
+      <section id="catalogue" className="border-y border-border bg-surface">
         <div className="stage py-14 lg:py-16">
           <SectionHead
             label="How the catalogue is built"
@@ -173,6 +190,33 @@ function QualificationsOverview() {
               </Reveal>
             ))}
           </div>
+
+          <div className="mt-10 grid gap-x-10 gap-y-6 lg:grid-cols-2">
+            <Reveal>
+              <div>
+                <h3 className="text-[0.9375rem] font-semibold text-ink">How a qualification is structured</h3>
+                <ul className="mt-3 border-t border-slate-300">
+                  {STRUCTURE.map((item) => (
+                    <li key={item.label} className="border-b border-slate-300 py-2.5 text-[0.8125rem] leading-relaxed text-slate-700">
+                      <strong className="font-semibold text-ink">{item.label}</strong> — {item.body}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div>
+                <h3 className="text-[0.9375rem] font-semibold text-ink">Statuses you will see</h3>
+                <ul className="mt-3 border-t border-slate-300">
+                  {STATUSES.map((item) => (
+                    <li key={item.label} className="border-b border-slate-300 py-2.5 text-[0.8125rem] leading-relaxed text-slate-700">
+                      <strong className="font-semibold text-ink">{item.label}</strong> — {item.body}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -185,12 +229,12 @@ function QualificationsOverview() {
               before you choose — the wrong code means the wrong topics, papers and exam dates.
             </p>
           </div>
-          <Link
-            to="/info/qualification-information"
+          <a
+            href="#catalogue"
             className="inline-flex h-10 shrink-0 items-center rounded-md border border-border bg-card px-4 text-[0.8125rem] font-semibold text-ink hover:bg-secondary"
           >
             How the catalogue works
-          </Link>
+          </a>
         </div>
       </section>
     </>

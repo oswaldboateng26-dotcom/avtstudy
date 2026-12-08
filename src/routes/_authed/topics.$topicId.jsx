@@ -120,7 +120,7 @@ function TopicPage() {
       enrolment,
       topic: data.topic,
       activity: "learn",
-      minutes: data.topic.estimated_minutes || 15,
+      minutes: 0,
       xp: 10,
     });
     if (!progressRow || progressRow.status === "not_started") await saveStatus("learning");

@@ -10,7 +10,6 @@ const NAV = [
   { label: "Home", to: "/" },
   { label: "Qualifications", to: "/qualifications" },
   { label: "How it works", to: "/how-it-works" },
-  { label: "Features", to: "/features" },
   { label: "For schools and colleges", to: "/for-schools" },
 ];
 
