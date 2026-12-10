@@ -10,7 +10,10 @@ export function AuthLayout({ title, subtitle, footer, children }) {
       <aside className="hidden flex-col justify-between bg-ink p-10 lg:flex xl:p-14">
         <BrandMark tone="light" />
         <div className="max-w-md">
-          <p className="font-display text-[clamp(1.6rem,2vw,2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+            Specification-aligned revision
+          </p>
+          <p className="mt-4 font-display text-[clamp(1.7rem,2.1vw,2.15rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-white">
             Revision that follows the specification you are actually sitting.
           </p>
           <ul className="mt-8 space-y-3">
@@ -38,10 +41,10 @@ export function AuthLayout({ title, subtitle, footer, children }) {
             <BrandMark />
           </div>
 
-          <h1 className="font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{title}</h1>
-          {subtitle && <p className="mt-1.5 text-[0.875rem] text-slate-600">{subtitle}</p>}
+          <h1 className="font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">{title}</h1>
+          {subtitle && <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate-600">{subtitle}</p>}
 
-          <div className="mt-8">{children}</div>
+          <div className="mt-7">{children}</div>
 
           {footer && <p className="mt-6 text-center text-sm text-slate-600">{footer}</p>}
 

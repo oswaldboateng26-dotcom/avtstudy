@@ -33,8 +33,8 @@
 
     --ink: 48 16% 11%;
     --surface: 39 41% 93%; /* Pale Sand #F5F1E7 */
-    --violet: 44 9% 44%;
-    --vlevel: 44 9% 44%; /* muted warm grey for "not open yet" */
+    --violet: 44 10% 41%;
+    --vlevel: 44 10% 41%; /* muted warm grey for "not open yet" */
     --mastery: 153 51% 32%; /* Forest #287A55 */
     --deadline: 35 82% 54%; /* Amber #E9A928 */
 
@@ -149,18 +149,30 @@
   body {
     @apply bg-background text-foreground font-body antialiased;
     font-size: 0.9375rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
   }
 
+  /*
+   * One heading voice: Geist, tight tracking, balanced line breaks so a headline
+   * never leaves a single word stranded on its own line.
+   */
   h1,
   h2,
   h3,
   h5,
   h6 {
     @apply font-heading tracking-tight;
+    text-wrap: balance;
   }
 
   h4 {
     @apply font-heading;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -487,5 +499,26 @@
   .contrast-high .shadow-lg,
   .contrast-high .shadow-xl {
     box-shadow: none;
+  }
+}
+
+/*
+ * Dark panels invert the neutral ramp. The greys that read as secondary text on
+ * Warm White (slate-400/500/600) vanish on Charcoal, so on those surfaces they
+ * become light greys instead. One rule, so no panel has to remember.
+ */
+@layer utilities {
+  .bg-ink .text-slate-400,
+  .bg-slate-900 .text-slate-400,
+  .bg-ink .text-slate-500,
+  .bg-slate-900 .text-slate-500,
+  .bg-ink .text-slate-600,
+  .bg-slate-900 .text-slate-600 {
+    color: hsl(45 22% 78%);
+  }
+
+  .bg-ink .text-slate-300,
+  .bg-slate-900 .text-slate-300 {
+    color: hsl(45 25% 86%);
   }
 }
