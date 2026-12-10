@@ -423,7 +423,7 @@ export const INFO_PAGES = {
       {
         heading: "Beta status",
         paragraphs: [
-          "AVT Study is in controlled beta. Accounts are free while the beta runs. T Level Management and Administration and T Level Accounting and Finance are open; every other qualification, including the A Levels, BTEC and the V Levels, is shown as coming soon and is not yet usable.",
+          "AVT Study is in controlled beta. Accounts are free while the beta runs. T Level Management and Administration is open; T Level Accounting and T Level Finance are separate courses and both are coming soon, as is every other qualification, including the other T Levels, the A Levels, BTEC and the V Levels.",
           "Because it is a beta, content and features change as we build them. Nothing here is a finished, guaranteed product, and no payment is being taken.",
         ],
       },

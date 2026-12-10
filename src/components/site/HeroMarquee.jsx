@@ -1,6 +1,7 @@
 const ITEMS = [
   "T Level Management and Administration · City & Guilds 8715",
-  "T Level Accounting and Finance · Pearson",
+  "T Level Accounting · coming soon",
+  "T Level Finance · coming soon",
   "18 guided lessons per course",
   "Specification references on every topic",
   "Exam-style marking with a real mark",

@@ -25,8 +25,8 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
       <div className="bg-primary">
         <p className="stage py-1.5 text-center text-[11px] font-medium leading-snug text-ink">
-          <span className="font-semibold">Controlled beta</span> · T Level Management and Administration and T Level Accounting
-          and Finance are open now — BTEC, A Levels and V Levels are coming soon.
+          <span className="font-semibold">Controlled beta</span> · T Level Management and Administration is open now —
+          Accounting and Finance, other T Levels, A Levels, BTEC and V Levels are coming soon.
         </p>
       </div>
       <div className="stage flex h-16 items-center justify-between gap-4">

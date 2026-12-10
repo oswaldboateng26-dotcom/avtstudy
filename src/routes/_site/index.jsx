@@ -28,8 +28,8 @@ const QUALIFICATIONS = [
   to: "/qualifications/t-level",
   meta: "Core · Employer-set project · Occupational specialism",
   detail:
-  "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration and Accounting and Finance are open now.",
-  status: "Two courses open",
+  "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration is open now, with Accounting and Finance and the other routes coming soon.",
+  status: "One course open",
   tone: "open"
 },
 {
@@ -38,7 +38,7 @@ const QUALIFICATIONS = [
   meta: "AQA · Pearson Edexcel · OCR · WJEC · CCEA",
   detail:
   "Pick your exact board and specification code — AQA 7357 is not the same course as OCR H240 — and every topic carries its official title and reference.",
-  status: "Catalogue open",
+  status: "Coming soon",
   tone: "soon"
 },
 {
@@ -82,11 +82,11 @@ const MIX_STATS = [
 export const Route = createFileRoute("/_site/")({
   head: () => ({
     meta: [
-    { title: "AVT Study — Specification-aligned revision for A Levels, T Levels and BTEC" },
+    { title: "AVT Study — T Level Management and Administration revision" },
     {
       name: "description",
       content:
-      "Revision built around the exact specification you are sitting. Lessons, flashcards, interleaved practice and per-paper exam countdowns for T Levels now, with A Levels and BTEC following."
+      "Revision built around the course you are actually studying. Specification-aligned topics, guided lessons, flashcards and marked practice for T Level Management and Administration, open now in controlled beta. Accounting and Finance, other T Levels, A Levels, BTEC and V Levels are coming soon."
     }]
 
   }),
@@ -116,25 +116,25 @@ function HomePage() {
           <div>
             <p className="flex animate-rise items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
               <span className="h-2 w-2 shrink-0 animate-pulse bg-primary" aria-hidden="true" />
-              Controlled beta · Two T Level courses open now · BTEC next
+              Controlled beta · T Level Management and Administration open now
             </p>
             <h1 className="mt-6 animate-rise font-display text-[clamp(2.35rem,4.6vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink [animation-delay:80ms]">
-              All your qualifications.
+              Revision built around
               <br />
               <span className="relative inline-block">
-                <span className="relative z-10">One revision platform.</span>
+                <span className="relative z-10">the course you&rsquo;re actually studying.</span>
                 <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
-            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Two T Level courses are open now — Management and Administration and Accounting and Finance — organised around the specification you are actually sitting, with the topics, cards, questions and exam dates that belong to it. A Levels and BTEC follow, subject by subject.
+            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. Accounting and Finance, other T Levels, A Levels, BTEC and V Levels are coming soon.
 
 
 
             </p>
             <div className="mt-8 flex animate-rise flex-col gap-2.5 [animation-delay:240ms] sm:flex-row">
               <Button asChild className="h-11 rounded-md px-6 text-[0.9375rem] font-semibold">
-                <Link to={isAuthenticated ? "/dashboard" : "/register"}>
-                  {isAuthenticated ? "Go to my dashboard" : "Start revising"}
+                <Link to={isAuthenticated ? "/dashboard" : "/qualifications/t-level"}>
+                  Explore Management &amp; Administration
                   <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
@@ -143,7 +143,7 @@ function HomePage() {
                 variant="outline"
                 className="h-11 rounded-md border-border bg-card px-6 text-[0.9375rem] font-semibold text-ink hover:bg-secondary">
                 
-                <Link to="/qualifications">Browse qualifications</Link>
+                <Link to="/how-it-works">How it works</Link>
               </Button>
             </div>
 
@@ -208,12 +208,13 @@ function HomePage() {
             <span className="mt-1.5 h-2 w-2 shrink-0 bg-mastery" aria-hidden="true" />
             <div>
               <p className="text-[0.9375rem] font-semibold text-ink">
-                Two T Level courses are open: Management and Administration, and Accounting and Finance
+                T Level Management and Administration is open now
               </p>
               <p className="mt-0.5 max-w-2xl text-[0.8125rem] leading-relaxed text-slate-600">
-                Both are specification-aligned end to end — core content, employer-set project and occupational
-                specialisms, with lessons, flashcards, practice, exam-style marking and per-paper dates. BTEC is being
-                written next; everything else shows as coming soon until its content is finished.
+                Specification-aligned end to end — core content, employer-set project and occupational specialisms, with
+                lessons, flashcards, practice, exam-style marking and per-paper dates. Accounting and Finance, the other
+                T Levels, A Levels, BTEC and V Levels are coming soon and cannot be enrolled in until their content is
+                finished.
               </p>
             </div>
           </div>
@@ -346,7 +347,8 @@ function HomePage() {
               )}
             </div>
             <p className="border-t border-white/10 px-4 py-3 text-[10.5px] leading-relaxed text-slate-400">
-              Example account. Coverage figures describe study, not predicted grades.
+              Example account, shown for illustration: only T Level Management and Administration is open in the beta.
+              Coverage figures describe study, not predicted grades.
             </p>
           </Reveal>
         </div>

@@ -48,7 +48,7 @@ function ALevelCatalogue() {
             <p className="text-[0.9375rem] font-semibold text-ink">A Level revision is coming soon</p>
             <p className="mx-auto mt-1 max-w-md text-[0.8125rem] leading-relaxed text-slate-600">
               We are building A Level subjects specification by specification, so nothing here is half-finished. T Level
-              Management and Administration and T Level Accounting are open now — register and we will tell you the moment
+              Management and Administration is open now — register and we will tell you the moment
               your A Level subject opens.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">

@@ -5,7 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 const QUESTIONS = [
   {
     q: "Which qualifications can I actually use today?",
-    a: "Two T Level courses are open now: Management and Administration (City & Guilds 8715) and Accounting and Finance (Pearson). A Levels, BTEC and V Levels are in the catalogue and clearly labelled coming soon until their content is finished — we would rather show you an honest status than a page that pretends to be ready.",
+    a: "One course is open now: T Level Management and Administration (City & Guilds 8715). T Level Accounting and T Level Finance are separate qualifications and both are coming soon, as are the other T Levels, the A Levels, BTEC and the V Levels. Everything unavailable is in the catalogue and clearly labelled coming soon — we would rather show you an honest status than a page that pretends to be ready.",
   },
   {
     q: "Do I need a school email address?",
