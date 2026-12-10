@@ -28,7 +28,7 @@ const QUALIFICATIONS = [
   to: "/qualifications/t-level",
   meta: "Core · Employer-set project · Occupational specialism",
   detail:
-  "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration is open now, with Accounting and Finance and the other routes coming soon.",
+  "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration is open now. Accounting and Finance are separate T Levels, both coming soon, as are the other routes.",
   status: "One course open",
   tone: "open"
 },
@@ -86,7 +86,7 @@ export const Route = createFileRoute("/_site/")({
     {
       name: "description",
       content:
-      "Revision built around the course you are actually studying. Specification-aligned topics, guided lessons, flashcards and marked practice for T Level Management and Administration, open now in controlled beta. Accounting and Finance, other T Levels, A Levels, BTEC and V Levels are coming soon."
+      "Revision built around the course you are actually studying. Specification-aligned topics, guided lessons, flashcards and marked practice for T Level Management and Administration, open now in controlled beta. Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels, BTEC and V Levels."
     }]
 
   }),
@@ -101,24 +101,16 @@ function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-background">
         <div
-          className="pointer-events-none absolute -left-32 top-8 h-72 w-72 animate-drift rounded-full bg-primary/25 blur-3xl"
+          className="pointer-events-none absolute -right-40 -top-40 h-[26rem] w-[26rem] rounded-full bg-primary/[0.13] blur-3xl"
           aria-hidden="true" />
-        
-        <div
-          className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 animate-float rounded-full bg-primary/10 blur-3xl"
-          aria-hidden="true" />
-        
-        <div
-          className="pointer-events-none absolute right-1/4 top-1/2 h-40 w-40 animate-float rounded-full bg-primary/15 blur-2xl [animation-delay:1.5s]"
-          aria-hidden="true" />
-        
+
         <div className="stage relative grid gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
-            <p className="flex animate-rise items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-              <span className="h-2 w-2 shrink-0 animate-pulse bg-primary" aria-hidden="true" />
+            <p className="flex animate-rise items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+              <span className="h-[3px] w-6 shrink-0 rounded-full bg-primary" aria-hidden="true" />
               Controlled beta · T Level Management and Administration open now
             </p>
-            <h1 className="mt-6 animate-rise font-display text-[clamp(2.35rem,4.6vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink [animation-delay:80ms]">
+            <h1 className="mt-5 animate-rise font-display text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink [animation-delay:80ms]">
               Revision built around
               <br />
               <span className="relative inline-block">
@@ -126,7 +118,7 @@ function HomePage() {
                 <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
-            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. Accounting and Finance, other T Levels, A Levels, BTEC and V Levels are coming soon.
+            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels, BTEC and V Levels.
 
 
 
@@ -171,15 +163,6 @@ function HomePage() {
           </motion.div>
         </div>
 
-        <motion.div
-          animate={{ y: [0, 7, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400 lg:flex"
-          aria-hidden="true">
-          
-          <span className="h-8 w-px bg-border" />
-          Scroll
-        </motion.div>
       </section>
 
       <HeroMarquee />
@@ -201,30 +184,59 @@ function HomePage() {
         </Reveal>
       </section>
 
-      {/* Open now */}
+      {/* Qualification availability */}
       <section className="border-b border-border bg-surface">
-        <div className="stage flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-3">
-            <span className="mt-1.5 h-2 w-2 shrink-0 bg-mastery" aria-hidden="true" />
-            <div>
-              <p className="text-[0.9375rem] font-semibold text-ink">
-                T Level Management and Administration is open now
-              </p>
-              <p className="mt-0.5 max-w-2xl text-[0.8125rem] leading-relaxed text-slate-600">
-                Specification-aligned end to end — core content, employer-set project and occupational specialisms, with
-                lessons, flashcards, practice, exam-style marking and per-paper dates. Accounting and Finance, the other
-                T Levels, A Levels, BTEC and V Levels are coming soon and cannot be enrolled in until their content is
-                finished.
-              </p>
-            </div>
+        <div className="stage py-8 lg:py-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="label-meta">Qualification availability</p>
+            <Link
+              to="/qualifications/t-level"
+              className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink hover:underline">
+              All T Levels
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
-          <Link
-            to="/qualifications/t-level"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-semibold text-ink hover:underline">
-            
-            See the courses
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+
+          <div className="mt-4 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
+            <div className="bg-card p-5">
+              <p className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mastery">
+                <span className="h-2 w-2 rounded-full bg-mastery" aria-hidden="true" />
+                Available now
+              </p>
+              <p className="mt-2.5 text-[1rem] font-semibold leading-snug text-ink">
+                T Level Management and Administration
+              </p>
+              <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">
+                City &amp; Guilds · 8715
+              </p>
+              <Link
+                to={isAuthenticated ? "/dashboard" : "/register"}
+                className="mt-3.5 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:decoration-ink">
+                {isAuthenticated ? "Go to your dashboard" : "Create an account"}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            {[
+              {
+                name: "T Level Accounting",
+                meta: "Pearson · 610/0007/9",
+                note: "A separate qualification with its own specification. Not open for enrolment in the beta.",
+              },
+              {
+                name: "T Level Finance",
+                meta: "Qualification details being verified",
+                note: "A separate qualification from Accounting. Not open for enrolment in the beta.",
+              },
+            ].map((course) => (
+              <div key={course.name} className="bg-card/50 p-5">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-500">Coming soon</p>
+                <p className="mt-2.5 text-[0.9375rem] font-semibold leading-snug text-ink">{course.name}</p>
+                <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">{course.meta}</p>
+                <p className="mt-2.5 text-[11.5px] leading-relaxed text-slate-600">{course.note}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

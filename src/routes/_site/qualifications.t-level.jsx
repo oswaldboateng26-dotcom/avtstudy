@@ -4,7 +4,9 @@ import { Loader2, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useCatalogue } from "@/hooks/useStudy";
 import PageHero from "@/components/site/PageHero";
-import { AvailabilityBadge, Pill } from "@/components/app/Badges";
+import { Pill } from "@/components/app/Badges";
+import CourseCard from "@/components/site/CourseCard";
+import { specAvailability } from "@/lib/catalogue";
 
 export const Route = createFileRoute("/_site/qualifications/t-level")({
   head: () => ({
@@ -76,59 +78,39 @@ function TLevelCatalogue() {
                   className="animate-rise"
                 >
                   <div className="flex items-center gap-3 border-b border-border pb-2">
-                    <h2 className="text-[1rem] font-semibold text-ink">{route}</h2>
+                    <h2 className="text-[1rem] font-semibold text-ink">{route || "Other T Levels"}</h2>
                     <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">
                       {courses.length} course{courses.length === 1 ? "" : "s"}
                     </span>
                   </div>
 
-                  <div className="grid gap-x-10 md:grid-cols-2">
-                    {courses.map((course) => {
-                      const specs = data.specsBySubject[course.id] || [];
-                      const spec = specs[0];
-                      const specialisms = spec?.occupational_specialisms || [];
-                      return (
-                        <div key={course.id} className="border-b border-border py-5">
-                          <div className="flex items-start justify-between gap-3">
-                            <h3 className="text-[0.9375rem] font-semibold leading-snug text-ink">{course.name}</h3>
-                            <AvailabilityBadge spec={spec} />
-                          </div>
-
-                          {spec && (
-                            <p className="mt-1.5 text-[11.5px] text-slate-500">
-                              {spec.awarding_body}
-                              {spec.code ? ` · ${spec.code}` : ""}
-                            </p>
-                          )}
-
-                          {specialisms.length > 0 && (
-                            <div className="mt-3">
-                              <p className="label-meta">Occupational specialisms</p>
-                              <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                                {specialisms.map((sp) => (
-                                  <li key={sp} className="rounded-md bg-secondary px-2 py-0.5 text-[10.5px] font-medium text-slate-700">
-                                    {sp}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
-                          {course.status === "coming_soon" && (
-                            <p className="mt-3 border-l-2 border-vlevel/50 pl-3 text-[11px] leading-relaxed text-slate-600">
-                              First teaching September 2028. Not yet open for enrolment.
-                            </p>
-                          )}
-
-                          {spec?.lifecycle === "final_enrolment" && (
-                            <p className="mt-3 border-l-2 border-deadline pl-3 text-[11px] leading-relaxed text-slate-600">
-                              Final enrolment only — new students can no longer start this course. Learning resources stay available
-                              for students already enrolled.
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
+                  <div className="mt-4 grid gap-4 md:grid-cols-2">
+                    {courses
+                      .slice()
+                      .sort((a, b) => {
+                        const rank = (c) => (specAvailability((data.specsBySubject[c.id] || [])[0]) === "available" ? 0 : 1);
+                        return rank(a) - rank(b) || (a.sort_order || 0) - (b.sort_order || 0);
+                      })
+                      .map((course) => {
+                        const specs = data.specsBySubject[course.id] || [];
+                        const spec = specs[0];
+                        return (
+                          <CourseCard
+                            key={course.id}
+                            name={course.name}
+                            spec={spec}
+                            summary={course.summary}
+                            specialisms={spec?.occupational_specialisms || []}
+                            note={
+                              course.status === "coming_soon" || !spec
+                                ? "Not yet open for enrolment."
+                                : spec.lifecycle === "final_enrolment"
+                                  ? "Final enrolment only — learning resources stay available for students already enrolled."
+                                  : null
+                            }
+                          />
+                        );
+                      })}
                   </div>
                 </div>
               );
