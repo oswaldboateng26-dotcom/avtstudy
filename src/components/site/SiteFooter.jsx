@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
+import { openCookieSettings } from "@/components/site/CookieConsent";
 
 export const SOCIAL = [{ label: "LinkedIn", href: "https://www.linkedin.com/company/avtstudy/", icon: Linkedin }];
 
@@ -39,6 +40,7 @@ const GROUPS = [
       { label: "Privacy policy", to: "/info/privacy" },
       { label: "Terms of service", to: "/info/terms" },
       { label: "Accessibility", to: "/info/accessibility" },
+      { label: "Cookie settings", action: "cookies" },
     ],
   },
 ];
@@ -79,9 +81,18 @@ export default function SiteFooter() {
               <ul className="mt-4 space-y-2.5">
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <Link to={link.to} className="text-sm text-slate-600 transition-colors hover:text-ink">
-                      {link.label}
-                    </Link>
+                    {link.action === "cookies" ? (
+                      <button
+                        type="button"
+                        onClick={openCookieSettings}
+                        className="text-left text-sm text-slate-600 transition-colors hover:text-ink">
+                        {link.label}
+                      </button>
+                    ) : (
+                      <Link to={link.to} className="text-sm text-slate-600 transition-colors hover:text-ink">
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Bot, Loader2, Send, User } from "lucide-react";
@@ -274,8 +274,14 @@ function AssistantPage() {
             </Button>
           </div>
           <p className="mt-2 text-[10.5px] leading-relaxed text-slate-500">
-            The assistant gives explanations, not official specification wording or exam marks. Check the specification for the
-            definitive requirements.
+            The assistant can be wrong. It gives explanations, not official specification wording or exam marks — check the
+            specification for the definitive requirements. It is not a person, it is not a safeguarding or emergency channel,
+            and no one monitors these conversations. If you or someone else is in danger, call 999. For anything else that
+            worries you, speak to a trusted adult at school or college and see our{" "}
+            <Link to="/info/safety" className="font-medium text-slate-700 underline underline-offset-2 hover:text-ink">
+              safety and safeguarding page
+            </Link>
+            .
           </p>
         </div>
       </div>

@@ -323,7 +323,7 @@ export const INFO_PAGES = {
     title: "Privacy policy",
     intro:
       "This policy explains what we collect, why, and what you can ask us to do with it. It is written to be read, not to hide things.",
-    updated: "6 December 2026",
+    updated: "12 December 2026",
     sections: [
       {
         heading: "Who we are",
@@ -362,9 +362,12 @@ export const INFO_PAGES = {
         ],
       },
       {
-        heading: "Cookies and tracking",
+        heading: "Cookies, storage and analytics",
         paragraphs: [
-          "We do not set advertising or third-party tracking cookies. The app stores what it needs to keep you signed in and to remember your preferences.",
+          "The platform stores what it needs to work: a sign-in token so you stay logged in, and your display preferences (theme, contrast and text size). These are needed for the service to function and are not used to track you across other sites.",
+          "Our hosting platform keeps aggregate usage statistics, such as how often each page is loaded, so we can see which parts of the platform are used. We use this to improve the service. We do not use it to build a profile of you, and we do not sell or share it for advertising.",
+          "Optional analytics stays off until you accept it. On your first visit a banner asks whether to allow it; declining leaves it off and does not limit any feature. You can change the choice at any time using “Cookie settings” in the footer of any page.",
+          "We do not use advertising cookies, advertising networks or third-party tracking pixels.",
         ],
       },
       {
