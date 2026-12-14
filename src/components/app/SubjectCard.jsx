@@ -31,7 +31,7 @@ export default function SubjectCard({ enrolment, stats }) {
           <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Topics studied</p>
           <p className="text-[0.8125rem] font-semibold text-slate-900">{percent}%</p>
         </div>
-        <ProgressBar value={percent} className="mt-1.5" />
+        <ProgressBar value={percent} tone="festive" className="mt-1.5" />
         <p className="mt-2 text-[11.5px] text-slate-500">
           {stats?.studied || 0} of {stats?.total || 0} topics started · {stats?.remaining || 0} remaining
         </p>

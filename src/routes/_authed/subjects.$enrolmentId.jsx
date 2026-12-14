@@ -81,7 +81,9 @@ function SubjectPage() {
         My subjects
       </Link>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      {/* A soft winter wash behind the hub. The falling snow itself comes from the
+          global Snowfall layer, so this page adds no second particle system. */}
+      <section className="rounded-2xl border border-slate-200 bg-gradient-to-br from-secondary/70 via-card to-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className="text-[clamp(1.5rem,3vw,2rem)] font-semibold leading-tight text-slate-900">{enrolment.subject_name}</h1>
@@ -128,7 +130,7 @@ function SubjectPage() {
               {studied} of {topics.length} · {percent}%
             </p>
           </div>
-          <ProgressBar value={percent} className="mt-1.5" />
+          <ProgressBar value={percent} tone="festive" className="mt-1.5" />
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">

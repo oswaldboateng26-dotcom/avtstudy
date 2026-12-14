@@ -7,6 +7,8 @@ import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, currentStreak, formatDate, progressPercent } from "@/lib/study";
 import ProgressBar from "@/components/app/ProgressBar";
+import FestiveBadges from "@/components/app/FestiveBadges";
+import { FESTIVE_BADGES, completedUnits } from "@/lib/festiveBadges";
 
 export const Route = createFileRoute("/_authed/progress")({
   component: ProgressPage,
@@ -32,17 +34,19 @@ function ProgressPage() {
     queryKey: ["progress", user?.id, specKey],
     enabled: !!user && enrolments.length > 0,
     queryFn: async () => {
-      const [topicPage, progressPage, sessionPage, achievementPage] = await Promise.all([
+      const [topicPage, progressPage, sessionPage, achievementPage, lessonPage] = await Promise.all([
         base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { limit: 400 }),
         base44.entities.TopicProgress.filter({ user_id: user.id }, { limit: 500 }),
         base44.entities.StudySession.filter({ user_id: user.id }, { sort: "-created_date", limit: 300 }),
         base44.entities.Achievement.filter({ user_id: user.id }, { limit: 50 }),
+        base44.entities.LessonProgress.filter({ user_id: user.id }, { limit: 500 }),
       ]);
       return {
         topics: asItems(topicPage),
         progress: asItems(progressPage),
         sessions: asItems(sessionPage),
         achievements: asItems(achievementPage),
+        lessons: asItems(lessonPage),
       };
     },
   });
@@ -58,6 +62,12 @@ function ProgressPage() {
     const studied = progress.filter((p) => p.status && p.status !== "not_started").length;
     const attempted = progress.reduce((s, p) => s + (p.questions_attempted || 0), 0);
     const correct = progress.reduce((s, p) => s + (p.questions_correct || 0), 0);
+    const bySubject = enrolments.map((e) => {
+      const list = topics.filter((t) => t.specification_id === e.specification_id);
+      const done = list.filter((t) => byTopic[t.id] && byTopic[t.id].status !== "not_started").length;
+      return { enrolment: e, total: list.length, done, percent: progressPercent(done, list.length) };
+    });
+
     return {
       minutes: sessions.reduce((s, x) => s + (x.minutes || 0), 0),
       sessions: sessions.length,
@@ -66,11 +76,11 @@ function ProgressPage() {
       attempted,
       accuracy: attempted ? Math.round((correct / attempted) * 100) : 0,
       streak: currentStreak(profile),
-      bySubject: enrolments.map((e) => {
-        const list = topics.filter((t) => t.specification_id === e.specification_id);
-        const done = list.filter((t) => byTopic[t.id] && byTopic[t.id].status !== "not_started").length;
-        return { enrolment: e, total: list.length, done, percent: progressPercent(done, list.length) };
-      }),
+      // Seasonal badges read these two figures. Both are counted from the same
+      // records the page already shows, so a badge cannot claim more than the data.
+      units: completedUnits({ topics, lessonRows: data?.lessons || [] }),
+      courseComplete: bySubject.some((s) => s.total > 0 && s.done === s.total),
+      bySubject,
       week: Array.from({ length: 7 }, (_, i) => {
         const d = new Date();
         d.setDate(d.getDate() - (6 - i));
@@ -88,7 +98,7 @@ function ProgressPage() {
     if (!data || awarded.current || !user) return;
     awarded.current = true;
     const existing = new Set(data.achievements.map((a) => a.key));
-    const toCreate = ACHIEVEMENTS.filter((a) => !existing.has(a.key) && a.check(stats)).map((a) => ({
+    const toCreate = [...ACHIEVEMENTS, ...FESTIVE_BADGES].filter((a) => !existing.has(a.key) && a.check(stats)).map((a) => ({
       user_id: user.id,
       key: a.key,
       title: a.title,
@@ -165,7 +175,7 @@ function ProgressPage() {
                   </p>
                   <p className="shrink-0 text-[11.5px] font-semibold text-slate-600">{s.percent}%</p>
                 </div>
-                <ProgressBar value={s.percent} className="mt-1.5" />
+                <ProgressBar value={s.percent} tone="festive" className="mt-1.5" />
                 <p className="mt-1 text-[11px] text-slate-500">
                   {s.done} of {s.total} topics started
                 </p>
@@ -233,6 +243,8 @@ function ProgressPage() {
           </p>
         </section>
       </div>
+
+      <FestiveBadges earned={unlocked} />
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
         <h2 className="text-[1.0625rem] font-semibold text-slate-900">Recent activity</h2>

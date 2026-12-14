@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, TreePine } from "lucide-react";
 
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -9,7 +9,8 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
 import { awardXp, logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
-import { findLesson, lessonList, nextLesson } from "@/lib/lessons";
+import { findLesson, lessonCompletion, lessonList, nextLesson } from "@/lib/lessons";
+import { celebrate, celebrateFestive } from "@/lib/celebrate";
 import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
 import LessonCheck from "@/components/app/LessonCheck";
@@ -46,6 +47,7 @@ function LessonPage() {
 
   const [step, setStep] = useState("understand");
   const [result, setResult] = useState(null);
+  const [unitFinished, setUnitFinished] = useState(false);
   const opened = useRef(false);
 
   const { data, isLoading } = useQuery({
@@ -163,6 +165,18 @@ function LessonPage() {
     setResult({ score, total });
     setStep("done");
     queryClient.invalidateQueries();
+
+    // Finishing the last lesson finishes the unit, so that is the one moment the
+    // celebration belongs to. Anything earlier gets the small burst.
+    const rowsAfter = [
+      ...data.rows.filter((r) => r.lesson_key !== lessonKey),
+      { lesson_key: lessonKey, status: "completed" },
+    ];
+    const unit = lessonCompletion(data.topic, rowsAfter);
+    const finishedUnit = unit.total > 0 && unit.done === unit.total;
+    setUnitFinished(finishedUnit);
+    if (finishedUnit) celebrateFestive();
+    else celebrate({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
   };
 
   if (isLoading || !data) {
@@ -282,6 +296,18 @@ function LessonPage() {
                   : "Review the explanations above, then use the flashcards to firm it up."}
               </p>
             ) : null}
+
+            {unitFinished && (
+              <div className="mt-4 rounded-xl border border-gold/50 bg-primary/10 p-4">
+                <p className="flex items-center gap-2 text-[0.8125rem] font-semibold text-ink">
+                  <TreePine className="h-4 w-4 text-mastery" aria-hidden="true" />
+                  Revision unit complete
+                </p>
+                <p className="mt-1 text-[11.5px] leading-relaxed text-slate-700">
+                  Every lesson in {data.topic.title} is finished. Open Progress to see your Christmas badges.
+                </p>
+              </div>
+            )}
 
             {lesson.recap?.length ? (
               <div className="mt-4 rounded-xl bg-slate-50 p-4">

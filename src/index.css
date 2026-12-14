@@ -688,6 +688,25 @@
   animation: frost-sparkle 3.6s ease-in-out infinite;
 }
 
+/* A finished progress bar gets a slow gold sheen. */
+@keyframes festive-sweep {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.festive-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(100deg, transparent 25%, hsl(0 0% 100% / 0.5) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: festive-sweep 2.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .snowfall {
     display: none;
@@ -696,7 +715,8 @@
   .christmas-garland,
   .christmas-bulb,
   .ornament,
-  .frost-word::after {
+  .frost-word::after,
+  .festive-sheen::after {
     animation: none !important;
   }
 }
