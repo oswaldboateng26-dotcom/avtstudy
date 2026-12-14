@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
+import { isBetaCourse } from "@/lib/catalogue";
 
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
@@ -214,3 +215,50 @@ export const getLeaderboards = createServerFn({ method: "POST" })
       year,
     };
   });
+
+/**
+ * The public outline of the course that is actually open: official component
+ * names and official topic titles, so a visitor can see what the course covers
+ * before creating an account. The titles are the specification's own; the
+ * lessons, cards and questions written by AVT Study are labelled as ours.
+ */
+export const getBetaCourseOutline = createServerFn({ method: "GET" }).handler(async ({ context }) => {
+  const base44 = context.getBase44();
+
+  const specPage = await base44.entities.Specification.filter(
+    { qualification_type: "t_level", verification_status: "published" },
+    { limit: 50 },
+  );
+  const specs = Array.isArray(specPage) ? specPage : specPage?.items || [];
+  const spec = specs.find((s) => isBetaCourse(s));
+  if (!spec) return null;
+
+  const [componentPage, topicPage] = await Promise.all([
+    base44.entities.SpecComponent.filter({ specification_id: spec.id }, { limit: 20 }),
+    base44.entities.Topic.filter({ specification_id: spec.id }, { limit: 100 }),
+  ]);
+  const components = Array.isArray(componentPage) ? componentPage : componentPage?.items || [];
+  const topics = Array.isArray(topicPage) ? topicPage : topicPage?.items || [];
+
+  return {
+    spec: {
+      name: spec.subject_name,
+      awarding_body: spec.awarding_body,
+      code: spec.code,
+      title: spec.title,
+    },
+    components: components
+      .slice()
+      .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        weight: c.weight,
+        topics: topics
+          .filter((t) => t.component_id === c.id || t.component_name === c.name)
+          .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+          .map((t) => ({ id: t.id, title: t.title, spec_ref: t.spec_ref })),
+      }))
+      .filter((c) => c.topics.length > 0),
+  };
+});

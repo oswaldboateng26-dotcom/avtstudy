@@ -6,16 +6,21 @@ import { useCatalogue } from "@/hooks/useStudy";
 import PageHero from "@/components/site/PageHero";
 import { Pill } from "@/components/app/Badges";
 import CourseCard from "@/components/site/CourseCard";
+import CourseOutline from "@/components/site/CourseOutline";
 import { specAvailability } from "@/lib/catalogue";
+import { getBetaCourseOutline } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_site/qualifications/t-level")({
+  // Rendered on the server, so the syllabus is readable (and crawlable) before
+  // any client JavaScript runs.
+  loader: () => getBetaCourseOutline(),
   head: () => ({
     meta: [
-      { title: "T Level catalogue — routes, courses and specialisms | AVT Study" },
+      { title: "T Level Management and Administration revision | AVT Study" },
       {
         name: "description",
         content:
-          "The T Level catalogue by route, including occupational specialisms, courses in final enrolment and the T Levels arriving in 2028.",
+          "See the official topic titles for T Level Management and Administration (City & Guilds 8715), with guided lessons, flashcards and marked practice for each. Other T Levels are coming soon.",
       },
     ],
   }),
@@ -24,6 +29,7 @@ export const Route = createFileRoute("/_site/qualifications/t-level")({
 
 function TLevelCatalogue() {
   const { data, isLoading } = useCatalogue();
+  const outline = Route.useLoaderData();
   const [search, setSearch] = useState("");
 
   const allSubjects = (data?.subjects || []).filter((s) => s.qualification_type === "t_level");
@@ -117,6 +123,8 @@ function TLevelCatalogue() {
             })}
           </div>
         )}
+
+        <CourseOutline outline={outline} />
 
         <div className="mt-10 border border-border bg-card p-6">
           <h2 className="text-[1rem] font-semibold text-ink">About this catalogue</h2>
