@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+
+# The signed-in platform: nothing here is useful to a search engine, and every
+# page behind it is private to the student who owns it.
+Disallow: /dashboard
+Disallow: /my-qualifications
+Disallow: /flashcards
+Disallow: /practice
+Disallow: /planner
+Disallow: /exams
+Disallow: /exam-prep
+Disallow: /assistant
+Disallow: /leaderboard
+Disallow: /progress
+Disallow: /settings
+Disallow: /subjects
+Disallow: /topics
+Disallow: /lesson
+Disallow: /onboarding
+Disallow: /admin
+
+# Account pages: no value in search results, and they should never be cached.
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /mfa
+Disallow: /api/
+
+Sitemap: https://avtstudy.co.uk/sitemap.xml

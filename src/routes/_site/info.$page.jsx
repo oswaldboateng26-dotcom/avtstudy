@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_site/info/$page")({
             content?.intro?.slice(0, 158) ||
             "About AVT Study: our mission, safety and safeguarding, parents' portal, contact, help, privacy, terms and accessibility.",
         },
+        // An address that does not exist is a dead end, not a page to index.
+        ...(content ? [] : [{ name: "robots", content: "noindex" }]),
       ],
     };
   },

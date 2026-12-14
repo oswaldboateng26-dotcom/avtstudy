@@ -17,6 +17,7 @@ import {
 import { Wordmark } from "@/components/site/SiteHeader";
 import ThemeToggle from "@/components/site/ThemeToggle";
 import { AmbientBackdrop } from "@/components/motion/Ambient";
+import SkipLink from "@/components/site/SkipLink";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { currentStreak } from "@/lib/study";
@@ -118,6 +119,7 @@ export default function AppShell() {
       </aside>
 
       <div className="lg:pl-60">
+        <SkipLink />
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:h-16 lg:px-8">
           <div className="lg:hidden">
             <Wordmark />
@@ -157,7 +159,11 @@ export default function AppShell() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-14">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-[1440px] px-4 pb-24 pt-6 outline-none sm:px-6 lg:px-8 lg:pb-14"
+        >
           <Outlet />
         </main>
       </div>
