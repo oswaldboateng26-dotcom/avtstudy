@@ -40,7 +40,10 @@ function OnboardingPage() {
   const [step, setStep] = useState(1);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [type, setType] = useState("a_level");
+  // Opens on T Levels because that is the only qualification with an open
+  // course in the controlled beta. Starting on A Levels showed an empty list to
+  // every new student, who had no reason to guess another tab existed.
+  const [type, setType] = useState("t_level");
 
   const [form, setForm] = useState({
     first_name: profile?.first_name || (user?.full_name || "").split(" ")[0] || "",

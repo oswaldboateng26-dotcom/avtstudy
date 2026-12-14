@@ -729,12 +729,17 @@
     display: none;
   }
 
+  /*
+   * The two marquees are deliberately not listed here: their movement is
+   * paused by their own control through animationPlayState, so a visitor can
+   * still choose to play one. Killing the animation in CSS would leave a
+   * "play" control that does nothing while reporting itself as running.
+   */
   .christmas-garland,
   .christmas-bulb,
   .ornament,
   .frost-word::after,
   .festive-sheen::after,
-  .animate-marquee,
   .animate-drift,
   .animate-float,
   .animate-twinkle,

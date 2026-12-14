@@ -4,42 +4,49 @@ import { Pause, Play } from "lucide-react";
 /**
  * Pause state for a strip that moves on its own (WCAG 2.2.2).
  *
- * The reduced-motion preference is read after mount rather than during render,
- * so the server and the first client render agree and there is no hydration
- * mismatch. When it is set, the strip starts still and the control is hidden,
- * because there is nothing left to pause.
+ * `paused` starts false so the server and the first client render agree; the
+ * reduced-motion preference is then applied in an effect, which leaves the
+ * strip still for those visitors with no hydration mismatch.
+ *
+ * Each strip calls this hook itself, so the controls on a page are independent:
+ * pausing one never stops the other.
  */
 export function useMarqueePause() {
   const [paused, setPaused] = useState(false);
-  const [reduce, setReduce] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduce(query.matches);
+    const sync = () => setPaused(query.matches);
     sync();
     query.addEventListener("change", sync);
     return () => query.removeEventListener("change", sync);
   }, []);
 
-  return {
-    paused: paused || reduce,
-    showControl: !reduce,
-    toggle: () => setPaused((p) => !p),
-  };
+  return { paused, toggle: () => setPaused((p) => !p) };
 }
 
 /**
- * The pause control itself. A real button, outside the aria-hidden moving
- * content, so it is reachable by keyboard and announced by a screen reader.
+ * The pause control itself.
+ *
+ * A native <button>, so Enter and Space toggle it without extra key handling,
+ * and it sits outside the aria-hidden moving content so it stays in the
+ * accessibility tree. The name describes the action and the strip it belongs
+ * to, and aria-pressed reports whether that strip is currently stopped.
+ *
+ * It is always rendered. Hiding it when reduced motion is on was the reason a
+ * keyboard test could not find the second control at all.
  */
-export default function MarqueePause({ paused, onToggle, className = "" }) {
+export default function MarqueePause({ paused, onToggle, label = "moving", className = "" }) {
+  const action = paused ? "Resume" : "Pause";
+
   return (
     <button
       type="button"
       onClick={onToggle}
-      aria-pressed={paused}
-      aria-label={paused ? "Play the moving strip" : "Pause the moving strip"}
-      className={`absolute right-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-ink/85 text-white ring-1 ring-white/30 transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
+      aria-pressed={paused ? "true" : "false"}
+      aria-label={`${action} the ${label} strip`}
+      title={`${action} the ${label} strip`}
+      className={`absolute right-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-ink/85 text-white ring-1 ring-white/30 transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${className}`}
     >
       {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
     </button>

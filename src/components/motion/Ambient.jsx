@@ -40,13 +40,14 @@ const TICKER = [
  * control, because there is nothing left to pause.
  */
 export function LiveTicker({ className }) {
-  const { paused, toggle, showControl } = useMarqueePause();
+  const { paused, toggle } = useMarqueePause();
 
   return (
     <div className={cn("relative overflow-hidden border-y border-ink/20 bg-ink py-2 text-white", className)}>
       <div
         aria-hidden="true"
-        className={cn("flex w-max animate-marquee items-center gap-8 pr-10", paused && "[animation-play-state:paused]")}
+        className="flex w-max animate-marquee items-center gap-8 pr-10"
+        style={{ animationPlayState: paused ? "paused" : "running" }}
       >
         {[...TICKER, ...TICKER].map((text, i) => (
           <span
@@ -58,7 +59,7 @@ export function LiveTicker({ className }) {
           </span>
         ))}
       </div>
-      {showControl && <MarqueePause paused={paused} onToggle={toggle} />}
+      <MarqueePause paused={paused} onToggle={toggle} label="study tips" />
     </div>
   );
 }

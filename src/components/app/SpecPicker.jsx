@@ -124,9 +124,20 @@ export default function SpecPicker({ qualificationType, catalogue, addedIds, onP
       </div>
 
       {subjects.length === 0 && (
-        <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-[0.8125rem] text-slate-600">
-          No subjects match “{search}”.
-        </p>
+        <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center">
+          {search.trim() ? (
+            <p className="text-[0.8125rem] text-slate-600">No subjects match “{search}”.</p>
+          ) : (
+            <>
+              <p className="text-[0.8125rem] font-medium text-slate-700">No course is open in this qualification yet.</p>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-slate-600">
+                {qualificationType === "t_level"
+                  ? "The T Level courses in the catalogue are still being written. Each one appears here as soon as it opens."
+                  : "During the controlled beta only T Level Management and Administration is open. Switch to the T Levels tab to add it."}
+              </p>
+            </>
+          )}
+        </div>
       )}
 
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
