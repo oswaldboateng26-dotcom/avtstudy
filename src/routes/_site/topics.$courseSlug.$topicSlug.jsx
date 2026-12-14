@@ -53,9 +53,12 @@ function TopicPreviewPage() {
     "@graph": [
       {
         "@type": "BreadcrumbList",
+        // Every level is a page that exists: the platform's automatic
+        // breadcrumb invents /topics/<course>, which is a 404.
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Free topic previews", item: `${SITE_URL}/topics` },
-          { "@type": "ListItem", position: 2, name: topic.title, item: url },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Free topic previews", item: `${SITE_URL}/topics` },
+          { "@type": "ListItem", position: 3, name: topic.title, item: url },
         ],
       },
       {

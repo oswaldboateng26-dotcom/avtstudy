@@ -21,7 +21,7 @@ export default function PreviewCourseCard({ course }) {
     <article className="flex h-full flex-col border border-border bg-card p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-[1.0625rem] font-semibold leading-snug text-ink">{course.name}</h3>
+          <h2 className="font-display text-[1.0625rem] font-semibold leading-snug text-ink">{course.name}</h2>
           <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">
             {course.awardingBody}
             {course.code ? ` · ${course.code}` : ""}
