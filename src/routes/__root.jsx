@@ -1,4 +1,5 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
+import { MotionConfig } from "framer-motion";
 import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
@@ -54,10 +55,14 @@ function RootComponent() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Outlet />
-        <Snowfall />
-        <Toaster />
-        <CookieConsent />
+        {/* reducedMotion="user": Framer Motion drops transform animation for
+            anyone whose device asks for reduced motion, and keeps opacity. */}
+        <MotionConfig reducedMotion="user">
+          <Outlet />
+          <Snowfall />
+          <Toaster />
+          <CookieConsent />
+        </MotionConfig>
       </AuthProvider>
     </ThemeProvider>
   );

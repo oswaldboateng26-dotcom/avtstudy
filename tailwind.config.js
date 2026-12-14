@@ -42,6 +42,7 @@ export default {
   			pine: 'hsl(var(--pine))',
   			holly: 'hsl(var(--holly))',
   			gold: 'hsl(var(--gold))',
+  			goldbar: 'hsl(var(--gold-bar))',
   			snow: 'hsl(var(--snow))',
   			vlevel: 'hsl(var(--violet))',
   			mastery: 'hsl(var(--mastery))',

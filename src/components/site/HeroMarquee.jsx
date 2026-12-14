@@ -1,3 +1,6 @@
+import { cn } from "@/lib/utils";
+import MarqueePause, { useMarqueePause } from "@/components/site/MarqueePause";
+
 const ITEMS = [
   "T Level Management and Administration · City & Guilds 8715",
   "T Level Accounting · coming soon",
@@ -10,11 +13,23 @@ const ITEMS = [
   "A Levels opening subject by subject",
 ];
 
-/** A slow, continuous strip of what is actually inside the platform. */
+/**
+ * A slow strip of what is actually inside the platform.
+ *
+ * The words are decorative — they repeat what the page already says — so the
+ * moving content is hidden from assistive technology while the pause control
+ * stays in the accessibility tree. A visitor who has asked for reduced motion
+ * gets the first frame, still, and no control to press.
+ */
 export default function HeroMarquee() {
+  const { paused, toggle, showControl } = useMarqueePause();
+
   return (
-    <div className="overflow-hidden border-y border-border bg-ink py-3" aria-hidden="true">
-      <div className="flex w-max animate-marquee gap-8 whitespace-nowrap">
+    <div className="relative overflow-hidden border-y border-border bg-ink py-3">
+      <div
+        aria-hidden="true"
+        className={cn("flex w-max animate-marquee gap-8 whitespace-nowrap", paused && "[animation-play-state:paused]")}
+      >
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center gap-8">
             {ITEMS.map((item) => (
@@ -26,6 +41,7 @@ export default function HeroMarquee() {
           </div>
         ))}
       </div>
+      {showControl && <MarqueePause paused={paused} onToggle={toggle} />}
     </div>
   );
 }

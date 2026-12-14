@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import MarqueePause, { useMarqueePause } from "@/components/site/MarqueePause";
 
 /**
  * Always-moving background: soft light orbs drifting behind the page plus a few
@@ -30,11 +31,23 @@ const TICKER = [
   "Sleep is part of the revision plan",
 ];
 
-/** A continuously scrolling strip of study truths — live motion at the top of every page. */
+/**
+ * A scrolling strip of study truths at the top of every page.
+ *
+ * The words are decorative — the same advice appears in the page itself — so the
+ * moving content is hidden from assistive technology and the pause control stays
+ * reachable. Reduced motion stops the strip on its first frame and removes the
+ * control, because there is nothing left to pause.
+ */
 export function LiveTicker({ className }) {
+  const { paused, toggle, showControl } = useMarqueePause();
+
   return (
     <div className={cn("relative overflow-hidden border-y border-ink/20 bg-ink py-2 text-white", className)}>
-      <div className="flex w-max animate-marquee items-center gap-8 pr-8">
+      <div
+        aria-hidden="true"
+        className={cn("flex w-max animate-marquee items-center gap-8 pr-10", paused && "[animation-play-state:paused]")}
+      >
         {[...TICKER, ...TICKER].map((text, i) => (
           <span
             key={`${text}-${i}`}
@@ -45,6 +58,7 @@ export function LiveTicker({ className }) {
           </span>
         ))}
       </div>
+      {showControl && <MarqueePause paused={paused} onToggle={toggle} />}
     </div>
   );
 }

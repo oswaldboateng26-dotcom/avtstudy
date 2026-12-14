@@ -42,6 +42,7 @@
     --pine: 158 34% 13%;
     --holly: 352 66% 44%;
     --gold: 43 76% 50%;
+    --gold-bar: 38 88% 34%; /* darkened gold for graphics: 4.5:1 on white, 3.8:1 on the track */
     --snow: 200 35% 97%;
     --flake: 200 40% 76%; /* snow is tinted on a cream page, or it vanishes */
 
@@ -92,6 +93,7 @@
     --pine: 160 26% 9%;
     --holly: 352 70% 58%;
     --gold: 43 78% 58%;
+    --gold-bar: 43 78% 58%; /* on a dark track the bright gold is the readable one */
     --snow: 200 22% 90%;
     --flake: 200 60% 98%;
     --sidebar-background: 45 14% 12%;
@@ -130,6 +132,7 @@
     --pine: 0 0% 0%;
     --holly: 352 100% 27%;
     --gold: 43 100% 34%;
+    --gold-bar: 43 100% 26%;
     --snow: 0 0% 100%;
     --flake: 0 0% 42%;
   }
@@ -155,6 +158,7 @@
     --pine: 0 0% 0%;
     --holly: 352 100% 72%;
     --gold: 43 100% 62%;
+    --gold-bar: 43 100% 62%;
     --snow: 0 0% 100%;
     --flake: 0 0% 100%;
   }
@@ -698,15 +702,28 @@
   }
 }
 
+/* One pass, then it stops: a completion flourish, not a loop. */
 .festive-sheen::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image: linear-gradient(100deg, transparent 25%, hsl(0 0% 100% / 0.5) 50%, transparent 75%);
   background-size: 200% 100%;
-  animation: festive-sweep 2.8s linear infinite;
+  animation: festive-sweep 1.8s ease-out 0.3s 1 both;
 }
 
+/*
+ * Reduced motion.
+ *
+ * Every decorative movement in the product stops here: the festive snow, the
+ * garland and ornaments, both marquees, the drifting orbs and dots, the small
+ * entrance offsets and the pulse placeholders. Each element is left in its
+ * finished state, so nothing vanishes or ends up invisible.
+ *
+ * Loading spinners keep turning: they are feedback that something is happening,
+ * not decoration. Framer Motion is handled separately by MotionConfig in the
+ * root document, which drops transform animation for the same visitors.
+ */
 @media (prefers-reduced-motion: reduce) {
   .snowfall {
     display: none;
@@ -716,7 +733,18 @@
   .christmas-bulb,
   .ornament,
   .frost-word::after,
-  .festive-sheen::after {
+  .festive-sheen::after,
+  .animate-marquee,
+  .animate-drift,
+  .animate-float,
+  .animate-twinkle,
+  .animate-bob,
+  .animate-wiggle,
+  .animate-pulse-ring,
+  .animate-spin-slow,
+  .animate-sweep,
+  .animate-rise,
+  .animate-pulse {
     animation: none !important;
   }
 }
