@@ -8,12 +8,15 @@ import { Pill } from "@/components/app/Badges";
 import CourseCard from "@/components/site/CourseCard";
 import CourseOutline from "@/components/site/CourseOutline";
 import { specAvailability } from "@/lib/catalogue";
-import { getBetaCourseOutline } from "@/lib/server-fns";
+import { getBetaCourseOutline, getPublicPreviewIndex } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_site/qualifications/t-level")({
   // Rendered on the server, so the syllabus is readable (and crawlable) before
   // any client JavaScript runs.
-  loader: () => getBetaCourseOutline(),
+  loader: async () => ({
+    outline: await getBetaCourseOutline(),
+    previews: await getPublicPreviewIndex(),
+  }),
   head: () => ({
     meta: [
       { title: "T Level Management and Administration revision | AVT Study" },
@@ -29,7 +32,8 @@ export const Route = createFileRoute("/_site/qualifications/t-level")({
 
 function TLevelCatalogue() {
   const { data, isLoading } = useCatalogue();
-  const outline = Route.useLoaderData();
+  const { outline, previews } = Route.useLoaderData();
+  const previewByCourse = new Map((previews?.courses || []).map((course) => [course.name.toLowerCase(), course]));
   const [search, setSearch] = useState("");
 
   const allSubjects = (data?.subjects || []).filter((s) => s.qualification_type === "t_level");
@@ -50,6 +54,7 @@ function TLevelCatalogue() {
           <Pill className="bg-emerald-50 text-emerald-800 ring-emerald-200">Available</Pill>
           <Pill className="bg-amber-50 text-amber-800 ring-amber-200">In development</Pill>
           <Pill className="bg-vlevel/10 text-vlevel ring-vlevel/20">Coming soon</Pill>
+          <Pill className="bg-primary/15 text-ink ring-primary/30">Free topic previews</Pill>
         </div>
       </PageHero>
 
@@ -114,6 +119,11 @@ function TLevelCatalogue() {
                                   ? "Final enrolment only — learning resources stay available for students already enrolled."
                                   : null
                             }
+                            preview={
+                              previewByCourse.has(course.name.toLowerCase())
+                                ? { count: previewByCourse.get(course.name.toLowerCase()).topics.length }
+                                : null
+                            }
                           />
                         );
                       })}
@@ -144,9 +154,16 @@ function TLevelCatalogue() {
               </p>
             </div>
           </div>
+          <p className="mt-5 text-[0.8125rem] leading-relaxed text-slate-600">
+            Not ready to sign up? Read{" "}
+            <Link to="/topics" className="font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:decoration-ink">
+              the free topic previews
+            </Link>{" "}
+            first — real topics from these courses, readable without an account.
+          </p>
           <Link
             to="/register"
-            className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
+            className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
           >
             Add a T Level to your account
           </Link>

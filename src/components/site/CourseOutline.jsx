@@ -52,7 +52,17 @@ export default function CourseOutline({ outline }) {
                 <li key={topic.id} className="flex gap-2 text-[0.8125rem] leading-relaxed text-slate-700">
                   <span className="mt-[3px] h-1 w-1 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
                   <span>
-                    {topic.title}
+                    {topic.preview && spec.slug ? (
+                      <Link
+                        to="/topics/$courseSlug/$topicSlug"
+                        params={{ courseSlug: spec.slug, topicSlug: topic.preview }}
+                        className="underline decoration-primary decoration-2 underline-offset-4 hover:decoration-ink"
+                      >
+                        {topic.title}
+                      </Link>
+                    ) : (
+                      topic.title
+                    )}
                     {topic.spec_ref && (
                       <span className="ml-1.5 text-[10.5px] font-medium uppercase tracking-[0.06em] text-slate-500">
                         {topic.spec_ref}

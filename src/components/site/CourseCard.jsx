@@ -9,7 +9,7 @@ import { specAvailability } from "@/lib/catalogue";
  * a full-strength card with a real next action. Everything not yet open stays
  * quieter, states its status plainly and offers no enrolment button.
  */
-export default function CourseCard({ name, spec, summary, note, specialisms = [] }) {
+export default function CourseCard({ name, spec, summary, note, specialisms = [], preview = null }) {
   const availability = specAvailability(spec);
   const open = availability === "available";
 
@@ -58,15 +58,35 @@ export default function CourseCard({ name, spec, summary, note, specialisms = []
         <p className="mt-3.5 border-l-2 border-border pl-3 text-[11px] leading-relaxed text-slate-600">{note}</p>
       )}
 
-      <div className="mt-auto pt-4">
+      <div className="mt-auto space-y-2 pt-4">
         {open ? (
-          <Link
-            to="/register"
-            className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:decoration-ink"
-          >
-            Start this course
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+          <>
+            <Link
+              to="/register"
+              className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:decoration-ink"
+            >
+              Start this course
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            {preview && (
+              <Link to="/topics" className="block text-[0.75rem] font-medium text-slate-600 hover:text-ink">
+                Or read {preview.count} free topic previews first
+              </Link>
+            )}
+          </>
+        ) : preview ? (
+          <>
+            <Link
+              to="/topics"
+              className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:decoration-ink"
+            >
+              Read {preview.count} free topic previews
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500">
+              Enrolment not open yet
+            </p>
+          </>
         ) : (
           <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500">
             Not open for enrolment

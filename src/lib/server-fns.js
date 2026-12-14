@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
 import { isBetaCourse } from "@/lib/catalogue";
+import { buildPreviewIndex, publicCourses } from "@/lib/publicTopics.server";
+import { courseSlug, isPreviewReady, sampleExcerpt, topicSlug } from "@/lib/publicTopics";
 
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
@@ -243,6 +245,7 @@ export const getBetaCourseOutline = createServerFn({ method: "GET" }).handler(as
   return {
     spec: {
       name: spec.subject_name,
+      slug: courseSlug(spec),
       awarding_body: spec.awarding_body,
       code: spec.code,
       title: spec.title,
@@ -257,8 +260,77 @@ export const getBetaCourseOutline = createServerFn({ method: "GET" }).handler(as
         topics: topics
           .filter((t) => t.component_id === c.id || t.component_name === c.name)
           .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
-          .map((t) => ({ id: t.id, title: t.title, spec_ref: t.spec_ref })),
+          .map((t) => ({
+            id: t.id,
+            title: t.title,
+            spec_ref: t.spec_ref,
+            preview: isPreviewReady(t) ? topicSlug(t) : null,
+          })),
       }))
       .filter((c) => c.topics.length > 0),
   };
 });
+
+/**
+ * The public list of free topic previews: one shape for the hub, the catalogue
+ * badges and the topic pages, so nothing can advertise a preview that does not
+ * exist. No student data and no internal record ids are returned.
+ */
+export const getPublicPreviewIndex = createServerFn({ method: "GET" }).handler(async ({ context }) => {
+  const courses = publicCourses(await buildPreviewIndex(context.getBase44()));
+  return {
+    courses,
+    totalTopics: courses.reduce((total, course) => total + course.topics.length, 0),
+  };
+});
+
+/**
+ * One free topic preview, whitelisted field by field. Lessons, questions,
+ * flashcards and progress are never read here: a visitor gets the introduction,
+ * objectives, key terms and a bounded extract of the teaching notes.
+ */
+export const getPublicTopicPreview = createServerFn({ method: "GET" })
+  .validator(z.object({ course: z.string().max(120), topic: z.string().max(160) }))
+  .handler(async ({ data, context }) => {
+    const base44 = context.getBase44();
+    const courses = await buildPreviewIndex(base44);
+    const course = courses.find((entry) => entry.slug === data.course);
+    if (!course) return null;
+    const entry = course.topics.find((topic) => topic.slug === data.topic);
+    if (!entry) return null;
+
+    const record = await base44.asServiceRole.entities.Topic.get(entry.id).catch((error) => {
+      if (error.status === 404) return null;
+      throw error;
+    });
+    if (!record) return null;
+
+    return {
+      course: {
+        slug: course.slug,
+        name: course.name,
+        awardingBody: course.awardingBody,
+        code: course.code,
+        availability: course.availability,
+        open: course.open,
+        topicCount: course.topics.length,
+      },
+      topic: {
+        slug: entry.slug,
+        title: record.title,
+        component: entry.component,
+        specRef: record.spec_ref || "",
+        summary: record.summary || "",
+        objectives: (record.learning_objectives || []).slice(0, 8),
+        keyTerms: (record.key_terms || []).slice(0, 12),
+        examTips: (record.exam_tips || []).slice(0, 5),
+        minutes: record.estimated_minutes || 0,
+        lastVerified: record.last_verified || "",
+        sample: sampleExcerpt(record.notes),
+      },
+      sharedWith: entry.sharedWith,
+      siblings: course.topics
+        .filter((topic) => topic.slug !== entry.slug && topic.component === entry.component)
+        .map(({ id, ...rest }) => rest),
+    };
+  });

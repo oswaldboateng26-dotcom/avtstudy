@@ -24,6 +24,13 @@ export const Route = createFileRoute("/_site/qualifications/")({
 
 const CATALOGUES = [
   {
+    to: "/topics",
+    title: "Free topic previews",
+    meta: "No account needed",
+    body: "Read real topics from the T Level courses we are building — the introduction, objectives, key terms and a sample explanation — before you create an account.",
+    status: "Read free",
+  },
+  {
     to: "/qualifications/a-level",
     title: "A Levels",
     meta: "AQA · Pearson Edexcel · OCR · WJEC · CCEA",
@@ -34,8 +41,8 @@ const CATALOGUES = [
     to: "/qualifications/t-level",
     title: "T Levels",
     meta: "Core · Employer-set project · Occupational specialism",
-    body: "The full current course list by route, with occupational specialisms, final-enrolment courses and the ones arriving in 2028.",
-    status: "Two courses open",
+    body: "The full current course list by route, with occupational specialisms, final-enrolment courses and free topic previews you can read without an account.",
+    status: "One open · previews free",
   },
   {
     to: "/qualifications/btec",

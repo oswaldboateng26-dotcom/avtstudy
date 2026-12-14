@@ -19,6 +19,7 @@ const GROUPS = [
     links: [
       { label: "A Levels", to: "/qualifications/a-level" },
       { label: "T Levels", to: "/qualifications/t-level" },
+      { label: "Free topic previews", to: "/topics" },
       { label: "BTEC", to: "/qualifications/btec" },
       { label: "V Levels", to: "/qualifications/v-level" },
     ],
