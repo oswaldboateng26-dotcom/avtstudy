@@ -20,7 +20,7 @@ import {
  * specifications, but only the whitelisted fields leave this module — no
  * lessons, no questions, no student records.
  */
-async function buildPreviewIndex(base44) {
+export async function buildPreviewIndex(base44) {
   const specPage = await base44.asServiceRole.entities.Specification.filter(
     { qualification_type: "t_level", verification_status: "published" },
     { limit: 60 },
