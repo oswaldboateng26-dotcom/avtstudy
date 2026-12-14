@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import { ArrowRight, CheckCircle2, Clock, FileText } from "lucide-react";
 import TopicPreviewAside from "@/components/site/TopicPreviewAside";
-import { getPublicTopicPreview } from "@/lib/server-fns";
+import { getPublicTopicPreview } from "@/lib/preview-fns";
 import { metaDescription } from "@/lib/publicTopics";
 import { SITE_URL } from "@/lib/seo";
 

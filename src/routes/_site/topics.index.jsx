@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Check, Lock } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import PreviewCourseCard from "@/components/site/PreviewCourseCard";
-import { getPublicPreviewIndex } from "@/lib/server-fns";
+import { getPublicPreviewIndex } from "@/lib/preview-fns";
 
 export const Route = createFileRoute("/_site/topics/")({
   // Server-rendered so every preview link is crawlable before any JavaScript.

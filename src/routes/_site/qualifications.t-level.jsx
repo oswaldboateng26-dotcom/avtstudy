@@ -8,7 +8,8 @@ import { Pill } from "@/components/app/Badges";
 import CourseCard from "@/components/site/CourseCard";
 import CourseOutline from "@/components/site/CourseOutline";
 import { specAvailability } from "@/lib/catalogue";
-import { getBetaCourseOutline, getPublicPreviewIndex } from "@/lib/server-fns";
+import { getBetaCourseOutline } from "@/lib/server-fns";
+import { getPublicPreviewIndex } from "@/lib/preview-fns";
 
 export const Route = createFileRoute("/_site/qualifications/t-level")({
   // Rendered on the server, so the syllabus is readable (and crawlable) before
