@@ -21,6 +21,9 @@ import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import ScrollStory from "@/components/site/ScrollStory";
 import HomeFeatures from "@/components/site/HomeFeatures";
 import { useAuth } from "@/lib/AuthContext";
+import Ornaments from "@/components/christmas/Ornaments";
+import FrostWord from "@/components/christmas/FrostWord";
+import FestivePals from "@/components/christmas/FestivePals";
 
 const QUALIFICATIONS = [
 {
@@ -103,6 +106,7 @@ function HomePage() {
         <div
           className="pointer-events-none absolute -right-40 -top-40 h-[26rem] w-[26rem] rounded-full bg-primary/[0.13] blur-3xl"
           aria-hidden="true" />
+        <Ornaments className="hidden sm:block" />
 
         <div className="stage relative grid gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
@@ -114,7 +118,9 @@ function HomePage() {
               Revision built around
               <br />
               <span className="relative inline-block">
-                <span className="relative z-10">the course you&rsquo;re actually studying.</span>
+                <span className="relative z-10">
+                  <FrostWord>the course you&rsquo;re actually studying.</FrostWord>
+                </span>
                 <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
@@ -138,6 +144,8 @@ function HomePage() {
                 <Link to="/how-it-works">How it works</Link>
               </Button>
             </div>
+
+            <FestivePals className="mt-7 animate-rise [animation-delay:300ms]" />
 
             <dl className="mt-10 grid gap-px border-t border-border pt-5 sm:grid-cols-3">
               {FACTS.map((fact) =>

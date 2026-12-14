@@ -10,39 +10,46 @@
  */
 @layer base {
   :root {
-    --background: 48 100% 98%; /* Warm White #FFFDF5 */
-    --foreground: 48 16% 11%; /* Charcoal #211F18 */
+    --background: 40 55% 98%; /* Snow Cream #FEFCF6 */
+    --foreground: 158 32% 12%; /* Pine Ink #14261E */
     --card: 0 0% 100%; /* White */
-    --card-foreground: 48 16% 11%;
+    --card-foreground: 158 32% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 48 16% 11%;
-    --primary: 47 91% 56%; /* Solar Yellow #F5C928 */
-    --primary-foreground: 48 16% 11%; /* charcoal, for accessible contrast */
-    --secondary: 39 41% 93%; /* Pale Sand #F5F1E7 */
-    --secondary-foreground: 48 16% 11%;
-    --muted: 39 41% 93%;
-    --muted-foreground: 44 9% 38%;
-    --accent: 46 75% 95%;
-    --accent-foreground: 48 16% 11%;
-    --destructive: 0 72% 45%;
+    --popover-foreground: 158 32% 12%;
+    --primary: 43 76% 50%; /* Bauble Gold #DCAB2E */
+    --primary-foreground: 158 32% 12%; /* pine ink, for accessible contrast */
+    --secondary: 145 26% 93%; /* Frosted Mint #E8F1EB */
+    --secondary-foreground: 158 32% 12%;
+    --muted: 145 22% 94%;
+    --muted-foreground: 158 14% 33%;
+    --accent: 350 62% 95%; /* Holly Blush #FBEDEF */
+    --accent-foreground: 158 32% 12%;
+    --destructive: 352 66% 40%; /* Holly Red #A8232F */
     --destructive-foreground: 0 0% 100%;
-    --border: 42 27% 88%; /* Warm Grey #E7E2D6 */
-    --input: 42 27% 88%;
-    --ring: 47 91% 56%;
-    --radius: 0.625rem;
+    --border: 145 18% 86%; /* Frost Grey */
+    --input: 145 18% 86%;
+    --ring: 43 76% 50%;
+    --radius: 0.75rem;
 
-    --ink: 48 16% 11%;
-    --surface: 39 41% 93%; /* Pale Sand #F5F1E7 */
-    --violet: 44 10% 41%;
-    --vlevel: 44 10% 41%; /* muted warm grey for "not open yet" */
-    --mastery: 153 51% 32%; /* Forest #287A55 */
-    --deadline: 35 82% 54%; /* Amber #E9A928 */
+    --ink: 158 34% 13%; /* Deep Evergreen panel */
+    --surface: 145 26% 95%; /* Frosted Mint */
+    --violet: 158 14% 40%;
+    --vlevel: 158 14% 40%; /* muted pine grey for "not open yet" */
+    --mastery: 152 52% 30%; /* Evergreen #24704F */
+    --deadline: 352 66% 44%; /* Holly Red */
 
-    --chart-1: 47 91% 56%;
-    --chart-2: 35 82% 54%;
-    --chart-3: 153 51% 32%;
-    --chart-4: 48 16% 11%;
-    --chart-5: 44 9% 44%;
+    /* The Christmas palette: pine panels, holly accents, gold trim, snow white. */
+    --pine: 158 34% 13%;
+    --holly: 352 66% 44%;
+    --gold: 43 76% 50%;
+    --snow: 200 35% 97%;
+    --flake: 200 40% 76%; /* snow is tinted on a cream page, or it vanishes */
+
+    --chart-1: 43 76% 50%;
+    --chart-2: 352 66% 44%;
+    --chart-3: 152 52% 30%;
+    --chart-4: 158 34% 13%;
+    --chart-5: 158 14% 44%;
 
     --font-heading: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -60,27 +67,33 @@
   }
 
   .dark {
-    --background: 45 17% 8%;
-    --foreground: 45 30% 96%;
-    --card: 45 14% 12%;
-    --card-foreground: 45 30% 96%;
-    --popover: 45 14% 12%;
-    --popover-foreground: 45 30% 96%;
-    --primary: 47 91% 56%;
-    --primary-foreground: 48 16% 11%;
-    --secondary: 45 12% 17%;
-    --secondary-foreground: 45 20% 96%;
-    --muted: 45 12% 17%;
-    --muted-foreground: 45 10% 66%;
-    --accent: 45 20% 20%;
-    --accent-foreground: 48 30% 96%;
-    --border: 45 14% 22%;
-    --input: 45 14% 22%;
-    --ring: 47 91% 56%;
-    --mastery: 153 45% 48%;
-    --deadline: 35 85% 60%;
-    --violet: 44 10% 70%;
-    --surface: 45 12% 15%;
+    --background: 160 26% 7%;
+    --foreground: 42 45% 96%;
+    --card: 160 20% 11%;
+    --card-foreground: 42 45% 96%;
+    --popover: 160 20% 11%;
+    --popover-foreground: 42 45% 96%;
+    --primary: 43 78% 58%;
+    --primary-foreground: 160 30% 8%;
+    --secondary: 160 16% 16%;
+    --secondary-foreground: 42 35% 96%;
+    --muted: 160 16% 16%;
+    --muted-foreground: 42 18% 72%;
+    --accent: 350 26% 20%;
+    --accent-foreground: 42 35% 96%;
+    --border: 160 16% 23%;
+    --input: 160 16% 23%;
+    --ring: 43 78% 58%;
+    --mastery: 152 45% 48%;
+    --deadline: 352 70% 60%;
+    --violet: 158 14% 70%;
+    --surface: 160 16% 14%;
+    --ink: 160 30% 6%;
+    --pine: 160 26% 9%;
+    --holly: 352 70% 58%;
+    --gold: 43 78% 58%;
+    --snow: 200 22% 90%;
+    --flake: 200 60% 98%;
     --sidebar-background: 45 14% 12%;
     --sidebar-foreground: 45 30% 96%;
     --sidebar-border: 45 14% 22%;
@@ -114,6 +127,11 @@
     --surface: 0 0% 95%;
     --mastery: 153 90% 21%;
     --deadline: 32 95% 30%;
+    --pine: 0 0% 0%;
+    --holly: 352 100% 27%;
+    --gold: 43 100% 34%;
+    --snow: 0 0% 100%;
+    --flake: 0 0% 42%;
   }
 
   .dark.contrast-high {
@@ -134,6 +152,11 @@
     --ring: 0 0% 100%;
     --ink: 0 0% 14%;
     --surface: 0 0% 12%;
+    --pine: 0 0% 0%;
+    --holly: 352 100% 72%;
+    --gold: 43 100% 62%;
+    --snow: 0 0% 100%;
+    --flake: 0 0% 100%;
   }
 }
 
@@ -520,5 +543,160 @@
   .bg-ink .text-slate-300,
   .bg-slate-900 .text-slate-300 {
     color: hsl(45 25% 86%);
+  }
+}
+
+/*
+ * Christmas.
+ *
+ * The palette itself lives in the tokens above (pine, holly, gold, snow). This
+ * is the moving part: falling snow, a twinkling garland, swaying ornaments and
+ * snow resting on a word. Everything animates transform and opacity only, and
+ * every piece switches off for a visitor who has asked for reduced motion.
+ */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.9);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.9);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 40px), 112vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bulb-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes garland-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(1.5px) rotate(0.6deg);
+  }
+}
+
+@keyframes ornament-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(4deg) translateY(5px);
+  }
+}
+
+@keyframes frost-sparkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12vh;
+  border-radius: 9999px;
+  background: hsl(var(--flake));
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.christmas-garland {
+  animation: garland-sway 6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.christmas-bulb {
+  animation: bulb-glow 2.6s ease-in-out infinite;
+}
+
+.ornament {
+  animation: ornament-sway 7s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* Snow resting on the top edge of a word, with a few twinkling crystals. */
+.frost-word {
+  position: relative;
+  display: inline-block;
+}
+
+.frost-word::before {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  top: -0.16em;
+  height: 0.62em;
+  z-index: 2;
+  border-radius: 999px;
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    #fff 0%,
+    rgba(255, 255, 255, 0.8) 42%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  pointer-events: none;
+}
+
+.frost-word::after {
+  content: "";
+  position: absolute;
+  inset: -0.3em -0.22em -0.18em;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #fff 0 1.3px, transparent 1.7px),
+    radial-gradient(circle, #fff 0 1px, transparent 1.4px);
+  background-size: 46% 64%, 40% 56%;
+  background-position: 14% 24%, 74% 66%;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+  animation: frost-sparkle 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+
+  .christmas-garland,
+  .christmas-bulb,
+  .ornament,
+  .frost-word::after {
+    animation: none !important;
   }
 }

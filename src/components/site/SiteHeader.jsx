@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
 import BrandMark from "@/components/site/BrandMark";
 import ThemeToggle from "@/components/site/ThemeToggle";
+import ChristmasLights from "@/components/christmas/ChristmasLights";
 
 const NAV = [
   { label: "Home", to: "/" },
@@ -23,6 +24,7 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
+      <ChristmasLights />
       <div className="bg-primary">
         <p className="stage py-1.5 text-center text-[11px] font-medium leading-snug text-ink">
           <span className="font-semibold">Controlled beta</span> · T Level Management and Administration is open now —
