@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avtstudy.co.uk/sitemap.xml
+Sitemap: https://avtstudy.co.uk/api/public-routes/sitemap
