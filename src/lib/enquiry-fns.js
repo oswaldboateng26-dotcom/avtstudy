@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { ENQUIRY_ACTION, ENQUIRY_LIMITS, isRateLimited } from "@/lib/enquiryLimits";
 
@@ -87,19 +88,30 @@ export const getEnquiryProtection = createServerFn({ method: "GET" }).handler(as
 });
 
 /**
+ * Sets the HTTP status the caller should see and still returns the structured
+ * outcome, so the form can explain what happened without a server error ever
+ * reaching the visitor.
+ */
+function failure(reason, status) {
+  setResponseStatus(status);
+  return { sent: false, reason };
+}
+
+/**
  * Emails a submitted enquiry to the team inbox. The recipient is fixed here, so
  * nothing a visitor sends can redirect the message anywhere else.
  */
 export const notifyEnquiry = createServerFn({ method: "POST" })
   .validator(EnquiryInput)
   .handler(async ({ data, context }) => {
+    // Deliberately a 200: a bot is not told that it was caught.
     if (data.website) return { sent: false, reason: "honeypot" };
 
     // A verifiable challenge, when one is configured. The outcome is returned
     // rather than thrown, so the form can tell the visitor what happened
     // without a server error ever reaching them.
     if (!(await verifyTurnstile(data.turnstileToken))) {
-      return { sent: false, reason: "challenge" };
+      return failure("challenge", 403);
     }
 
     // Throttling against the enquiries already stored: shared, persistent state,
@@ -111,7 +123,7 @@ export const notifyEnquiry = createServerFn({ method: "POST" })
       service.entities.Enquiry.count({ created_date: { $gte: since } }),
     ]);
     if (isRateLimited({ fromSender, total })) {
-      return { sent: false, reason: "rate_limited" };
+      return failure("rate_limited", 429);
     }
 
     const rows = [
@@ -158,7 +170,7 @@ export const notifyEnquiry = createServerFn({ method: "POST" })
     } catch {
       // The enquiry is already stored, so this is reported as an unconfirmed
       // notification rather than a failure the visitor has to retype.
-      return { sent: false, reason: "email_failed" };
+      return failure("email_failed", 502);
     }
 
     return { sent: true };

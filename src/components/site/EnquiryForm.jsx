@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { getEnquiryProtection, notifyEnquiry } from "@/lib/enquiry-fns";
 import { enquiryNotice } from "@/lib/enquiryMessages";
+import { outcomeFromError, outcomeFromResult } from "@/lib/enquiryResult";
 import TurnstileWidget from "@/components/site/TurnstileWidget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -60,24 +61,24 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
   const notify = async () => {
     setBusy(true);
     try {
-      const result = await sendNotification({
+      // A non-2xx may resolve with the structured body or reject carrying it;
+      // both collapse to one outcome, so nothing is ever assumed delivered.
+      const outcome = await sendNotification({
         data: { ...buildPayload(), website: form.website, turnstileToken: token },
-      });
-      if (result?.sent) {
+      })
+        .then(outcomeFromResult)
+        .catch(outcomeFromError);
+
+      if (outcome.sent) {
         setStatus("sent");
         setForm({ ...EMPTY, role: form.role });
         return;
       }
-      setNotice(enquiryNotice(result?.reason));
+
+      setNotice(enquiryNotice(outcome.reason));
       setStatus("saved-unconfirmed");
       // The challenge token is single-use: a retry needs a fresh one, and the
       // widget re-renders in the confirmation panel to provide it.
-      setToken("");
-      setForm((current) => ({ ...current, website: "" }));
-    } catch {
-      // A thrown call means the outcome is unknown, never that it was delivered.
-      setNotice(enquiryNotice("network"));
-      setStatus("saved-unconfirmed");
       setToken("");
       setForm((current) => ({ ...current, website: "" }));
     } finally {

@@ -14,6 +14,8 @@ const NOTICES = {
   email_failed:
     "Our email system did not accept the message just now. It is saved and the team will still see it.",
   honeypot: "Your message is saved.",
+  server_error:
+    "Something went wrong on our side. Your message is saved — please try again shortly.",
   network:
     "We could not reach our email system. Your message is saved — check your connection and try again.",
 };
