@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
+import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
+import { ENQUIRY_LIMITS, isRateLimited } from "@/lib/enquiryLimits";
 
 const ENQUIRY_INBOX = "hello@avtstudy.co.uk";
 
@@ -12,6 +14,8 @@ const EnquiryInput = z.object({
   message: z.string().min(1).max(4000),
   // Honeypot: a real visitor never fills this in.
   website: z.string().max(200).optional(),
+  // Turnstile token, sent only when the challenge is configured.
+  turnstileToken: z.string().max(2048).optional(),
 });
 
 const escape = (value) =>
@@ -22,6 +26,52 @@ const escape = (value) =>
     .replace(/"/g, "&quot;");
 
 /**
+ * Turnstile keys, when the operator has set both. Read here rather than in a
+ * module of its own so the secret never reaches the browser bundle: only the
+ * public site key is ever returned.
+ */
+async function turnstileConfig() {
+  try {
+    const { secrets } = await import("base44:runtime");
+    const secretKey = secrets.get("TURNSTILE_SECRET_KEY");
+    const siteKey = secrets.get("TURNSTILE_SITE_KEY");
+    // Both are required: without the site key the widget cannot render, and
+    // enforcing with the secret alone would lock every visitor out of the form.
+    return { enabled: Boolean(secretKey && siteKey), secretKey, siteKey: siteKey || "" };
+  } catch {
+    return { enabled: false, secretKey: undefined, siteKey: "" };
+  }
+}
+
+/** Verifies a challenge token server-side. Inert, and therefore permissive, until configured. */
+async function verifyTurnstile(token) {
+  const { enabled, secretKey } = await turnstileConfig();
+  if (!enabled) return true;
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  try {
+    const body = new FormData();
+    body.append("secret", secretKey);
+    body.append("response", token);
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+    });
+    if (!res.ok) return false;
+    const json = await res.json();
+    return json?.success === true;
+  } catch {
+    // Fail closed: an unverifiable challenge is not a passed one.
+    return false;
+  }
+}
+
+/** The public site key, so the form can render the widget once the operator sets it up. */
+export const getEnquiryProtection = createServerFn({ method: "GET" }).handler(async () => {
+  const { enabled, siteKey } = await turnstileConfig();
+  return { enabled, siteKey };
+});
+
+/**
  * Emails a submitted enquiry to the team inbox. The recipient is fixed here, so
  * nothing a visitor sends can redirect the message anywhere else.
  */
@@ -29,6 +79,25 @@ export const notifyEnquiry = createServerFn({ method: "POST" })
   .validator(EnquiryInput)
   .handler(async ({ data, context }) => {
     if (data.website) return { sent: false };
+
+    // A verifiable challenge, when one is configured.
+    if (!(await verifyTurnstile(data.turnstileToken))) {
+      setResponseStatus(403);
+      throw Object.assign(new Error("Verification failed"), { status: 403, code: "VERIFICATION_FAILED" });
+    }
+
+    // Throttling against the enquiries already stored: shared, persistent state,
+    // so it holds across Workers isolates where an in-memory counter would not.
+    const service = context.getBase44().asServiceRole;
+    const since = new Date(Date.now() - ENQUIRY_LIMITS.windowMinutes * 60000).toISOString();
+    const [fromSender, total] = await Promise.all([
+      service.entities.Enquiry.count({ email: data.email, created_date: { $gte: since } }),
+      service.entities.Enquiry.count({ created_date: { $gte: since } }),
+    ]);
+    if (isRateLimited({ fromSender, total })) {
+      setResponseStatus(429);
+      throw Object.assign(new Error("Too many enquiries"), { status: 429, code: "RATE_LIMITED" });
+    }
 
     const rows = [
       ["Name", data.name || "—"],

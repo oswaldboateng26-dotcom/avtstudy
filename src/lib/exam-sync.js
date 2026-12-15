@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
+import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
+import { canSyncSpecification } from "@/lib/examSyncAuth";
 
 const OFFICIAL_DOMAINS = [
   "jcq.org.uk",
@@ -31,17 +33,49 @@ function isOfficial(url) {
  */
 export const syncExamDates = createServerFn({ method: "POST" })
   .middleware([requireUser])
-  .validator(z.object({ specificationId: z.string().min(1).max(64) }))
+  .validator(
+    z.object({
+      // A Base44 record id: alphanumeric, never a path fragment or a wildcard.
+      specificationId: z.string().trim().min(8).max(64).regex(/^[A-Za-z0-9_-]+$/),
+    }),
+  )
   .handler(async ({ data, context }) => {
+    const user = context.user;
     const base44 = context.getBase44().asServiceRole;
-    const spec = await base44.entities.Specification.get(data.specificationId);
-    const existingPage = await base44.entities.ExamEntry.filter({ specification_id: spec.id }, { limit: 100 });
-    const existing = Array.isArray(existingPage) ? existingPage : existingPage?.items || [];
+
+    // Authorisation runs before the specification is read, so a request for a
+    // course the caller is not entitled to learns nothing about whether it exists.
+    const enrolments =
+      user.role === "admin"
+        ? []
+        : await base44.entities.Enrolment.filter({ user_id: user.id }, { limit: 100 }).then(
+            (page) => (Array.isArray(page) ? page : page?.items || []),
+          );
+
+    if (!canSyncSpecification({ user, enrolments, specificationId: data.specificationId })) {
+      setResponseStatus(403);
+      throw Object.assign(new Error("Forbidden"), { status: 403, code: "FORBIDDEN" });
+    }
+
+    const spec = await base44.entities.Specification.get(data.specificationId).catch((error) => {
+      if (error?.status === 404) {
+        setResponseStatus(404);
+        throw Object.assign(new Error("Specification not found"), { status: 404, code: "NOT_FOUND" });
+      }
+      throw error;
+    });
+
     const today = new Date().toISOString().slice(0, 10);
 
-    if (existing.some((e) => e.last_verified === today)) {
+    // One synchronisation per specification per day, whatever its outcome. The
+    // marker is written below even when nothing was published, so repeated clicks
+    // cannot each spend a fresh AI call.
+    if (spec.exam_sync_checked === today) {
       return { checked: false, updated: 0, added: 0, note: "Already checked today." };
     }
+
+    const existingPage = await base44.entities.ExamEntry.filter({ specification_id: spec.id }, { limit: 100 });
+    const existing = Array.isArray(existingPage) ? existingPage : existingPage?.items || [];
 
     const result = await base44.integrations.Core.InvokeLLM({
       add_context_from_internet: true,
@@ -131,6 +165,10 @@ Rules:
         added += 1;
       }
     }
+
+    // Recorded whether or not anything was published, so the next call today
+    // short-circuits instead of spending another AI call.
+    await base44.entities.Specification.update(spec.id, { exam_sync_checked: today });
 
     return {
       checked: true,

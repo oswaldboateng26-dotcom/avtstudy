@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { notifyEnquiry } from "@/lib/enquiry-fns";
+import { getEnquiryProtection, notifyEnquiry } from "@/lib/enquiry-fns";
+import TurnstileWidget from "@/components/site/TurnstileWidget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,13 +20,35 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
   });
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [siteKey, setSiteKey] = useState("");
+  const [token, setToken] = useState("");
   const sendNotification = useServerFn(notifyEnquiry);
+  const loadProtection = useServerFn(getEnquiryProtection);
+
+  // The challenge is only shown once the operator has configured it; until then
+  // the form behaves exactly as it did before.
+  useEffect(() => {
+    let alive = true;
+    loadProtection()
+      .then((result) => {
+        if (alive && result?.siteKey) setSiteKey(result.siteKey);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
     setError("");
     if (!form.email.trim() || !form.message.trim()) {
       setError("Please add an email address and a message.");
+      return;
+    }
+    if (siteKey && !token) {
+      setError("Please complete the verification below.");
       return;
     }
     setStatus("saving");
@@ -40,7 +63,7 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
     try {
       await base44.entities.Enquiry.create({ ...payload, status: "new" });
       // Saved first, then emailed to the team inbox; a failed email never loses the enquiry.
-      sendNotification({ data: { ...payload, website: form.website } }).catch(() => {});
+      sendNotification({ data: { ...payload, website: form.website, turnstileToken: token } }).catch(() => {});
       setStatus("sent");
       setForm({ name: "", email: "", institution: "", message: "", website: "", role: form.role });
     } catch (err) {
@@ -130,6 +153,8 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
           onChange={(e) => setForm({ ...form, website: e.target.value })}
         />
       </div>
+
+      <TurnstileWidget siteKey={siteKey} onToken={setToken} />
 
       {error && (
         <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-[0.8125rem] text-red-700">

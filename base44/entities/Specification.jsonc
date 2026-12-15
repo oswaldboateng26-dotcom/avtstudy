@@ -107,6 +107,11 @@
     "content_note": {
       "type": "string",
       "description": "Honest status note shown to students"
+    },
+    "exam_sync_checked": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the exam timetable was last synchronised from the awarding organisation, so a repeat check the same day cannot spend another AI call"
     }
   },
   "required": [
