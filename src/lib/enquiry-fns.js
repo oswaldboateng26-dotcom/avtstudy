@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { ENQUIRY_ACTION, ENQUIRY_LIMITS, isRateLimited } from "@/lib/enquiryLimits";
 
@@ -94,12 +93,13 @@ export const getEnquiryProtection = createServerFn({ method: "GET" }).handler(as
 export const notifyEnquiry = createServerFn({ method: "POST" })
   .validator(EnquiryInput)
   .handler(async ({ data, context }) => {
-    if (data.website) return { sent: false };
+    if (data.website) return { sent: false, reason: "honeypot" };
 
-    // A verifiable challenge, when one is configured.
+    // A verifiable challenge, when one is configured. The outcome is returned
+    // rather than thrown, so the form can tell the visitor what happened
+    // without a server error ever reaching them.
     if (!(await verifyTurnstile(data.turnstileToken))) {
-      setResponseStatus(403);
-      throw Object.assign(new Error("Verification failed"), { status: 403, code: "VERIFICATION_FAILED" });
+      return { sent: false, reason: "challenge" };
     }
 
     // Throttling against the enquiries already stored: shared, persistent state,
@@ -111,8 +111,7 @@ export const notifyEnquiry = createServerFn({ method: "POST" })
       service.entities.Enquiry.count({ created_date: { $gte: since } }),
     ]);
     if (isRateLimited({ fromSender, total })) {
-      setResponseStatus(429);
-      throw Object.assign(new Error("Too many enquiries"), { status: 429, code: "RATE_LIMITED" });
+      return { sent: false, reason: "rate_limited" };
     }
 
     const rows = [
@@ -148,13 +147,19 @@ export const notifyEnquiry = createServerFn({ method: "POST" })
         <p style="margin:20px 0 0;font-size:12px;color:#6b6557">Reply directly to ${escape(data.email)}.</p>
       </div>`;
 
-    await context.getBase44().asServiceRole.integrations.Core.SendEmail({
-      to: ENQUIRY_INBOX,
-      subject: `Website enquiry · ${data.topic || "general"} · ${data.name || data.email}`,
-      text,
-      html,
-      category: "transactional",
-    });
+    try {
+      await service.integrations.Core.SendEmail({
+        to: ENQUIRY_INBOX,
+        subject: `Website enquiry · ${data.topic || "general"} · ${data.name || data.email}`,
+        text,
+        html,
+        category: "transactional",
+      });
+    } catch {
+      // The enquiry is already stored, so this is reported as an unconfirmed
+      // notification rather than a failure the visitor has to retype.
+      return { sent: false, reason: "email_failed" };
+    }
 
     return { sent: true };
   });

@@ -1,25 +1,28 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { getEnquiryProtection, notifyEnquiry } from "@/lib/enquiry-fns";
+import { enquiryNotice } from "@/lib/enquiryMessages";
 import TurnstileWidget from "@/components/site/TurnstileWidget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
+const EMPTY = { name: "", email: "", institution: "", message: "", website: "" };
+
 export default function EnquiryForm({ topic = "general", title = "Get in touch", description, roleOptions }) {
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    institution: "",
-    message: "",
-    website: "",
+    ...EMPTY,
     role: roleOptions?.[0]?.value || "student",
   });
+  // idle → sent, or saved-unconfirmed when the record is stored but its email
+  // could not be confirmed. Nothing is ever reported as delivered on a guess.
   const [status, setStatus] = useState("idle");
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [siteKey, setSiteKey] = useState("");
   const [token, setToken] = useState("");
   const sendNotification = useServerFn(notifyEnquiry);
@@ -40,36 +43,78 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const buildPayload = () => ({
+    name: form.name.trim(),
+    email: form.email.trim(),
+    institution: form.institution.trim(),
+    role: form.role,
+    topic,
+    message: form.message.trim(),
+  });
+
+  /**
+   * Emails an enquiry that is already stored. It never creates a record, so
+   * retrying cannot produce a duplicate, and the visitor is never asked to
+   * write their message again.
+   */
+  const notify = async () => {
+    setBusy(true);
+    try {
+      const result = await sendNotification({
+        data: { ...buildPayload(), website: form.website, turnstileToken: token },
+      });
+      if (result?.sent) {
+        setStatus("sent");
+        setForm({ ...EMPTY, role: form.role });
+        return;
+      }
+      setNotice(enquiryNotice(result?.reason));
+      setStatus("saved-unconfirmed");
+      // The challenge token is single-use: a retry needs a fresh one, and the
+      // widget re-renders in the confirmation panel to provide it.
+      setToken("");
+      setForm((current) => ({ ...current, website: "" }));
+    } catch {
+      // A thrown call means the outcome is unknown, never that it was delivered.
+      setNotice(enquiryNotice("network"));
+      setStatus("saved-unconfirmed");
+      setToken("");
+      setForm((current) => ({ ...current, website: "" }));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const submit = async (e) => {
     e.preventDefault();
     setError("");
-    if (!form.email.trim() || !form.message.trim()) {
-      setError("Please add an email address and a message.");
-      return;
-    }
     if (siteKey && !token) {
       setError("Please complete the verification below.");
       return;
     }
-    setStatus("saving");
-    const payload = {
-      name: form.name.trim(),
-      email: form.email.trim(),
-      institution: form.institution.trim(),
-      role: form.role,
-      topic,
-      message: form.message.trim(),
-    };
-    try {
-      await base44.entities.Enquiry.create({ ...payload, status: "new" });
-      // Saved first, then emailed to the team inbox; a failed email never loses the enquiry.
-      sendNotification({ data: { ...payload, website: form.website, turnstileToken: token } }).catch(() => {});
-      setStatus("sent");
-      setForm({ name: "", email: "", institution: "", message: "", website: "", role: form.role });
-    } catch (err) {
-      setError(err?.message || "We could not send that just now. Please try again.");
-      setStatus("idle");
+    if (!form.email.trim() || !form.message.trim()) {
+      setError("Please add an email address and a message.");
+      return;
     }
+    setBusy(true);
+    try {
+      await base44.entities.Enquiry.create({ ...buildPayload(), status: "new" });
+    } catch {
+      // The record was not saved, so nothing is claimed to be received.
+      setError("We could not send that just now. Please try again.");
+      setBusy(false);
+      return;
+    }
+    await notify();
+  };
+
+  const retry = async () => {
+    setError("");
+    if (siteKey && !token) {
+      setError("Please complete the verification below.");
+      return;
+    }
+    await notify();
   };
 
   if (status === "sent") {
@@ -80,6 +125,32 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
         <p className="mt-1 text-[0.8125rem] text-emerald-800">
           It has gone straight to hello@avtstudy.co.uk. A reply will come to the address you gave.
         </p>
+      </div>
+    );
+  }
+
+  if (status === "saved-unconfirmed") {
+    return (
+      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
+        <AlertCircle className="h-5 w-5 text-amber-800" aria-hidden="true" />
+        <p className="mt-2 text-[0.9375rem] font-semibold text-amber-900">Your message is saved</p>
+        <p className="mt-1 text-[0.8125rem] leading-relaxed text-amber-800">{notice}</p>
+        <p className="mt-1.5 text-[0.75rem] leading-relaxed text-amber-800">
+          It is stored at hello@avtstudy.co.uk, so there is no need to write it again.
+        </p>
+
+        <TurnstileWidget siteKey={siteKey} onToken={setToken} />
+
+        {error && (
+          <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-[0.8125rem] text-red-700">
+            {error}
+          </p>
+        )}
+
+        <Button onClick={retry} disabled={busy} className="mt-4 h-11 rounded-full px-6">
+          {busy && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
+          {busy ? "Sending" : "Try sending again"}
+        </Button>
       </div>
     );
   }
@@ -162,8 +233,8 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
         </p>
       )}
 
-      <Button type="submit" disabled={status === "saving"} className="mt-4 h-11 rounded-full px-6">
-        {status === "saving" && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
+      <Button type="submit" disabled={busy} className="mt-4 h-11 rounded-full px-6">
+        {busy && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
         Send message
       </Button>
     </form>
