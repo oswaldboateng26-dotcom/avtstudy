@@ -172,6 +172,14 @@ export default function AppShell() {
         aria-label="Primary"
         className="bottom-nav-height pb-safe fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden"
       >
+        {/*
+         * Seven tabs share one bar, so each takes an equal share and keeps its
+         * label on a single line: min-w-0 lets the flex item shrink, truncate
+         * stops a label colliding with its neighbour, and the 44px floor keeps
+         * the target comfortable on the shortest bar. The label steps up in size
+         * as the bar widens (10px at 320px, 11px from 380px, 12px from 768px),
+         * so it is never clipped. The gold bar marks the active tab.
+         */}
         {MOBILE.map((item) => {
           const Icon = item.icon;
           return (
@@ -179,12 +187,16 @@ export default function AppShell() {
               key={item.label}
               to={item.to}
               params={item.params}
-              className="flex flex-1 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-600"
-              activeProps={{ className: "text-ink font-semibold" }}
+              className="relative flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-[10px] font-medium leading-none text-slate-700 transition-colors active:bg-secondary min-[380px]:text-[11px] md:text-[12px]"
+              activeProps={{ className: "text-ink font-semibold [&>span:first-child]:bg-primary" }}
               activeOptions={{ exact: item.to === "/dashboard" }}
             >
-              <Icon className="h-5 w-5" aria-hidden="true" />
-              {item.label}
+              <span
+                className="absolute inset-x-1.5 top-0 h-0.5 rounded-full bg-transparent transition-colors"
+                aria-hidden="true"
+              />
+              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="w-full truncate text-center">{item.label}</span>
             </Link>
           );
         })}

@@ -39,6 +39,8 @@ export function useMarqueePause() {
 export default function MarqueePause({ paused, onToggle, label = "moving", className = "" }) {
   const action = paused ? "Resume" : "Pause";
 
+  // The visible circle stays 28px so it fits inside the strip; the ::after
+  // layer extends the tappable area to 44px without moving or resizing it.
   return (
     <button
       type="button"
@@ -46,7 +48,7 @@ export default function MarqueePause({ paused, onToggle, label = "moving", class
       aria-pressed={paused ? "true" : "false"}
       aria-label={`${action} the ${label} strip`}
       title={`${action} the ${label} strip`}
-      className={`absolute right-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-ink/85 text-white ring-1 ring-white/30 transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${className}`}
+      className={`absolute right-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-ink/85 text-white ring-1 ring-white/30 transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${className}`}
     >
       {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
     </button>

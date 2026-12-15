@@ -24,7 +24,7 @@ export default function ExamCard({ exam, showSubject = true }) {
         {confirmed ? (
           <div className="shrink-0 rounded-lg bg-slate-900 px-2.5 py-1.5 text-center text-white">
             <p className="font-display text-lg font-semibold leading-none">{days}</p>
-            <p className="mt-0.5 text-[9px] uppercase tracking-wider text-slate-300">days</p>
+            <p className="mt-0.5 text-[10px] uppercase tracking-wider text-slate-300">days</p>
           </div>
         ) : (
           <ExamStatusBadge status={exam.status} />

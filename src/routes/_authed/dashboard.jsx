@@ -353,14 +353,16 @@ function DashboardPage() {
                 </div>
                 <p className="mt-2 text-[1.0625rem] font-semibold text-slate-900">{lastStudied.topic.title}</p>
                 <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-slate-600">{lastStudied.topic.summary}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Button asChild size="sm" className="rounded-full">
+                {/* Stacked and full-width on a phone, so the two main actions are
+                    easy to hit and never sit cramped side by side. */}
+                <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:gap-2">
+                  <Button asChild className="h-11 w-full rounded-full px-5 text-[0.875rem] font-semibold sm:h-9 sm:w-auto sm:text-[0.8125rem]">
                     <Link to="/topics/$topicId" params={{ topicId: lastStudied.topic.id }}>
                       Resume topic
                       <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </Button>
-                  <Button asChild size="sm" variant="outline" className="rounded-full">
+                  <Button asChild variant="outline" className="h-11 w-full rounded-full px-5 text-[0.875rem] font-semibold sm:h-9 sm:w-auto sm:text-[0.8125rem]">
                     <Link to="/flashcards" search={{ enrolment: lastStudied.enrolment.id, topic: lastStudied.topic.id }}>
                       Active recall
                     </Link>
@@ -450,7 +452,7 @@ function DashboardPage() {
               >
                 <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
                 <p className="mt-2 font-display text-xl font-semibold text-slate-900">{s.value}</p>
-                <p className="text-[11px] text-slate-500">{s.label}</p>
+                <p className="text-[12px] text-slate-600">{s.label}</p>
               </div>
             );
           })}
@@ -470,7 +472,7 @@ function DashboardPage() {
                     title={`${d.minutes} minutes`}
                   />
                 </div>
-                <span className="text-[10px] text-slate-500">{d.label}</span>
+                <span className="text-[11px] text-slate-600">{d.label}</span>
               </div>
             ))}
           </div>

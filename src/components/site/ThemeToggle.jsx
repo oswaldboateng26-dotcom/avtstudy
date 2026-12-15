@@ -28,7 +28,7 @@ export default function ThemeToggle({ className }) {
             aria-pressed={active}
             title={`${option.label} theme`}
             className={cn(
-              "flex h-7 w-7 items-center justify-center rounded-full transition-colors",
+              "flex h-11 w-11 items-center justify-center rounded-full transition-colors sm:h-7 sm:w-7",
               active ? "bg-primary text-primary-foreground" : "text-slate-500 hover:bg-secondary hover:text-ink",
             )}
           >
@@ -44,7 +44,7 @@ export default function ThemeToggle({ className }) {
         aria-pressed={contrast === "high"}
         title="High contrast"
         className={cn(
-          "flex h-7 w-7 items-center justify-center rounded-full transition-colors",
+          "flex h-11 w-11 items-center justify-center rounded-full transition-colors sm:h-7 sm:w-7",
           contrast === "high" ? "bg-ink text-white" : "text-slate-500 hover:bg-secondary hover:text-ink",
         )}
       >

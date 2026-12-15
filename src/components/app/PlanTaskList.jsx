@@ -31,7 +31,7 @@ export default function PlanTaskList({ items, onToggle, emptyMessage }) {
               type="button"
               onClick={() => onToggle && onToggle(item)}
               className={
-                "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors " +
+                "relative mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors after:absolute after:-inset-2.5 after:content-[''] " +
                 (item.done ? "border-mastery bg-mastery text-white" : "border-slate-300 bg-white hover:border-slate-400")
               }
               aria-label={item.done ? "Mark as not done" : "Mark as done"}
@@ -44,10 +44,10 @@ export default function PlanTaskList({ items, onToggle, emptyMessage }) {
               <p className={"text-[0.8125rem] font-semibold " + (item.done ? "text-slate-500 line-through" : "text-slate-900")}>
                 {item.topic_title}
               </p>
-              <p className="mt-0.5 text-[11px] text-slate-500">
+              <p className="mt-0.5 text-[12px] text-slate-600">
                 {item.subject_name} · {ACTIVITY_LABELS[item.activity] || item.activity} · {item.minutes} min
               </p>
-              {item.reason && <p className="mt-0.5 text-[11px] text-slate-400">{item.reason}</p>}
+              {item.reason && <p className="mt-0.5 text-[12px] text-slate-500">{item.reason}</p>}
             </div>
 
             {href && (
@@ -55,7 +55,7 @@ export default function PlanTaskList({ items, onToggle, emptyMessage }) {
                 to={href.to}
                 params={href.params}
                 search={href.search}
-                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="relative mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 after:absolute after:-inset-1.5 after:content-[''] hover:bg-slate-100 hover:text-slate-700"
                 aria-label="Open task"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />

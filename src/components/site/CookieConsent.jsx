@@ -52,12 +52,15 @@ export default function CookieConsent() {
 
   if (!visible) return null;
 
+  // The banner sits above the app's fixed bottom navigation (64px plus the
+  // safe-area inset) rather than on top of it. From lg up that navigation does
+  // not exist, so the banner returns to the bottom edge.
   return (
     <div
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-body"
-      className="fixed inset-x-0 bottom-0 z-[9999] p-3 sm:p-4">
+      className="fixed inset-x-0 bottom-0 z-[9999] px-3 pt-3 pb-[calc(4rem_+_env(safe-area-inset-bottom,0px)_+_0.75rem)] sm:px-4 sm:pt-4 lg:pb-4">
       <div className="mx-auto w-full max-w-3xl rounded-lg border border-border bg-card p-4 shadow-[0_24px_60px_-24px_rgba(33,31,24,0.45)] sm:p-5">
         <div className="flex items-start gap-3">
           <Cookie className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
@@ -80,13 +83,13 @@ export default function CookieConsent() {
             type="button"
             variant="outline"
             onClick={() => decide("denied")}
-            className="h-9 rounded-md border-border bg-card px-4 text-[0.8125rem] font-semibold text-ink hover:bg-secondary">
+            className="h-11 rounded-md border-border bg-card px-4 text-[0.8125rem] font-semibold text-ink hover:bg-secondary sm:h-9">
             Decline optional analytics
           </Button>
           <Button
             type="button"
             onClick={() => decide("granted")}
-            className="h-9 rounded-md px-4 text-[0.8125rem] font-semibold">
+            className="h-11 rounded-md px-4 text-[0.8125rem] font-semibold sm:h-9">
             Accept analytics
           </Button>
         </div>

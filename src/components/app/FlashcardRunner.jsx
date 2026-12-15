@@ -76,10 +76,10 @@ export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessag
                   if (safeIndex + 1 >= cards.length) onFinished && onFinished();
                   else setIndex(safeIndex + 1);
                 }}
-                className={"rounded-xl border px-3 py-2.5 text-left transition-colors " + r.tone}
+                className={"min-h-[44px] rounded-xl border px-3 py-2.5 text-left transition-colors " + r.tone}
               >
                 <span className="block text-[0.8125rem] font-semibold">{r.label}</span>
-                <span className="block text-[10.5px] opacity-80">{r.hint}</span>
+                <span className="block text-[11.5px] opacity-90">{r.hint}</span>
               </button>
             ))}
           </div>
