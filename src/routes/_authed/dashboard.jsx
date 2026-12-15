@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Layers, Loader2, Sparkles, Target, Timer } from "lucide-react";
+import { ArrowRight, Layers, Sparkles, Target, Timer } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { useAuth } from "@/lib/AuthContext";
@@ -16,6 +16,7 @@ import SubjectCard from "@/components/app/SubjectCard";
 import PlanTaskList from "@/components/app/PlanTaskList";
 import EmptyState from "@/components/app/EmptyState";
 import HeroStats from "@/components/app/dashboard/HeroStats";
+import { DashboardSkeleton, LoadErrorState } from "@/components/app/Skeletons";
 import FestivePals from "@/components/christmas/FestivePals";
 import { Button } from "@/components/ui/button";
 
@@ -48,7 +49,7 @@ function DashboardPage() {
   const specIds = enrolments.map((e) => e.specification_id);
   const specKey = specIds.join(",");
 
-  const { data, isLoading: dataLoading } = useQuery({
+  const { data, isLoading: dataLoading, isError: dataError, refetch: refetchDashboard } = useQuery({
     queryKey: ["dashboard", user?.id, specKey],
     enabled: !!user && enrolments.length > 0,
     queryFn: async () => {
@@ -223,11 +224,7 @@ function DashboardPage() {
     : MESSAGES[new Date().getDate() % MESSAGES.length];
 
   if (isLoading) {
-    return (
-      <div className="flex h-64 items-center justify-center text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   if (!enrolments.length) {
@@ -245,10 +242,17 @@ function DashboardPage() {
   }
 
   if (dataLoading) {
+    return <DashboardSkeleton />;
+  }
+
+  // A failed request must never look like an empty dashboard.
+  if (dataError || !data) {
     return (
-      <div className="flex h-64 items-center justify-center text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-      </div>
+      <LoadErrorState
+        title="We could not load your dashboard"
+        message="Your progress and plan are safe. This was a problem reading them just now."
+        onRetry={() => refetchDashboard()}
+      />
     );
   }
 
@@ -467,7 +471,13 @@ function DashboardPage() {
 
         <div className="mt-5">
           <p className="label-meta">This week</p>
-          <div className="mt-2 flex items-end gap-2">
+          {/* One accessible summary for the whole week, so the chart is not read
+              out bar by bar and its meaning does not depend on seeing colour. */}
+          <div
+            className="mt-2 flex items-end gap-2"
+            role="img"
+            aria-label={`Study minutes this week: ${weekBars.map((d) => `${d.label} ${d.minutes}`).join(", ")}`}
+          >
             {weekBars.map((d) => (
               <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
                 <div className="flex h-16 w-full items-end overflow-hidden rounded-md bg-slate-100">
@@ -479,7 +489,7 @@ function DashboardPage() {
                     title={`${d.minutes} minutes`}
                   />
                 </div>
-                <span className="text-[11px] text-slate-600">{d.label}</span>
+                <span className="text-[12px] text-slate-600">{d.label}</span>
               </div>
             ))}
           </div>

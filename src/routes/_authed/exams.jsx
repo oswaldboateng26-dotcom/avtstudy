@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CalendarClock, ExternalLink, Loader2, RefreshCw } from "lucide-react";
+import { ExamListSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, daysUntil, formatDate } from "@/lib/study";
@@ -145,9 +146,7 @@ function ExamsPage() {
       )}
 
       {isLoading ? (
-        <div className="flex h-48 items-center justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
-        </div>
+        <ExamListSkeleton />
       ) : (
         <div className="grid gap-5 lg:grid-cols-2">
           <section className="rounded-lg border border-border bg-card p-5">

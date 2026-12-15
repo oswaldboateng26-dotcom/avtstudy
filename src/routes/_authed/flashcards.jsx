@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Layers, Loader2, Plus, Trash2, X } from "lucide-react";
+import { CardsSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
@@ -239,9 +240,7 @@ function FlashcardsPage() {
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="lg:col-span-8">
           {isLoading ? (
-            <div className="flex h-48 items-center justify-center">
-              <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
-            </div>
+            <CardsSkeleton />
           ) : (
             <FlashcardRunner key={specKey + topicId} cards={queue} onRate={onRate} />
           )}

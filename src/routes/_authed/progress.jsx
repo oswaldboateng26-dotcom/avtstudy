@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Award, Flame, Layers, Loader2, Sparkles, Target, Timer } from "lucide-react";
+import { Award, Flame, Layers, Sparkles, Target, Timer } from "lucide-react";
+import { ProgressSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
@@ -122,11 +123,7 @@ function ProgressPage() {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex h-64 items-center justify-center">
-        <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
-      </div>
-    );
+    return <ProgressSkeleton />;
   }
 
   const unlocked = new Set((data?.achievements || []).map((a) => a.key));

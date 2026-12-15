@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AlertTriangle, ArrowLeft, ExternalLink, Loader2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ExternalLink } from "lucide-react";
+import { LoadErrorState, TopicSkeleton } from "@/components/app/Skeletons";
 
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -168,11 +169,18 @@ function TopicPage() {
     queryClient.invalidateQueries({ queryKey: ["dashboard"] });
   };
 
-  if (isLoading || !data) {
+  if (isLoading) {
+    return <TopicSkeleton />;
+  }
+
+  // Loaded, but nothing came back: say so rather than spinning forever.
+  if (!data) {
     return (
-      <div className="flex h-64 items-center justify-center text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-      </div>
+      <LoadErrorState
+        title="We could not open this topic"
+        message="The topic may have moved, or the connection dropped. Try again, then return to your subject if it keeps happening."
+        onRetry={() => window.location.reload()}
+      />
     );
   }
 
