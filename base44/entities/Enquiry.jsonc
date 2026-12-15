@@ -62,6 +62,10 @@
         "green"
       ],
       "default": "new"
+    },
+    "submission_id": {
+      "type": "string",
+      "description": "Identifier minted by the form for one enquiry. A retry carries the same value, so the server can reuse the record it already wrote instead of creating a second one."
     }
   },
   "required": [

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
 import { getEnquiryProtection, notifyEnquiry } from "@/lib/enquiry-fns";
 import { enquiryNotice } from "@/lib/enquiryMessages";
 import { outcomeFromError, outcomeFromResult } from "@/lib/enquiryResult";
+import { newSubmissionId } from "@/lib/enquiryFlow";
 import TurnstileWidget from "@/components/site/TurnstileWidget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,6 +26,9 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
   const [notice, setNotice] = useState("");
   const [siteKey, setSiteKey] = useState("");
   const [token, setToken] = useState("");
+  // Identifies this enquiry across retries, so a second attempt updates the
+  // record the server already wrote instead of creating another one.
+  const [submissionId, setSubmissionId] = useState("");
   const sendNotification = useServerFn(notifyEnquiry);
   const loadProtection = useServerFn(getEnquiryProtection);
 
@@ -54,17 +57,17 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
   });
 
   /**
-   * Emails an enquiry that is already stored. It never creates a record, so
-   * retrying cannot produce a duplicate, and the visitor is never asked to
-   * write their message again.
+   * Submits the enquiry. The server records it and sends the email in one call,
+   * keyed by `id`, so a retry refers to the same enquiry and cannot produce a
+   * duplicate — and the visitor is never asked to write their message again.
    */
-  const notify = async () => {
+  const notify = async (id) => {
     setBusy(true);
     try {
       // A non-2xx may resolve with the structured body or reject carrying it;
       // both collapse to one outcome, so nothing is ever assumed delivered.
       const outcome = await sendNotification({
-        data: { ...buildPayload(), website: form.website, turnstileToken: token },
+        data: { ...buildPayload(), website: form.website, turnstileToken: token, submissionId: id },
       })
         .then(outcomeFromResult)
         .catch(outcomeFromError);
@@ -72,6 +75,7 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
       if (outcome.sent) {
         setStatus("sent");
         setForm({ ...EMPTY, role: form.role });
+        setSubmissionId("");
         return;
       }
 
@@ -97,16 +101,10 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
       setError("Please add an email address and a message.");
       return;
     }
-    setBusy(true);
-    try {
-      await base44.entities.Enquiry.create({ ...buildPayload(), status: "new" });
-    } catch {
-      // The record was not saved, so nothing is claimed to be received.
-      setError("We could not send that just now. Please try again.");
-      setBusy(false);
-      return;
-    }
-    await notify();
+    // One identifier per enquiry: a retry carries the same one.
+    const id = submissionId || newSubmissionId();
+    setSubmissionId(id);
+    await notify(id);
   };
 
   const retry = async () => {
@@ -115,7 +113,8 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
       setError("Please complete the verification below.");
       return;
     }
-    await notify();
+    // The same identifier as the first attempt, so no second record is written.
+    await notify(submissionId || newSubmissionId());
   };
 
   if (status === "sent") {
