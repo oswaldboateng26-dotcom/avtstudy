@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader2, Shuffle, Sparkles, Timer } from "lucide-react";
+import { Shuffle, Sparkles, Timer } from "lucide-react";
+import { PracticeSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
@@ -223,9 +224,7 @@ function PracticePage() {
       </div>
 
       {isLoading ? (
-        <div className="flex h-48 items-center justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
-        </div>
+        <PracticeSkeleton />
       ) : finished ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
           <p className="label-meta">Session complete</p>

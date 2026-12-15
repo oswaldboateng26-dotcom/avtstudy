@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, ExternalLink, Layers, Loader2, MessageSquare, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, ExternalLink, Layers, MessageSquare, Sparkles } from "lucide-react";
+import { LoadErrorState, TopicSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { asItems, daysUntil, formatDate, progressPercent } from "@/lib/study";
@@ -43,11 +44,18 @@ function SubjectPage() {
     },
   });
 
-  if (isLoading || !data) {
+  if (isLoading) {
+    return <TopicSkeleton />;
+  }
+
+  // Loaded but empty: say so rather than spinning, and offer a retry.
+  if (!data) {
     return (
-      <div className="flex h-64 items-center justify-center text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-      </div>
+      <LoadErrorState
+        title="We could not open this subject"
+        message="The subject may have moved, or the connection dropped. Try again, then return to My qualifications if it keeps happening."
+        onRetry={() => window.location.reload()}
+      />
     );
   }
 

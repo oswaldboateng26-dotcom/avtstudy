@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, TreePine } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, TreePine } from "lucide-react";
+import { LessonSkeleton, LoadErrorState } from "@/components/app/Skeletons";
 
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -179,11 +180,19 @@ function LessonPage() {
     else celebrate({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
   };
 
-  if (isLoading || !data) {
+  if (isLoading) {
+    return <LessonSkeleton />;
+  }
+
+  // Loaded but empty: the "lesson not available" state below covers a missing
+  // lesson, so this only catches a request that returned nothing at all.
+  if (!data) {
     return (
-      <div className="flex h-64 items-center justify-center text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-      </div>
+      <LoadErrorState
+        title="We could not open this lesson"
+        message="The lesson may have moved, or the connection dropped. Try again, then return to the topic if it keeps happening."
+        onRetry={() => window.location.reload()}
+      />
     );
   }
 

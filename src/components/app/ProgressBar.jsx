@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 // and red are already dark enough, so the festive identity is unchanged.
 const FESTIVE = "bg-gradient-to-r from-mastery via-goldbar to-holly";
 
-export default function ProgressBar({ value = 0, className, tone = "primary", height = "h-1.5" }) {
+export default function ProgressBar({ value = 0, className, tone = "primary", height = "h-1.5", label }) {
   const pct = Math.max(0, Math.min(100, Math.round(value)));
   const fill = tone === "festive" ? FESTIVE : tone === "primary" ? "bg-primary" : tone;
 
@@ -20,6 +20,9 @@ export default function ProgressBar({ value = 0, className, tone = "primary", he
     <div
       className={cn("w-full overflow-hidden rounded-full bg-slate-100", height, className)}
       role="progressbar"
+      // A bar on its own is announced as a bare percentage; `label` says what
+      // the percentage is of.
+      aria-label={label}
       aria-valuenow={pct}
       aria-valuemin={0}
       aria-valuemax={100}

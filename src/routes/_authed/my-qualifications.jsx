@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Plus, Settings2, Sparkles } from "lucide-react";
+import { ListSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
@@ -97,11 +98,7 @@ function MyQualificationsPage() {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex h-64 items-center justify-center text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-      </div>
-    );
+    return <ListSkeleton label="Loading your qualifications" rows={3} />;
   }
 
   return (

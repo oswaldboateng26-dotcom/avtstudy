@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { addDays, format } from "date-fns";
-import { CalendarDays, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { PlannerSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
@@ -202,9 +203,7 @@ function PlannerPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex h-64 items-center justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
-        </div>
+        <PlannerSkeleton />
       ) : (
         <div className="overflow-hidden rounded-lg border border-border">
           <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-7">

@@ -2,7 +2,8 @@ import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Loader2, Trophy } from "lucide-react";
+import { Trophy } from "lucide-react";
+import { ListSkeleton } from "@/components/app/Skeletons";
 import { getLeaderboards } from "@/lib/server-fns";
 import { useStudy } from "@/hooks/useStudy";
 import LeaderboardTable from "@/components/app/LeaderboardTable";
@@ -65,9 +66,7 @@ export default function LeaderboardPage({ scope = "global" }) {
       </div>
 
       {isLoading ? (
-        <div className="flex h-48 items-center justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-slate-500" aria-hidden="true" />
-        </div>
+        <ListSkeleton label="Loading the leaderboard" rows={5} stats />
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-3">

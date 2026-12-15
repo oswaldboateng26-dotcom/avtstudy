@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { FileText, Loader2, Shuffle, Sparkles } from "lucide-react";
+import { FileText, Shuffle, Sparkles } from "lucide-react";
+import { ListSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
@@ -285,9 +286,7 @@ function ExamPrepPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex h-48 items-center justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-slate-400" aria-hidden="true" />
-        </div>
+        <ListSkeleton label="Loading exam preparation" rows={3} />
       ) : (
         <>
           <div className="rounded-xl border border-border bg-card p-4">

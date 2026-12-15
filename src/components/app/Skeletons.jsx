@@ -200,6 +200,104 @@ export function ExamListSkeleton() {
   );
 }
 
+/** Mirrors the planner: seven day columns, two per row on a phone. */
+export function PlannerSkeleton() {
+  return (
+    <Shell label="Loading your planner">
+      <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-7">
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <div key={i} className="min-h-[160px] bg-card p-3">
+            <SkeletonBlock className="h-3 w-16" />
+            <SkeletonBlock className="mt-3 h-14 w-full rounded-lg" />
+            <SkeletonBlock className="mt-2 h-14 w-full rounded-lg" />
+          </div>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/** A generic list screen: heading, optional stat row, then rows. */
+export function ListSkeleton({ label = "Loading", rows = 4, stats = false }) {
+  return (
+    <Shell label={label}>
+      <div>
+        <SkeletonBlock className="h-7 w-64 max-w-full" />
+        <SkeletonBlock className="mt-2 h-4 w-80 max-w-full" />
+      </div>
+
+      {stats && (
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="rounded-lg border border-border bg-card p-4">
+              <SkeletonBlock className="h-3 w-20" />
+              <SkeletonBlock className="mt-2 h-7 w-16" />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="space-y-2">
+        {Array.from({ length: rows }).map((_, i) => (
+          <div key={i} className="rounded-xl border border-slate-200 bg-card p-4">
+            <SkeletonBlock className="h-4 w-2/5" />
+            <SkeletonBlock className="mt-2 h-3.5 w-3/5" />
+          </div>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/** Mirrors a practice question: prompt, answer options, submit. */
+export function PracticeSkeleton() {
+  return (
+    <Shell label="Loading questions">
+      <div className="rounded-2xl border border-slate-200 bg-card p-6">
+        <SkeletonBlock className="h-3 w-24" />
+        <SkeletonBlock className="mt-3 h-5 w-full" />
+        <SkeletonBlock className="mt-2 h-5 w-3/4" />
+        <div className="mt-5 space-y-2">
+          {[0, 1, 2, 3].map((i) => (
+            <SkeletonBlock key={i} className="h-11 w-full rounded-lg" />
+          ))}
+        </div>
+        <SkeletonBlock className="mt-5 h-11 w-40 rounded-full" />
+      </div>
+    </Shell>
+  );
+}
+
+/** Mirrors a lesson: heading, taught body, previous/next footer. */
+export function LessonSkeleton() {
+  return (
+    <Shell label="Loading this lesson">
+      <div className="flex items-center justify-between gap-2">
+        <SkeletonBlock className="h-4 w-36" />
+        <SkeletonBlock className="h-6 w-20 rounded-full" />
+      </div>
+
+      <div>
+        <SkeletonBlock className="h-8 w-2/3 max-w-lg" />
+        <SkeletonBlock className="mt-2 h-4 w-1/3 max-w-xs" />
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-card p-5">
+        <SkeletonBlock className="h-4 w-1/3" />
+        {[0, 1, 2, 3].map((i) => (
+          <SkeletonBlock key={i} className="mt-2 h-3.5 w-full" />
+        ))}
+        <SkeletonBlock className="mt-4 h-3.5 w-4/5" />
+      </div>
+
+      <div className="flex items-center justify-between gap-2">
+        <SkeletonBlock className="h-10 w-28 rounded-full" />
+        <SkeletonBlock className="h-10 w-28 rounded-full" />
+      </div>
+    </Shell>
+  );
+}
+
 /**
  * A failed request is never shown as an empty state: it says what could not be
  * loaded and offers the retry the query already supports.

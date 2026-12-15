@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Loader2, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
+import { ListSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { isSpecSelectable } from "@/lib/catalogue";
 import { Button } from "@/components/ui/button";
@@ -21,11 +22,7 @@ export default function CourseGate({ topicId, children }) {
   });
 
   if (isLoading) {
-    return (
-      <div className="flex h-64 items-center justify-center text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-      </div>
-    );
+    return <ListSkeleton label="Checking this course" rows={2} />;
   }
 
   if (!data || isSpecSelectable(data.spec)) return children;

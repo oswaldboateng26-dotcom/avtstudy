@@ -150,7 +150,7 @@ function ProgressPage() {
             <div key={s.label} className="rounded-2xl border border-slate-200 bg-white p-4">
               <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
               <p className="mt-2 font-display text-2xl font-semibold text-slate-900">{s.value}</p>
-              <p className="text-[11px] text-slate-500">{s.label}</p>
+              <p className="text-[12px] text-slate-500">{s.label}</p>
             </div>
           );
         })}
@@ -165,15 +165,20 @@ function ProgressPage() {
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="truncate text-[0.8125rem] font-medium text-slate-800">
                     {s.enrolment.subject_name}
-                    <span className="ml-1.5 text-[11px] text-slate-500">
+                    <span className="ml-1.5 text-[12px] text-slate-500">
                       {s.enrolment.awarding_body}
                       {s.enrolment.spec_code ? ` ${s.enrolment.spec_code}` : ""}
                     </span>
                   </p>
-                  <p className="shrink-0 text-[11.5px] font-semibold text-slate-600">{s.percent}%</p>
+                  <p className="shrink-0 text-[12px] font-semibold text-slate-600">{s.percent}%</p>
                 </div>
-                <ProgressBar value={s.percent} tone="festive" className="mt-1.5" />
-                <p className="mt-1 text-[11px] text-slate-500">
+                <ProgressBar
+                  value={s.percent}
+                  tone="festive"
+                  className="mt-1.5"
+                  label={`${s.enrolment.subject_name}: ${s.percent}% of topics started`}
+                />
+                <p className="mt-1 text-[12px] text-slate-500">
                   {s.done} of {s.total} topics started
                 </p>
               </div>
@@ -182,7 +187,12 @@ function ProgressPage() {
 
           <div className="mt-6">
             <p className="label-meta">This week</p>
-            <div className="mt-2 flex items-end gap-2">
+            {/* One spoken summary for the whole week rather than seven bare bars. */}
+            <div
+              className="mt-2 flex items-end gap-2"
+              role="img"
+              aria-label={`Study minutes this week: ${stats.week.map((d) => `${d.label} ${d.minutes}`).join(", ")}`}
+            >
               {stats.week.map((d) => (
                 <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
                   <div className="flex h-20 w-full items-end rounded-md bg-slate-100">
@@ -192,7 +202,7 @@ function ProgressPage() {
                       title={`${d.minutes} minutes`}
                     />
                   </div>
-                  <span className="text-[10px] text-slate-500">{d.label}</span>
+                  <span className="text-[12px] text-slate-500">{d.label}</span>
                 </div>
               ))}
             </div>
@@ -228,14 +238,16 @@ function ProgressPage() {
                   </span>
                   <div className="min-w-0">
                     <p className={"text-[0.8125rem] font-semibold " + (has ? "text-amber-900" : "text-slate-700")}>{a.title}</p>
-                    <p className="text-[11px] leading-relaxed text-slate-500">{a.description}</p>
+                    <p className="text-[12px] leading-relaxed text-slate-500">{a.description}</p>
                   </div>
-                  <span className="ml-auto shrink-0 text-[10.5px] font-semibold text-slate-500">{has ? "Earned" : `${a.xp} XP`}</span>
+                  <span className="ml-auto shrink-0 text-[11.5px] font-semibold text-slate-500">
+                    {has ? "Earned" : `Worth ${a.xp} XP`}
+                  </span>
                 </li>
               );
             })}
           </ul>
-          <p className="mt-3 text-[10.5px] leading-relaxed text-slate-500">
+          <p className="mt-3 text-[11.5px] leading-relaxed text-slate-500">
             Achievements are for activity you actually completed. You can hide them on your profile in account settings.
           </p>
         </section>
@@ -252,11 +264,11 @@ function ProgressPage() {
                 <div className="min-w-0">
                   <p className="truncate text-[0.8125rem] font-medium text-slate-800">
                     {s.subject_name || "Study session"}
-                    <span className="ml-1.5 text-[11px] font-normal capitalize text-slate-500">{s.activity}</span>
+                    <span className="ml-1.5 text-[12px] font-normal capitalize text-slate-500">{s.activity}</span>
                   </p>
-                  <p className="text-[11px] text-slate-500">{formatDate(s.session_date)}</p>
+                  <p className="text-[12px] text-slate-500">{formatDate(s.session_date)}</p>
                 </div>
-                <span className="shrink-0 text-[11.5px] font-semibold text-slate-600">{s.minutes} min</span>
+                <span className="shrink-0 text-[12px] font-semibold text-slate-600">{s.minutes} min</span>
               </li>
             ))}
           </ul>
