@@ -58,9 +58,17 @@ export default function LessonCheck({ questions, onComplete }) {
                       type="button"
                       disabled={done}
                       onClick={() => setAnswers((a) => ({ ...a, [i]: option }))}
-                      className={"block w-full rounded-lg border px-3 py-2 text-left text-[0.8125rem] text-slate-800 transition-colors " + tone}
+                      className={"flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-[0.8125rem] text-slate-800 transition-colors " + tone}
                     >
-                      {option}
+                      <span>{option}</span>
+                      {/* Named as well as coloured, so the right answer can be
+                          found without relying on green against red. */}
+                      {done && isAnswer && (
+                        <span className="flex shrink-0 items-center gap-1 text-[10.5px] font-semibold uppercase tracking-wide text-emerald-700">
+                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          Correct
+                        </span>
+                      )}
                     </button>
                   );
                 })}

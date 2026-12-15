@@ -92,6 +92,21 @@ function PracticePage() {
     return ordered.slice(0, 10);
   }, [data, mixed, topics]);
 
+  // What to revisit: the topics behind the questions that were answered wrongly.
+  // Taken from this sitting's own answers, so nothing is inferred or invented.
+  const missedTopics = useMemo(() => {
+    const byTopic = new Map();
+    answers.forEach((a) => {
+      if (a.correct) return;
+      const q = questions.find((x) => x.id === a.questionId);
+      if (!q?.topic_id) return;
+      const entry = byTopic.get(q.topic_id) || { id: q.topic_id, title: q.topic_title || "This topic", count: 0 };
+      entry.count += 1;
+      byTopic.set(q.topic_id, entry);
+    });
+    return [...byTopic.values()];
+  }, [answers, questions]);
+
   const reset = () => {
     setAnswers([]);
     setFinished(false);
@@ -238,6 +253,28 @@ function PracticePage() {
             <p className="mt-2 text-[0.8125rem] font-semibold text-ink">
               +{session.xp} XP · {session.minutes} min recorded
             </p>
+          )}
+          {missedTopics.length > 0 && (
+            <div className="mx-auto mt-4 max-w-md rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-left">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Worth revisiting</p>
+              <ul className="mt-1.5 space-y-1">
+                {missedTopics.map((t) => (
+                  <li key={t.id} className="flex items-baseline justify-between gap-2 text-[0.8125rem]">
+                    <Link
+                      to="/topics/$topicId"
+                      params={{ topicId: t.id }}
+                      className="font-medium text-slate-800 underline underline-offset-2"
+                    >
+                      {t.title}
+                    </Link>
+                    <span className="shrink-0 text-[11px] text-amber-800">{t.count} missed</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-amber-800">
+                Retrieving these again is what moves them forward.
+              </p>
+            </div>
           )}
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <Button onClick={reset} className="h-10 rounded-full px-5">

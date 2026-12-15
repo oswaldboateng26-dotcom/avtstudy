@@ -11,11 +11,15 @@ const RATINGS = [
 ];
 
 export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessage }) {
-  const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  // Which cards have been rated in this sitting. The deck loses a card as soon
+  // as it is rated, so advancing a position through it slid past the card the
+  // student had not seen yet. Tracking identity instead means the card on screen
+  // is always the next one genuinely left to do, however the deck shifts.
+  const [rated, setRated] = useState(() => new Set());
 
-  const safeIndex = Math.min(index, Math.max(0, cards.length - 1));
-  const card = cards[safeIndex];
+  const remaining = cards.filter((c) => !rated.has(c.id));
+  const card = remaining[0];
 
   if (!card) {
     return (
@@ -33,7 +37,7 @@ export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessag
     <div>
       <div className="flex items-center justify-between">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Card {safeIndex + 1} of {cards.length}
+          Card {rated.size + 1} of {rated.size + remaining.length}
         </p>
         <div className="flex items-center gap-1.5">
           {card.spec_ref && <Pill className="bg-slate-100 text-slate-600 ring-slate-200">{card.spec_ref}</Pill>}
@@ -73,8 +77,8 @@ export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessag
                 onClick={() => {
                   onRate && onRate(card, r.key);
                   setRevealed(false);
-                  if (safeIndex + 1 >= cards.length) onFinished && onFinished();
-                  else setIndex(safeIndex + 1);
+                  setRated((prev) => new Set(prev).add(card.id));
+                  if (remaining.length === 1) onFinished && onFinished();
                 }}
                 className={"min-h-[44px] rounded-xl border px-3 py-2.5 text-left transition-colors " + r.tone}
               >
