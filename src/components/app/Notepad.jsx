@@ -141,7 +141,7 @@ export default function Notepad({ className }) {
                 onClick={() => setTab(option.key)}
                 aria-pressed={tab === option.key}
                 className={cn(
-                  "flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors",
+                  "relative flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1.5 text-[11.5px] font-semibold after:absolute after:-inset-1 after:content-[''] transition-colors",
                   tab === option.key ? "bg-secondary text-ink" : "text-slate-500 hover:text-ink",
                 )}
               >
@@ -155,7 +155,7 @@ export default function Notepad({ className }) {
           <button
             type="button"
             onClick={undo}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-slate-500 hover:bg-secondary hover:text-ink"
+            className="relative flex h-9 w-9 items-center justify-center rounded-md text-slate-500 after:absolute after:-inset-1 after:content-[''] hover:bg-secondary hover:text-ink"
             aria-label="Undo last stroke"
           >
             <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -163,7 +163,7 @@ export default function Notepad({ className }) {
           <button
             type="button"
             onClick={clear}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-slate-500 hover:bg-secondary hover:text-ink"
+            className="relative flex h-9 w-9 items-center justify-center rounded-md text-slate-500 after:absolute after:-inset-1 after:content-[''] hover:bg-secondary hover:text-ink"
             aria-label="Clear the notepad"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -196,7 +196,7 @@ export default function Notepad({ className }) {
 
       {tab === "draw" && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-2 py-1.5">
-          <div className="flex items-center gap-1" role="group" aria-label="Pen colour">
+          <div className="flex items-center gap-2" role="group" aria-label="Pen colour">
             {COLOURS.map((value) => (
               <button
                 key={value}
@@ -208,7 +208,7 @@ export default function Notepad({ className }) {
                 aria-label={`Pen colour ${value}`}
                 aria-pressed={colour === value && tool === "pen"}
                 className={cn(
-                  "h-5 w-5 rounded-full ring-offset-1 transition-shadow",
+                  "relative h-5 w-5 rounded-full ring-offset-1 transition-shadow after:absolute after:-inset-1.5 after:content-['']",
                   colour === value && tool === "pen" ? "ring-2 ring-ink" : "ring-1 ring-border",
                 )}
                 style={{ backgroundColor: value }}
@@ -225,7 +225,7 @@ export default function Notepad({ className }) {
                   aria-label={`Pen width ${value}`}
                   aria-pressed={width === value}
                   className={cn(
-                    "flex h-5 w-5 items-center justify-center rounded-md",
+                    "relative flex h-8 w-8 items-center justify-center rounded-md after:absolute after:-inset-1.5 after:content-['']",
                     width === value ? "bg-secondary" : "hover:bg-secondary",
                   )}
                 >
@@ -239,7 +239,7 @@ export default function Notepad({ className }) {
               aria-pressed={tool === "eraser"}
               aria-label="Eraser"
               className={cn(
-                "flex h-6 w-6 items-center justify-center rounded-md",
+                "relative flex h-9 w-9 items-center justify-center rounded-md after:absolute after:-inset-1 after:content-['']",
                 tool === "eraser" ? "bg-secondary text-ink" : "text-slate-500 hover:bg-secondary",
               )}
             >

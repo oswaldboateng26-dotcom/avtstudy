@@ -172,7 +172,7 @@ function PlannerPage() {
             type="button"
             onClick={() => setWeekOffset((w) => w - 1)}
             aria-label="Previous week"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-slate-600 hover:text-ink"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-slate-600 hover:text-ink sm:h-9 sm:w-9"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -182,7 +182,7 @@ function PlannerPage() {
           <button
             type="button"
             onClick={() => setWeekOffset((v) => v + 1)}
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-slate-600 hover:text-ink"
+            className="flex h-11 w-11 items-center justify-center rounded-md border border-border text-slate-600 hover:text-ink sm:h-9 sm:w-9"
             aria-label="Next week"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -190,7 +190,7 @@ function PlannerPage() {
           <button
             type="button"
             onClick={() => setWeekOffset(0)}
-            className="ml-1 h-8 rounded-md border border-border px-2.5 text-[11.5px] font-semibold text-slate-700 hover:border-slate-400"
+            className="ml-1 h-11 rounded-md border border-border px-3 text-[0.8125rem] font-semibold text-slate-700 hover:border-slate-400 sm:h-9"
           >
             This week
           </button>

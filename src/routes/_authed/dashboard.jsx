@@ -258,8 +258,8 @@ function DashboardPage() {
   const streak = currentStreak(profile);
 
   return (
-    <div className="space-y-6">
-      <section className="overflow-hidden rounded-2xl border border-slate-200">
+    <div className="flex flex-col gap-6">
+      <section className="order-1 overflow-hidden rounded-2xl border border-slate-200">
         <div className="relative overflow-hidden bg-slate-900 px-6 py-7 sm:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden="true" />
           <div
@@ -297,12 +297,13 @@ function DashboardPage() {
         </div>
       </section>
 
-      <section>
+      {/* Decoration: moved to the end on a phone so the study actions come first. */}
+      <section className="order-5 lg:order-2">
         <LiveDiagramStrip variant="student" />
       </section>
 
       {starters.length > 0 && (
-        <section className="rounded-lg border border-border bg-card p-5">
+        <section className="order-2 rounded-lg border border-border bg-card p-5 lg:order-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-[1.0625rem] font-semibold text-ink">Start with</h2>
             <span className="text-[11px] font-medium text-slate-600">
@@ -332,9 +333,15 @@ function DashboardPage() {
         </section>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-12">
-        <section className="space-y-5 lg:col-span-7">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+      {/*
+        * On a phone the four cards stack in the order a student needs them —
+        * continue, today's plan, exams, subjects. `contents` removes the two
+        * column wrappers from the mobile flow only, and `lg:block` puts them
+        * back from lg up, so the desktop two-column layout is unchanged.
+        */}
+      <div className="order-3 grid gap-5 lg:order-4 lg:grid-cols-12">
+        <section className="contents lg:block lg:col-span-7 lg:space-y-5">
+          <div className="order-1 rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-[1.0625rem] font-semibold text-slate-900">Continue revising</h2>
               <Link to="/my-qualifications" className="text-[11.5px] font-semibold text-primary hover:underline">
@@ -376,7 +383,7 @@ function DashboardPage() {
             )}
           </div>
 
-          <div>
+          <div className="order-4">
             <h2 className="text-[1.0625rem] font-semibold text-slate-900">Your subjects</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {enrolments.map((e) => (
@@ -386,8 +393,8 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="space-y-5 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="contents lg:block lg:col-span-5 lg:space-y-5">
+          <div className="order-3 rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-[1.0625rem] font-semibold text-slate-900">Upcoming exams</h2>
               <Link to="/exams" className="text-[11.5px] font-semibold text-primary hover:underline">
@@ -406,7 +413,7 @@ function DashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="order-2 rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-[1.0625rem] font-semibold text-slate-900">Today&apos;s plan</h2>
               <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
@@ -424,7 +431,7 @@ function DashboardPage() {
         </section>
       </div>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+      <section className="order-4 rounded-2xl border border-slate-200 bg-white p-5 lg:order-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4">
             <h2 className="text-[1.0625rem] font-semibold text-slate-900">Progress overview</h2>

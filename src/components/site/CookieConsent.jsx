@@ -68,7 +68,7 @@ export default function CookieConsent() {
             <p id="cookie-consent-title" className="text-[0.9375rem] font-semibold text-ink">
               Cookies and analytics
             </p>
-            <p id="cookie-consent-body" className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600">
+            <p id="cookie-consent-body" className="mt-1.5 text-[0.875rem] leading-relaxed text-slate-600">
               We store what the platform needs to keep you signed in and to remember your theme. Optional analytics shows
               us which pages are used, and it stays off until you accept.{" "}
               <Link to="/info/privacy" className="font-medium text-ink underline underline-offset-2">

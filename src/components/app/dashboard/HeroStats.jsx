@@ -36,7 +36,7 @@ export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal =
           </svg>
           <span className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="font-display text-[15px] font-bold leading-none text-white">{level}</span>
-            <span className="text-[8px] uppercase tracking-wider text-slate-400">level</span>
+            <span className="text-[10px] uppercase tracking-wider text-slate-400">level</span>
           </span>
         </div>
         <div className="pr-1 text-left">
@@ -44,7 +44,7 @@ export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal =
             <Zap className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             {xp} XP
           </p>
-          <p className="text-[10px] text-slate-400">{XP_PER_LEVEL - into} to level {level + 1}</p>
+          <p className="text-[11px] text-slate-400">{XP_PER_LEVEL - into} to level {level + 1}</p>
         </div>
       </motion.div>
 
@@ -61,7 +61,7 @@ export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal =
           <Flame className={cn("h-4 w-4 text-amber-400", streak > 0 && "animate-float")} aria-hidden="true" />
           {streak}
         </p>
-        <p className="relative text-[10px] uppercase tracking-wider text-slate-400">day streak</p>
+        <p className="relative text-[11px] uppercase tracking-wider text-slate-400">day streak</p>
       </motion.div>
 
       <motion.div
@@ -71,7 +71,7 @@ export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal =
         className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-center"
       >
         <p className="font-display text-xl font-semibold text-white">{minutesToday}</p>
-        <p className="text-[10px] uppercase tracking-wider text-slate-400">of {goal} min</p>
+        <p className="text-[11px] uppercase tracking-wider text-slate-400">of {goal} min</p>
         <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/15">
           <div
             className="h-full rounded-full bg-primary transition-all duration-700"
@@ -82,7 +82,7 @@ export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal =
 
       {week.length > 0 && (
         <div className="mt-2 w-full">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
             This week · minutes studied
           </p>
           <div className="mt-1 flex items-start gap-1.5">
@@ -95,7 +95,7 @@ export default function HeroStats({ xp = 0, streak = 0, minutesToday = 0, goal =
                   title={`${d.label}: ${d.minutes} min`}
                   className={cn("h-2 w-full origin-bottom rounded-full", d.minutes > 0 ? "bg-primary" : "bg-white/15")}
                 />
-                <span className="text-[8px] uppercase text-slate-400">{(d.label || "").slice(0, 2)}</span>
+                <span className="text-[10px] uppercase text-slate-400">{(d.label || "").slice(0, 2)}</span>
               </div>
             ))}
           </div>

@@ -108,13 +108,13 @@ function HomePage() {
           aria-hidden="true" />
         <Ornaments className="hidden sm:block" />
 
-        <div className="stage relative grid gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
+        <div className="stage relative grid gap-8 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
             <p className="flex animate-rise items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
               <span className="h-[3px] w-6 shrink-0 rounded-full bg-primary" aria-hidden="true" />
               Controlled beta · T Level Management and Administration open now
             </p>
-            <h1 className="mt-5 animate-rise font-display text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink [animation-delay:80ms]">
+            <h1 className="mt-4 animate-rise font-display text-[clamp(1.9rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink [animation-delay:80ms] sm:mt-5">
               Revision built around
               <br />
               <span className="relative inline-block">
@@ -147,7 +147,7 @@ function HomePage() {
 
             <FestivePals className="mt-7 animate-rise [animation-delay:300ms]" />
 
-            <dl className="mt-10 grid gap-px border-t border-border pt-5 sm:grid-cols-3">
+            <dl className="mt-8 grid gap-px border-t border-border pt-5 sm:grid-cols-3 lg:mt-10">
               {FACTS.map((fact) =>
               <div key={fact.value} className="pr-4">
                   <dt className="text-[0.8125rem] font-semibold text-ink">{fact.value}</dt>
@@ -176,7 +176,7 @@ function HomePage() {
       <HeroMarquee />
 
       {/* Try a question */}
-      <section className="stage grid gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14 lg:py-16">
+      <section className="stage grid gap-8 py-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14 lg:py-16">
         <Reveal>
           <p className="label-meta">Feel it first</p>
           <h2 className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
@@ -252,7 +252,7 @@ function HomePage() {
       <ScrollStory />
 
       {/* Qualifications */}
-      <section className="stage py-16 lg:py-20">
+      <section className="stage py-12 lg:py-20">
         <Reveal>
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
@@ -304,7 +304,7 @@ function HomePage() {
       <HomeFeatures />
 
       {/* Science */}
-      <section className="stage pb-16">
+      <section className="stage pb-12 lg:pb-16">
         <LiveDiagramStrip variant="home" className="mb-4" />
         <DiagramStrip />
       </section>
@@ -313,7 +313,7 @@ function HomePage() {
 
       {/* Mixed qualifications */}
       <section className="bg-ink">
-        <div className="stage grid gap-12 py-16 lg:grid-cols-2 lg:items-center lg:py-20">
+        <div className="stage grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-20">
           <Reveal>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Mixed qualifications</p>
             <h2 className="mt-4 font-display text-[clamp(1.65rem,2.8vw,2.3rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
@@ -375,7 +375,7 @@ function HomePage() {
       </section>
 
       {/* BTEC next */}
-      <section className="stage py-14">
+      <section className="stage py-10 lg:py-14">
         <Reveal>
           <div className="grid gap-6 border border-border bg-card p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="flex items-start gap-4">
@@ -464,7 +464,7 @@ function HomePage() {
 
       {/* CTA */}
       <section className="bg-ink">
-        <div className="stage flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
+        <div className="stage flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center lg:py-14">
           <div className="max-w-xl">
             <h2 className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
               Start with the qualification you are actually sitting
