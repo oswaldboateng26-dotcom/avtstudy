@@ -248,7 +248,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Pinned scroll story */}
+      {/* Scroll story: pinned on desktop, a plain stacked section on mobile */}
       <ScrollStory />
 
       {/* Qualifications */}

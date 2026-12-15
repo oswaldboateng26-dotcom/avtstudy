@@ -107,13 +107,21 @@ export default function ScrollStory() {
   });
 
   return (
-    <section ref={ref} className="relative h-[280vh] border-b border-border bg-card">
-      <div className="sticky top-[5.5rem] flex h-[calc(100vh-5.5rem)] items-center overflow-hidden">
+    <section
+      ref={ref}
+      className="relative overflow-hidden border-b border-border bg-card lg:h-[280vh] lg:overflow-visible"
+    >
+      {/*
+       * The pinning and the fixed height exist only from lg up. Below it the
+       * section is ordinary flow, so nothing is clipped and every step can be
+       * read without scrolling the page to drive a reveal.
+       */}
+      <div className="lg:sticky lg:top-[5.5rem] lg:flex lg:h-[calc(100vh-5.5rem)] lg:items-center lg:overflow-hidden">
         <div
           className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 animate-drift rounded-full bg-primary/20 blur-3xl"
           aria-hidden="true"
         />
-        <div className="stage relative grid w-full gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+        <div className="stage relative grid w-full gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-0">
           <div>
             <p className="label-meta">The process, as you scroll</p>
             <h2 className="mt-3 font-display text-[clamp(1.6rem,2.8vw,2.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
@@ -136,12 +144,14 @@ export default function ScrollStory() {
                       }`}
                       aria-hidden="true"
                     />
-                    <motion.div
-                      animate={{ opacity: i === active ? 1 : 0.42, x: i === active ? 0 : -4 }}
-                      transition={{ duration: 0.35 }}
-                    >
+                    <div className={`transition-opacity duration-300 ${i === active ? "" : "lg:opacity-[0.42]"}`}>
                       <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{step.tag}</p>
                       <h3 className="mt-1 text-[0.9375rem] font-semibold leading-snug text-ink">{step.title}</h3>
+
+                      {/* Below lg every step reads in full: nothing is pinned, clipped or dimmed. */}
+                      <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-600 lg:hidden">{step.body}</p>
+
+                      {/* From lg up the active step keeps its scroll-driven reveal. */}
                       <AnimatePresence initial={false}>
                         {i === active && (
                           <motion.p
@@ -149,13 +159,13 @@ export default function ScrollStory() {
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.3 }}
-                            className="overflow-hidden text-[0.8125rem] leading-relaxed text-slate-600"
+                            className="hidden overflow-hidden text-[0.8125rem] leading-relaxed text-slate-600 lg:block"
                           >
                             <span className="mt-1.5 block">{step.body}</span>
                           </motion.p>
                         )}
                       </AnimatePresence>
-                    </motion.div>
+                    </div>
                   </li>
                 ))}
               </ul>

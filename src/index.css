@@ -289,6 +289,29 @@
   .text-sun {
     color: hsl(var(--primary));
   }
+
+  /*
+   * iPhone safe areas.
+   *
+   * The app's bottom navigation is fixed to the viewport edge, so on a notched
+   * phone it sat under the home indicator. These three utilities keep the bar
+   * above the indicator and keep the page content clear of the bar. They apply
+   * below lg only, where that navigation exists; the desktop layout keeps its
+   * own spacing.
+   */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (max-width: 1023px) {
+    .bottom-nav-height {
+      height: calc(4rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-space {
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
 }
 
 /*

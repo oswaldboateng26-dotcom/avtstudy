@@ -162,7 +162,7 @@ export default function AppShell() {
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1440px] px-4 pb-24 pt-6 outline-none sm:px-6 lg:px-8 lg:pb-14"
+          className="bottom-nav-space mx-auto w-full max-w-[1440px] px-4 pt-6 outline-none sm:px-6 lg:px-8 lg:pb-14"
         >
           <Outlet />
         </main>
@@ -170,7 +170,7 @@ export default function AppShell() {
 
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-30 flex h-16 items-stretch border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden"
+        className="bottom-nav-height pb-safe fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden"
       >
         {MOBILE.map((item) => {
           const Icon = item.icon;
