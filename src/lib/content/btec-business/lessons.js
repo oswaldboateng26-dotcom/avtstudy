@@ -217,8 +217,9 @@ If she negotiates cheaper packaging at £10 per cake, contribution rises to £18
             "Fixed costs have been paid twice",
             "The business has no fixed costs",
           ],
-          answer: "No margin of safety — sales",
-          feedback: "A10% fall in sales by 10%",
+          answer: "Sales are exactly at break-even, so profit is zero",
+          feedback:
+            "At zero margin of safety, sales are exactly at break-even — any fall in sales turns the profit into a loss.",
         },
       ],
       recap: ["Contribution = price − variable cost.", "Break-even = fixed costs ÷ contribution.", "Margin of safety shows how much sales can fall before a loss."],
