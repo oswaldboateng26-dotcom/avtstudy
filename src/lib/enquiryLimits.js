@@ -6,6 +6,13 @@
  * reset on every isolate and protect nothing. Both limits count the enquiry the
  * visitor has just saved, hence the ">".
  */
+/**
+ * The Turnstile action this app's enquiry widget mints. The server requires the
+ * returned token to carry it, so a token solved for any other surface sharing
+ * the site key cannot be replayed here.
+ */
+export const ENQUIRY_ACTION = "enquiry";
+
 export const ENQUIRY_LIMITS = {
   /** Per sender address, within the window. */
   perEmail: 3,

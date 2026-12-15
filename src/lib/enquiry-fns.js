@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { ENQUIRY_LIMITS, isRateLimited } from "@/lib/enquiryLimits";
+import { ENQUIRY_ACTION, ENQUIRY_LIMITS, isRateLimited } from "@/lib/enquiryLimits";
 
 const ENQUIRY_INBOX = "hello@avtstudy.co.uk";
 
@@ -35,30 +35,46 @@ async function turnstileConfig() {
     const { secrets } = await import("base44:runtime");
     const secretKey = secrets.get("TURNSTILE_SECRET_KEY");
     const siteKey = secrets.get("TURNSTILE_SITE_KEY");
-    // Both are required: without the site key the widget cannot render, and
+    // Optional: pin the hostnames a token may have been solved on. Left unset,
+    // Cloudflare's own widget domain list still applies; set it to enforce here.
+    const hostnames = String(secrets.get("TURNSTILE_HOSTNAMES") || "")
+      .split(",")
+      .map((hostname) => hostname.trim().toLowerCase())
+      .filter(Boolean);
+    // Both keys are required: without the site key the widget cannot render, and
     // enforcing with the secret alone would lock every visitor out of the form.
-    return { enabled: Boolean(secretKey && siteKey), secretKey, siteKey: siteKey || "" };
+    return { enabled: Boolean(secretKey && siteKey), secretKey, siteKey: siteKey || "", hostnames };
   } catch {
-    return { enabled: false, secretKey: undefined, siteKey: "" };
+    return { enabled: false, secretKey: undefined, siteKey: "", hostnames: [] };
   }
 }
 
-/** Verifies a challenge token server-side. Inert, and therefore permissive, until configured. */
+/**
+ * Verifies a challenge token server-side, following Cloudflare's canonical
+ * siteverify: a genuine token, minted for this app's enquiry action, and — when
+ * the operator pins them — solved on an approved hostname. Inert, and therefore
+ * permissive, until both keys are configured.
+ */
 async function verifyTurnstile(token) {
-  const { enabled, secretKey } = await turnstileConfig();
+  const { enabled, secretKey, hostnames } = await turnstileConfig();
   if (!enabled) return true;
-  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  if (typeof token !== "string" || token.length === 0 || token.length > 2048) return false;
   try {
-    const body = new FormData();
-    body.append("secret", secretKey);
-    body.append("response", token);
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
-      body,
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      signal: AbortSignal.timeout(10000),
+      body: new URLSearchParams({ secret: secretKey, response: token }),
     });
     if (!res.ok) return false;
     const json = await res.json();
-    return json?.success === true;
+    if (json?.success !== true) return false;
+    // The token must have been minted by our enquiry widget, not by another
+    // surface that happens to share the site key.
+    if (json.action !== ENQUIRY_ACTION) return false;
+    // Defence in depth: a token solved on an unapproved hostname is refused.
+    if (hostnames.length && !hostnames.includes(String(json.hostname || "").toLowerCase())) return false;
+    return true;
   } catch {
     // Fail closed: an unverifiable challenge is not a passed one.
     return false;

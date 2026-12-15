@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { ENQUIRY_ACTION } from "@/lib/enquiryLimits";
 
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
@@ -19,9 +20,12 @@ export default function TurnstileWidget({ siteKey, onToken }) {
       if (cancelled || !holder.current || !window.turnstile || widget.current) return;
       widget.current = window.turnstile.render(holder.current, {
         sitekey: siteKey,
+        action: ENQUIRY_ACTION,
+        theme: "auto",
         callback: (token) => onToken(token),
         "expired-callback": () => onToken(""),
         "error-callback": () => onToken(""),
+        "timeout-callback": () => onToken(""),
       });
     };
 
