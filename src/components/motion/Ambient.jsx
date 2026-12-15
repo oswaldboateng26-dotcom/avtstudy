@@ -1,12 +1,36 @@
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import MarqueePause, { useMarqueePause } from "@/components/site/MarqueePause";
 
 /**
  * Always-moving background: soft light orbs drifting behind the page plus a few
- * twinkling dots. Pure CSS animation, so it runs on every page without any
- * scroll trigger or JavaScript.
+ * twinkling dots. Pure CSS animation, so it needs no scroll trigger.
+ *
+ * It mounts after the first paint. Seven layers animating forever are the most
+ * expensive thing on every screen and none of it is content, so it no longer
+ * competes with the page's own first render. It sits in the two layouts rather
+ * than in a page, so a route change does not remount it, and because it is
+ * fixed it contributes nothing to layout at any point — nothing shifts when it
+ * appears. Reduced motion is handled in CSS, which stops the animations and
+ * leaves the orbs in place.
  */
 export function AmbientBackdrop({ className }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const start = () => setVisible(true);
+
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+
+    const id = window.setTimeout(start, 1000);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  if (!visible) return null;
+
   return (
     <div className={cn("pointer-events-none fixed inset-0 -z-10 overflow-hidden", className)} aria-hidden="true">
       <div className="absolute -left-28 top-8 h-72 w-72 animate-drift rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.22),transparent_68%)]" />

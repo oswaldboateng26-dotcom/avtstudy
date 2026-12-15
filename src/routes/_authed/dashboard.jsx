@@ -266,12 +266,18 @@ function DashboardPage() {
       <section className="order-1 overflow-hidden rounded-2xl border border-slate-200">
         <div className="relative overflow-hidden bg-slate-900 px-6 py-7 sm:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden="true" />
+          {/*
+            * The same two drifting glows, drawn as radial gradients instead of a
+            * 64px blur filter. A blurred layer has to be re-rasterised as it
+            * moves; a gradient is simply painted, so the drift costs nothing on
+            * a low-powered phone and the panel looks the same.
+            */}
           <div
-            className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 animate-drift rounded-full bg-primary/20 blur-3xl"
+            className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 animate-drift rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.22),transparent_70%)]"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-24 left-1/3 h-44 w-44 animate-float rounded-full bg-primary/10 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 left-1/3 h-44 w-44 animate-float rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.12),transparent_70%)]"
             aria-hidden="true"
           />
           <div className="relative flex flex-wrap items-start justify-between gap-4">
@@ -301,8 +307,10 @@ function DashboardPage() {
         </div>
       </section>
 
-      {/* Decoration: moved to the end on a phone so the study actions come first. */}
-      <section className="order-5 lg:order-2">
+      {/* Decoration: moved to the end on a phone so the study actions come first.
+          Deferred as well, so the dozen animations inside it do no work while it
+          is below the fold. */}
+      <section className="defer-render order-5 lg:order-2">
         <LiveDiagramStrip variant="student" />
       </section>
 
