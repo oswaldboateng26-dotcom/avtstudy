@@ -1,10 +1,17 @@
+import { useEffect, useState } from "react";
+
 /**
  * Snow across the whole site: fixed, decorative and completely inert.
  *
  * No pointer events, hidden from assistive technology, and switched off in CSS
  * for anyone whose device asks for reduced motion. Flake positions come from a
- * seeded generator rather than Math.random so the server and the client render
- * exactly the same flakes — random values would otherwise break hydration.
+ * seeded generator rather than Math.random, so the flakes are stable between
+ * renders.
+ *
+ * It mounts after the first paint rather than with the page. Forty-six elements
+ * animating forever is the most expensive thing on every screen, and none of it
+ * is content: keeping it out of the first render means it neither competes with
+ * the page's own paint nor appears in the server's HTML.
  */
 function seededFlakes(count) {
   let seed = 20251225;
@@ -27,6 +34,22 @@ function seededFlakes(count) {
 const FLAKES = seededFlakes(46);
 
 export default function Snowfall() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const start = () => setVisible(true);
+
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+
+    const id = window.setTimeout(start, 1000);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  if (!visible) return null;
+
   return (
     <div className="snowfall" aria-hidden="true">
       {FLAKES.map((flake) => (

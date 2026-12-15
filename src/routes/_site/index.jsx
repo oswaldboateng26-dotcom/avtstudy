@@ -252,7 +252,7 @@ function HomePage() {
       <ScrollStory />
 
       {/* Qualifications */}
-      <section className="stage py-12 lg:py-20">
+      <section className="defer-render stage py-12 lg:py-20">
         <Reveal>
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
@@ -304,7 +304,7 @@ function HomePage() {
       <HomeFeatures />
 
       {/* Science */}
-      <section className="stage pb-12 lg:pb-16">
+      <section className="defer-render stage pb-12 lg:pb-16">
         <LiveDiagramStrip variant="home" className="mb-4" />
         <DiagramStrip />
       </section>
@@ -312,7 +312,7 @@ function HomePage() {
       <ScienceSection />
 
       {/* Mixed qualifications */}
-      <section className="bg-ink">
+      <section className="defer-render bg-ink">
         <div className="stage grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-20">
           <Reveal>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Mixed qualifications</p>
@@ -375,7 +375,7 @@ function HomePage() {
       </section>
 
       {/* BTEC next */}
-      <section className="stage py-10 lg:py-14">
+      <section className="defer-render stage py-10 lg:py-14">
         <Reveal>
           <div className="grid gap-6 border border-border bg-card p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="flex items-start gap-4">
@@ -463,7 +463,7 @@ function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-ink">
+      <section className="defer-render bg-ink">
         <div className="stage flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center lg:py-14">
           <div className="max-w-xl">
             <h2 className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">

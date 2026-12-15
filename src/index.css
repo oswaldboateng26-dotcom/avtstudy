@@ -303,6 +303,17 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
+  /*
+   * Off-screen sections skip style, layout and paint until they are scrolled
+   * near, while their HTML stays in the document for search engines. The `auto`
+   * keyword in contain-intrinsic-size remembers the measured height after the
+   * first visit, so scrolling back up never jumps.
+   */
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+
   @media (max-width: 1023px) {
     .bottom-nav-height {
       height: calc(4rem + env(safe-area-inset-bottom, 0px));
