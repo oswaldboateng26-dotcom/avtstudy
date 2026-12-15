@@ -254,6 +254,11 @@ function PracticePage() {
               +{session.xp} XP · {session.minutes} min recorded
             </p>
           )}
+          {answers.length > 0 && missedTopics.length === 0 && (
+            <p className="mx-auto mt-4 max-w-md rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[0.8125rem] font-medium text-emerald-900">
+              Every question correct in this sitting. Try a topic you have not attempted yet.
+            </p>
+          )}
           {missedTopics.length > 0 && (
             <div className="mx-auto mt-4 max-w-md rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-left">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Worth revisiting</p>

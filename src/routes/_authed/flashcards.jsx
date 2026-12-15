@@ -12,6 +12,7 @@ import { buildQueue, recordReview } from "@/lib/practice";
 import { awardXp, logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
 import FlashcardRunner from "@/components/app/FlashcardRunner";
+import DeckSummary from "@/components/app/DeckSummary";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,6 +40,9 @@ function FlashcardsPage() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ front: "", back: "", topicId: "" });
   const [saving, setSaving] = useState(false);
+  // Holds this sitting's tallies once every card has been rated; null while the
+  // deck is still in progress.
+  const [summary, setSummary] = useState(null);
 
   const activeEnrolment = enrolments.find((e) => e.id === enrolmentId) || enrolments[0];
   const specIds = enrolmentId ? [activeEnrolment?.specification_id].filter(Boolean) : enrolments.map((e) => e.specification_id);
@@ -68,6 +72,11 @@ function FlashcardsPage() {
   useEffect(() => {
     if (data) setReviews(data.reviews);
   }, [data]);
+
+  // A different deck starts a different sitting, so the previous summary is gone.
+  useEffect(() => {
+    setSummary(null);
+  }, [enrolmentId, topicId]);
 
   const topics = filterBySpecialism(data?.topics || [], data?.specs || [], enrolments);
   const visibleTopicIds = new Set(topics.map((t) => t.id));
@@ -241,8 +250,20 @@ function FlashcardsPage() {
         <div className="lg:col-span-8">
           {isLoading ? (
             <CardsSkeleton />
+          ) : summary ? (
+            <DeckSummary
+              tallies={summary}
+              onBack={() => setSummary(null)}
+              enrolmentId={activeEnrolment?.id}
+              topicId={topicId}
+            />
           ) : (
-            <FlashcardRunner key={specKey + topicId} cards={queue} onRate={onRate} />
+            <FlashcardRunner
+              key={specKey + topicId}
+              cards={queue}
+              onRate={onRate}
+              onFinished={setSummary}
+            />
           )}
         </div>
 

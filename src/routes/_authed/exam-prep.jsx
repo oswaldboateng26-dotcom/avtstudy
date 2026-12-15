@@ -312,7 +312,7 @@ function ExamPrepPage() {
                     key={type.key}
                     type="button"
                     onClick={() => toggleType(type.key)}
-                    aria-pressed={types.includes(type.key)}
+                    aria-pressed={active}
                     className={cn(
                       "rounded-full border px-3 py-1 text-[11.5px] font-semibold transition-colors",
                       active ? "border-ink bg-secondary text-ink" : "border-border text-slate-500 hover:text-ink",

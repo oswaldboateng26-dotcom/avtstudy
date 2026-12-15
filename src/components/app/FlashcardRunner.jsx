@@ -17,6 +17,9 @@ export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessag
   // student had not seen yet. Tracking identity instead means the card on screen
   // is always the next one genuinely left to do, however the deck shifts.
   const [rated, setRated] = useState(() => new Set());
+  // This sitting's ratings, so the completion screen can describe this deck and
+  // not the student's history.
+  const [tallies, setTallies] = useState({ again: 0, hard: 0, good: 0, easy: 0 });
 
   const remaining = cards.filter((c) => !rated.has(c.id));
   const card = remaining[0];
@@ -77,8 +80,12 @@ export default function FlashcardRunner({ cards, onRate, onFinished, emptyMessag
                 onClick={() => {
                   onRate && onRate(card, r.key);
                   setRevealed(false);
+                  const next = { ...tallies, [r.key]: tallies[r.key] + 1 };
+                  setTallies(next);
                   setRated((prev) => new Set(prev).add(card.id));
-                  if (remaining.length === 1) onFinished && onFinished();
+                  // Fires once, on the last card: the deck is then empty, so no
+                  // further rating can reach this branch.
+                  if (remaining.length === 1) onFinished && onFinished(next);
                 }}
                 className={"min-h-[44px] rounded-xl border px-3 py-2.5 text-left transition-colors " + r.tone}
               >
