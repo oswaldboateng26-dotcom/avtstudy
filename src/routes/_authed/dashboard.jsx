@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Layers, Sparkles, Target, Timer } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
@@ -11,6 +12,7 @@ import { celebrate, celebrateBig } from "@/lib/celebrate";
 import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import { ACTIVITY_HREF, buildPlan } from "@/lib/plan";
 import { logStudy } from "@/lib/session";
+import { getDashboardTopics } from "@/lib/dashboard-fns";
 import ExamCard from "@/components/app/ExamCard";
 import SubjectCard from "@/components/app/SubjectCard";
 import PlanTaskList from "@/components/app/PlanTaskList";
@@ -43,6 +45,7 @@ const FESTIVE_MESSAGES = [
 function DashboardPage() {
   const { user, profile, enrolments, isLoading } = useStudy();
   const queryClient = useQueryClient();
+  const fetchDashboardTopics = useServerFn(getDashboardTopics);
   const [plan, setPlan] = useState([]);
   const planInit = useRef(false);
 
@@ -53,15 +56,17 @@ function DashboardPage() {
     queryKey: ["dashboard", user?.id, specKey],
     enabled: !!user && enrolments.length > 0,
     queryFn: async () => {
-      const [topicPage, progressPage, sessionPage, examPage, planPage] = await Promise.all([
-        base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { limit: 400 }),
+      // Topics arrive projected to the six fields this page reads: the lesson
+      // bodies and notes on each record are ~95% of its weight and are never
+      // touched here. Filter, limit and order are unchanged.
+      const [topics, progressPage, sessionPage, examPage, planPage] = await Promise.all([
+        fetchDashboardTopics({ data: { specificationIds: specIds } }),
         base44.entities.TopicProgress.filter({ user_id: user.id }, { limit: 500 }),
         base44.entities.StudySession.filter({ user_id: user.id }, { sort: "-created_date", limit: 200 }),
         base44.entities.ExamEntry.filter({ specification_id: { $in: specIds } }, { limit: 100 }),
         base44.entities.PlanItem.filter({ user_id: user.id, plan_date: todayISO() }, { limit: 20 }),
       ]);
 
-      const topics = asItems(topicPage);
       const progress = asItems(progressPage);
       const sessions = asItems(sessionPage);
       const exams = asItems(examPage);
