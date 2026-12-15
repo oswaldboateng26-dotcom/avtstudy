@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { FileText, Shuffle, Sparkles } from "lucide-react";
+import { FileText, Shuffle } from "lucide-react";
 import { ListSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -14,7 +14,8 @@ import { useActivityTimer } from "@/lib/timer";
 import QuestionRunner from "@/components/app/QuestionRunner";
 import PaperRunner from "@/components/app/PaperRunner";
 import PastPaperList from "@/components/app/PastPaperList";
-import { Button } from "@/components/ui/button";
+import ExamSessionSummary from "@/components/app/ExamSessionSummary";
+import { summariseMarks } from "@/lib/examScore";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/exam-prep")({
@@ -109,6 +110,10 @@ function ExamPrepPage() {
   const [seed, setSeed] = useState(0);
   const [session, setSession] = useState(null);
   const earned = useRef(0);
+  // Marks reported for this sitting, keyed by question id: marking the same
+  // question twice overwrites its entry instead of counting it twice.
+  const marked = useRef(new Map());
+  const [answered, setAnswered] = useState(0);
 
   const activeEnrolment =
     enrolments.find((entry) => entry.id === enrolmentId) ||
@@ -172,6 +177,8 @@ function ExamPrepPage() {
     setSession(null);
     setPaper(null);
     earned.current = 0;
+    marked.current = new Map();
+    setAnswered(0);
     timer.reset();
     setSeed((value) => value + 1);
   };
@@ -180,7 +187,16 @@ function ExamPrepPage() {
     setFinished(true);
     if (!user) return;
     const minutes = timer.stop();
-    setSession({ minutes, xp: earned.current });
+    const rows = [...marked.current.values()];
+    const marks = summariseMarks(rows);
+    setSession({
+      ...marks,
+      minutes,
+      xp: earned.current,
+      missed: rows
+        .flatMap((row) => (row.missed || []).map((text) => ({ prompt: row.prompt || "", text })))
+        .slice(0, 12),
+    });
     await logStudy({
       userId: user.id,
       profile,
@@ -196,6 +212,17 @@ function ExamPrepPage() {
   // at least half the marks, 5 for the attempt.
   const onMarked = async (question, result) => {
     if (!user) return;
+    // Recorded by question id, so one answer contributes exactly one mark even
+    // if a marking response is ever delivered twice.
+    if (question?.id) {
+      marked.current.set(question.id, {
+        prompt: question.prompt,
+        awarded: result?.awarded,
+        total: result?.total,
+        missed: result?.missed || [],
+      });
+      setAnswered(marked.current.size);
+    }
     const correct = result.total ? result.awarded * 2 >= result.total : false;
     const award = await awardXp({ userId: user.id, correct });
     if (award) earned.current += award.xp;
@@ -285,6 +312,15 @@ function ExamPrepPage() {
         ))}
       </div>
 
+      {/* A filter change rebuilds the set, so say so before it happens rather
+          than losing a half-finished sitting without a word. */}
+      {answered > 0 && !finished && (
+        <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-[0.8125rem] leading-relaxed text-amber-900">
+          Changing the types, the topics or the tab starts a new set — the {answered} answer
+          {answered === 1 ? "" : "s"} in this one are not kept.
+        </p>
+      )}
+
       {isLoading ? (
         <ListSkeleton label="Loading exam preparation" rows={3} />
       ) : (
@@ -305,8 +341,26 @@ function ExamPrepPage() {
               </button>
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
+              {/* An explicit All types chip, so the unrestricted state is named
+                  and pressed rather than inferred from nothing being selected. */}
+              <button
+                type="button"
+                onClick={() => {
+                  setTypes([]);
+                  restart();
+                }}
+                aria-pressed={types.length === 0}
+                className={cn(
+                  "rounded-full border px-3 py-1.5 text-[11.5px] font-semibold transition-colors",
+                  types.length === 0
+                    ? "border-ink bg-secondary text-ink"
+                    : "border-border text-slate-500 hover:text-ink",
+                )}
+              >
+                All types
+              </button>
               {EXAM_TYPES.map((type) => {
-                const active = !types.length || types.includes(type.key);
+                const active = types.includes(type.key);
                 return (
                   <button
                     key={type.key}
@@ -314,7 +368,7 @@ function ExamPrepPage() {
                     onClick={() => toggleType(type.key)}
                     aria-pressed={active}
                     className={cn(
-                      "rounded-full border px-3 py-1 text-[11.5px] font-semibold transition-colors",
+                      "rounded-full border px-3 py-1.5 text-[11.5px] font-semibold transition-colors",
                       active ? "border-ink bg-secondary text-ink" : "border-border text-slate-500 hover:text-ink",
                     )}
                   >
@@ -368,20 +422,13 @@ function ExamPrepPage() {
               )}
             </div>
           ) : finished ? (
-            <div className="rounded-2xl border border-border bg-card p-6 text-center">
-              <p className="label-meta">Session complete</p>
-              <p className="mt-2 font-display text-3xl font-semibold text-ink">{examQuestions.length} questions</p>
-              <p className="mt-1 text-[0.875rem] text-slate-600">Your answers and the marks lost are shown as you go.</p>
-              {session && (
-                <p className="mt-2 text-[0.8125rem] font-semibold text-ink">
-                  +{session.xp} XP · {session.minutes} min recorded
-                </p>
-              )}
-              <Button onClick={restart} className="mt-5 h-10 rounded-full px-5">
-                <Sparkles className="mr-1.5 h-4 w-4" aria-hidden="true" />
-                New set of questions
-              </Button>
-            </div>
+            <ExamSessionSummary
+              session={session}
+              questionCount={examQuestions.length}
+              subjectName={activeEnrolment?.subject_name}
+              enrolmentId={activeEnrolment?.id}
+              onRestart={restart}
+            />
           ) : (
             <div className="mx-auto max-w-4xl">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-slate-500">

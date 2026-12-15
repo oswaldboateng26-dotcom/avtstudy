@@ -59,10 +59,10 @@ export default function DeckSummary({ tallies = EMPTY, onBack, enrolmentId, topi
       <p className="mt-3 text-[0.8125rem] leading-relaxed text-slate-600">{message}</p>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <Button onClick={onBack} className="h-10 rounded-full px-5">
+        <Button onClick={onBack} className="h-11 rounded-full px-5">
           Back to the deck
         </Button>
-        <Button asChild variant="outline" className="h-10 rounded-full px-5">
+        <Button asChild variant="outline" className="h-11 rounded-full px-5">
           <Link to="/practice" search={{ enrolment: enrolmentId, topic: topicId || undefined }}>
             Practise questions
           </Link>
