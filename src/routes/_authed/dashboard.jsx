@@ -20,6 +20,7 @@ import EmptyState from "@/components/app/EmptyState";
 import HeroStats from "@/components/app/dashboard/HeroStats";
 import { DashboardSkeleton, LoadErrorState } from "@/components/app/Skeletons";
 import FestivePals from "@/components/christmas/FestivePals";
+import FrostWord from "@/components/christmas/FrostWord";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authed/dashboard")({
@@ -294,6 +295,14 @@ function DashboardPage() {
                 {greeting}, {name}
               </h1>
               <p className="mt-1.5 max-w-md text-[0.875rem] text-slate-300">{message}</p>
+              {/*
+                * The frosted accent bar, moved here from the homepage hero. It sits
+                * on the dark greeting panel because the slab is white and only reads
+                * against a dark surface, and it wraps no text, so it cannot cover any.
+                */}
+              <span className="mt-3 block" aria-hidden="true">
+                <FrostWord className="w-16 sm:w-20" />
+              </span>
             </div>
             <Link
               to="/progress"

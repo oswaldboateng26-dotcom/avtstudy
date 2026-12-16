@@ -21,7 +21,6 @@ import ScrollStory from "@/components/site/ScrollStory";
 import HomeFeatures from "@/components/site/HomeFeatures";
 import { useAuth } from "@/lib/AuthContext";
 import Ornaments from "@/components/christmas/Ornaments";
-import FrostWord from "@/components/christmas/FrostWord";
 import FestivePals from "@/components/christmas/FestivePals";
 import { withoutHiddenQualifications } from "@/lib/qualifications";
 
@@ -117,9 +116,7 @@ function HomePage() {
               Revision built around
               <br />
               <span className="relative inline-block">
-                <span className="relative z-10">
-                  <FrostWord>the course you&rsquo;re actually studying.</FrostWord>
-                </span>
+                <span className="relative z-10">the course you&rsquo;re actually studying.</span>
                 <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
