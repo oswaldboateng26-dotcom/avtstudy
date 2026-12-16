@@ -29,9 +29,9 @@ const STEPS = [
   },
   {
     title: "Add your qualifications and subjects",
-    body: "Choose T Level, A Level or BTEC, then the subject, the awarding organisation and the exact specification code.",
+    body: "Choose T Level or A Level, then the subject, the awarding organisation and the exact specification code.",
     detail:
-      "Add as many as you study — two A Levels and a T Level is a normal combination here. For T Levels you also choose your occupational specialism. BTEC units are being written now and are labelled coming soon until they are ready. You can add, remove or change subjects at any time.",
+      "Add as many as you study — two A Levels and a T Level is a normal combination here. For T Levels you also choose your occupational specialism. You can add, remove or change subjects at any time.",
   },
   {
     title: "Learn by retrieving, not rereading",

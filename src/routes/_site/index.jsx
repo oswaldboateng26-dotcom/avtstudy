@@ -1,7 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
-  BookOpenCheck,
   CalendarClock,
   CheckCircle2,
   MessageSquare,
@@ -24,8 +23,9 @@ import { useAuth } from "@/lib/AuthContext";
 import Ornaments from "@/components/christmas/Ornaments";
 import FrostWord from "@/components/christmas/FrostWord";
 import FestivePals from "@/components/christmas/FestivePals";
+import { withoutHiddenQualifications } from "@/lib/qualifications";
 
-const QUALIFICATIONS = [
+const QUALIFICATIONS = withoutHiddenQualifications([
 {
   name: "T Levels",
   to: "/qualifications/t-level",
@@ -61,18 +61,17 @@ const QUALIFICATIONS = [
   "Accounting and Finance, Digital Systems and Data, and Education. Register your interest and we will tell you when revision material opens.",
   status: "Coming soon",
   tone: "soon"
-}];
+}]);
 
 
 const FACTS = [
 { value: "Specification-level", label: "Board, code and version, not a generic course" },
 { value: "Per paper", label: "Exam countdowns from published timetables" },
-{ value: "Mixed routes", label: "A Levels, BTEC and a T Level in one account" }];
+{ value: "Mixed routes", label: "A Levels, T Levels and V Levels in one account" }];
 
 
 const MIX = [
 { label: "A Level Mathematics", code: "AQA 7357" },
-{ label: "BTEC National Business", code: "Pearson" },
 { label: "T Level Management and Administration", code: "City & Guilds 8715" }];
 
 
@@ -89,7 +88,7 @@ export const Route = createFileRoute("/_site/")({
     {
       name: "description",
       content:
-      "Revision built around the course you are actually studying. Specification-aligned topics, guided lessons, flashcards and marked practice for T Level Management and Administration, open now in controlled beta. Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels, BTEC and V Levels."
+      "Revision built around the course you are actually studying. Specification-aligned topics, guided lessons, flashcards and marked practice for T Level Management and Administration, open now in controlled beta. Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels and V Levels."
     }]
 
   }),
@@ -124,7 +123,7 @@ function HomePage() {
                 <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
-            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels, BTEC and V Levels.
+            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels and V Levels.
 
 
 
@@ -258,12 +257,12 @@ function HomePage() {
             <div>
               <p className="label-meta">Qualifications</p>
               <h2 className="mt-3 font-display text-[clamp(1.65rem,2.6vw,2.15rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
-                Four qualification types. One account.
+                Three qualification types. One account.
               </h2>
             </div>
             <p className="max-w-xl self-end text-[0.875rem] leading-relaxed text-slate-600">
               Study one qualification or several. Each specification stays separate, so the content you see always matches
-              the course you are actually sitting — including when you mix A Levels with a T Level or a BTEC.
+              the course you are actually sitting — including when you mix A Levels with a T Level.
             </p>
           </div>
         </Reveal>
@@ -317,10 +316,10 @@ function HomePage() {
           <Reveal>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Mixed qualifications</p>
             <h2 className="mt-4 font-display text-[clamp(1.65rem,2.8vw,2.3rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
-              A Levels, a BTEC and a T Level, side by side
+              A Levels and a T Level, side by side
             </h2>
             <p className="mt-4 max-w-xl text-[0.875rem] leading-relaxed text-slate-300">
-              Plenty of students mix qualifications — two A Levels and a BTEC, or a T Level with an A Level. Most revision
+              Plenty of students mix qualifications — two A Levels, or a T Level with an A Level. Most revision
               sites make you choose one type. Here each qualification keeps its own structure, content and exam dates, and
               they all appear in the same dashboard.
             </p>
@@ -347,7 +346,7 @@ function HomePage() {
           <Reveal delay={0.12} className="border border-white/15">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Example account</p>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">3 qualifications</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">2 qualifications</span>
             </div>
             {MIX.map((m) =>
             <div key={m.label} className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5">
@@ -372,34 +371,6 @@ function HomePage() {
             </p>
           </Reveal>
         </div>
-      </section>
-
-      {/* BTEC next */}
-      <section className="defer-render stage py-10 lg:py-14">
-        <Reveal>
-          <div className="grid gap-6 border border-border bg-card p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="flex items-start gap-4">
-              <BookOpenCheck className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
-              <div>
-                <h2 className="font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-ink">
-                  BTEC is being written now
-                </h2>
-                <p className="mt-1.5 max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">
-                  BTEC Nationals and Tech Awards join the catalogue next, using the same structure: specification-level
-                  topics, guided lessons, spaced cards and interleaved practice. Until a unit is finished it is labelled
-                  coming soon rather than filled with placeholder content.
-                </p>
-              </div>
-            </div>
-            <Link
-              to="/qualifications/btec"
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border border-border bg-background px-4 text-[0.8125rem] font-semibold text-ink hover:bg-secondary">
-              
-              See what is planned
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-        </Reveal>
       </section>
 
       {/* Quick answers */}

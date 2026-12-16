@@ -23,7 +23,7 @@ function BetaBanner() {
   return (
     <p className="stage py-1.5 text-center text-[11px] font-medium leading-snug text-ink">
       <span className="font-semibold">Controlled beta</span> · T Level Management and Administration is open now —
-      Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels, BTEC and V Levels.
+      Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels and V Levels.
     </p>
   );
 }

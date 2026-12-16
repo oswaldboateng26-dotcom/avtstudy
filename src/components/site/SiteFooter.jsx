@@ -3,6 +3,7 @@ import { Linkedin } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
 import { openCookieSettings } from "@/components/site/CookieConsent";
 import Snowdrift from "@/components/christmas/Snowdrift";
+import { withoutHiddenQualifications } from "@/lib/qualifications";
 
 export const SOCIAL = [{ label: "LinkedIn", href: "https://www.linkedin.com/company/avtstudy/", icon: Linkedin }];
 
@@ -45,7 +46,7 @@ const GROUPS = [
       { label: "Cookie settings", action: "cookies" },
     ],
   },
-];
+].map((group) => ({ ...group, links: withoutHiddenQualifications(group.links) }));
 
 export default function SiteFooter() {
   return (
@@ -60,7 +61,7 @@ export default function SiteFooter() {
             <Wordmark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
               All your qualifications. One revision platform. Built around the official specifications for T Levels, A
-              Levels, BTEC and the V Levels arriving in 2027.
+              Levels and the V Levels arriving in 2027.
             </p>
             <ul className="mt-5 flex items-center gap-2">
               {SOCIAL.map((item) => {

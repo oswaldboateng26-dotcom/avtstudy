@@ -39,7 +39,7 @@ const POINTS = [
   {
     icon: Users,
     title: "Mixed cohorts supported",
-    body: "A Levels, T Levels, BTEC and mixed programmes live in one account — useful for students on combined timetables.",
+    body: "A Levels, T Levels and mixed programmes live in one account — useful for students on combined timetables.",
   },
 ];
 

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { INFO_PAGES } from "@/lib/siteContent";
 import { buildPreviewIndex } from "@/lib/preview-fns";
+import { BTEC_ENABLED } from "@/lib/qualifications";
 
 /**
  * The public XML sitemap.
@@ -21,7 +22,7 @@ const STATIC_PATHS = [
   "/qualifications",
   "/qualifications/a-level",
   "/qualifications/t-level",
-  "/qualifications/btec",
+  ...(BTEC_ENABLED ? ["/qualifications/btec"] : []),
   "/qualifications/v-level",
   "/how-it-works",
   "/for-schools",

@@ -7,22 +7,23 @@ import { asItems } from "@/lib/study";
 import PageHero from "@/components/site/PageHero";
 import SectionHead from "@/components/site/SectionHead";
 import Reveal from "@/components/site/Reveal";
+import { withoutHiddenQualifications } from "@/lib/qualifications";
 
 export const Route = createFileRoute("/_site/qualifications/")({
   head: () => ({
     meta: [
-      { title: "Qualifications — A Levels, T Levels, BTEC and V Levels | AVT Study" },
+      { title: "Qualifications — A Levels, T Levels and V Levels | AVT Study" },
       {
         name: "description",
         content:
-          "Browse the A Level and T Level catalogue, including awarding organisations and specification codes, and see the BTEC subjects and first V Levels planned.",
+          "Browse the A Level and T Level catalogue, including awarding organisations and specification codes, and see the first V Levels planned.",
       },
     ],
   }),
   component: QualificationsOverview,
 });
 
-const CATALOGUES = [
+const CATALOGUES = withoutHiddenQualifications([
   {
     to: "/topics",
     title: "Free topic previews",
@@ -58,7 +59,7 @@ const CATALOGUES = [
     body: "Accounting and Finance, Digital Systems and Data, and Education — the first three V Levels.",
     status: "Coming soon",
   },
-];
+]);
 
 const BUILD_NOTES = [
   {
@@ -76,7 +77,7 @@ const BUILD_NOTES = [
 ];
 
 const STRUCTURE = [
-  { label: "Qualification type", body: "A Level, T Level, BTEC or V Level." },
+  { label: "Qualification type", body: "A Level, T Level or V Level." },
   { label: "Subject", body: "For example Mathematics, or Management and Administration." },
   { label: "Specification", body: "The awarding organisation's course, with its code, version and exam series." },
   { label: "Component", body: "A paper, core component, employer-set project, non-exam assessment or occupational specialism." },
@@ -108,7 +109,6 @@ function QualificationsOverview() {
       return {
         aLevel: count("a_level"),
         tLevel: count("t_level"),
-        btec: count("btec"),
         vLevel: count("v_level"),
         aLevelSpecs: specCount("a_level"),
         tLevelSpecs: specCount("t_level"),
@@ -162,12 +162,11 @@ function QualificationsOverview() {
           ))}
         </div>
 
-        <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { label: "A Level subjects", value: data?.aLevel ?? "—" },
             { label: "A Level specifications", value: data?.aLevelSpecs ?? "—" },
             { label: "T Level courses", value: data?.tLevel ?? "—" },
-            { label: "BTEC subjects planned", value: data?.btec ?? "—" },
             { label: "V Levels planned", value: data?.vLevel ?? "—" },
           ].map((s, i) => (
             <Reveal key={s.label} delay={i * 0.06}>

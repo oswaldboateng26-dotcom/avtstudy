@@ -3,7 +3,7 @@ export const INFO_PAGES = {
     eyebrow: "About",
     title: "A revision platform organised around specifications",
     intro:
-      "AVT Study brings T Levels, A Levels, BTEC and the V Levels arriving in 2027 into one place. The organising principle is simple: a student should see the content, papers and dates for the course they are actually sitting — not a generic version of the subject.",
+      "AVT Study brings T Levels, A Levels and the V Levels arriving in 2027 into one place. The organising principle is simple: a student should see the content, papers and dates for the course they are actually sitting — not a generic version of the subject.",
     sections: [
       {
         heading: "Why specifications, not subjects",
@@ -191,7 +191,7 @@ export const INFO_PAGES = {
       {
         heading: "Who the platform is for",
         bullets: [
-          "It is designed for post-16 students in England studying A Levels, T Levels, BTEC or V Levels.",
+          "It is designed for post-16 students in England studying A Levels, T Levels or V Levels.",
           "Students under 16 should use it with the agreement of a parent or guardian.",
           "It is not intended for children under 13, and accounts for under-13s are not accepted.",
         ],
@@ -426,7 +426,7 @@ export const INFO_PAGES = {
       {
         heading: "Beta status",
         paragraphs: [
-          "AVT Study is in controlled beta. Accounts are free while the beta runs. T Level Management and Administration is open; T Level Accounting and T Level Finance are separate courses and both are coming soon, as is every other qualification, including the other T Levels, the A Levels, BTEC and the V Levels.",
+          "AVT Study is in controlled beta. Accounts are free while the beta runs. T Level Management and Administration is open; T Level Accounting and T Level Finance are separate courses and both are coming soon, as is every other qualification, including the other T Levels, the A Levels and the V Levels.",
           "Because it is a beta, content and features change as we build them. Nothing here is a finished, guaranteed product, and no payment is being taken.",
         ],
       },

@@ -342,8 +342,25 @@
   }
   .dark .bg-slate-50,
   .dark .bg-slate-50\/60,
-  .dark .bg-slate-100 {
+  .dark .bg-slate-50\/70,
+  .dark .bg-slate-50\/80,
+  .dark .bg-slate-100,
+  .dark .bg-slate-200\/70 {
     background-color: hsl(var(--muted));
+  }
+  /* Progress tracks, dividers and small chips. */
+  .dark .bg-slate-200,
+  .dark .bg-slate-300 {
+    background-color: hsl(var(--border));
+  }
+  /* Pills and chips draw their outline with a ring, not a border, so the ring
+     needs the same remap or it stays a bright hairline on a dark card. */
+  .dark .ring-slate-200 {
+    --tw-ring-color: hsl(var(--border));
+  }
+  .dark .ring-amber-200,
+  .dark .ring-amber-300 {
+    --tw-ring-color: rgb(180 83 9 / 0.5);
   }
   .dark .bg-slate-900 {
     background-color: hsl(45 14% 11%);

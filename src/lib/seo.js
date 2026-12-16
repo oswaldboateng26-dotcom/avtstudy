@@ -8,7 +8,7 @@ export const SITE_URL = "https://avtstudy.co.uk";
 export const SITE_NAME = "AVT Study";
 
 export const SITE_DESCRIPTION =
-  "Specification-aligned revision for post-16 students in England. T Level Management and Administration is open in controlled beta, with free topic previews for Accounting and the Digital T Levels. A Levels, BTEC and V Levels are coming soon.";
+  "Specification-aligned revision for post-16 students in England. T Level Management and Administration is open in controlled beta, with free topic previews for Accounting and the Digital T Levels. A Levels and V Levels are coming soon.";
 
 /**
  * Pages that render the same content at a second address. The alias keeps

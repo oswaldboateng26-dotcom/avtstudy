@@ -1,11 +1,18 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { useCatalogue } from "@/hooks/useStudy";
 import PageHero from "@/components/site/PageHero";
 import Reveal from "@/components/site/Reveal";
 import { Pill } from "@/components/app/Badges";
+import { BTEC_ENABLED } from "@/lib/qualifications";
 
 export const Route = createFileRoute("/_site/qualifications/btec")({
+  // BTEC is hidden from the student-facing site. The page, its records and its
+  // content stay exactly where they are, so setting BTEC_ENABLED back to true
+  // restores it without any other change.
+  beforeLoad: () => {
+    if (!BTEC_ENABLED) throw redirect({ to: "/qualifications" });
+  },
   head: () => ({
     meta: [
       { title: "BTEC catalogue — subjects coming soon | AVT Study" },
