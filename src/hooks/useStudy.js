@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { asItems } from "@/lib/study";
+import { isActiveEnrolment } from "@/lib/enrolmentPlan";
 
 export function useStudy() {
   const { user, isLoadingAuth } = useAuth();
@@ -14,9 +15,14 @@ export function useStudy() {
         base44.entities.StudentProfile.filter({ user_id: user.id }, { limit: 1 }),
         base44.entities.Enrolment.filter({ user_id: user.id }, { sort: "created_date", limit: 50 }),
       ]);
+      const all = asItems(enrolmentPage);
       return {
         profile: asItems(profilePage)[0] || null,
-        enrolments: asItems(enrolmentPage),
+        // An archived qualification keeps its history but stops counting as a
+        // current course, so every screen reading `enrolments` sees only what
+        // the student is studying now.
+        enrolments: all.filter(isActiveEnrolment),
+        archivedEnrolments: all.filter((e) => !isActiveEnrolment(e)),
       };
     },
   });
@@ -26,6 +32,7 @@ export function useStudy() {
     user,
     profile: query.data?.profile || null,
     enrolments: query.data?.enrolments || [],
+    archivedEnrolments: query.data?.archivedEnrolments || [],
   };
 }
 

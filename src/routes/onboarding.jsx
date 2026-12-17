@@ -130,7 +130,7 @@ function OnboardingPage() {
       if (profile?.id) await base44.entities.StudentProfile.update(profile.id, payload);
       else await base44.entities.StudentProfile.create(payload);
 
-      await saveEnrolments(user.id, enrolments, selections);
+      await saveEnrolments(user.id, selections);
 
       await queryClient.invalidateQueries({ queryKey: ["study"] });
       await queryClient.invalidateQueries({ queryKey: ["dashboard"] });

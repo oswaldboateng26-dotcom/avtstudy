@@ -25,13 +25,14 @@ const TYPES = [
 ];
 
 function MyQualificationsPage() {
-  const { user, enrolments, isLoading } = useStudy();
+  const { user, enrolments, archivedEnrolments, isLoading } = useStudy();
   const { data: catalogue } = useCatalogue();
   const queryClient = useQueryClient();
 
   const [editing, setEditing] = useState(false);
   const [type, setType] = useState("a_level");
   const [saving, setSaving] = useState(false);
+  const [restoring, setRestoring] = useState(null);
   const [selections, setSelections] = useState([]);
 
   const specIds = enrolments.map((e) => e.specification_id);
@@ -87,13 +88,27 @@ function MyQualificationsPage() {
   const save = async () => {
     setSaving(true);
     try {
-      await saveEnrolments(user.id, enrolments, selections);
+      await saveEnrolments(user.id, selections);
       await queryClient.invalidateQueries({ queryKey: ["study"] });
       await queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       await queryClient.invalidateQueries({ queryKey: ["my-subjects"] });
       setEditing(false);
     } finally {
       setSaving(false);
+    }
+  };
+
+  // Restoring keeps the same enrolment record, so the topics, cards and sessions
+  // already recorded against it are picked straight back up.
+  const restore = async (enrolment) => {
+    setRestoring(enrolment.id);
+    try {
+      await base44.entities.Enrolment.update(enrolment.id, { status: "active" });
+      await queryClient.invalidateQueries({ queryKey: ["study"] });
+      await queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      await queryClient.invalidateQueries({ queryKey: ["my-subjects"] });
+    } finally {
+      setRestoring(null);
     }
   };
 
@@ -174,7 +189,7 @@ function MyQualificationsPage() {
             </Button>
           </div>
         </div>
-      ) : enrolments.length === 0 ? (
+      ) : enrolments.length === 0 && archivedEnrolments.length === 0 ? (
         <EmptyState
           icon={Plus}
           title="No subjects yet"
@@ -184,11 +199,43 @@ function MyQualificationsPage() {
         />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {enrolments.map((e) => (
-              <SubjectCard key={e.id} enrolment={e} stats={data?.[e.id]} />
-            ))}
-          </div>
+          {enrolments.length > 0 && (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {enrolments.map((e) => (
+                <SubjectCard key={e.id} enrolment={e} stats={data?.[e.id]} />
+              ))}
+            </div>
+          )}
+
+          {archivedEnrolments.length > 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <p className="text-[0.9375rem] font-semibold text-slate-900">Archived qualifications</p>
+              <p className="mt-0.5 max-w-2xl text-[0.8125rem] leading-relaxed text-slate-600">
+                You removed these. Your topics, flashcards, study sessions and exam results are all kept — restore one to carry
+                on exactly where you left off.
+              </p>
+              <ul className="mt-3 space-y-2">
+                {archivedEnrolments.map((e) => (
+                  <li
+                    key={e.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3.5 py-2.5"
+                  >
+                    <span className="text-[0.875rem] text-slate-800">{e.subject_name}</span>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="rounded-full"
+                      disabled={restoring === e.id}
+                      onClick={() => restore(e)}
+                    >
+                      {restoring === e.id && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
+                      Restore
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
