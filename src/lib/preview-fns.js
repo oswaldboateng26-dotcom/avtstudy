@@ -11,6 +11,25 @@ import {
   topicSlug,
 } from "@/lib/publicTopics";
 
+/*
+ * A one-minute, success-only memo of the preview index.
+ *
+ * The index is public catalogue data: it is built from published specifications
+ * and topics only, read with the service role, and no user, token or search
+ * input feeds it — so one copy is identical for every visitor and safe to reuse.
+ *
+ * It is deliberately best-effort. Module memory is not shared between requests
+ * or isolates, so a miss simply re-reads, and the TTL bounds how long a newly
+ * published topic can take to appear. A failed read is never stored: the entry
+ * is written only after the reads resolve, and the in-flight promise is dropped
+ * either way, so a rejection cannot be handed to the next request. Treat the
+ * returned value as read-only — callers project their own copies from it.
+ */
+const PREVIEW_INDEX_TTL_MS = 60_000;
+
+let previewIndex = { value: null, expiresAt: 0 };
+let previewIndexInFlight = null;
+
 /**
  * The single list of public topic previews. One pass over the published T Level
  * specifications, so the hub, the catalogue badges and every topic page all
@@ -21,6 +40,22 @@ import {
  * lessons, no questions, no student records.
  */
 export async function buildPreviewIndex(base44) {
+  if (previewIndex.value && previewIndex.expiresAt > Date.now()) return previewIndex.value;
+  if (previewIndexInFlight) return previewIndexInFlight;
+
+  previewIndexInFlight = readPreviewIndex(base44)
+    .then((value) => {
+      previewIndex = { value, expiresAt: Date.now() + PREVIEW_INDEX_TTL_MS };
+      return value;
+    })
+    .finally(() => {
+      previewIndexInFlight = null;
+    });
+
+  return previewIndexInFlight;
+}
+
+async function readPreviewIndex(base44) {
   const specPage = await base44.asServiceRole.entities.Specification.filter(
     { qualification_type: "t_level", verification_status: "published" },
     { limit: 60 },
