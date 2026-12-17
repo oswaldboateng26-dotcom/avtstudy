@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { FileText, Shuffle } from "lucide-react";
 import { ListSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
@@ -16,6 +17,7 @@ import PaperRunner from "@/components/app/PaperRunner";
 import PastPaperList from "@/components/app/PastPaperList";
 import ExamSessionSummary from "@/components/app/ExamSessionSummary";
 import { summariseMarks } from "@/lib/examScore";
+import { getQuestions } from "@/lib/question-fns";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/exam-prep")({
@@ -100,6 +102,7 @@ function ExamPrepPage() {
   const { profile, enrolments } = useStudy();
   const queryClient = useQueryClient();
   const timer = useActivityTimer();
+  const fetchQuestions = useServerFn(getQuestions);
 
   const [enrolmentId, setEnrolmentId] = useState(search.enrolment || "");
   const [mode, setMode] = useState("questions"); // questions | papers
@@ -126,7 +129,10 @@ function ExamPrepPage() {
     enabled: !!user && !!specId,
     queryFn: async () => {
       const [questionPage, topicPage, specPage] = await Promise.all([
-        base44.entities.Question.filter({ specification_id: specId }, { limit: 300 }),
+        // Delivered by the server without the answer key; marking happens there too.
+        fetchQuestions({ data: { specificationIds: [specId], limit: 300 } }).then(
+          (result) => result.questions,
+        ),
         base44.entities.Topic.filter({ specification_id: specId }, { sort: "sort_order", limit: 300 }),
         base44.entities.Specification.filter({ id: specId }, { limit: 1 }),
       ]);

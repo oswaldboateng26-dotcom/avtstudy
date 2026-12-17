@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowLeft, ExternalLink } from "lucide-react";
 import { LoadErrorState, TopicSkeleton } from "@/components/app/Skeletons";
@@ -10,6 +11,7 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems, formatDate, TOPIC_STATUS } from "@/lib/study";
 import { logStudy } from "@/lib/session";
 import { buildQueue, recordAnswer, recordReview } from "@/lib/practice";
+import { getQuestions } from "@/lib/question-fns";
 import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
 import LessonPath from "@/components/app/LessonPath";
@@ -48,6 +50,7 @@ function TopicPage() {
   const { user } = useAuth();
   const { profile, enrolments } = useStudy();
   const queryClient = useQueryClient();
+  const fetchQuestions = useServerFn(getQuestions);
 
   const [tab, setTab] = useState("learn");
   const [reviews, setReviews] = useState([]);
@@ -61,7 +64,8 @@ function TopicPage() {
       const specId = topic.specification_id;
       const [cardPage, questionPage, reviewPage, progressPage, examPage, resourcePage, lessonPage] = await Promise.all([
         base44.entities.Flashcard.filter({ topic_id: topicId }, { limit: 200 }),
-        base44.entities.Question.filter({ topic_id: topicId }, { limit: 100 }),
+        // Delivered by the server without the answer key; marking happens there too.
+        fetchQuestions({ data: { topicId, limit: 100 } }).then((result) => result.questions),
         base44.entities.CardReview.filter({ user_id: user.id, topic_id: topicId }, { limit: 200 }),
         base44.entities.TopicProgress.filter({ user_id: user.id, topic_id: topicId }, { limit: 1 }),
         base44.entities.ExamEntry.filter({ specification_id: specId }, { sort: "sort_order", limit: 20 }),

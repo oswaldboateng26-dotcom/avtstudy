@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { Shuffle, Sparkles, Timer } from "lucide-react";
 import { PracticeSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
@@ -9,6 +10,7 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems, xpForResult } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import { recordAnswer } from "@/lib/practice";
+import { getQuestions } from "@/lib/question-fns";
 import { awardXp, logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
 import QuestionRunner from "@/components/app/QuestionRunner";
@@ -37,6 +39,7 @@ function PracticePage() {
   const { profile, enrolments } = useStudy();
   const queryClient = useQueryClient();
   const timer = useActivityTimer();
+  const fetchQuestions = useServerFn(getQuestions);
   const answeredCount = useRef(0);
   const earnedXp = useRef(0);
 
@@ -56,10 +59,11 @@ function PracticePage() {
     queryKey: ["question-bank", user?.id, specKey, topicId, seed],
     enabled: !!user && specIds.length > 0,
     queryFn: async () => {
-      const filter = { specification_id: { $in: specIds } };
-      if (topicId) filter.topic_id = topicId;
       const [questionPage, topicPage, specPage] = await Promise.all([
-        base44.entities.Question.filter(filter, { limit: 200 }),
+        // Delivered by the server without the answer key; marking happens there too.
+        fetchQuestions({
+          data: { specificationIds: specIds, topicId: topicId || undefined, limit: 200 },
+        }).then((result) => result.questions),
         base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { sort: "sort_order", limit: 300 }),
         base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 40 }),
       ]);

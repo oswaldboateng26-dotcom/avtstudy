@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Pill } from "@/components/app/Badges";
 import Notepad from "@/components/app/Notepad";
-import { markAnswer } from "@/lib/server-fns";
+import { checkMultipleChoice, markAnswer, revealAnswer } from "@/lib/question-fns";
 import { cn } from "@/lib/utils";
 
 const TYPE_LABELS = {
@@ -26,10 +26,16 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   const [written, setWritten] = useState("");
   const [mode, setMode] = useState("answer"); // answer | marked | revealed
   const [result, setResult] = useState(null);
+  // The model answer, mark scheme points and explanation — delivered by the
+  // server only after the student has answered. Null until then.
+  const [reveal, setReveal] = useState(null);
+  const [checking, setChecking] = useState(false);
   const [marking, setMarking] = useState(false);
   const [markError, setMarkError] = useState("");
   const [showPad, setShowPad] = useState(true);
+  const runCheck = useServerFn(checkMultipleChoice);
   const runMark = useServerFn(markAnswer);
+  const runReveal = useServerFn(revealAnswer);
 
   useEffect(() => {
     setIndex(0);
@@ -37,6 +43,8 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
     setWritten("");
     setMode("answer");
     setResult(null);
+    setReveal(null);
+    setChecking(false);
     setMarkError("");
   }, [questions]);
 
@@ -55,7 +63,8 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   }
 
   const isMcq = q.type === "mcq" && q.options && q.options.length > 0;
-  const isCorrect = isMcq && choice != null && q.options[choice] === q.answer;
+  const correctAnswer = reveal?.answer ?? "";
+  const isCorrect = mode !== "answer" && correctAnswer !== "" && q.options?.[choice] === correctAnswer;
   const total = q.marks || 4;
   const passed = result ? result.awarded * 2 >= result.total : false;
 
@@ -65,32 +74,55 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
     setWritten("");
     setMode("answer");
     setResult(null);
+    setReveal(null);
     setMarkError("");
     if (index + 1 >= questions.length) onFinished && onFinished();
     else setIndex(index + 1);
   };
 
+  // Multiple choice: the browser sends the chosen index, the server decides.
+  const check = async () => {
+    if (choice == null) return;
+    setChecking(true);
+    setMarkError("");
+    try {
+      const marked = await runCheck({ data: { questionId: q.id, choiceIndex: choice } });
+      setReveal(marked.reveal);
+      setMode("revealed");
+    } catch (err) {
+      setMarkError(err?.message || "That answer could not be checked just now. Please try again.");
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  // Written answers are marked against the question's own scheme, server-side.
   const submit = async () => {
     setMarking(true);
     setMarkError("");
     try {
-      const marked = await runMark({
-        data: {
-          prompt: q.prompt,
-          answer: written.trim(),
-          modelAnswer: q.answer,
-          markPoints: q.mark_points || [],
-          marks: total,
-          type: q.type,
-          topic: q.topic_title,
-          specRef: q.spec_ref,
-        },
-      });
+      const marked = await runMark({ data: { questionId: q.id, answer: written.trim() } });
       setResult(marked);
+      setReveal(marked.reveal);
       setMode("marked");
       if (onMarked) await onMarked(q, marked);
     } catch (err) {
       setMarkError(err?.message || "That answer could not be marked just now. Compare it with the model answer instead.");
+    } finally {
+      setMarking(false);
+    }
+  };
+
+  // The fallback when marking is unavailable: the student compares their own answer.
+  const showModel = async () => {
+    setMarking(true);
+    setMarkError("");
+    try {
+      const shown = await runReveal({ data: { questionId: q.id } });
+      setReveal(shown.reveal);
+      setMode("revealed");
+    } catch (err) {
+      setMarkError(err?.message || "The model answer could not be loaded just now.");
     } finally {
       setMarking(false);
     }
@@ -140,8 +172,8 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
           <div className="mt-4 space-y-2">
             {q.options.map((opt, i) => {
               const chosen = choice === i;
-              const correct = mode !== "answer" && opt === q.answer;
-              const wrong = mode !== "answer" && chosen && opt !== q.answer;
+              const correct = mode !== "answer" && opt === correctAnswer;
+              const wrong = mode !== "answer" && chosen && opt !== correctAnswer;
               return (
                 <button
                   key={opt}
@@ -187,8 +219,9 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
         {mode === "answer" && (
           <>
             {isMcq ? (
-              <Button onClick={() => setMode("revealed")} disabled={choice == null} className="mt-4 h-10 px-5">
-                Check answer
+              <Button onClick={check} disabled={choice == null || checking} className="mt-4 h-10 px-5">
+                {checking && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
+                {checking ? "Checking…" : "Check answer"}
               </Button>
             ) : (
               <Button onClick={submit} disabled={marking || !written.trim()} className="mt-4 h-10 px-5">
@@ -201,7 +234,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
                 <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <div>
                   {markError}{" "}
-                  <button type="button" onClick={() => setMode("revealed")} className="font-semibold underline underline-offset-2">
+                  <button type="button" onClick={showModel} className="font-semibold underline underline-offset-2">
                     Show the model answer
                   </button>
                 </div>
@@ -259,7 +292,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
               </p>
             )}
 
-            <ModelAnswer q={q} />
+            <ModelAnswer reveal={reveal} />
 
             <Button onClick={() => next(passed)} className="h-10 px-5">
               Next question
@@ -280,13 +313,13 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
                 ) : (
                   <>
                     <XCircle className="h-4 w-4 text-destructive" aria-hidden="true" />
-                    <p className="text-[0.8125rem] font-semibold text-ink">Not quite — the answer is {q.answer}</p>
+                    <p className="text-[0.8125rem] font-semibold text-ink">Not quite — the answer is {correctAnswer}</p>
                   </>
                 )}
               </div>
             ) : null}
 
-            <ModelAnswer q={q} />
+            <ModelAnswer reveal={reveal} />
 
             {isMcq ? (
               <Button onClick={() => next(isCorrect)} className="h-10 px-5">
@@ -315,17 +348,19 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   );
 }
 
-function ModelAnswer({ q }) {
+function ModelAnswer({ reveal }) {
+  if (!reveal) return null;
+
   return (
     <div className="rounded-md border border-border bg-surface p-4">
       <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">Model answer</p>
-      <p className="mt-2 whitespace-pre-line text-[0.875rem] leading-relaxed text-slate-800">{q.answer}</p>
+      <p className="mt-2 whitespace-pre-line text-[0.875rem] leading-relaxed text-slate-800">{reveal.answer}</p>
 
-      {q.mark_points && q.mark_points.length > 0 && (
+      {reveal.mark_points && reveal.mark_points.length > 0 && (
         <div className="mt-3">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">A strong answer includes</p>
           <ul className="mt-1.5 space-y-1">
-            {q.mark_points.map((p) => (
+            {reveal.mark_points.map((p) => (
               <li key={p} className="flex gap-1.5 text-[0.8125rem] leading-relaxed text-slate-700">
                 <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-500" aria-hidden="true" />
                 {p}
@@ -335,7 +370,7 @@ function ModelAnswer({ q }) {
         </div>
       )}
 
-      {q.explanation && <p className="mt-3 text-[0.8125rem] leading-relaxed text-slate-600">{q.explanation}</p>}
+      {reveal.explanation && <p className="mt-3 text-[0.8125rem] leading-relaxed text-slate-600">{reveal.explanation}</p>}
 
       <p className="mt-3 text-[10.5px] text-slate-500">
         Marked against this question&apos;s mark scheme points. It is practice guidance, not an official examiner mark.

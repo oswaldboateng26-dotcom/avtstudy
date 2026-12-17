@@ -108,6 +108,16 @@ for (const name of ["Subject", "Specification", "Topic", "Question", "ExamEntry"
   });
 }
 
+console.log("— the answer key is not reachable through the raw entity —");
+check("Question: read is admin-only", () => {
+  const entity = readEntity("Question");
+  assert.deepEqual(
+    entity.rls?.read,
+    { user_condition: { role: "admin" } },
+    "questions are readable outside the server-authoritative delivery path",
+  );
+});
+
 console.log("— leaderboard consent is opt-in —");
 check("StudentProfile.leaderboard_opt_in defaults to false", () => {
   const entity = readEntity("StudentProfile");
