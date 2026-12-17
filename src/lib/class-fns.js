@@ -11,6 +11,7 @@ import {
   CONSENT_PROBLEM_MESSAGE,
   JOIN_CODE_PROBLEM_MESSAGE,
   MEMBERSHIP_STATUS,
+  NOTICE_AUDIENCE,
   NOT_SHARED,
   SHARED_WITH_TEACHER,
   canViewMemberProgress,
@@ -242,8 +243,15 @@ export const listClassMembers = createServerFn({ method: "POST" })
     const profiles = new Map(asItems(profilePage).map((profile) => [profile.user_id, profile]));
     const statsByUser = new Map((stats?.rows || []).map((row) => [row.user_id, row]));
 
+    const seenStudents = new Set();
     const members = memberships
       .filter((membership) => canViewMemberProgress({ teacherUserId: user.id, klass, membership }))
+      // One row per student, even if a concurrent join once wrote two.
+      .filter((membership) => {
+        if (seenStudents.has(membership.student_user_id)) return false;
+        seenStudents.add(membership.student_user_id);
+        return true;
+      })
       .map((membership) => {
         const row = statsByUser.get(membership.student_user_id) || {};
         const summary = memberSummary({
@@ -412,21 +420,57 @@ export const redeemJoinCode = createServerFn({ method: "POST" })
       teacherName = "";
     }
 
-    const notice = { version: CLASS_NOTICE_VERSION, shared: SHARED_WITH_TEACHER, not_shared: NOT_SHARED };
+    // The institution the invitation belongs to, so the student can recognise it.
+    let institutionName = "";
+    try {
+      const institution = klass.institution_id
+        ? await service.entities.Institution.get(klass.institution_id)
+        : null;
+      institutionName = institution?.name || "";
+    } catch {
+      institutionName = "";
+    }
+
+    const notice = {
+      version: CLASS_NOTICE_VERSION,
+      audience: NOTICE_AUDIENCE,
+      shared: SHARED_WITH_TEACHER,
+      not_shared: NOT_SHARED,
+    };
     const classInfo = { id: klass.id, name: klass.name || "", subject_name: klass.subject_name || "" };
 
+    // A read of the caller's own membership, so the page can say "you are already
+    // in this class" before showing a consent box that would do nothing. It writes
+    // nothing, so the preview stays free of side effects.
+    const minePage = await service.entities.ClassMembership.filter(
+      { class_id: klass.id, student_user_id: user.id },
+      { limit: 20 },
+    );
+    const mine = asItems(minePage);
+    const alreadyMember = mine.some((row) => row.status === MEMBERSHIP_STATUS.ACTIVE);
+    const removedFromClass = !alreadyMember && mine.some((row) => row.status === MEMBERSHIP_STATUS.REMOVED);
+
     if (data.preview) {
-      return { ok: true, preview: true, class: classInfo, teacher_display_name: teacherName, notice };
+      return {
+        ok: true,
+        preview: true,
+        class: classInfo,
+        teacher_display_name: teacherName,
+        institution_name: institutionName,
+        already_member: alreadyMember,
+        removed: removedFromClass,
+        notice,
+      };
     }
 
     const consentIssue = consentProblem({ consent: data.consent, consent_version: data.consent_version });
     if (consentIssue) throw httpError(400, CONSENT_PROBLEM_MESSAGE[consentIssue]);
 
-    const existingPage = await service.entities.ClassMembership.filter(
-      { class_id: klass.id, student_user_id: user.id },
-      { limit: 1 },
-    );
-    const existing = asItems(existingPage)[0] || null;
+    const existing =
+      mine.find((row) => row.status === MEMBERSHIP_STATUS.ACTIVE) ||
+      mine.find((row) => row.status === MEMBERSHIP_STATUS.REMOVED) ||
+      mine[0] ||
+      null;
 
     if (existing?.status === MEMBERSHIP_STATUS.ACTIVE) {
       return { ok: true, already_member: true, class: classInfo };
@@ -436,6 +480,24 @@ export const redeemJoinCode = createServerFn({ method: "POST" })
     }
 
     const now = new Date().toISOString();
+
+    // Claim one use before writing the membership, so a membership can never
+    // exist without a use being counted. $inc is applied by the database, so two
+    // requests at the same instant cannot both write the same number.
+    await service.entities.ClassJoinCode.updateMany(
+      { id: codeRecord.id },
+      { $inc: { uses: 1 }, $set: { last_used_at: now } },
+    );
+
+    const claimed = await service.entities.ClassJoinCode.get(codeRecord.id).catch(() => null);
+    if (claimed && (claimed.uses || 0) > (claimed.max_uses || 0)) {
+      // This request lost the race for the final use: hand it back and refuse.
+      await service.entities.ClassJoinCode.updateMany({ id: codeRecord.id }, { $inc: { uses: -1 } });
+      throw httpError(400, JOIN_CODE_PROBLEM_MESSAGE.exhausted);
+    }
+
+    // Status and consent are written together: a membership is never stored as
+    // active without the timestamp and version of the notice that was agreed to.
     const consentFields = {
       status: MEMBERSHIP_STATUS.ACTIVE,
       class_name: klass.name || "",
@@ -456,10 +518,18 @@ export const redeemJoinCode = createServerFn({ method: "POST" })
       });
     }
 
-    await service.entities.ClassJoinCode.update(codeRecord.id, {
-      uses: (codeRecord.uses || 0) + 1,
-      last_used_at: now,
-    });
+    // Two requests from the same student at the same instant can each find no
+    // membership and each create one. Keep the oldest and drop the extras.
+    const afterPage = await service.entities.ClassMembership.filter(
+      { class_id: klass.id, student_user_id: user.id },
+      { limit: 20 },
+    );
+    const activeRows = asItems(afterPage)
+      .filter((row) => row.status === MEMBERSHIP_STATUS.ACTIVE)
+      .sort((a, b) => String(a.created_date || "").localeCompare(String(b.created_date || "")));
+    await Promise.all(
+      activeRows.slice(1).map((row) => service.entities.ClassMembership.delete(row.id).catch(() => null)),
+    );
 
     return { ok: true, already_member: false, class: classInfo };
   });
@@ -487,12 +557,19 @@ export const getMyClasses = createServerFn({ method: "POST" })
       teacherIds.map((id, index) => [id, profiles[index]?.display_name || "Your teacher"]),
     );
 
+    const seenClasses = new Set();
     return {
       ok: true,
-      classes: memberships.map((membership) => ({
-        ...membershipProjection(membership),
-        teacher_display_name: names.get(membership.teacher_user_id) || "Your teacher",
-      })),
+      classes: memberships
+        .filter((membership) => {
+          if (seenClasses.has(membership.class_id)) return false;
+          seenClasses.add(membership.class_id);
+          return true;
+        })
+        .map((membership) => ({
+          ...membershipProjection(membership),
+          teacher_display_name: names.get(membership.teacher_user_id) || "Your teacher",
+        })),
     };
   });
 

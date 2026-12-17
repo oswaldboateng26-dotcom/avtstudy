@@ -13,7 +13,7 @@
  */
 
 /** The version of the sharing notice a student agrees to. Bump it when the wording changes. */
-export const CLASS_NOTICE_VERSION = "class-sharing-2026-12";
+export const CLASS_NOTICE_VERSION = "class-sharing-2026-12b";
 
 export const CLASS_STATUS = { ACTIVE: "active", ARCHIVED: "archived" };
 export const MEMBERSHIP_STATUS = { ACTIVE: "active", LEFT: "left", REMOVED: "removed" };
@@ -34,6 +34,12 @@ export const NOT_SHARED = [
   "Your date of birth, country or school",
   "Your study assistant conversations",
   "Your individual study sessions and timestamps",
+];
+
+/** Who sees the list above, stated before the student agrees to it. */
+export const NOTICE_AUDIENCE = [
+  "Only the teacher of this class can see these figures.",
+  "They can see them only while you are a member of this class.",
 ];
 
 // Crockford base32: no I, L, O or U, so a code read aloud or copied by hand
