@@ -10,6 +10,14 @@ import { specialismLessons } from "./lessons-specialisms";
 
 /**
  * All Ascend lessons for this course, keyed by specification reference.
+ *
+ * References follow the five official City & Guilds v1.5 core themes
+ * (Business Context, People, Quality Compliance, Project, Change Management)
+ * with a sequence number for the second topic inside a theme. The number is
+ * this course's ordering within the theme, not an official sub-reference: the
+ * specification's own sub-headings have not been verified. The two "Core —"
+ * topics are legacy AVT-authored core content whose official classification is
+ * still unconfirmed, so they deliberately claim no theme.
  * Core content is taught in the examined core lessons; each occupational
  * specialism has its own lessons so specialism teaching stays separate.
  */

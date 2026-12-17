@@ -3,7 +3,7 @@
  * Core 2.1 Project planning, tools and risk · Core 2.4 Change management.
  */
 export const projectLessons = {
-  "Core 2.1": [
+  "Project 1": [
     {
       key: "l1",
       title: "Planning a project: scope, stages and the tools that hold it together",
@@ -231,7 +231,7 @@ Write one complete risk register entry for a project introducing a new visitor s
     },
   ],
 
-  "Core 2.4": [
+  "Change Management 1": [
     {
       key: "l1",
       title: "Change management models and leading people through change",

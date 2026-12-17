@@ -3,7 +3,7 @@
  * Core 5.1 Employer-set project · Core 4 Finance · Core 5 Policies and procedures.
  */
 export const projectFinanceLessons = {
-  "Core 5.1": [
+  "Employer-set project": [
     {
       key: "l1",
       title: "The employer-set project: research, planning and presenting",
@@ -137,7 +137,7 @@ Write the recommendation section (about 80 words) for a project finding that 40%
     },
   ],
 
-  "Core 4 — Finance for business managers": [
+  "Core — Finance for business managers": [
     {
       key: "l1",
       title: "Budgets, cost behaviour and variances",
@@ -389,7 +389,7 @@ A firm's revenue rises 10% while gross margin falls from 32% to 27%. Net margin 
     },
   ],
 
-  "Core 5 — Policies and procedures": [
+  "Core — Policies and procedures": [
     {
       key: "l1",
       title: "Policies, procedures and workplace documentation",

@@ -8,7 +8,7 @@
  * These are Ascend-written teaching materials, not awarding organisation text.
  */
 export const lessonsByRef = {
-  "Core 1.1": [
+  "Business Context 1": [
     {
       key: "l1",
       title: "Purpose and ownership: why organisations exist and who owns them",
@@ -241,7 +241,7 @@ A organisation has a strong role culture. A manager wants staff to suggest servi
     },
   ],
 
-  "Core 1.2": [
+  "Business Context 2": [
     {
       key: "l1",
       title: "Mapping stakeholders and choosing how to engage them",
@@ -359,7 +359,7 @@ Explain why a board should minute a decision to award a large contract to a comp
     },
   ],
 
-  "Core 3.1": [
+  "People 1": [
     {
       key: "l1",
       title: "Choosing the channel, tone and format",

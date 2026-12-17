@@ -3,7 +3,7 @@
 
 export const coreTopics2 = [
   {
-    ref: "Core 3.1",
+    ref: "People 1",
     title: "Professional communication in a business context",
     component: "Core component — examined content",
     summary: "Choosing the right channel and tone, writing clearly for business, and removing barriers to understanding.",
@@ -99,7 +99,7 @@ For communication questions, name the audience, the channel, and why that channe
     ],
   },
   {
-    ref: "Core 3.2",
+    ref: "People 2",
     title: "People, teams, motivation and adapting your behaviour",
     component: "Core component — examined content",
     summary: "How teams form, what motivates people at work, and how to adapt your style to the person in front of you.",
@@ -186,7 +186,7 @@ Link the theory to the behaviour you would see and the effect on performance. 'H
     ],
   },
   {
-    ref: "Core 4.1",
+    ref: "Quality Compliance 1",
     title: "Quality management and continuous improvement",
     component: "Core component — examined content",
     summary: "What quality means in a service organisation, how it is assured, and what poor quality actually costs.",
@@ -279,7 +279,7 @@ Distinguish prevention from inspection explicitly, and quantify the cost of fail
     ],
   },
   {
-    ref: "Core 4.2",
+    ref: "Quality Compliance 2",
     title: "Compliance, data protection and audit",
     component: "Core component — examined content",
     summary: "The legal and regulatory duties that shape administrative work, and how organisations prove they meet them.",
@@ -368,7 +368,7 @@ Name the specific duty or principle, then the practical control that meets it, t
     ],
   },
   {
-    ref: "Core 5.1",
+    ref: "Employer-set project",
     title: "Employer-set project: research, planning and presenting",
     component: "Employer-set project",
     summary: "How to plan, research, deliver and present an employer-set project, with an original practice brief.",

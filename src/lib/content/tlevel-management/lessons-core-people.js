@@ -3,7 +3,7 @@
  * Core 3.2 People and teams · Core 4.1 Quality · Core 4.2 Compliance and audit.
  */
 export const peopleLessons = {
-  "Core 3.2": [
+  "People 2": [
     {
       key: "l1",
       title: "Teams, motivation and adapting your behaviour to the people you work with",
@@ -123,7 +123,7 @@ You must tell a colleague that their monthly report has been late three times. C
     },
   ],
 
-  "Core 4.1": [
+  "Quality Compliance 1": [
     {
       key: "l1",
       title: "Quality management and continuous improvement",
@@ -249,7 +249,7 @@ A team receives complaints that callers wait too long for a reply to voicemails.
     },
   ],
 
-  "Core 4.2": [
+  "Quality Compliance 2": [
     {
       key: "l1",
       title: "Compliance, data protection and audit",

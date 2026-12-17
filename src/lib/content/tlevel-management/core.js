@@ -19,7 +19,7 @@ export const coreMeta = {
 
 export const coreTopics = [
   {
-    ref: "Core 1.1",
+    ref: "Business Context 1",
     title: "Organisational types, purposes and cultures",
     component: "Core component — examined content",
     summary: "How organisations are owned, why they exist and how their culture shapes the way work gets done.",
@@ -136,7 +136,7 @@ Name the type, then say what that means for the scenario: who decides, who pays,
     ],
   },
   {
-    ref: "Core 1.2",
+    ref: "Business Context 2",
     title: "Stakeholders, governance and organisational impact",
     component: "Core component — examined content",
     summary: "Who has an interest in an organisation, how it is governed and the effect it has on society and the environment.",
@@ -252,7 +252,7 @@ Identify the stakeholder, state their interest, then state the consequence of ig
     ],
   },
   {
-    ref: "Core 2.1",
+    ref: "Project 1",
     title: "Project planning, tools and risk",
     component: "Core component — examined content",
     summary: "How a project is scoped, scheduled, resourced and controlled from brief to closure.",
@@ -367,7 +367,7 @@ For a scenario, identify the constraint (time, cost or quality), name the tool t
     ],
   },
   {
-    ref: "Core 2.4",
+    ref: "Change Management 1",
     title: "Change management models and leading change",
     component: "Core component — examined content",
     summary: "The models used to plan change and the reasons change programmes fail.",

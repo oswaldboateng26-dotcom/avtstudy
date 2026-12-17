@@ -11,7 +11,7 @@
 export const coreTopics3 = [
   {
     component: "Core component — examined content",
-    ref: "Core 4 — Finance for business managers",
+    ref: "Core — Finance for business managers",
     title: "Finance for business managers",
     summary:
       "How money moves through an organisation: budgets, cost, cash flow and the financial documents a manager reads, with the calculations the core papers ask for.",
@@ -176,7 +176,7 @@ Use a structure: what is proposed, what it costs, what it saves or earns, when t
   },
   {
     component: "Core component — examined content",
-    ref: "Core 5 — Policies and procedures",
+    ref: "Core — Policies and procedures",
     title: "Policies, procedures and workplace documentation",
     summary:
       "The difference between a policy and a procedure, how both are written, version-controlled and kept compliant, and how an organisation monitors whether they are actually followed.",
