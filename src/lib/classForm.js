@@ -58,3 +58,28 @@ export function createClassErrorMessage(error) {
 
   return "We could not create the class just now. Please try again.";
 }
+
+/** Editing a class asks for the same three fields under the same limits. */
+export const updateClassProblems = createClassProblems;
+
+/** The edit payload keeps empty optional fields, so a teacher can clear them. */
+export function updateClassPayload(classId, { name, subject_name, year_group }) {
+  return {
+    class_id: classId,
+    name: String(name ?? "").trim(),
+    subject_name: String(subject_name ?? "").trim(),
+    year_group: String(year_group ?? "").trim(),
+  };
+}
+
+/** A message for saving or archiving, with the same no-internals rule. */
+export function updateClassErrorMessage(error) {
+  const status = error?.status;
+  const message = typeof error?.message === "string" ? error.message.trim() : "";
+
+  if (status === 403) return "Your teacher account is not active, so this class cannot be changed.";
+  if (status === 404) return "That class was not found.";
+  if (status === 400 && message) return message;
+
+  return "We could not save that change just now. Please try again.";
+}

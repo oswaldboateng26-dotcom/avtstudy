@@ -104,6 +104,7 @@ export const updateClass = createServerFn({ method: "POST" })
     z.object({
       class_id: z.string().min(1).max(64),
       name: ClassName.optional(),
+      subject_name: z.string().max(120).optional(),
       year_group: z.string().max(40).optional(),
       status: z.enum([CLASS_STATUS.ACTIVE, CLASS_STATUS.ARCHIVED]).optional(),
     }),
@@ -118,6 +119,7 @@ export const updateClass = createServerFn({ method: "POST" })
       if (!name) throw httpError(400, "Give the class a name.");
       patch.name = name;
     }
+    if (typeof data.subject_name === "string") patch.subject_name = data.subject_name.trim();
     if (typeof data.year_group === "string") patch.year_group = data.year_group.trim();
     if (data.status) patch.status = data.status;
 
