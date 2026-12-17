@@ -3,6 +3,9 @@ import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { ENQUIRY_ACTION, ENQUIRY_LIMITS } from "@/lib/enquiryLimits";
 import { SUBMISSION_ID_PATTERN, runEnquirySubmission } from "@/lib/enquiryFlow";
+// Server-only: the secret read lives in a `.server` module, and every use of it
+// below sits inside a server function handler.
+import { turnstileConfig, verifyTurnstile } from "@/lib/turnstile.server";
 
 const ENQUIRY_INBOX = "hello@avtstudy.co.uk";
 
@@ -29,55 +32,7 @@ const escape = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-/**
- * Turnstile keys, when the operator has set both. Read here rather than in a
- * module of its own so the secret never reaches the browser bundle: only the
- * public site key is ever returned.
- *
- * Which hostnames a token may be solved on is enforced by the widget's own
- * hostname list in Cloudflare, so there is no second list to keep in step here.
- */
-async function turnstileConfig() {
-  try {
-    const { secrets } = await import("base44:runtime");
-    const secretKey = secrets.get("TURNSTILE_SECRET_KEY");
-    const siteKey = secrets.get("TURNSTILE_SITE_KEY");
-    // Both keys are required: without the site key the widget cannot render, and
-    // enforcing with the secret alone would lock every visitor out of the form.
-    return { enabled: Boolean(secretKey && siteKey), secretKey, siteKey: siteKey || "" };
-  } catch {
-    return { enabled: false, secretKey: undefined, siteKey: "" };
-  }
-}
 
-/**
- * Verifies a challenge token server-side, following Cloudflare's canonical
- * siteverify: a genuine token, minted for this app's enquiry action. Inert, and
- * therefore permissive, until both keys are configured.
- */
-async function verifyTurnstile(token) {
-  const { enabled, secretKey } = await turnstileConfig();
-  if (!enabled) return true;
-  if (typeof token !== "string" || token.length === 0 || token.length > 2048) return false;
-  try {
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      signal: AbortSignal.timeout(10000),
-      body: new URLSearchParams({ secret: secretKey, response: token }),
-    });
-    if (!res.ok) return false;
-    const json = await res.json();
-    if (json?.success !== true) return false;
-    // The token must have been minted by our enquiry widget, not by another
-    // surface that happens to share the site key.
-    if (json.action !== ENQUIRY_ACTION) return false;
-    return true;
-  } catch {
-    // Fail closed: an unverifiable challenge is not a passed one.
-    return false;
-  }
-}
 
 /** The public site key, so the form can render the widget once the operator sets it up. */
 export const getEnquiryProtection = createServerFn({ method: "GET" }).handler(async () => {

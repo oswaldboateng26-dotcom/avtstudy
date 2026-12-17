@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
 import { registerVLevelInterest } from "@/lib/vlevel-fns";
+import { getEnquiryProtection } from "@/lib/enquiry-fns";
+import TurnstileWidget from "@/components/site/TurnstileWidget";
 import { useCatalogue } from "@/hooks/useStudy";
 import PageHero from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
@@ -38,18 +41,44 @@ function VLevelPage() {
   const [choice, setChoice] = useState("");
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [siteKey, setSiteKey] = useState("");
+  const [token, setToken] = useState("");
+  const loadProtection = useServerFn(getEnquiryProtection);
 
   const subjects = (data?.subjects || []).filter((s) => s.qualification_type === "v_level");
+
+  // The challenge is only shown once the operator has configured it; until then
+  // the form behaves exactly as it did before.
+  useEffect(() => {
+    let alive = true;
+    loadProtection()
+      .then((result) => {
+        if (alive && result?.siteKey) setSiteKey(result.siteKey);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
     if (!email.trim()) return;
+    if (siteKey && !token) {
+      setError("Please complete the verification below.");
+      return;
+    }
     setStatus("saving");
     setError("");
     try {
       // Written by the server, not the browser: the entity itself is admin-only.
       const result = await registerVLevelInterest({
-        data: { email: email.trim(), qualificationName: choice || "All V Levels" },
+        data: {
+          email: email.trim(),
+          qualificationName: choice || "All V Levels",
+          turnstileToken: token,
+        },
       });
       if (!result?.saved) throw new Error("We could not save that just now. Please try again.");
       setStatus("sent");
@@ -165,6 +194,7 @@ function VLevelPage() {
                     ))}
                   </select>
                 </div>
+                <TurnstileWidget siteKey={siteKey} onToken={setToken} />
                 {error && (
                   <p role="alert" className="rounded-md bg-destructive/10 px-3 py-2 text-[0.8125rem] text-destructive">
                     {error}
