@@ -38,7 +38,9 @@ export function RegisterPage() {
   // A brand-new account goes straight into onboarding; a carried ?returnTo=
   // still wins, except when it is the dashboard a login link left behind.
   const carried = safeReturnTo(undefined, "/onboarding");
-  const returnTo = carried === "/dashboard" ? "/onboarding" : carried;
+  // A login link carries the post-login hop, and the dashboard a login link left
+  // behind: both mean "a new account", which belongs in onboarding.
+  const returnTo = carried === "/dashboard" || carried === "/post-login" ? "/onboarding" : carried;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");

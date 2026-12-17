@@ -80,6 +80,23 @@ export const getTeacherContext = createServerFn({ method: "POST" })
     };
   });
 
+/**
+ * Where a just-signed-in visitor belongs, decided on the server from their own
+ * teacher profile so the browser cannot choose it.
+ *
+ * Any teacher profile — active, pending or suspended — goes to /teacher, where the
+ * dashboard itself refuses a pending or suspended account with the reason shown.
+ * A login with no teacher profile is an ordinary student and keeps the dashboard.
+ */
+export const resolvePostLoginDestination = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .handler(async ({ context }) => {
+    const mine = await context
+      .getBase44()
+      .entities.TeacherProfile.filter({ user_id: context.user.id }, { limit: 1 });
+    return asItems(mine)[0] ? "/teacher" : "/dashboard";
+  });
+
 const ProvisionInput = z.object({
   institution_id: z.string().min(1).max(64),
   email: z.string().min(3).max(200),
