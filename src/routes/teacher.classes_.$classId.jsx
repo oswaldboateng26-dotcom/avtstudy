@@ -7,6 +7,7 @@ import ArchiveClassButton from "@/components/teacher/ArchiveClassButton";
 import ClassDetail from "@/components/teacher/ClassDetail";
 import ClassNotFound from "@/components/teacher/ClassNotFound";
 import EditClassButton from "@/components/teacher/EditClassButton";
+import JoinCodesSection from "@/components/teacher/JoinCodesSection";
 import { listMyClasses } from "@/lib/class-fns";
 
 export const Route = createFileRoute("/teacher/classes_/$classId")({
@@ -74,6 +75,8 @@ function TeacherClassDetail() {
           </div>
 
           <ClassDetail klass={klass} />
+
+          <JoinCodesSection klass={klass} />
         </>
       )}
     </div>

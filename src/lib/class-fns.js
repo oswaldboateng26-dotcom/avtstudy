@@ -19,6 +19,7 @@ import {
   isJoinCodeFormat,
   joinCodeOptions,
   joinCodeProblem,
+  joinCodeProjection,
   memberSummary,
   membershipProjection,
   normaliseJoinCode,
@@ -162,6 +163,33 @@ export const createJoinCode = createServerFn({ method: "POST" })
 
     // The plaintext code exists only in this response.
     return { ok: true, code, expires_at: expiresAt, max_uses: options.max_uses };
+  });
+
+/**
+ * Teacher: the join codes for a class they own.
+ *
+ * Only the owner reaches this, because `requireOwnedClass` answers a foreign or
+ * missing class id with the same 404. Codes are projected without their hash, so
+ * the browser can show a code's state without ever holding the material that
+ * would let it be redeemed.
+ */
+export const listJoinCodes = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ class_id: z.string().min(1).max(64) }))
+  .handler(async ({ data, context }) => {
+    const { klass } = await requireOwnedClass(context, data.class_id);
+
+    const page = await context
+      .getBase44()
+      .asServiceRole.entities.ClassJoinCode.filter(
+        { class_id: klass.id },
+        { sort: "-created_date", limit: 50 },
+      );
+
+    return {
+      ok: true,
+      codes: asItems(page).map((record) => joinCodeProjection(record)).filter(Boolean),
+    };
   });
 
 /** Teacher: withdraw a code immediately. */

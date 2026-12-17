@@ -76,6 +76,28 @@ export function joinCodeProblem({ code, now = Date.now() } = {}) {
   return null;
 }
 
+/**
+ * A join code as a teacher may see it.
+ *
+ * The keyed hash is deliberately absent: nothing outside the server needs it, and
+ * this projection is the only shape that ever reaches the browser. The state is
+ * derived from the same rule the redemption path uses, so a code shown as active
+ * is one that would actually work.
+ */
+export function joinCodeProjection(record = {}, now = Date.now()) {
+  if (!record?.id) return null;
+
+  return {
+    id: record.id,
+    expires_at: record.expires_at || "",
+    max_uses: record.max_uses || 0,
+    uses: record.uses || 0,
+    last_used_at: record.last_used_at || "",
+    created_date: record.created_date || "",
+    state: joinCodeProblem({ code: record, now }) || "active",
+  };
+}
+
 export const JOIN_CODE_PROBLEM_MESSAGE = {
   missing: "That code is not recognised.",
   revoked: "That code has been withdrawn by the teacher.",
