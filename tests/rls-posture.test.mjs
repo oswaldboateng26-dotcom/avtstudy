@@ -118,6 +118,17 @@ check("Question: read is admin-only", () => {
   );
 });
 
+check("LessonAnswer: every operation is admin-only", () => {
+  const entity = readEntity("LessonAnswer");
+  for (const op of ["create", "read", "update", "delete"]) {
+    assert.deepEqual(
+      entity.rls?.[op],
+      { user_condition: { role: "admin" } },
+      `LessonAnswer.${op} is not admin-only`,
+    );
+  }
+});
+
 console.log("— leaderboard consent is opt-in —");
 check("StudentProfile.leaderboard_opt_in defaults to false", () => {
   const entity = readEntity("StudentProfile");

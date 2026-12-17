@@ -1,3 +1,5 @@
+import { buildAnswerRows, stripTopicLessons } from "@/lib/lessonAnswers.server";
+
 const items = (page) => (Array.isArray(page) ? page : page?.items || []);
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
@@ -24,6 +26,7 @@ export async function importTLevelCourse(base44, course) {
     flashcardsKept: 0,
     questionsCreated: 0,
     questionsKept: 0,
+    answersWritten: 0,
     assessmentsCreated: 0,
   };
 
@@ -144,7 +147,10 @@ export async function importTLevelCourse(base44, course) {
       status: "published",
       summary: source.summary || "",
       notes: source.notes || "",
-      lessons: source.lessons || [],
+      // The topic stays world-readable, so its lessons are stored without the
+      // knowledge-check answers or the practise model answers. Those go to the
+      // admin-only LessonAnswer entity immediately below.
+      lessons: stripTopicLessons(source.lessons || []),
       learning_objectives: source.objectives || [],
       key_terms: source.keyTerms || [],
       misconceptions: source.misconceptions || [],
@@ -162,6 +168,16 @@ export async function importTLevelCourse(base44, course) {
       topic = await base44.entities.Topic.create(payload);
       counts.topicsCreated += 1;
     }
+
+    // Answer material is rebuilt on every import, so a reworded question can
+    // never be marked against the answer previously stored at that position.
+    const service = base44.asServiceRole || base44;
+    const answerRows = buildAnswerRows({ id: topic.id, lessons: source.lessons || [] });
+    await service.entities.LessonAnswer.deleteMany({ topic_id: topic.id });
+    if (answerRows.length) {
+      counts.answersWritten += items(await service.entities.LessonAnswer.bulkCreate(answerRows)).length;
+    }
+
     loaded.push({ topic, source });
   }
 

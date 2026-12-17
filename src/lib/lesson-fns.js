@@ -3,7 +3,7 @@ import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
 import { recordCall } from "@/lib/rateLimit.server";
-import { markCheckItem, practiseAnswerAt, toPublicTopic } from "@/lib/lessonLogic";
+import { markCheckItem, practiseActivityAt, toPublicTopic } from "@/lib/lessonLogic";
 
 /** A Base44 record id: never a path fragment, a wildcard or an operator. */
 const Id = z
@@ -26,10 +26,12 @@ const fail = (status, message) => {
   return Object.assign(new Error(message), { status });
 };
 
+const asList = (page) => (Array.isArray(page) ? page : page?.items || []);
+
 /**
- * Loads a topic with the service role. The record holds the lesson answers, so
- * it is only ever turned into the whitelisted public shape below or used to
- * mark one question — never returned raw.
+ * Loads a topic with the service role. The record no longer carries answers, but
+ * it is still only ever turned into the whitelisted public shape below or used
+ * to validate a question index — never returned raw.
  */
 async function loadTopic(service, topicId) {
   const topic = await service.entities.Topic.get(topicId).catch((error) => {
@@ -47,6 +49,34 @@ function lessonIn(topic, lessonKey) {
   return lesson;
 }
 
+/** One stored answer row, read with the service role. */
+async function answerFor(service, topicId, lessonKey, kind, position) {
+  const page = await service.entities.LessonAnswer.filter(
+    { topic_id: topicId, lesson_key: lessonKey, kind, position },
+    { limit: 1 },
+  );
+  return asList(page)[0] || null;
+}
+
+/**
+ * Which practise activities have a model answer, per lesson.
+ *
+ * Only the positions are collected — the answer text is discarded here and never
+ * reaches the browser through this path.
+ */
+async function answersForTopic(service, topicId) {
+  const page = await service.entities.LessonAnswer.filter({ topic_id: topicId }, { limit: 500 });
+  const byLesson = {};
+
+  for (const row of asList(page)) {
+    if (row.kind !== "practise") continue;
+    if (!byLesson[row.lesson_key]) byLesson[row.lesson_key] = new Set();
+    byLesson[row.lesson_key].add(`practise:${row.position}`);
+  }
+
+  return byLesson;
+}
+
 /**
  * A topic as a student may see it.
  *
@@ -58,8 +88,12 @@ export const getTopic = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .validator(z.object({ topicId: Id }))
   .handler(async ({ data, context }) => {
-    const topic = await loadTopic(context.getBase44().asServiceRole, data.topicId);
-    return { topic: toPublicTopic(topic) };
+    const service = context.getBase44().asServiceRole;
+    const [topic, answers] = await Promise.all([
+      loadTopic(service, data.topicId),
+      answersForTopic(service, data.topicId),
+    ]);
+    return { topic: toPublicTopic(topic, answers) };
   });
 
 /**
@@ -84,14 +118,16 @@ export const checkLessonQuestion = createServerFn({ method: "POST" })
       throw fail(429, "You have checked a lot of answers in the last hour. Take a short break and try again.");
     }
 
-    const topic = await loadTopic(base44.asServiceRole, data.topicId);
+    const service = base44.asServiceRole;
+    const topic = await loadTopic(service, data.topicId);
     const lesson = lessonIn(topic, data.lessonKey);
-    const marked = markCheckItem(lesson, data.questionIndex, data.choice);
+    const stored = await answerFor(service, topic.id, data.lessonKey, "check", data.questionIndex);
+    const marked = markCheckItem(lesson, data.questionIndex, data.choice, stored);
 
     if (!marked.ok) {
-      throw fail(400, marked.reason === "invalid_choice"
-        ? "That option is not one of this question's choices."
-        : "That question could not be checked.");
+      if (marked.reason === "invalid_choice") throw fail(400, "That option is not one of this question's choices.");
+      if (marked.reason === "missing_answer") throw fail(404, "That question has no stored answer.");
+      throw fail(400, "That question could not be checked.");
     }
 
     return { correct: marked.correct, answer: marked.answer, feedback: marked.feedback };
@@ -117,11 +153,16 @@ export const revealPractise = createServerFn({ method: "POST" })
       throw fail(429, "You have opened a lot of model answers in the last hour. Take a short break and try again.");
     }
 
-    const topic = await loadTopic(base44.asServiceRole, data.topicId);
+    const service = base44.asServiceRole;
+    const topic = await loadTopic(service, data.topicId);
     const lesson = lessonIn(topic, data.lessonKey);
-    const revealed = practiseAnswerAt(lesson, data.activityIndex);
 
-    if (!revealed.ok) throw fail(400, "That activity could not be found.");
+    if (!practiseActivityAt(lesson, data.activityIndex).ok) {
+      throw fail(400, "That activity could not be found.");
+    }
 
-    return { answer: revealed.answer };
+    const stored = await answerFor(service, topic.id, data.lessonKey, "practise", data.activityIndex);
+    if (!stored) throw fail(404, "This activity is marked by discussion and has no model answer.");
+
+    return { answer: stored.answer };
   });

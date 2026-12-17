@@ -1,0 +1,72 @@
+{
+  "name": "LessonAnswer",
+  "type": "object",
+  "properties": {
+    "record_key": {
+      "type": "string",
+      "description": "topic:lesson:kind:position \u2014 one row per answer, so a re-run of the migration updates in place instead of creating a duplicate"
+    },
+    "topic_id": {
+      "type": "string",
+      "description": "The topic the answer belongs to"
+    },
+    "lesson_key": {
+      "type": "string",
+      "description": "The lesson within the topic, e.g. l1"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "check",
+        "practise"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "description": "check = the correct option for a knowledge-check question; practise = the model answer for one practise activity"
+    },
+    "position": {
+      "type": "number",
+      "description": "Index of the question in the lesson's check array, or of the activity in its practise section"
+    },
+    "answer": {
+      "type": "string",
+      "description": "The correct option text, or the practise model answer"
+    },
+    "feedback": {
+      "type": "string",
+      "description": "The explanation shown after a knowledge check is answered"
+    }
+  },
+  "required": [
+    "record_key",
+    "topic_id",
+    "lesson_key",
+    "kind",
+    "position",
+    "answer"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

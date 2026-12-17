@@ -40,20 +40,22 @@ export const PUBLIC_LESSON_FIELDS = [
 ];
 
 /**
- * The answer material inside a lesson. `check[].answer` is the correct option,
- * `check[].feedback` is the explanation shown after answering, and the practise
- * text carries a "**Model answer**" block per activity.
+ * The answer material inside a lesson. It no longer lives on the topic record —
+ * it is held in the admin-only LessonAnswer entity — but the whitelist below
+ * strips it anyway, so a topic that has not been migrated yet still cannot leak
+ * through this path.
  */
 export const HIDDEN_LESSON_FIELDS = ["check[].answer", "check[].feedback", "practise model answers"];
 
 /**
  * A lesson with every answer removed.
  *
- * The practise section is split here rather than in the browser: each activity
- * ships as its title, its task and whether a model answer exists at all. The
- * answer itself is fetched only when the student asks to see it.
+ * `answerKeys` is the set of practise positions that have a stored model answer,
+ * e.g. {"practise:0", "practise:2"}. Only the existence is delivered — never the
+ * answer — so the button can say "Reveal model answer" or "marked by discussion"
+ * without the text leaving the server.
  */
-export function toPublicLesson(lesson) {
+export function toPublicLesson(lesson, answerKeys) {
   if (!lesson || typeof lesson !== "object") return null;
 
   const out = {};
@@ -63,10 +65,12 @@ export function toPublicLesson(lesson) {
     out[field] = Array.isArray(value) ? [...value] : value;
   }
 
-  out.practise = splitPractise(lesson.practise).map((activity) => ({
+  out.practise = splitPractise(lesson.practise).map((activity, position) => ({
     title: activity.title,
     task: activity.task,
-    hasAnswer: Boolean(activity.answer),
+    hasAnswer: answerKeys
+      ? answerKeys.has(`practise:${position}`)
+      : Boolean(activity.answer),
   }));
 
   out.check = (Array.isArray(lesson.check) ? lesson.check : []).map((item) => ({
@@ -77,12 +81,14 @@ export function toPublicLesson(lesson) {
   return out;
 }
 
-export function toPublicLessons(lessons) {
-  return (lessons || []).map(toPublicLesson).filter(Boolean);
+export function toPublicLessons(lessons, answersByLesson) {
+  return (lessons || []).map((lesson) =>
+    toPublicLesson(lesson, answersByLesson ? answersByLesson[lesson?.key] : undefined),
+  ).filter(Boolean);
 }
 
 /** A whole topic with its lessons sanitised. */
-export function toPublicTopic(record) {
+export function toPublicTopic(record, answersByLesson) {
   if (!record || typeof record !== "object") return null;
 
   const out = {};
@@ -91,19 +97,20 @@ export function toPublicTopic(record) {
     if (value === undefined) continue;
     out[field] = Array.isArray(value) ? [...value] : value;
   }
-  out.lessons = toPublicLessons(record.lessons);
+  out.lessons = toPublicLessons(record.lessons, answersByLesson);
   return out;
 }
 
 /**
- * Marks one knowledge-check question against the stored lesson.
+ * Marks one knowledge-check question against the stored answer.
  *
  * The index is validated against the lesson's own questions and the choice
  * against that question's own options, so nothing outside the record can be
- * compared. The correct option and its explanation are returned only here,
- * after the student has committed to an answer.
+ * compared. The correct option and its explanation arrive as `stored` from the
+ * admin-only answer entity, and are returned only here, after the student has
+ * committed to an answer.
  */
-export function markCheckItem(lesson, questionIndex, choice) {
+export function markCheckItem(lesson, questionIndex, choice, stored) {
   const items = Array.isArray(lesson?.check) ? lesson.check : [];
 
   if (!Number.isInteger(questionIndex) || questionIndex < 0 || questionIndex >= items.length) {
@@ -116,26 +123,29 @@ export function markCheckItem(lesson, questionIndex, choice) {
     return { ok: false, reason: "invalid_choice" };
   }
 
-  const answer = typeof item.answer === "string" ? item.answer : "";
-  const correct = answer !== "" && options[choice] === answer;
+  const answer = typeof stored?.answer === "string" ? stored.answer : "";
+  if (!answer) return { ok: false, reason: "missing_answer" };
 
   return {
     ok: true,
-    correct,
+    correct: options[choice] === answer,
     answer,
-    feedback: typeof item.feedback === "string" ? item.feedback : "",
+    feedback: typeof stored?.feedback === "string" ? stored.feedback : "",
   };
 }
 
-/** The model answer for one practise activity, delivered only on request. */
-export function practiseAnswerAt(lesson, activityIndex) {
+/**
+ * Whether a practise activity exists at this position. The model answer itself
+ * is looked up separately, so this never touches answer text.
+ */
+export function practiseActivityAt(lesson, activityIndex) {
   const activities = splitPractise(lesson?.practise);
 
   if (!Number.isInteger(activityIndex) || activityIndex < 0 || activityIndex >= activities.length) {
     return { ok: false, reason: "invalid_activity" };
   }
 
-  return { ok: true, answer: activities[activityIndex].answer };
+  return { ok: true };
 }
 
 /** How many knowledge-check questions a lesson has, for validating an index. */
