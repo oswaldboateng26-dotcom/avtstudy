@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, TreePine } from "lucide-react";
 import { LessonSkeleton, LoadErrorState } from "@/components/app/Skeletons";
@@ -11,6 +12,7 @@ import { asItems, todayISO } from "@/lib/study";
 import { awardXp, logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
 import { findLesson, lessonCompletion, lessonList, nextLesson } from "@/lib/lessons";
+import { getTopic } from "@/lib/lesson-fns";
 import { celebrate, celebrateFestive } from "@/lib/celebrate";
 import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
@@ -45,6 +47,7 @@ function LessonPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const timer = useActivityTimer();
+  const fetchTopic = useServerFn(getTopic);
 
   const [step, setStep] = useState("understand");
   const [result, setResult] = useState(null);
@@ -55,8 +58,10 @@ function LessonPage() {
     queryKey: ["lesson", topicId, lessonKey, user?.id],
     enabled: !!user,
     queryFn: async () => {
-      const topic = await base44.entities.Topic.get(topicId);
-      const [rowPage, topicPage] = await Promise.all([
+      // The topic arrives without the lesson answers; each answer is fetched
+      // from the server only once the student has submitted or asked for it.
+      const [{ topic }, rowPage, topicPage] = await Promise.all([
+        fetchTopic({ data: { topicId } }),
         base44.entities.LessonProgress.filter({ user_id: user.id, topic_id: topicId }, { limit: 100 }),
         base44.entities.TopicProgress.filter({ user_id: user.id, topic_id: topicId }, { limit: 1 }),
       ]);
@@ -285,10 +290,17 @@ function LessonPage() {
           </div>
         )}
 
-        {step === "practise" && <LessonPractise markdown={lesson.practise} />}
+        {step === "practise" && (
+          <LessonPractise topicId={topicId} lessonKey={lessonKey} activities={lesson.practise} />
+        )}
 
         {step === "check" && (
-          <LessonCheck questions={lesson.check || []} onComplete={finish} />
+          <LessonCheck
+            topicId={topicId}
+            lessonKey={lessonKey}
+            questions={lesson.check || []}
+            onComplete={finish}
+          />
         )}
 
         {step === "done" && (

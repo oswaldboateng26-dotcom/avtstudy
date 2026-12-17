@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { CheckCircle2, Eye, RotateCcw } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { AlertCircle, CheckCircle2, Eye, Loader2, RotateCcw } from "lucide-react";
 import Notes from "@/components/app/Notes";
-import { splitPractise } from "@/lib/lessonPractise";
+import { revealPractise } from "@/lib/lesson-fns";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -15,16 +16,50 @@ const SELF_MARKS = [
  * Practice activities for a lesson. The student writes an answer first, then
  * reveals the model answer and judges their own attempt against it — so the
  * answer supports thinking rather than replacing it.
+ *
+ * The activities arrive as task text only. Each model answer is fetched from the
+ * server at the moment the student asks to see it, one activity per request.
  */
-export default function LessonPractise({ markdown }) {
-  const activities = splitPractise(markdown);
+export default function LessonPractise({ topicId, lessonKey, activities }) {
   const [answers, setAnswers] = useState({});
   const [revealed, setRevealed] = useState({});
   const [marks, setMarks] = useState({});
+  const [pending, setPending] = useState(null);
+  const [error, setError] = useState("");
+  const runReveal = useServerFn(revealPractise);
 
   if (!activities.length) return null;
 
   const attempted = activities.filter((a, i) => (answers[i] || "").trim().length > 0).length;
+
+  const toggle = async (index) => {
+    // Already shown: hide it again without asking the server.
+    if (revealed[index] !== undefined) {
+      setRevealed((current) => {
+        const next = { ...current };
+        delete next[index];
+        return next;
+      });
+      return;
+    }
+
+    // An activity with no model answer is marked by discussion.
+    if (!activities[index].hasAnswer) {
+      setRevealed((current) => ({ ...current, [index]: "" }));
+      return;
+    }
+
+    setPending(index);
+    setError("");
+    try {
+      const shown = await runReveal({ data: { topicId, lessonKey, activityIndex: index } });
+      setRevealed((current) => ({ ...current, [index]: shown.answer }));
+    } catch (err) {
+      setError(err?.message || "The model answer could not be loaded just now.");
+    } finally {
+      setPending(null);
+    }
+  };
 
   return (
     <div>
@@ -33,9 +68,16 @@ export default function LessonPractise({ markdown }) {
         Write your answer before revealing the model answer. Your notes here are not saved — this is practice for your own check.
       </p>
 
+      {error && (
+        <div className="mt-3 flex items-start gap-2 rounded-md bg-red-50 px-3 py-2 text-[0.8125rem] text-red-800">
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )}
+
       <ol className="mt-4 space-y-5">
         {activities.map((activity, i) => {
-          const shown = !!revealed[i];
+          const shown = revealed[i] !== undefined;
           return (
             <li key={activity.title + i} className="rounded-xl border border-slate-200 p-4">
               <p className="text-[0.875rem] font-semibold text-slate-900">{activity.title}</p>
@@ -60,25 +102,32 @@ export default function LessonPractise({ markdown }) {
                   variant={shown ? "outline" : "secondary"}
                   size="sm"
                   className="rounded-full"
-                  onClick={() => setRevealed((r) => ({ ...r, [i]: !shown }))}
+                  disabled={pending !== null}
+                  onClick={() => toggle(i)}
                 >
-                  {shown ? <RotateCcw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" /> : <Eye className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />}
+                  {pending === i ? (
+                    <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                  ) : shown ? (
+                    <RotateCcw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Eye className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  )}
                   {shown ? "Hide model answer" : "Reveal model answer"}
                 </Button>
-                {!shown && (
+                {!shown && pending !== i && (
                   <span className="text-[0.75rem] text-slate-400">
                     {(answers[i] || "").trim() ? "Compare once you have written your answer" : "Try it first"}
                   </span>
                 )}
               </div>
 
-              {shown && activity.answer && (
+              {shown && activity.hasAnswer && (
                 <div className="mt-3 rounded-lg bg-slate-50 p-3.5">
                   <p className="flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-wider text-slate-500">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                     Model answer
                   </p>
-                  <Notes>{activity.answer}</Notes>
+                  <Notes>{revealed[i]}</Notes>
 
                   <p className="mt-2 text-[0.75rem] font-semibold text-slate-600">How did yours compare?</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -105,7 +154,7 @@ export default function LessonPractise({ markdown }) {
                 </div>
               )}
 
-              {shown && !activity.answer && (
+              {shown && !activity.hasAnswer && (
                 <p className="mt-2 text-[0.8125rem] text-slate-600">
                   This activity is marked by discussion in class rather than a written model answer.
                 </p>

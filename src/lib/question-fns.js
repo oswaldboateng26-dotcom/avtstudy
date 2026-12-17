@@ -3,16 +3,14 @@ import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
 import {
-  CHECK_LIMIT_PER_HOUR,
-  MARK_LIMIT_PER_HOUR,
   MARK_SCHEMA,
   buildMarkPrompt,
-  isOverLimit,
   markChoice,
   normaliseMark,
   revealFor,
   toPublicQuestions,
 } from "@/lib/questionLogic";
+import { recordCall } from "@/lib/rateLimit.server";
 
 /** A Base44 record id: never a path fragment, a wildcard or an operator. */
 const Id = z
@@ -26,31 +24,6 @@ const fail = (status, message) => {
   setResponseStatus(status);
   return Object.assign(new Error(message), { status });
 };
-
-/**
- * Counts this student's recent calls and records a new one.
- *
- * A server function keeps no state between requests, so the count has to live
- * in the database: without it a script could loop these endpoints and walk the
- * whole bank. Marking is capped far lower than a lookup because each mark
- * spends AI credits.
- */
-async function recordCall(service, userId, kind) {
-  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-
-  const [total, marks] = await Promise.all([
-    service.entities.MarkEvent.count({ user_id: userId, created_date: { $gte: since } }),
-    kind === "mark"
-      ? service.entities.MarkEvent.count({ user_id: userId, kind: "mark", created_date: { $gte: since } })
-      : Promise.resolve(0),
-  ]);
-
-  if (isOverLimit(total, CHECK_LIMIT_PER_HOUR)) return false;
-  if (kind === "mark" && isOverLimit(marks, MARK_LIMIT_PER_HOUR)) return false;
-
-  await service.entities.MarkEvent.create({ user_id: userId, kind });
-  return true;
-}
 
 /**
  * Loads one question. Reads with the service role because the entity itself is

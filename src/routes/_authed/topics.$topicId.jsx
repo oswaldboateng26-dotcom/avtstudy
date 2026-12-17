@@ -12,6 +12,7 @@ import { asItems, formatDate, TOPIC_STATUS } from "@/lib/study";
 import { logStudy } from "@/lib/session";
 import { buildQueue, recordAnswer, recordReview } from "@/lib/practice";
 import { getQuestions } from "@/lib/question-fns";
+import { getTopic } from "@/lib/lesson-fns";
 import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
 import LessonPath from "@/components/app/LessonPath";
@@ -51,6 +52,7 @@ function TopicPage() {
   const { profile, enrolments } = useStudy();
   const queryClient = useQueryClient();
   const fetchQuestions = useServerFn(getQuestions);
+  const fetchTopic = useServerFn(getTopic);
 
   const [tab, setTab] = useState("learn");
   const [reviews, setReviews] = useState([]);
@@ -60,7 +62,8 @@ function TopicPage() {
     queryKey: ["topic", topicId, user?.id],
     enabled: !!user,
     queryFn: async () => {
-      const topic = await base44.entities.Topic.get(topicId);
+      // Delivered without the lesson answers; marking asks the server.
+      const { topic } = await fetchTopic({ data: { topicId } });
       const specId = topic.specification_id;
       const [cardPage, questionPage, reviewPage, progressPage, examPage, resourcePage, lessonPage] = await Promise.all([
         base44.entities.Flashcard.filter({ topic_id: topicId }, { limit: 200 }),
