@@ -23,3 +23,23 @@ export function leaderboardName(profile) {
   const initial = last ? `${last.slice(0, 1).toUpperCase()}.` : "";
   return [first, initial].filter(Boolean).join(" ") || "Student";
 }
+
+/**
+ * The only profile fields a leaderboard row carries.
+ *
+ * Named one by one rather than spread, so a field added to the profile later
+ * (an email, a country, a daily target) cannot reach another student's browser
+ * by default. `user_id` is included solely so the browser can mark its own row.
+ */
+export function toLeaderboardRow(profile) {
+  return {
+    id: profile?.id,
+    user_id: profile?.user_id,
+    name: leaderboardName(profile),
+    school: profile?.school || "",
+    year: profile?.study_year || "",
+    xp: profile?.xp || 0,
+    streak: profile?.streak_count || 0,
+    avatar_url: profile?.avatar_url || "",
+  };
+}

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
 import { isBetaCourse } from "@/lib/catalogue";
 import { courseSlug, isPreviewReady, topicSlug } from "@/lib/publicTopics";
-import { isLeaderboardVisible, leaderboardName } from "@/lib/leaderboard";
+import { isLeaderboardVisible, toLeaderboardRow } from "@/lib/leaderboard";
 
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
@@ -101,16 +101,7 @@ export const getLeaderboards = createServerFn({ method: "POST" })
     const rows = all
       // Opt-in only: a student appears here after choosing to, never by default.
       .filter(isLeaderboardVisible)
-      .map((p) => ({
-        id: p.id,
-        user_id: p.user_id,
-        name: leaderboardName(p),
-        school: p.school || "",
-        year: p.study_year || "",
-        xp: p.xp || 0,
-        streak: p.streak_count || 0,
-        avatar_url: p.avatar_url || "",
-      }));
+      .map(toLeaderboardRow);
 
     const school = (profile?.school || "").trim().toLowerCase();
     const year = (profile?.study_year || "").toLowerCase();

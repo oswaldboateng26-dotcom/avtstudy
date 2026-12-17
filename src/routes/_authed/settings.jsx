@@ -240,8 +240,8 @@ function SettingsPage() {
             <div>
               <p className="text-[0.8125rem] font-semibold text-slate-900">Show me on leaderboards</p>
               <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-600">
-                On by default: you appear on your school, year group and global boards with your first name and XP only. Turn it
-                off to disappear from all of them.
+                Off unless you choose. When on, you appear on your school, year group and global boards with your first name,
+                surname initial and XP only. Turn it off at any time to disappear from all of them.
               </p>
             </div>
             <Switch
