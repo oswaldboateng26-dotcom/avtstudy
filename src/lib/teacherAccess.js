@@ -29,6 +29,35 @@ export function teacherAccess(profile) {
   return { allowed: false, reason: "pending" };
 }
 
+// The two refusal screens, each its own route so a teacher who cannot use the
+// dashboard lands on a page that says why, rather than on the dashboard itself.
+export const TEACHER_AWAITING_ROUTE = "/teacher-awaiting-approval";
+export const TEACHER_SUSPENDED_ROUTE = "/teacher-suspended";
+
+/**
+ * Where a just-signed-in visitor belongs, decided from the account itself.
+ *
+ * Only an active teacher reaches the dashboard. A pending or suspended teacher
+ * gets the route that shows their own state, and the status comes from the stored
+ * profile — never from the browser — so the destination cannot be chosen.
+ */
+export function postLoginOutcome(user, profile) {
+  const access = teacherAccess(profile);
+
+  if (access.allowed) return { state: "active", destination: "/teacher" };
+
+  if (profile) {
+    return {
+      state: access.reason,
+      destination: access.reason === "suspended" ? TEACHER_SUSPENDED_ROUTE : TEACHER_AWAITING_ROUTE,
+    };
+  }
+
+  return isAdmin(user)
+    ? { state: "admin", destination: "/dashboard" }
+    : { state: "student", destination: "/dashboard" };
+}
+
 /** Trims and lowercases what the administrator typed, once, in one place. */
 export function normaliseProvisionInput(input) {
   return {
