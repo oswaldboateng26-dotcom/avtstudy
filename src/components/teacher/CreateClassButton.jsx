@@ -1,23 +1,25 @@
+import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import CreateClassForm from "@/components/teacher/CreateClassForm";
 
 /**
- * Class creation is the next step, not this one. The button opens a notice that
- * says so plainly, rather than a form that would appear to save something.
+ * The "Create class" control. The dialog holds the form; on success the form asks
+ * for it to close, and the class list behind it refreshes on its own.
  */
 export default function CreateClassButton({ label = "Create class" }) {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="h-10 w-full gap-1.5 rounded-md sm:w-auto">
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -26,22 +28,13 @@ export default function CreateClassButton({ label = "Create class" }) {
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Creating classes is coming next</DialogTitle>
+          <DialogTitle>Create a class</DialogTitle>
           <DialogDescription>
-            Naming a class, choosing its subject and year group, and sharing a join code
-            with students all arrive in the next step. Nothing is saved yet.
+            Name the class and, if you like, add its qualification and year group. You can
+            change these later.
           </DialogDescription>
         </DialogHeader>
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          Not available yet
-        </p>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="outline" className="h-10 rounded-md">
-              Close
-            </Button>
-          </DialogClose>
-        </DialogFooter>
+        <CreateClassForm onCreated={() => setOpen(false)} onCancel={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
   );
