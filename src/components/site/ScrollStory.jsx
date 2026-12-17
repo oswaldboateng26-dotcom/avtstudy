@@ -13,7 +13,7 @@ const STEPS = [
           { label: "Qualification", value: "T Level" },
           { label: "Subject", value: "Management and Administration" },
           { label: "Awarding organisation", value: "City & Guilds" },
-          { label: "Specification", value: "8715 · Version 1.2" },
+          { label: "Specification", value: "8715 · Specification v1.5" },
         ].map((row, i) => (
           <div
             key={row.label}
@@ -30,7 +30,7 @@ const STEPS = [
   {
     tag: "02 · Open your course",
     title: "Your topics arrive in the specification's own order",
-    body: "Core content, the employer-set project and your occupational specialism stay separate — with each topic carrying its official title and section reference.",
+    body: "Core content, the employer-set project and your occupational specialism stay separate — with each topic mapped to the official specification and carrying the section reference it maps to.",
     panel: (
       <div className="space-y-2">
         {[

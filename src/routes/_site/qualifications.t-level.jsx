@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_site/qualifications/t-level")({
       {
         name: "description",
         content:
-          "See the official topic titles for T Level Management and Administration (City & Guilds 8715), with guided lessons, flashcards and marked practice for each. Other T Levels are coming soon.",
+          "See the topics mapped to the official specification for T Level Management and Administration (City & Guilds 8715, Specification v1.5), with guided lessons, flashcards and marked practice for each. Other T Levels are recorded but not open for new enrolment.",
       },
     ],
   }),
@@ -37,7 +37,12 @@ function TLevelCatalogue() {
   const previewByCourse = new Map((previews?.courses || []).map((course) => [course.name.toLowerCase(), course]));
   const [search, setSearch] = useState("");
 
-  const allSubjects = (data?.subjects || []).filter((s) => s.qualification_type === "t_level");
+  // A subject with no specification record is not a course we can list. The
+  // unverified "Finance" subject is left out here; its record is untouched, and it
+  // returns to this catalogue the moment a specification is recorded against it.
+  const allSubjects = (data?.subjects || []).filter(
+    (s) => s.qualification_type === "t_level" && ((data?.specsBySubject || {})[s.id] || []).length > 0,
+  );
   const q = search.trim().toLowerCase();
   const subjects = q
     ? allSubjects.filter((s) => s.name.toLowerCase().includes(q) || (s.route_area || "").toLowerCase().includes(q))
@@ -118,7 +123,9 @@ function TLevelCatalogue() {
                                 ? "Not yet open for enrolment."
                                 : spec.lifecycle === "final_enrolment"
                                   ? "Final enrolment only — learning resources stay available for students already enrolled."
-                                  : null
+                                  : spec.verification_status === "published" && specAvailability(spec) !== "available"
+                                    ? `${spec.title} — the qualification record is published. Not open for new enrolment in the beta.`
+                                    : null
                             }
                             preview={
                               previewByCourse.has(course.name.toLowerCase())

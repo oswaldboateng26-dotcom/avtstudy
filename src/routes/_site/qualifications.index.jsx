@@ -106,9 +106,15 @@ function QualificationsOverview() {
       const specs = asItems(specPage);
       const count = (type) => subjects.filter((s) => s.qualification_type === type).length;
       const specCount = (type) => specs.filter((s) => s.qualification_type === type).length;
+      // A T Level subject with no specification record is not a course we can
+      // list, so it is not counted as one either.
+      const subjectIdsWithSpecs = new Set(specs.map((s) => s.subject_id).filter(Boolean));
+      const tLevelCourses = subjects.filter(
+        (s) => s.qualification_type === "t_level" && subjectIdsWithSpecs.has(s.id),
+      ).length;
       return {
         aLevel: count("a_level"),
-        tLevel: count("t_level"),
+        tLevel: tLevelCourses,
         vLevel: count("v_level"),
         aLevelSpecs: specCount("a_level"),
         tLevelSpecs: specCount("t_level"),

@@ -2,9 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 
 /**
- * The public syllabus view for the open course. Topic titles are the
- * specification's own; everything written by AVT Study is described as ours, so
- * a visitor can tell official requirements from our revision material.
+ * The public syllabus view for the open course. Topic titles are AVT Study's own
+ * wording, mapped to the specification's content areas and shown with the
+ * reference each one maps to; everything written by AVT Study is described as
+ * ours, so a visitor can tell official requirements from our revision material.
  */
 export default function CourseOutline({ outline }) {
   if (!outline || !outline.components?.length) return null;
@@ -31,7 +32,8 @@ export default function CourseOutline({ outline }) {
       </div>
 
       <p className="mt-3 max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">
-        These are the official topic titles for this course, grouped by the component they belong to. Every topic carries
+        Our topics are mapped to the official specification for this course, grouped by the component they belong to. Each
+        topic title is AVT Study&rsquo;s own wording, shown with the specification reference it maps to. Every topic carries
         a guided lesson, a set of flashcards and marked practice written by AVT Study — that revision material is ours,
         not the awarding organisation&rsquo;s, and it is labelled as such inside the platform.
       </p>

@@ -30,7 +30,7 @@ const QUALIFICATIONS = withoutHiddenQualifications([
   to: "/qualifications/t-level",
   meta: "Core · Employer-set project · Occupational specialism",
   detail:
-  "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration is open now. Accounting and Finance are separate T Levels, both coming soon, as are the other routes.",
+  "Built around the real T Level architecture, so core content, the ESP and your specialism stay separate — Management and Administration is open now. T Level Accounting (Pearson, 610/0007/9) is recorded but not open for new enrolment in the beta, as are the other routes.",
   status: "One course open",
   tone: "open"
 },
@@ -87,7 +87,7 @@ export const Route = createFileRoute("/_site/")({
     {
       name: "description",
       content:
-      "Revision built around the course you are actually studying. Specification-aligned topics, guided lessons, flashcards and marked practice for T Level Management and Administration, open now in controlled beta. Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels and V Levels."
+      "Revision built around the course you are actually studying. Specification-aligned topics, guided lessons, flashcards and marked practice for T Level Management and Administration, open now in controlled beta. T Level Accounting is recorded but not open for new enrolment, as are the other T Levels, A Levels and V Levels."
     }]
 
   }),
@@ -120,7 +120,7 @@ function HomePage() {
                 <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
-            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. Accounting and Finance are separate courses, both coming soon, as are the other T Levels, A Levels and V Levels.
+            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. T Level Accounting is recorded but not open for new enrolment in the beta, as are the other T Levels, A Levels and V Levels.
 
 
 
