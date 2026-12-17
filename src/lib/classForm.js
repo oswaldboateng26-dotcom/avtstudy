@@ -5,6 +5,7 @@
  * The limits mirror the `createClass` validator exactly, so a value that passes
  * here is never rejected by the server for its length.
  */
+import { readServerError } from "@/lib/serverError";
 
 export const CLASS_NAME_MAX = 80;
 export const SUBJECT_MAX = 120;
@@ -50,8 +51,7 @@ export function createClassPayload({ name, subject_name, year_group }) {
  * sentence, so no internal detail reaches the screen.
  */
 export function createClassErrorMessage(error) {
-  const status = error?.status;
-  const message = typeof error?.message === "string" ? error.message.trim() : "";
+  const { status, message } = readServerError(error);
 
   if (status === 403) return "Your teacher account is not active, so classes cannot be created.";
   if (status === 400 && message) return message;
@@ -74,8 +74,7 @@ export function updateClassPayload(classId, { name, subject_name, year_group }) 
 
 /** A message for saving or archiving, with the same no-internals rule. */
 export function updateClassErrorMessage(error) {
-  const status = error?.status;
-  const message = typeof error?.message === "string" ? error.message.trim() : "";
+  const { status, message } = readServerError(error);
 
   if (status === 403) return "Your teacher account is not active, so this class cannot be changed.";
   if (status === 404) return "That class was not found.";

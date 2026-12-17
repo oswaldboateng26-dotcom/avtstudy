@@ -3,6 +3,7 @@
  * Nothing here reads or formats anything a teacher may not see: no email, no date
  * of birth, no conversations, no session logs.
  */
+import { readServerError } from "@/lib/serverError";
 
 export const MEMBERSHIP_BADGES = {
   active: { label: "Active", className: "bg-emerald-50 text-emerald-900 ring-emerald-200" },
@@ -28,12 +29,12 @@ export function formatJoinedDate(iso) {
 
 /** A missing class and someone else's class are the same answer: no access. */
 export function isAccessDenied(error) {
-  return error?.status === 403 || error?.status === 404;
+  const { status } = readServerError(error);
+  return status === 403 || status === 404;
 }
 
 export function rosterErrorMessage(error) {
-  const status = error?.status;
-  const message = typeof error?.message === "string" ? error.message.trim() : "";
+  const { status, message } = readServerError(error);
 
   if (status === 403) return "Your teacher account is not active, so this roster is not available.";
   if (status === 404) return "That class was not found, or it belongs to another teacher.";

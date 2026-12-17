@@ -1,5 +1,8 @@
 import { asItems } from "@/lib/study";
 import { teacherAccess } from "@/lib/teacherAccess";
+import { httpError } from "@/lib/httpError";
+
+export { httpError };
 
 /**
  * The two authorisation guards every class operation passes through.
@@ -9,11 +12,6 @@ import { teacherAccess } from "@/lib/teacherAccess";
  * are active, and the class record decides who owns it. A class that belongs to
  * someone else is reported as not found, so class ids cannot be probed.
  */
-
-/** An error the caller should see, carrying the HTTP status the client receives. */
-export function httpError(status, message) {
-  return Object.assign(new Error(message), { status });
-}
 
 /**
  * Resolves the signed-in teacher, or throws. Reads the caller's own profile with

@@ -3,6 +3,7 @@
  * Nothing here touches storage: the plaintext code only ever lives in component
  * state, and only until the page is left.
  */
+import { readServerError } from "@/lib/serverError";
 
 export const JOIN_CODE_STATES = {
   active: { label: "Active", className: "bg-emerald-50 text-emerald-900 ring-emerald-200" },
@@ -37,8 +38,7 @@ export function joinCodeUsage(code) {
 
 /** The same no-internals rule as the rest of the teacher screens. */
 export function joinCodeErrorMessage(error) {
-  const status = error?.status;
-  const message = typeof error?.message === "string" ? error.message.trim() : "";
+  const { status, message } = readServerError(error);
 
   if (status === 403) return "Your teacher account is not active, so join codes cannot be changed.";
   if (status === 404) return "That class or code was not found.";

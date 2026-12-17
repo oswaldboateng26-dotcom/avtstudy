@@ -5,9 +5,10 @@
  * typed — never with anything about the class or the school behind it — so a
  * refusal is passed through rather than reinterpreted here.
  */
+import { readServerError } from "@/lib/serverError";
+
 export function joinErrorMessage(error) {
-  const status = error?.status;
-  const message = typeof error?.message === "string" ? error.message.trim() : "";
+  const { status, message } = readServerError(error);
 
   if (status === 429) return "Too many attempts. Wait a few minutes and try again.";
   if (message && [400, 403, 410].includes(status)) return message;

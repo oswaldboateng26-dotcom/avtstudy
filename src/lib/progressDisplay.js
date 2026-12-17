@@ -2,6 +2,7 @@
  * Presentation rules for one student's progress, kept pure so they can be tested.
  * Only the aggregates the sharing notice promises are ever formatted here.
  */
+import { readServerError } from "@/lib/serverError";
 
 export const TOPIC_STATUS = {
   not_started: { label: "Not started", className: "bg-slate-100 text-slate-700 ring-slate-200" },
@@ -41,15 +42,15 @@ export function hasRecordedProgress(summary, topics = []) {
 
 /** A missing membership and someone else's class are the same answer: no access. */
 export function isProgressDenied(error) {
-  return error?.status === 403 || error?.status === 404;
+  const { status } = readServerError(error);
+  return status === 403 || status === 404;
 }
 
 export function progressErrorMessage(error) {
-  const status = error?.status;
-  const message = typeof error?.message === "string" ? error.message.trim() : "";
+  const { status, message } = readServerError(error);
 
   if (status === 403) return "Your teacher account is not active, so this student's progress is not available.";
-  if (status === 404) return "That student is not in this class. They may have left or been removed.";
+  if (status === 404) return "That student is no longer in this class. They may have left or been removed.";
   if (status === 400 && message) return message;
 
   return "We could not reach the server. Please try again.";
