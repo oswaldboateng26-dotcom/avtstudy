@@ -121,7 +121,8 @@ function OnboardingPage() {
         school: form.school.trim(),
         daily_minutes: Number(form.daily_minutes),
         onboarding_complete: true,
-        leaderboard_opt_in: profile?.leaderboard_opt_in ?? true,
+        // Opt-in: a student appears on leaderboards only after choosing to.
+        leaderboard_opt_in: profile?.leaderboard_opt_in ?? false,
         achievements_visible: profile?.achievements_visible ?? true,
         text_scale: profile?.text_scale || "default",
       };

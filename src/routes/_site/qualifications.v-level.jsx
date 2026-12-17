@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, Loader2, Sparkles } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { registerVLevelInterest } from "@/lib/vlevel-fns";
 import { useCatalogue } from "@/hooks/useStudy";
 import PageHero from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
@@ -47,11 +47,11 @@ function VLevelPage() {
     setStatus("saving");
     setError("");
     try {
-      await base44.entities.VLevelInterest.create({
-        email: email.trim(),
-        qualification_name: choice || "All V Levels",
-        note: "Registered from the V Level page",
+      // Written by the server, not the browser: the entity itself is admin-only.
+      const result = await registerVLevelInterest({
+        data: { email: email.trim(), qualificationName: choice || "All V Levels" },
       });
+      if (!result?.saved) throw new Error("We could not save that just now. Please try again.");
       setStatus("sent");
       setEmail("");
     } catch (err) {

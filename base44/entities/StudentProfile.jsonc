@@ -47,7 +47,8 @@
     },
     "leaderboard_opt_in": {
       "type": "boolean",
-      "default": true
+      "default": false,
+      "description": "Privacy is opt-in: a student appears on leaderboards only after choosing to."
     },
     "achievements_visible": {
       "type": "boolean",
