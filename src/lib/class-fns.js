@@ -23,6 +23,7 @@ import {
   joinCodeProjection,
   memberSummary,
   membershipProjection,
+  mergeTopicRows,
   normaliseJoinCode,
   summariseTopicRows,
   topicProjection,
@@ -312,7 +313,7 @@ export const getMemberProgress = createServerFn({ method: "POST" })
       ),
     ]);
 
-    const rows = asItems(topicPage);
+    const rows = mergeTopicRows(asItems(topicPage));
 
     return {
       ok: true,

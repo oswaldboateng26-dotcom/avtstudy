@@ -11,6 +11,7 @@
  *    date of birth, country, school, assistant conversations, raw sessions —
  *    never leaves the server, whatever a caller asks for.
  */
+import { TOPIC_STATUS } from "@/lib/progressDisplay";
 
 /** The version of the sharing notice a student agrees to. Bump it when the wording changes. */
 export const CLASS_NOTICE_VERSION = "class-sharing-2026-12b";
@@ -148,6 +149,58 @@ export function studentDisplayName(profile) {
   const last = String(profile?.last_name || "").trim();
   if (!first) return "Student";
   return last ? `${first} ${last.slice(0, 1).toUpperCase()}` : first;
+}
+
+/*
+ * The status progression, taken from the app's single declared set of statuses
+ * rather than restated here: not_started → learning → needs_practice →
+ * confident → mastered. An unrecognised value is treated as not_started, the
+ * same fallback `topicStatus()` uses.
+ */
+const STATUS_PROGRESSION = Object.keys(TOPIC_STATUS);
+
+function normaliseStatus(status) {
+  return STATUS_PROGRESSION.includes(status) ? status : "not_started";
+}
+
+function statusRank(status) {
+  return STATUS_PROGRESSION.indexOf(normaliseStatus(status));
+}
+
+/**
+ * Collapses duplicate rows for one topic into a single row.
+ *
+ * A topic can hold more than one TopicProgress row when two writes race: the
+ * writers read before they write, so two calls arriving together can both create
+ * one. The teacher's view shows one line per topic, so the counters are summed,
+ * the most advanced status wins and the latest study date is kept. A row with no
+ * topic id is never merged on a guess.
+ */
+export function mergeTopicRows(rows = []) {
+  const merged = new Map();
+
+  for (const row of rows) {
+    const key = row?.topic_id || row?.id;
+    if (!key) continue;
+
+    const current = merged.get(key);
+    if (!current) {
+      merged.set(key, { ...row, status: normaliseStatus(row.status) });
+      continue;
+    }
+
+    merged.set(key, {
+      ...current,
+      status: statusRank(row.status) > statusRank(current.status) ? normaliseStatus(row.status) : current.status,
+      minutes_studied: (current.minutes_studied || 0) + (row.minutes_studied || 0),
+      cards_reviewed: (current.cards_reviewed || 0) + (row.cards_reviewed || 0),
+      questions_attempted: (current.questions_attempted || 0) + (row.questions_attempted || 0),
+      questions_correct: (current.questions_correct || 0) + (row.questions_correct || 0),
+      last_studied: (row.last_studied || "") > (current.last_studied || "") ? row.last_studied : current.last_studied,
+    });
+  }
+
+  return [...merged.values()];
 }
 
 /** Reduces a student's topic rows to the aggregates a teacher may see. */
