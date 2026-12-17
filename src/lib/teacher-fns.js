@@ -113,9 +113,11 @@ export const provisionTeacher = createServerFn({ method: "POST" })
       institution = null;
     }
 
+    // The built-in User entity accepts only the positional read forms —
+    // filter(query, sort, limit, skip) — and rejects an options object outright.
     const findUser = async () => {
-      const page = await client.entities.User.filter({ email: input.email }, { limit: 1 });
-      return asItems(page)[0] || null;
+      const rows = await client.entities.User.filter({ email: input.email }, "-created_date", 1, 0);
+      return Array.isArray(rows) ? rows[0] || null : null;
     };
 
     let targetUser = await findUser();
@@ -233,8 +235,8 @@ export const listTeachers = createServerFn({ method: "POST" })
     // whole list.
     const emails = new Map();
     try {
-      const userPage = await client.entities.User.list({ limit: 500 });
-      asItems(userPage).forEach((user) => emails.set(user.id, user.email));
+      const userRows = await client.entities.User.list("-created_date", 500, 0);
+      (Array.isArray(userRows) ? userRows : []).forEach((user) => emails.set(user.id, user.email));
     } catch {
       // Shown as unknown below.
     }
