@@ -6,6 +6,7 @@ import { ListSkeleton, LoadErrorState } from "@/components/app/Skeletons";
 import ArchiveClassButton from "@/components/teacher/ArchiveClassButton";
 import ClassDetail from "@/components/teacher/ClassDetail";
 import ClassNotFound from "@/components/teacher/ClassNotFound";
+import ClassRoster from "@/components/teacher/ClassRoster";
 import EditClassButton from "@/components/teacher/EditClassButton";
 import JoinCodesSection from "@/components/teacher/JoinCodesSection";
 import { listMyClasses } from "@/lib/class-fns";
@@ -75,6 +76,8 @@ function TeacherClassDetail() {
           </div>
 
           <ClassDetail klass={klass} />
+
+          <ClassRoster klass={klass} />
 
           <JoinCodesSection klass={klass} />
         </>

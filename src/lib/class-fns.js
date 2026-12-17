@@ -258,7 +258,14 @@ export const listClassMembers = createServerFn({ method: "POST" })
                 : null,
           },
         });
-        return { ...summary, joined_date: membership.joined_date || "" };
+        return {
+          ...summary,
+          // The opaque id is needed so the teacher can remove this member; the
+          // summary above is still the only student detail that leaves the server.
+          student_user_id: membership.student_user_id,
+          status: membership.status,
+          joined_date: membership.joined_date || "",
+        };
       })
       .sort((a, b) => a.display_name.localeCompare(b.display_name));
 
@@ -308,6 +315,45 @@ export const getMemberProgress = createServerFn({ method: "POST" })
       summary: memberSummary({ stats: summariseTopicRows(rows) }),
       topics: rows.map(topicProjection),
     };
+  });
+
+/**
+ * Teacher: remove a student from a class they own.
+ *
+ * Removal sets the membership to "removed" instead of deleting the record, so the
+ * history survives while every read of that student's progress fails the same
+ * `canViewMemberProgress` check on its very next request. `redeemJoinCode` also
+ * refuses a removed student, so a new code cannot quietly let them back in. The
+ * consent record is kept as an audit trail; the status is what revokes access.
+ */
+export const removeClassMember = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(
+    z.object({
+      class_id: z.string().min(1).max(64),
+      student_user_id: z.string().min(1).max(64),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    const { user, klass } = await requireOwnedClass(context, data.class_id);
+    const service = context.getBase44().asServiceRole;
+
+    const membershipPage = await service.entities.ClassMembership.filter(
+      { class_id: klass.id, student_user_id: data.student_user_id },
+      { limit: 1 },
+    );
+    const membership = asItems(membershipPage)[0] || null;
+
+    // The same gate as the roster and the progress read: own class, active, consented.
+    if (!canViewMemberProgress({ teacherUserId: user.id, klass, membership })) {
+      throw httpError(404, "That student is not in this class.");
+    }
+
+    await service.entities.ClassMembership.update(membership.id, {
+      status: MEMBERSHIP_STATUS.REMOVED,
+    });
+
+    return { ok: true };
   });
 
 /**
