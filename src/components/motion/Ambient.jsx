@@ -60,8 +60,8 @@ const TICKER = [
  *
  * The words are decorative — the same advice appears in the page itself — so the
  * moving content is hidden from assistive technology and the pause control stays
- * reachable. Reduced motion stops the strip on its first frame and removes the
- * control, because there is nothing left to pause.
+ * reachable. Reduced motion stops the strip on its first frame, and the control
+ * stays in place: every page keeps the same two controls wherever a visitor is.
  */
 export function LiveTicker({ className }) {
   const { paused, toggle } = useMarqueePause();

@@ -12,6 +12,7 @@ import { asItems, todayISO } from "@/lib/study";
 import { awardXp, logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
 import { findLesson, lessonCompletion, lessonList, nextLesson } from "@/lib/lessons";
+import { topicProgressAfterLesson } from "@/lib/topicProgress";
 import { getTopic } from "@/lib/lesson-fns";
 import { celebrate, celebrateFestive } from "@/lib/celebrate";
 import CourseGate from "@/components/app/CourseGate";
@@ -148,23 +149,19 @@ function LessonPage() {
 
     // Completing a lesson is evidence of study, not proof of understanding, so it
     // moves a topic to "learning" at most — practice and flashcards take it further.
-    const progress = data.topicProgress;
-    if (!progress) {
+    // The lesson's measured time is added to the topic every time, including on a
+    // second lesson in the same topic.
+    const topicFields = topicProgressAfterLesson(data.topicProgress, minutes);
+    if (data.topicProgress) {
+      await base44.entities.TopicProgress.update(data.topicProgress.id, topicFields);
+    } else {
       await base44.entities.TopicProgress.create({
         user_id: user.id,
         enrolment_id: enrolment?.id || "",
         specification_id: data.topic.specification_id,
         topic_id: data.topic.id,
         topic_title: data.topic.title,
-        status: "learning",
-        minutes_studied: minutes,
-        last_studied: new Date().toISOString(),
-      });
-    } else if (progress.status === "not_started") {
-      await base44.entities.TopicProgress.update(progress.id, {
-        status: "learning",
-        minutes_studied: (progress.minutes_studied || 0) + minutes,
-        last_studied: new Date().toISOString(),
+        ...topicFields,
       });
     }
 
