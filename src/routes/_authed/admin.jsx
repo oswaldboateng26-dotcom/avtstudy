@@ -11,6 +11,7 @@ const TABS = [
   { to: "/admin/catalogue", label: "Qualifications" },
   { to: "/admin/content", label: "Content" },
   { to: "/admin/exams", label: "Exam timetable" },
+  { to: "/admin/teachers", label: "Teachers" },
 ];
 
 function AdminLayout() {
