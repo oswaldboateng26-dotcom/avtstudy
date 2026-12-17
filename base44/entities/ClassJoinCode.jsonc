@@ -1,0 +1,64 @@
+{
+  "name": "ClassJoinCode",
+  "type": "object",
+  "properties": {
+    "class_id": {
+      "type": "string"
+    },
+    "teacher_user_id": {
+      "type": "string"
+    },
+    "code_hash": {
+      "type": "string",
+      "description": "Keyed hash (HMAC-SHA256) of the code with a server-held secret. The code itself is never stored, so a copy of this table cannot be turned back into working codes."
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "max_uses": {
+      "type": "number",
+      "default": 60
+    },
+    "uses": {
+      "type": "number",
+      "default": 0
+    },
+    "revoked": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_used_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "class_id",
+    "teacher_user_id",
+    "code_hash",
+    "expires_at"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

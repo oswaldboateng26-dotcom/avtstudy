@@ -1,0 +1,70 @@
+{
+  "name": "TeacherClass",
+  "type": "object",
+  "properties": {
+    "teacher_user_id": {
+      "type": "string",
+      "description": "The teacher who owns this class. Ownership is expressed on this field rather than on created_by_id, because every class record is written by the server with the service role."
+    },
+    "teacher_profile_id": {
+      "type": "string",
+      "description": "The TeacherProfile this class belongs to."
+    },
+    "institution_id": {
+      "type": "string",
+      "description": "The teacher's institution at the time the class was created, for administrator oversight only."
+    },
+    "name": {
+      "type": "string",
+      "description": "What the teacher calls the class, e.g. T Level Management \u2014 Group A."
+    },
+    "subject_name": {
+      "type": "string"
+    },
+    "specification_id": {
+      "type": "string"
+    },
+    "year_group": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "active",
+      "description": "An archived class keeps its memberships and history but stops accepting new students."
+    }
+  },
+  "required": [
+    "teacher_user_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
