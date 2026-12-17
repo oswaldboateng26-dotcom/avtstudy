@@ -1,9 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
 import { ListSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { isSpecSelectable } from "@/lib/catalogue";
+import { getTopic } from "@/lib/lesson-fns";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -12,10 +14,12 @@ import { Button } from "@/components/ui/button";
  * student's existing progress are left untouched.
  */
 export default function CourseGate({ topicId, children }) {
+  const fetchTopic = useServerFn(getTopic);
+
   const { data, isLoading } = useQuery({
     queryKey: ["course-gate", topicId],
     queryFn: async () => {
-      const topic = await base44.entities.Topic.get(topicId);
+      const { topic } = await fetchTopic({ data: { topicId } });
       const spec = await base44.entities.Specification.get(topic.specification_id);
       return { topic, spec };
     },
