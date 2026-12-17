@@ -3,23 +3,25 @@ import { ArrowLeft, Check, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { AvailabilityBadge, Pill } from "@/components/app/Badges";
 import { AVAILABILITY, isSpecSelectable, specAvailability } from "@/lib/catalogue";
+import { filterSubjects } from "@/lib/specSearch";
 
 export default function SpecPicker({ qualificationType, catalogue, addedIds, onPick }) {
   const [search, setSearch] = useState("");
   const [subjectId, setSubjectId] = useState(null);
 
-  const subjects = useMemo(() => {
-    // Only courses a student can actually start. A subject with no published
-    // specification is left out of the picker entirely rather than shown disabled.
-    const list = catalogue.subjects.filter(
-      (s) =>
-        s.qualification_type === qualificationType &&
-        (catalogue.specsBySubject[s.id] || []).some((spec) => isSpecSelectable(spec)),
-    );
-    const q = search.trim().toLowerCase();
-    const filtered = q ? list.filter((s) => s.name.toLowerCase().includes(q) || (s.route_area || "").toLowerCase().includes(q)) : list;
-    return filtered;
-  }, [catalogue.subjects, qualificationType, search]);
+  const subjects = useMemo(
+    () =>
+      // Only courses a student can actually start, matched on the subject name,
+      // qualification label, specification title, code or awarding organisation.
+      filterSubjects({
+        subjects: catalogue.subjects,
+        specsBySubject: catalogue.specsBySubject,
+        qualificationType,
+        search,
+        isSelectable: isSpecSelectable,
+      }),
+    [catalogue.subjects, catalogue.specsBySubject, qualificationType, search],
+  );
 
   const subject = subjectId ? catalogue.subjects.find((s) => s.id === subjectId) : null;
   const specs = subject ? catalogue.specsBySubject[subject.id] || [] : [];
