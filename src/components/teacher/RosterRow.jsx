@@ -1,4 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import { CalendarDays, UserRound } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import RemoveStudentButton from "@/components/teacher/RemoveStudentButton";
 import { formatJoinedDate, membershipBadge } from "@/lib/rosterDisplay";
 
@@ -27,11 +29,22 @@ export default function RosterRow({ member, classId }) {
         </div>
       </div>
 
-      <RemoveStudentButton
-        classId={classId}
-        studentUserId={member.student_user_id}
-        displayName={member.display_name}
-      />
+      <div className="flex shrink-0 items-center gap-2">
+        <Button asChild variant="outline" className="h-9 rounded-md text-[0.8125rem]">
+          <Link
+            to="/teacher/classes/$classId/students/$studentId"
+            params={{ classId, studentId: member.student_user_id }}
+          >
+            View progress
+          </Link>
+        </Button>
+
+        <RemoveStudentButton
+          classId={classId}
+          studentUserId={member.student_user_id}
+          displayName={member.display_name}
+        />
+      </div>
     </li>
   );
 }
