@@ -63,7 +63,9 @@ export const managementAndAdministration = {
     {
       name: "Business support",
       kind: "occupational_specialism",
-      code: "",
+      // Verified against the City & Guilds qualification page: 8715-33.
+      // Without it here a re-import would blank the stored code.
+      code: "8715-33",
       description: "Occupational specialism: administrative systems, records, meetings and customer support.",
     },
     {
@@ -85,13 +87,16 @@ export const managementAndAdministration = {
   // (100 marks, 25 hours, 40% of the core grade). Dates are never invented.
   assessments: [
     {
-      paper: "Core Paper 1 — knowledge test",
+      // The paper name must match the stored ExamEntry exactly: the importer
+      // treats any name it does not recognise as stale and deletes it, which
+      // would take the confirmed Summer 2027 dates with it.
+      paper: "Core: Exam paper 1",
       assessment_type: "core_exam",
       duration_minutes: 150,
       note: "100 marks, 2.5 hours, 30% of the core grade. Externally set and marked; sat in the same assessment window as Paper 2.",
     },
     {
-      paper: "Core Paper 2 — knowledge test",
+      paper: "Core: Exam paper 2",
       assessment_type: "core_exam",
       duration_minutes: 150,
       note: "100 marks, 2.5 hours, 30% of the core grade. Externally set and marked.",
