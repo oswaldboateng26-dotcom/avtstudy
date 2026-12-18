@@ -1,0 +1,57 @@
+{
+  "name": "CoverageRun",
+  "type": "object",
+  "properties": {
+    "specification_id": {
+      "type": "string",
+      "description": "One singleton record per specification, created once. The loader never creates it."
+    },
+    "active_run_id": {
+      "type": "string",
+      "description": "The only run whose CriterionCoverage rows are read. Promoted by a single-record compare-and-set, which is the one atomic write this platform offers."
+    },
+    "previous_run_id": {
+      "type": "string",
+      "description": "The run that was active before the last promotion, kept so a failed run can be traced"
+    },
+    "promoted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lock_run_id": {
+      "type": "string",
+      "description": "The run currently staging. Advisory only: correctness comes from run-scoped rows plus the promotion compare-and-set."
+    },
+    "lock_until_ms": {
+      "type": "number",
+      "default": 0,
+      "description": "Epoch milliseconds after which the lock may be reclaimed. Numeric so the comparison never depends on date string formatting."
+    }
+  },
+  "required": [
+    "specification_id",
+    "active_run_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

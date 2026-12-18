@@ -1,0 +1,153 @@
+{
+  "name": "CriterionCoverage",
+  "type": "object",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "The staging run that wrote this row. A row is only ever read through the CoverageRun pointer, so a row from an unpromoted run is inert."
+    },
+    "criterion_ref": {
+      "type": "string"
+    },
+    "topic_ref": {
+      "type": "string",
+      "description": "The topic's spec_ref, which survives re-import"
+    },
+    "topic_id": {
+      "type": "string"
+    },
+    "topic_title": {
+      "type": "string"
+    },
+    "lesson_key": {
+      "type": "string",
+      "description": "Empty for topic-level evidence such as notes, cards or questions"
+    },
+    "lesson_title": {
+      "type": "string"
+    },
+    "qualification_scope": {
+      "type": "string",
+      "enum": [
+        "core",
+        "specialism"
+      ],
+      "enumColors": [
+        "green",
+        "purple"
+      ],
+      "description": "Specialism rows are recorded but never contribute to core completeness."
+    },
+    "content_origin": {
+      "type": "string",
+      "enum": [
+        "official",
+        "enrichment"
+      ],
+      "enumColors": [
+        "blue",
+        "gray"
+      ],
+      "description": "Enrichment is AVT material beyond the specification and never counts towards qualification coverage."
+    },
+    "evidence_section": {
+      "type": "string",
+      "enum": [
+        "understand",
+        "example",
+        "practise",
+        "check",
+        "notes",
+        "cards",
+        "questions"
+      ],
+      "enumColors": [
+        "blue",
+        "blue",
+        "purple",
+        "purple",
+        "gray",
+        "gray",
+        "gray"
+      ],
+      "description": "Which part of the teaching location carries the evidence"
+    },
+    "evidence": {
+      "type": "string",
+      "description": "What that part of the lesson actually teaches, in one sentence. Naming the criterion title is not evidence."
+    },
+    "activity": {
+      "type": "string",
+      "enum": [
+        "check",
+        "practise",
+        "none"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "description": "The learner activity in this location that assesses the criterion. none means no activity, so the row cannot be complete."
+    },
+    "range_covered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Range entries this location discharges. Every entry must exist in the criterion's canonical range."
+    },
+    "range_missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Range entries this location does not discharge. A non-empty list keeps the row partial."
+    },
+    "spec_version": {
+      "type": "string"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date",
+      "description": "When the evidence was checked against the official specification. Absent means the row cannot be complete."
+    },
+    "record_key": {
+      "type": "string",
+      "description": "criterion_ref|topic_ref|lesson_key|content_origin. Diagnostic only: the platform does not enforce uniqueness, so this is never treated as an identity guarantee."
+    }
+  },
+  "required": [
+    "specification_id",
+    "run_id",
+    "criterion_ref",
+    "qualification_scope",
+    "content_origin",
+    "spec_version"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

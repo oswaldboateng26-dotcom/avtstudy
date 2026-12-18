@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, BookOpen, CalendarClock, Layers, Loader2 } from "lucide-react";
+import { AlertTriangle, BookOpen, CalendarClock, ClipboardCheck, Layers, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { asItems, formatDate } from "@/lib/study";
 import { VerificationBadge } from "@/components/app/Badges";
@@ -13,13 +13,14 @@ function AdminOverview() {
   const { data, isLoading } = useQuery({
     queryKey: ["admin-overview"],
     queryFn: async () => {
-      const [subjectPage, specPage, topicPage, examPage, enrolmentPage, enquiryPage] = await Promise.all([
+      const [subjectPage, specPage, topicPage, examPage, enrolmentPage, enquiryPage, criterionPage] = await Promise.all([
         base44.entities.Subject.list({ limit: 400 }),
         base44.entities.Specification.list({ limit: 400 }),
         base44.entities.Topic.list({ limit: 500 }),
         base44.entities.ExamEntry.list({ limit: 400 }),
         base44.entities.Enrolment.list({ limit: 500 }),
         base44.entities.Enquiry.list({ sort: "-created_date", limit: 20 }),
+        base44.entities.Criterion.list({ limit: 100 }),
       ]);
       const subjects = asItems(subjectPage);
       const specs = asItems(specPage);
@@ -49,6 +50,7 @@ function AdminOverview() {
         exams,
         enrolments,
         enquiries: asItems(enquiryPage),
+        criteria: asItems(criterionPage),
         byStatus,
         popular,
         needsAttention: topics.filter((t) => ["draft_created", "awaiting_verification", "needs_updating"].includes(t.status)).slice(0, 8),
@@ -70,11 +72,12 @@ function AdminOverview() {
     { label: "Topics", value: data.topics.length, icon: BookOpen, to: "/admin/content" },
     { label: "Exam papers", value: data.exams.length, icon: CalendarClock, to: "/admin/exams" },
     { label: "Student enrolments", value: data.enrolments.length, icon: Layers, to: "/admin" },
+    { label: "Core criteria", value: data.criteria.length, icon: ClipboardCheck, to: "/admin/coverage" },
   ];
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         {cards.map((c) => {
           const Icon = c.icon;
           return (

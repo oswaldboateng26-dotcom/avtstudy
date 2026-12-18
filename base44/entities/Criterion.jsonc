@@ -1,0 +1,107 @@
+{
+  "name": "Criterion",
+  "type": "object",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "requirement_type": {
+      "type": "string",
+      "enum": [
+        "core_criterion",
+        "performance_outcome"
+      ],
+      "enumColors": [
+        "green",
+        "purple"
+      ],
+      "default": "core_criterion",
+      "description": "Core criteria and occupational specialism performance outcomes are different assessment instruments and are never aggregated together."
+    },
+    "ref": {
+      "type": "string",
+      "description": "Official criterion number exactly as published, e.g. 7.2"
+    },
+    "section": {
+      "type": "number",
+      "description": "Official core section 1-7. Only meaningful for core criteria."
+    },
+    "section_name": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Official criterion title, transcribed from the specification. Never AVT lesson wording."
+    },
+    "range": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Every official Range requirement for this criterion, one entry each, transcribed verbatim. Coverage is measured against this list and nothing else."
+    },
+    "spec_version": {
+      "type": "string",
+      "description": "Specification version the text was taken from, e.g. v1.5"
+    },
+    "source_page": {
+      "type": "string",
+      "description": "Printed page or page range the criterion and its Range were checked against"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "pending_source",
+        "verified",
+        "superseded"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "pending_source",
+      "description": "Only a criterion verified verbatim against the official specification may be marked verified, and only verified criteria may be reported as covered."
+    },
+    "sort_order": {
+      "type": "number"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "specification_id",
+    "ref",
+    "section",
+    "title",
+    "range",
+    "spec_version"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
