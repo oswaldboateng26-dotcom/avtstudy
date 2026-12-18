@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { Layers, Loader2, Plus, Trash2, X } from "lucide-react";
 import { CardsSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
@@ -11,6 +12,7 @@ import { filterBySpecialism } from "@/lib/specialisms";
 import { buildQueue, recordReview } from "@/lib/practice";
 import { awardXp, logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
+import { getFlashcards } from "@/lib/card-fns";
 import FlashcardRunner from "@/components/app/FlashcardRunner";
 import DeckSummary from "@/components/app/DeckSummary";
 import { Button } from "@/components/ui/button";
@@ -33,6 +35,7 @@ function FlashcardsPage() {
   const queryClient = useQueryClient();
   const timer = useActivityTimer();
   const sessionLogged = useRef(false);
+  const fetchCards = useServerFn(getFlashcards);
 
   const [enrolmentId, setEnrolmentId] = useState(search.enrolment || "");
   const [topicId, setTopicId] = useState(search.topic || "");
@@ -52,16 +55,18 @@ function FlashcardsPage() {
     queryKey: ["flashcard-deck", user?.id, specKey, topicId],
     enabled: !!user && specIds.length > 0,
     queryFn: async () => {
-      const filter = { specification_id: { $in: specIds } };
-      if (topicId) filter.topic_id = topicId;
-      const [cardPage, reviewPage, topicPage, specPage] = await Promise.all([
-        base44.entities.Flashcard.filter(filter, { limit: 400 }),
+      const [cardResult, reviewPage, topicPage, specPage] = await Promise.all([
+        // Curriculum cards come from the server, which withholds any that belong
+        // to an unpublished topic.
+        fetchCards({ data: { specificationIds: specIds, topicId: topicId || undefined } }).then(
+          (result) => result.cards,
+        ),
         base44.entities.CardReview.filter({ user_id: user.id }, { limit: 500 }),
         base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { sort: "sort_order", limit: 300 }),
         base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 40 }),
       ]);
       return {
-        cards: asItems(cardPage),
+        cards: cardResult,
         reviews: asItems(reviewPage),
         topics: asItems(topicPage),
         specs: asItems(specPage),

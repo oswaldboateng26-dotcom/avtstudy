@@ -13,6 +13,7 @@ import { logStudy } from "@/lib/session";
 import { buildQueue, recordAnswer, recordReview } from "@/lib/practice";
 import { getQuestions } from "@/lib/question-fns";
 import { getTopic } from "@/lib/lesson-fns";
+import { getFlashcards } from "@/lib/card-fns";
 import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
 import LessonPath from "@/components/app/LessonPath";
@@ -53,6 +54,7 @@ function TopicPage() {
   const queryClient = useQueryClient();
   const fetchQuestions = useServerFn(getQuestions);
   const fetchTopic = useServerFn(getTopic);
+  const fetchCards = useServerFn(getFlashcards);
 
   const [tab, setTab] = useState("learn");
   const [reviews, setReviews] = useState([]);
@@ -65,8 +67,10 @@ function TopicPage() {
       // Delivered without the lesson answers; marking asks the server.
       const { topic } = await fetchTopic({ data: { topicId } });
       const specId = topic.specification_id;
-      const [cardPage, questionPage, reviewPage, progressPage, examPage, resourcePage, lessonPage] = await Promise.all([
-        base44.entities.Flashcard.filter({ topic_id: topicId }, { limit: 200 }),
+      const [cardResult, questionPage, reviewPage, progressPage, examPage, resourcePage, lessonPage] = await Promise.all([
+        // Curriculum cards come from the server, which withholds any that belong
+        // to an unpublished topic.
+        fetchCards({ data: { specificationIds: [specId], topicId } }).then((result) => result.cards),
         // Delivered by the server without the answer key; marking happens there too.
         fetchQuestions({ data: { topicId, limit: 100 } }).then((result) => result.questions),
         base44.entities.CardReview.filter({ user_id: user.id, topic_id: topicId }, { limit: 200 }),
@@ -77,7 +81,7 @@ function TopicPage() {
       ]);
       return {
         topic,
-        cards: asItems(cardPage),
+        cards: cardResult,
         questions: asItems(questionPage),
         reviews: asItems(reviewPage),
         progress: asItems(progressPage)[0] || null,

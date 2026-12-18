@@ -11,6 +11,7 @@ import {
   toPublicQuestions,
 } from "@/lib/questionLogic";
 import { recordCall } from "@/lib/rateLimit.server";
+import { canAnswerQuestion } from "@/lib/questionAccess";
 
 /** A Base44 record id: never a path fragment, a wildcard or an operator. */
 const Id = z
@@ -30,12 +31,32 @@ const fail = (status, message) => {
  * admin-only — the record is only ever turned into the whitelisted public
  * shape or a reveal payload, never returned raw.
  */
-async function loadQuestion(service, questionId) {
+async function loadTopicOf(service, topicId) {
+  if (!topicId) return null;
+  return service.entities.Topic.get(topicId).catch((error) => {
+    if (error?.status === 404) return null;
+    throw error;
+  });
+}
+
+/**
+ * Loads one question together with the topic it belongs to.
+ *
+ * A question is only usable while its topic is open. While the topic is
+ * unpublished the question is draft content, so it is refused exactly like a
+ * missing record — before any marking happens, and before a written answer
+ * spends an AI call on it.
+ */
+async function loadQuestion(service, questionId, user) {
   const question = await service.entities.Question.get(questionId).catch((error) => {
     if (error?.status === 404) return null;
     throw error;
   });
   if (!question) throw fail(404, "That question could not be found.");
+
+  const topic = await loadTopicOf(service, question.topic_id);
+  if (!canAnswerQuestion(question, topic, user)) throw fail(404, "That question could not be found.");
+
   return question;
 }
 
@@ -110,7 +131,7 @@ export const checkMultipleChoice = createServerFn({ method: "POST" })
       throw fail(429, "You have checked a lot of answers in the last hour. Take a short break and try again.");
     }
 
-    const question = await loadQuestion(base44.asServiceRole, data.questionId);
+    const question = await loadQuestion(base44.asServiceRole, data.questionId, context.user);
     const marked = markChoice(question, data.choiceIndex);
 
     if (!marked.ok) {
@@ -139,7 +160,7 @@ export const revealAnswer = createServerFn({ method: "POST" })
       throw fail(429, "You have opened a lot of model answers in the last hour. Take a short break and try again.");
     }
 
-    const question = await loadQuestion(base44.asServiceRole, data.questionId);
+    const question = await loadQuestion(base44.asServiceRole, data.questionId, context.user);
     return { reveal: revealFor(question) };
   });
 
@@ -167,7 +188,7 @@ export const markAnswer = createServerFn({ method: "POST" })
       throw fail(429, "You have marked a lot of answers in the last hour. Try again a little later.");
     }
 
-    const question = await loadQuestion(base44.asServiceRole, data.questionId);
+    const question = await loadQuestion(base44.asServiceRole, data.questionId, context.user);
 
     if (question.type === "mcq") {
       throw fail(400, "Multiple-choice questions are checked, not marked.");
