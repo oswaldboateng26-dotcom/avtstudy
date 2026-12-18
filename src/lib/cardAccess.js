@@ -8,9 +8,9 @@
  * The rule lives here, in one place, for three reasons:
  *  - the server function that delivers cards asks this module, so a draft is
  *    withheld even though it reads with the service role;
- *  - the Flashcard entity's own read rule still opens every curriculum card to a
- *    signed-in reader, so this module is what withholds a draft from the app's
- *    own delivery — a direct SDK read is not covered by it;
+ *  - the Flashcard entity's own read rule admits only a card's author and
+ *    administrators, so a direct SDK read cannot reach a curriculum card at all;
+ *    this module is what decides which cards the endpoint delivers;
  *  - tests exercise it directly, because it is free of server imports.
  *
  * The third argument is the set of topic ids that are NOT published. Passing the

@@ -159,24 +159,51 @@ const clientCardReaders = walk("src")
 
 check("no client code filters the Flashcard entity", clientCardReaders, []);
 
-// The data layer is the path a determined student would use directly. Tightening
-// the Flashcard read rule was declined, so that path is still open: the rule
-// continues to admit every curriculum card to a signed-in reader. This assertion
-// records the gap rather than hiding it, and turns red the day the rule changes,
-// which is the signal to flip it to the closed expectation.
+// The data layer is the path a determined student would use directly, so the
+// curriculum branch is gone from the read rule itself.
 const flashcardEntity = JSON.parse(read("base44/entities/Flashcard.jsonc"));
-const readRule = JSON.stringify(flashcardEntity.rls?.read || {});
-check("the direct SDK read of curriculum cards is still open (known gap)", /is_custom/.test(readRule), true);
+const authorOrAdmin = {
+  $or: [{ created_by_id: "{{user.id}}" }, { user_condition: { role: "admin" } }],
+};
+
+check("the read rule is exactly creator-or-admin", flashcardEntity.rls?.read, authorOrAdmin);
 check(
-  "the Flashcard read rule still admits administrators",
-  /"role":"admin"/.test(readRule),
+  "the read rule has no open curriculum branch",
+  /is_custom/.test(JSON.stringify(flashcardEntity.rls?.read)),
+  false,
+);
+check("the read rule has exactly two branches", flashcardEntity.rls?.read?.$or?.length, 2);
+check("create is unchanged", flashcardEntity.rls?.create, authorOrAdmin);
+check("update is unchanged", flashcardEntity.rls?.update, authorOrAdmin);
+check("delete is unchanged", flashcardEntity.rls?.delete, authorOrAdmin);
+
+// Nothing but the read rule may move, so the schema is pinned too.
+check("the schema properties are untouched", Object.keys(flashcardEntity.properties || {}), [
+  "specification_id",
+  "topic_id",
+  "topic_title",
+  "front",
+  "back",
+  "difficulty",
+  "spec_ref",
+  "is_custom",
+]);
+check("the required fields are untouched", flashcardEntity.required, [
+  "specification_id",
+  "front",
+  "back",
+]);
+
+// The endpoint is now the only route to a curriculum card, so it must still
+// withhold a draft before it responds.
+const cardFns = read("src/lib/card-fns.js");
+check(
+  "the endpoint asks only for the unpublished topics",
+  /status: \{ \$ne: "published" \}/.test(cardFns),
   true,
 );
-check(
-  "the Flashcard read rule still admits a card's author",
-  /created_by_id/.test(readRule),
-  true,
-);
+check("the endpoint withholds before responding", /filterReadableCards\(/.test(cardFns), true);
+check("the endpoint reads with the service role", /asServiceRole/.test(cardFns), true);
 
 const questionFns = read("src/lib/question-fns.js");
 check(
