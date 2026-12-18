@@ -146,7 +146,7 @@ export const getBetaCourseOutline = createServerFn({ method: "GET" }).handler(as
 
   const [componentPage, topicPage] = await Promise.all([
     base44.entities.SpecComponent.filter({ specification_id: spec.id }, { limit: 20 }),
-    base44.entities.Topic.filter({ specification_id: spec.id }, { limit: 100 }),
+    base44.entities.Topic.filter({ specification_id: spec.id, status: "published" }, { limit: 100 }),
   ]);
   const components = Array.isArray(componentPage) ? componentPage : componentPage?.items || [];
   const topics = Array.isArray(topicPage) ? topicPage : topicPage?.items || [];

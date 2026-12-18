@@ -67,12 +67,30 @@ export const getQuestions = createServerFn({ method: "POST" })
 
     // The entity is admin-only; the whitelist below is what limits what a
     // student receives, so the read itself has to run with the service role.
-    const page = await context
-      .getBase44()
-      .asServiceRole.entities.Question.filter(filter, { limit: data.limit || 200 });
-
+    const service = context.getBase44().asServiceRole;
+    const page = await service.entities.Question.filter(filter, { limit: data.limit || 200 });
     const items = Array.isArray(page) ? page : page?.items || [];
-    return { questions: toPublicQuestions(items) };
+
+    // A question belonging to an unpublished topic is draft content, so it is
+    // removed before the whitelist is applied. The lookup asks only for the
+    // topics that are not published — a single small record today — so this
+    // costs one cheap query rather than reading every topic in the course.
+    const specIds = data.specificationIds?.length
+      ? data.specificationIds
+      : [...new Set(items.map((item) => item.specification_id).filter(Boolean))];
+
+    let blockedTopicIds = new Set();
+    if (specIds.length && items.length) {
+      const draftPage = await service.entities.Topic.filter(
+        { specification_id: { $in: specIds }, status: { $ne: "published" } },
+        { limit: 100 },
+      );
+      const drafts = Array.isArray(draftPage) ? draftPage : draftPage?.items || [];
+      blockedTopicIds = new Set(drafts.map((topic) => topic.id));
+    }
+
+    const allowed = items.filter((item) => !blockedTopicIds.has(item.topic_id));
+    return { questions: toPublicQuestions(allowed) };
   });
 
 /**

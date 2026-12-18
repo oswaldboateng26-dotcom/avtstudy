@@ -4,6 +4,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
 import { recordCall } from "@/lib/rateLimit.server";
 import { markCheckItem, practiseActivityAt, toPublicTopic } from "@/lib/lessonLogic";
+import { canOpenTopic } from "@/lib/topicAccess";
 
 /** A Base44 record id: never a path fragment, a wildcard or an operator. */
 const Id = z
@@ -33,12 +34,16 @@ const asList = (page) => (Array.isArray(page) ? page : page?.items || []);
  * it is still only ever turned into the whitelisted public shape below or used
  * to validate a question index — never returned raw.
  */
-async function loadTopic(service, topicId) {
+async function loadTopic(service, topicId, user) {
   const topic = await service.entities.Topic.get(topicId).catch((error) => {
     if (error?.status === 404) return null;
     throw error;
   });
-  if (!topic) throw fail(404, "That topic could not be found.");
+  // A topic that is not published is refused exactly like one that does not
+  // exist, so a student cannot tell a draft from a missing record. This runs on
+  // every content path below, and it is checked here rather than in the browser
+  // because these calls read with the service role.
+  if (!topic || !canOpenTopic(topic, user)) throw fail(404, "That topic could not be found.");
   return topic;
 }
 
@@ -90,7 +95,7 @@ export const getTopic = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const service = context.getBase44().asServiceRole;
     const [topic, answers] = await Promise.all([
-      loadTopic(service, data.topicId),
+      loadTopic(service, data.topicId, context.user),
       answersForTopic(service, data.topicId),
     ]);
     return { topic: toPublicTopic(topic, answers) };
@@ -119,7 +124,7 @@ export const checkLessonQuestion = createServerFn({ method: "POST" })
     }
 
     const service = base44.asServiceRole;
-    const topic = await loadTopic(service, data.topicId);
+    const topic = await loadTopic(service, data.topicId, context.user);
     const lesson = lessonIn(topic, data.lessonKey);
     const stored = await answerFor(service, topic.id, data.lessonKey, "check", data.questionIndex);
     const marked = markCheckItem(lesson, data.questionIndex, data.choice, stored);
@@ -154,7 +159,7 @@ export const revealPractise = createServerFn({ method: "POST" })
     }
 
     const service = base44.asServiceRole;
-    const topic = await loadTopic(service, data.topicId);
+    const topic = await loadTopic(service, data.topicId, context.user);
     const lesson = lessonIn(topic, data.lessonKey);
 
     if (!practiseActivityAt(lesson, data.activityIndex).ok) {

@@ -23,7 +23,11 @@ export const getDashboardTopics = createServerFn({ method: "POST" })
   .validator(z.object({ specificationIds: z.array(z.string().max(64)).max(50) }))
   .handler(async ({ data, context }) => {
     const page = await context.getBase44().entities.Topic.filter(
-      { specification_id: { $in: data.specificationIds } },
+      // Published only, so a draft topic can never appear in a student's counts.
+      // The entity's read rule says the same thing; stating it here keeps the
+      // dashboard correct even for an administrator whose own dashboard is the
+      // student view.
+      { specification_id: { $in: data.specificationIds }, status: "published" },
       { limit: 400 },
     );
     const topics = Array.isArray(page) ? page : page?.items || [];

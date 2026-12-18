@@ -83,7 +83,7 @@ for (const name of PRIVATE) {
 }
 
 console.log("— the public catalogue stays readable, so the site is not locked out —");
-for (const name of ["Subject", "Specification", "Topic", "SpecComponent", "ExamEntry", "OfficialResource"]) {
+for (const name of ["Subject", "Specification", "SpecComponent", "ExamEntry", "OfficialResource"]) {
   check(`${name}: read stays public`, () => {
     const entity = readEntity(name);
     assert.equal(
@@ -93,6 +93,18 @@ for (const name of ["Subject", "Specification", "Topic", "SpecComponent", "ExamE
     );
   });
 }
+
+// Topic is the deliberate exception. The catalogue is public only for published
+// topics: a visitor or a student can read a released topic, and a draft stays
+// readable by administrators alone, who still need to inspect and edit it.
+check("Topic: read is published-or-admin", () => {
+  const entity = readEntity("Topic");
+  assert.deepEqual(
+    entity.rls?.read,
+    { $or: [{ "data.status": "published" }, { user_condition: { role: "admin" } }] },
+    "Topic.read must let everyone read published topics and only admins read the rest",
+  );
+});
 
 console.log("— the public catalogue stays admin-writable —");
 for (const name of ["Subject", "Specification", "Topic", "Question", "ExamEntry"]) {
