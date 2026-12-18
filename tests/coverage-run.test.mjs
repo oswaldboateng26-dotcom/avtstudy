@@ -351,5 +351,101 @@ await check("an untranscribed criterion refuses before any write", async () => {
   assert.equal(store.pointer.active_run_id, "run_prev");
 });
 
+console.log("— an empty run is refused before the lock —");
+
+// The criteria are now seeded but no teaching-location mappings exist yet, so an
+// empty run is reachable. Without this guard it would claim the lock, stage
+// nothing, read nothing back and then promote a run with no rows, moving the
+// pointer away from live coverage.
+function makeSpyStore(options) {
+  const inner = makeStore(options);
+  const calls = { getPointer: 0, claimLock: 0, stageRows: 0, readStaged: 0, promote: 0, releaseLock: 0 };
+  return {
+    pointer: inner.pointer,
+    calls,
+    async getPointer() {
+      calls.getPointer += 1;
+      return inner.getPointer();
+    },
+    async claimLock(args) {
+      calls.claimLock += 1;
+      return inner.claimLock(args);
+    },
+    async stageRows(batch) {
+      calls.stageRows += 1;
+      return inner.stageRows(batch);
+    },
+    async readStaged(runId) {
+      calls.readStaged += 1;
+      return inner.readStaged(runId);
+    },
+    async promote(args) {
+      calls.promote += 1;
+      return inner.promote(args);
+    },
+    async releaseLock(args) {
+      calls.releaseLock += 1;
+      return inner.releaseLock(args);
+    },
+  };
+}
+
+const snapshot = (value) => JSON.parse(JSON.stringify(value));
+const untouched = (calls) => Object.values(calls).every((count) => count === 0);
+
+await check("no mappings refuses with a clear failure", async () => {
+  const store = makeSpyStore({ active: "run_prev" });
+  const result = await runCoverageImport({ store, rows: [], criteriaByRef, runId: "run_empty" });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, RUN_FAILURE.NO_ROWS);
+  assert.match(result.message, /no teaching-location mappings/i);
+});
+
+await check("no mappings claims no lock, stages nothing and promotes nothing", async () => {
+  const store = makeSpyStore({ active: "run_prev" });
+  await runCoverageImport({ store, rows: [], criteriaByRef, runId: "run_empty" });
+  assert.deepEqual(store.calls, {
+    getPointer: 0,
+    claimLock: 0,
+    stageRows: 0,
+    readStaged: 0,
+    promote: 0,
+    releaseLock: 0,
+  });
+});
+
+await check("no mappings leaves an existing active run exactly as it was", async () => {
+  const store = makeSpyStore({ active: "run_live" });
+  store.pointer.previous_run_id = "run_older";
+  store.pointer.promoted_at = "2026-12-01T09:00:00.000Z";
+  const before = snapshot(store.pointer);
+  const result = await runCoverageImport({ store, rows: [], criteriaByRef, runId: "run_empty" });
+  assert.equal(result.code, RUN_FAILURE.NO_ROWS);
+  assert.deepEqual(snapshot(store.pointer), before);
+  assert.equal(store.pointer.active_run_id, "run_live");
+  assert.equal(store.pointer.lock_run_id, "");
+});
+
+await check("no mappings refuses a dry run too", async () => {
+  const store = makeSpyStore({ active: "run_prev" });
+  const result = await runCoverageImport({
+    store,
+    rows: [],
+    criteriaByRef,
+    runId: "run_empty",
+    dryRun: true,
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, RUN_FAILURE.NO_ROWS);
+  assert.equal(untouched(store.calls), true);
+});
+
+await check("unseeded criteria are still reported ahead of the empty run", async () => {
+  const store = makeSpyStore();
+  const result = await runCoverageImport({ store, rows: [], criteriaByRef: {}, runId: "run_empty" });
+  assert.equal(result.code, RUN_FAILURE.NO_CRITERIA);
+  assert.equal(untouched(store.calls), true);
+});
+
 console.log(failed === 0 ? "\nAll coverage run checks passed." : `\n${failed} coverage run check(s) failed.`);
 if (failed > 0) process.exit(1);

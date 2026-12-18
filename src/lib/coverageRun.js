@@ -20,6 +20,7 @@ import { validateStagedRows } from "./criterionCoverage.js";
 
 export const RUN_FAILURE = {
   NO_CRITERIA: "no_criteria",
+  NO_ROWS: "no_rows",
   INVALID_ROWS: "invalid_rows",
   NO_POINTER: "no_pointer",
   LOCK_HELD: "lock_held",
@@ -30,6 +31,8 @@ export const RUN_FAILURE = {
 const MESSAGES = {
   [RUN_FAILURE.NO_CRITERIA]:
     "No criteria are seeded for this specification, so nothing can be measured against the official text. Seeding is blocked until the criteria are verified verbatim.",
+  [RUN_FAILURE.NO_ROWS]:
+    "No teaching-location mappings exist yet, so there is nothing to measure. Nothing was staged and the active coverage was left untouched.",
   [RUN_FAILURE.INVALID_ROWS]: "The staged rows failed validation, so the active coverage was left untouched.",
   [RUN_FAILURE.NO_POINTER]: "This specification has no coverage run record, so there is nothing safe to promote into.",
   [RUN_FAILURE.LOCK_HELD]: "Another coverage run is staging. Nothing was changed; try again shortly.",
@@ -61,6 +64,14 @@ export async function runCoverageImport({
 
   if (!Object.keys(criteriaByRef).length) {
     return failure(RUN_FAILURE.NO_CRITERIA, { expected: rows.length });
+  }
+
+  // Nothing to measure. This guard sits before the dry-run branch and before any
+  // store call: an empty run would otherwise claim the lock, stage nothing, read
+  // nothing back and then promote a run with no rows, moving the pointer away
+  // from live coverage.
+  if (!rows.length) {
+    return failure(RUN_FAILURE.NO_ROWS, { expected: 0 });
   }
 
   const validation = validateStagedRows(rows, criteriaByRef);

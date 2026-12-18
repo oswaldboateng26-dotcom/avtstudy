@@ -5,7 +5,8 @@ import { asItems } from "@/lib/study";
 import { httpError } from "@/lib/httpError";
 import { coverageSummary, validateCriteria } from "@/lib/criterionCoverage";
 import { runCoverageImport } from "@/lib/coverageRun";
-import { coverageMappings } from "@/lib/content/tlevel-management/criteria";
+import { coverageMappings, coreCriteria } from "@/lib/content/tlevel-management/criteria";
+import { runCriterionSeed } from "@/lib/criterionSeed";
 
 /**
  * The criterion measurement foundation.
@@ -232,4 +233,72 @@ export const stageCoverageRun = createServerFn({ method: "POST" })
     });
 
     return { ...result, runId, rowCount: rows.length, criteriaCount: criteria.length };
+  });
+
+/**
+ * Seeds the canonical criteria from the manifest.
+ *
+ * Administrator-only, and a dry run by default in spirit: `dryRun` reports the
+ * exact creates and updates and writes nothing. The manifest is validated before
+ * a single record is written, the specification is resolved by code and must be
+ * unique, and the write is one upsert keyed on the natural key. Nothing is
+ * reported as seeded until the records have been read back and compared against
+ * the manifest.
+ */
+export const seedCriteria = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ dryRun: z.boolean().optional() }))
+  .handler(async ({ data, context }) => {
+    requireAdmin(context.user);
+    const service = context.getBase44().asServiceRole;
+
+    const matches = asItems(await service.entities.Specification.filter({ code: SPEC_CODE }, { limit: 5 }));
+    if (matches.length !== 1) {
+      return {
+        ok: false,
+        code: "specification_not_unique",
+        matches: matches.map((spec) => ({ id: spec.id, code: spec.code })),
+        message:
+          matches.length === 0
+            ? "No specification with code 8715 is loaded, so nothing was seeded."
+            : "More than one specification with code 8715 exists, so nothing was seeded.",
+      };
+    }
+    const spec = matches[0];
+
+    const criteriaCheck = validateCriteria(coreCriteria);
+    if (!criteriaCheck.ok) {
+      return {
+        ok: false,
+        code: "criteria_invalid",
+        problems: criteriaCheck.problems,
+        message: "The manifest failed validation, so nothing was seeded.",
+      };
+    }
+
+    const store = {
+      listExisting(specificationId) {
+        return service.entities.Criterion.filter({ specification_id: specificationId }, { limit: 200 }).then(asItems);
+      },
+      upsert(payloads, options) {
+        return service.entities.Criterion.upsert(payloads, options);
+      },
+      // The entity layer defaults an omitted array to [] on create, so a
+      // criterion that prints no Range would otherwise carry a false empty one.
+      unsetRange({ specificationId, refs }) {
+        return service.entities.Criterion.updateMany(
+          { specification_id: specificationId, ref: { $in: refs } },
+          { $unset: { range: "" } },
+        );
+      },
+    };
+
+    const result = await runCriterionSeed({
+      store,
+      manifest: coreCriteria,
+      specificationId: spec.id,
+      dryRun: Boolean(data?.dryRun),
+    });
+
+    return { ...result, specificationId: spec.id, specCode: spec.code };
   });
