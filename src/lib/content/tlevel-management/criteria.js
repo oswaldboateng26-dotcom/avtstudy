@@ -1,14 +1,21 @@
+// Explicit extensions so the manifest also loads under plain Node, not only Vite.
+import { CORE_CRITERIA_SECTION_1 } from "./criteria-core-1.js";
+import { CORE_CRITERIA_SECTIONS_2_3 } from "./criteria-core-2-3.js";
+import { CORE_CRITERIA_SECTIONS_4_5 } from "./criteria-core-4-5.js";
+import { CORE_CRITERIA_SECTIONS_6_7 } from "./criteria-core-6-7.js";
+
 /**
  * The authoritative core criteria and the teaching-location mappings.
  *
- * Both arrays are deliberately empty. The 38 core criteria have been transcribed
- * from the official City & Guilds v1.5 specification (printed pages 48-76) and
- * character-verified against the source, but seeding awaits separate approval:
- * nothing is written here until that is granted, because a paraphrased Range or
- * learning requirement would make every later completeness claim unsound.
+ * `coreCriteria` holds all 38 official Core Content criteria, transcribed
+ * verbatim from the City & Guilds v1.5 specification (printed pages 48-76) and
+ * checked against the source page by page. The transcription lives in four
+ * per-section modules beside this file, in printed order; this module adds the
+ * source metadata so every entry is stamped identically.
  *
- * Each entry takes the shape below and the coverage module fills in the
- * mappings. Nothing else in the measurement foundation needs to change.
+ * `coverageMappings` is still empty: mapping a criterion to the AVT lesson that
+ * teaches it is the next phase, and inventing one would make every completeness
+ * claim unsound.
  *
  * coreCriteria entry:
  *   {
@@ -19,8 +26,8 @@
  *     has_explicit_range: true,
  *     range: ["<official range entry>", ...],
  *     learning_requirements: ["<official 'What do learners need to learn?' item>", ...],
+ *     source_page: "48-49",
  *     spec_version: "v1.5",
- *     source_page: "48-76",
  *     source_url: "...",
  *     requirement_type: "core_criterion",
  *     verification_status: "verified",
@@ -65,11 +72,25 @@ export const SOURCE = {
   code: "8715",
   version: "v1.5",
   printed_pages: "48-76",
+  last_verified: "2026-12-18",
   url: "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/centre_documents/t-level-technical-qualification-in-management-and-administration-specification-v1-5-pdf.pdf",
 };
 
-/** The 38 official core criteria. Empty until the source text is verified. */
-export const coreCriteria = [];
+/** The 38 official core criteria, in printed order. */
+export const coreCriteria = [
+  ...CORE_CRITERIA_SECTION_1,
+  ...CORE_CRITERIA_SECTIONS_2_3,
+  ...CORE_CRITERIA_SECTIONS_4_5,
+  ...CORE_CRITERIA_SECTIONS_6_7,
+].map((criterion, index) => ({
+  ...criterion,
+  requirement_type: "core_criterion",
+  spec_version: SOURCE.version,
+  source_url: SOURCE.url,
+  verification_status: "verified",
+  last_verified: SOURCE.last_verified,
+  sort_order: index + 1,
+}));
 
 /** One entry per teaching location per criterion. Empty until the criteria exist. */
 export const coverageMappings = [];
