@@ -1,16 +1,14 @@
 /**
  * The authoritative core criteria and the teaching-location mappings.
  *
- * Both arrays are deliberately empty. Seeding them requires every criterion
- * reference, title and Range requirement to be transcribed verbatim from the
- * official City & Guilds v1.5 specification (printed pages 48-76) and checked
- * page by page. That text could not be retrieved in full for this phase, so
- * nothing has been seeded: inventing or paraphrasing a Range would make every
- * later completeness claim unsound.
+ * Both arrays are deliberately empty. The 38 core criteria have been transcribed
+ * from the official City & Guilds v1.5 specification (printed pages 48-76) and
+ * character-verified against the source, but seeding awaits separate approval:
+ * nothing is written here until that is granted, because a paraphrased Range or
+ * learning requirement would make every later completeness claim unsound.
  *
- * When the verbatim text is confirmed, each entry takes the shape below and the
- * coverage module fills in the mappings. Nothing else in the measurement
- * foundation needs to change.
+ * Each entry takes the shape below and the coverage module fills in the
+ * mappings. Nothing else in the measurement foundation needs to change.
  *
  * coreCriteria entry:
  *   {
@@ -18,7 +16,9 @@
  *     section: 1,
  *     section_name: "Business Context",
  *     title: "<official title, verbatim>",
+ *     has_explicit_range: true,
  *     range: ["<official range entry>", ...],
+ *     learning_requirements: ["<official 'What do learners need to learn?' item>", ...],
  *     spec_version: "v1.5",
  *     source_page: "48-76",
  *     source_url: "...",
@@ -26,6 +26,18 @@
  *     verification_status: "verified",
  *     last_verified: "2026-12-18",
  *   }
+ *
+ * Criteria 3.3 and 5.1 print no Range statement. They carry
+ * has_explicit_range: false and the `range` property is omitted entirely — never
+ * null, never an empty array — so the two states ("no Range printed" and "Range
+ * not yet transcribed") stay distinguishable. Their learning requirements become
+ * the coverage target set in place of a Range.
+ *
+ * Three verified source readings must survive transcription exactly: 1.1 reads
+ * "not-for-profit/voluntary" with ordinary hyphens (correct as printed); 3.1
+ * lists "documentaries" among quality-assurance evidence; and 4.5 prints
+ * "se1ng spending limits". The last two are defects in the official document and
+ * are never silently corrected, because coverage is matched against this text.
  *
  * coverageMappings entry:
  *   {

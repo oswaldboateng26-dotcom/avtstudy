@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
 import { asItems } from "@/lib/study";
 import { httpError } from "@/lib/httpError";
-import { coverageSummary } from "@/lib/criterionCoverage";
+import { coverageSummary, validateCriteria } from "@/lib/criterionCoverage";
 import { runCoverageImport } from "@/lib/coverageRun";
 import { coverageMappings } from "@/lib/content/tlevel-management/criteria";
 
@@ -180,6 +180,20 @@ export const stageCoverageRun = createServerFn({ method: "POST" })
       ),
     );
     const criteriaByRef = Object.fromEntries(criteria.map((criterion) => [criterion.ref, criterion]));
+
+    // Criterion-level integrity is checked before a single row is built: a
+    // criterion whose official text is not transcribed must never reach staging.
+    const criteriaCheck = validateCriteria(criteria);
+    if (!criteriaCheck.ok) {
+      return {
+        ok: false,
+        code: "criteria_invalid",
+        message: "The criterion records are incomplete or contradictory, so nothing was staged.",
+        problems: criteriaCheck.problems,
+        rowCount: 0,
+        criteriaCount: criteria.length,
+      };
+    }
 
     // Resolve topics by spec_ref, so a re-import cannot break the link.
     const topics = asItems(await service.entities.Topic.filter({ specification_id: spec.id }, { limit: 400 }));

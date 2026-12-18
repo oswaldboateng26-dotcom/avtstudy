@@ -98,14 +98,14 @@
       "items": {
         "type": "string"
       },
-      "description": "Range entries this location discharges. Every entry must exist in the criterion's canonical range."
+      "description": "Coverage targets this location discharges, named one by one. Targets are the criterion's Range entries or, where the specification prints no Range, its learning-requirement entries. Every entry must exist verbatim in that criterion's target list, and a generic evidence sentence claims nothing on its own."
     },
     "range_missing": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Range entries this location does not discharge. A non-empty list keeps the row partial."
+      "description": "Coverage targets this location does not discharge. Together with range_covered it must account for every target of the criterion, so a row cannot stay silent about the requirements it ignores. A non-empty list keeps the row partial."
     },
     "spec_version": {
       "type": "string"

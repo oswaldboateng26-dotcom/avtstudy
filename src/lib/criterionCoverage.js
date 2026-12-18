@@ -16,8 +16,16 @@
  *   completeness can never be reached through specialism teaching.
  * - Two rows for the same location that disagree make the criterion
  *   inconsistent rather than letting one silently win.
- * - A range entry that is not in the canonical range makes the criterion
- *   inconsistent: coverage is measured against the official text or not at all.
+ * - A coverage entry that is not in the criterion's target list makes the
+ *   criterion inconsistent: coverage is measured against the official text or
+ *   not at all.
+ * - The target list is the criterion's Range or, where the specification prints
+ *   no Range, its learning requirements. Only an explicit
+ *   `has_explicit_range: false` selects the second, so every explicit-Range
+ *   criterion is measured exactly as it was before.
+ * - A row must account for every target: each one is either claimed as covered
+ *   or declared missing, so a location cannot stay silent about a requirement,
+ *   and a generic evidence sentence never stands in for named entries.
  * - A row is complete only when it has evidence, a learner activity, a
  *   verification date and the current specification version, and no gaps.
  * - A criterion is complete only when the union of its core rows covers the
@@ -57,8 +65,31 @@ function payloadOf(row) {
   });
 }
 
-function canonicalRange(criterion) {
-  return Array.isArray(criterion?.range) ? criterion.range : [];
+/**
+ * Whether the specification prints a Range statement for this criterion.
+ *
+ * Only an explicit `false` opts into learning-requirement coverage, so any
+ * criterion written before the flag existed — and any caller that omits it —
+ * keeps the explicit-range behaviour it had.
+ */
+export function isExplicitRangeCriterion(criterion) {
+  return criterion?.has_explicit_range !== false;
+}
+
+/**
+ * What coverage is measured against.
+ *
+ * Where the specification prints a Range, that list and nothing else. Where it
+ * prints none (3.3 and 5.1), the criterion's learning requirements become the
+ * target set, so coverage is still measured entry by entry against official
+ * wording instead of a single generic claim.
+ *
+ * An absent or untranscribed list returns an empty array, which callers treat as
+ * a defect rather than as "nothing to cover".
+ */
+export function coverageTargets(criterion) {
+  const list = isExplicitRangeCriterion(criterion) ? criterion?.range : criterion?.learning_requirements;
+  return Array.isArray(list) ? list : [];
 }
 
 /**
@@ -85,7 +116,7 @@ function rowShortfalls(row, criterion) {
   const reasons = [];
   if (row.content_origin !== ORIGIN.OFFICIAL) reasons.push("enrichment only");
   if (row.qualification_scope !== SCOPE.CORE) reasons.push("specialism only");
-  if (!(row.range_covered || []).length) reasons.push("no range claimed");
+  if (!(row.range_covered || []).length) reasons.push("no coverage claimed");
   if ((row.range_missing || []).length) reasons.push(`${row.range_missing.length} range gap(s)`);
   if (!ACTIVITY.includes(row.activity)) reasons.push("no learner activity");
   if (!EVIDENCE_SECTIONS.includes(row.evidence_section) || !String(row.evidence || "").trim()) {
@@ -103,12 +134,22 @@ function rowShortfalls(row, criterion) {
  * derivation rather than re-implementing it.
  */
 export function criterionStatus(criterion, rows = []) {
-  const range = canonicalRange(criterion);
+  const targets = coverageTargets(criterion);
+  const explicit = isExplicitRangeCriterion(criterion);
   const ref = criterion?.ref || "";
   const all = (rows || []).filter((row) => row && row.criterion_ref === ref);
 
   const problems = [];
-  if (!range.length) problems.push("canonical range is empty");
+  // Absent and empty are different states and are reported differently, so an
+  // untranscribed Range is never mistaken for a criterion that has none.
+  if (!explicit && criterion?.range !== undefined) {
+    problems.push("no printed range, but a range property is present");
+  }
+  if (!targets.length) {
+    if (!explicit) problems.push("no learning requirements transcribed");
+    else if (criterion?.range === undefined) problems.push("canonical range is not transcribed (absent)");
+    else problems.push("canonical range is empty");
+  }
 
   // One statement per location. Rows that agree collapse; rows that disagree
   // are a defect, and the safe answer is never "complete".
@@ -128,11 +169,11 @@ export function criterionStatus(criterion, rows = []) {
   // result, including the order of the locations and of the reasons.
   unique.sort((a, b) => (rowKey(a) < rowKey(b) ? -1 : rowKey(a) > rowKey(b) ? 1 : 0));
 
-  // Coverage is measured against the official range or not at all.
+  // Coverage is measured against the official target list or not at all.
   for (const row of unique) {
     for (const entry of [...(row.range_covered || []), ...(row.range_missing || [])]) {
-      if (range.length && !range.includes(entry)) {
-        problems.push(`unknown range entry "${entry}" on ${row.lesson_key || row.topic_ref || "topic"}`);
+      if (targets.length && !targets.includes(entry)) {
+        problems.push(`unknown coverage entry "${entry}" on ${row.lesson_key || row.topic_ref || "topic"}`);
       }
     }
   }
@@ -143,7 +184,7 @@ export function criterionStatus(criterion, rows = []) {
 
   const covered = new Set();
   for (const row of core) for (const entry of row.range_covered || []) covered.add(entry);
-  const missing = range.filter((entry) => !covered.has(entry));
+  const missing = targets.filter((entry) => !covered.has(entry));
   const completeRows = core.filter((row) => isRowComplete(row, criterion));
 
   let status;
@@ -157,7 +198,7 @@ export function criterionStatus(criterion, rows = []) {
     status = STATUS.COMPLETE;
   } else {
     status = STATUS.PARTIAL;
-    if (missing.length) reasons.push(`${missing.length} range requirement(s) not covered`);
+    if (missing.length) reasons.push(`${missing.length} coverage requirement(s) not covered`);
     // The correction: a union of partial rows is still partial.
     if (!completeRows.length) reasons.push("no single location is complete (evidence, activity and verification all required)");
   }
@@ -168,8 +209,9 @@ export function criterionStatus(criterion, rows = []) {
     section_name: criterion?.section_name || "",
     title: criterion?.title || "",
     requirement_type: criterion?.requirement_type || "core_criterion",
+    has_explicit_range: explicit,
     status,
-    covered: range.filter((entry) => covered.has(entry)),
+    covered: targets.filter((entry) => covered.has(entry)),
     missing,
     reasons,
     locations: unique.map((row) => ({
@@ -269,19 +311,95 @@ export function validateStagedRows(rows = [], criteriaByRef = {}) {
       problems.push(`specification version mismatch on ${row.criterion_ref}`);
     }
 
-    const range = canonicalRange(criterion);
-    if (!range.length) problems.push(`criterion ${row.criterion_ref} has no canonical range`);
-    for (const entry of [...(row.range_covered || []), ...(row.range_missing || [])]) {
-      if (!range.includes(entry)) problems.push(`unknown range entry "${entry}" on ${row.criterion_ref}`);
+    const targets = coverageTargets(criterion);
+    if (!targets.length) {
+      problems.push(
+        isExplicitRangeCriterion(criterion)
+          ? `criterion ${row.criterion_ref} has no canonical range`
+          : `criterion ${row.criterion_ref} has no learning requirements`,
+      );
     }
-    if (row.content_origin === ORIGIN.OFFICIAL && !(row.range_covered || []).length) {
-      problems.push(`official row with no range claimed on ${row.criterion_ref}`);
+    const coveredEntries = Array.isArray(row.range_covered) ? row.range_covered : [];
+    const missingEntries = Array.isArray(row.range_missing) ? row.range_missing : [];
+    for (const entry of [...coveredEntries, ...missingEntries]) {
+      if (!targets.includes(entry)) problems.push(`unknown coverage entry "${entry}" on ${row.criterion_ref}`);
+    }
+    if (row.content_origin === ORIGIN.OFFICIAL && !coveredEntries.length) {
+      problems.push(`official row with no coverage claimed on ${row.criterion_ref}`);
+    }
+    // Every target is either discharged here or declared missing. A row may not
+    // stay silent about the requirements it ignores, and one entry cannot be
+    // both.
+    const contradictory = coveredEntries.filter((entry) => missingEntries.includes(entry));
+    if (contradictory.length) {
+      problems.push(`entry "${contradictory[0]}" is both covered and missing on ${row.criterion_ref}`);
+    }
+    const unaccounted = targets.filter(
+      (entry) => !coveredEntries.includes(entry) && !missingEntries.includes(entry),
+    );
+    if (unaccounted.length) {
+      problems.push(`${unaccounted.length} coverage requirement(s) unaccounted for on ${row.criterion_ref}`);
     }
 
     const key = rowKey(row);
     const payload = payloadOf(row);
     if (seen.has(key) && seen.get(key) !== payload) problems.push(`two rows for ${key} disagree`);
     seen.set(key, payload);
+  }
+
+  return { ok: problems.length === 0, problems: [...new Set(problems)] };
+}
+
+/**
+ * Validates the criterion records themselves, before any row is built.
+ *
+ * This is the gate that keeps an untranscribed criterion out of staging. The
+ * three states of `range` are deliberately distinct:
+ *
+ * - an explicit-Range criterion with `range` absent  → never transcribed;
+ * - an explicit-Range criterion with `range: []`     → transcribed as empty;
+ * - a no-Range criterion with no `range` property    → correct (3.3 and 5.1).
+ *
+ * A no-Range criterion that carries `range` at all is contradictory and is
+ * rejected, whatever the array holds.
+ */
+export function validateCriteria(criteria = []) {
+  const problems = [];
+  const seen = new Set();
+
+  for (const criterion of criteria) {
+    if (!criterion || typeof criterion !== "object") {
+      problems.push("a criterion is not an object");
+      continue;
+    }
+    const ref = criterion.ref || "";
+    if (!ref) {
+      problems.push("a criterion has no reference");
+      continue;
+    }
+    if (seen.has(ref)) problems.push(`duplicate criterion reference "${ref}"`);
+    seen.add(ref);
+
+    if (typeof criterion.has_explicit_range !== "boolean") {
+      problems.push(`${ref} does not state whether the specification prints a Range`);
+    }
+
+    const carriesRange = criterion.range !== undefined;
+    const range = Array.isArray(criterion.range) ? criterion.range : null;
+
+    if (criterion.has_explicit_range === false) {
+      if (carriesRange) problems.push(`${ref} has no printed Range but carries a range property`);
+    } else if (!carriesRange) {
+      problems.push(`${ref} has a printed Range that is not transcribed (range absent)`);
+    } else if (range === null) {
+      problems.push(`${ref} has a range property that is not an array`);
+    } else if (range.length === 0) {
+      problems.push(`${ref} has a printed Range transcribed as empty`);
+    }
+
+    if (!Array.isArray(criterion.learning_requirements) || criterion.learning_requirements.length === 0) {
+      problems.push(`${ref} has no learning requirements transcribed`);
+    }
   }
 
   return { ok: problems.length === 0, problems: [...new Set(problems)] };

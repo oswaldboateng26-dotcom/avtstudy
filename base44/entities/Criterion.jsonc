@@ -33,12 +33,23 @@
       "type": "string",
       "description": "Official criterion title, transcribed from the specification. Never AVT lesson wording."
     },
+    "has_explicit_range": {
+      "type": "boolean",
+      "description": "true when the specification prints a Range statement for this criterion. false only where none is printed (3.3 and 5.1). Never inferred at runtime: only an explicit false selects learning-requirement coverage."
+    },
     "range": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Every official Range requirement for this criterion, one entry each, transcribed verbatim. Coverage is measured against this list and nothing else."
+      "description": "Every official Range requirement for this criterion, one entry each, transcribed verbatim. Absent when the specification prints no Range: never null, never an empty array. Coverage is measured against this list or, where absent, against learning_requirements."
+    },
+    "learning_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Every 'What do learners need to learn?' item for this criterion, verbatim and in printed order, one entry each. The coverage target set for a criterion with no printed Range."
     },
     "spec_version": {
       "type": "string",
@@ -79,8 +90,9 @@
     "ref",
     "section",
     "title",
-    "range",
-    "spec_version"
+    "spec_version",
+    "has_explicit_range",
+    "learning_requirements"
   ],
   "rls": {
     "read": {

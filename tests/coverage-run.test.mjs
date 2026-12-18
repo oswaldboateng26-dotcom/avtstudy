@@ -244,5 +244,112 @@ await check("every failure leaves the previous run readable", async () => {
   assert.equal(store.pointer.lock_run_id, "");
 });
 
+console.log("— criteria without an explicit Range —");
+
+// 3.3 and 5.1 print no Range statement, so their learning requirements are the
+// coverage target set. Before this change the two of them made every run
+// unpromotable, because "no canonical range" failed row validation.
+const noRangeCriteria = {
+  "3.3": {
+    ref: "3.3",
+    section: 3,
+    section_name: "Quality and Compliance",
+    title: "The role of regulatory bodies and inspections.",
+    has_explicit_range: false,
+    learning_requirements: ["regulatory bodies per industry", "the powers of regulators"],
+    spec_version: "v1.5",
+    requirement_type: "core_criterion",
+  },
+  "5.1": {
+    ref: "5.1",
+    section: 5,
+    section_name: "Policies and Procedures",
+    title: "How organisations develop policies and procedures and why.",
+    has_explicit_range: false,
+    learning_requirements: ["policy versus procedure", "how policies are approved"],
+    spec_version: "v1.5",
+    requirement_type: "core_criterion",
+  },
+};
+
+const noRangeRows = (runId) =>
+  ["3.3", "5.1"].map((ref) => ({
+    criterion_ref: ref,
+    topic_ref: `Topic ${ref}`,
+    lesson_key: "l1",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: `Teaches the ${ref} requirements`,
+    activity: "check",
+    range_covered: noRangeCriteria[ref].learning_requirements,
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-18",
+    run_id: runId,
+  }));
+
+await check("a run containing 3.3 and 5.1 stages and promotes", async () => {
+  const store = makeStore({ active: "run_prev" });
+  const result = await runCoverageImport({
+    store,
+    rows: noRangeRows("run_nr"),
+    criteriaByRef: noRangeCriteria,
+    runId: "run_nr",
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.promoted, true);
+  assert.equal(store.pointer.active_run_id, "run_nr");
+  assert.equal(store.pointer.previous_run_id, "run_prev");
+});
+
+await check("a no-Range dry run writes nothing", async () => {
+  const store = makeStore({ active: "run_prev" });
+  const result = await runCoverageImport({
+    store,
+    rows: noRangeRows("run_nr"),
+    criteriaByRef: noRangeCriteria,
+    runId: "run_nr",
+    dryRun: true,
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.dryRun, true);
+  assert.equal(store.calls.staged, 0);
+  assert.equal(store.calls.promoted, 0);
+  assert.equal(store.pointer.active_run_id, "run_prev");
+});
+
+await check("an unaccounted learning requirement refuses and leaves the active run alone", async () => {
+  const store = makeStore({ active: "run_prev" });
+  const bad = noRangeRows("run_nr");
+  bad[0] = { ...bad[0], range_covered: ["regulatory bodies per industry"], range_missing: [] };
+  const result = await runCoverageImport({
+    store,
+    rows: bad,
+    criteriaByRef: noRangeCriteria,
+    runId: "run_nr",
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, RUN_FAILURE.INVALID_ROWS);
+  assert.equal(store.calls.staged, 0);
+  assert.equal(store.pointer.active_run_id, "run_prev");
+});
+
+await check("an untranscribed criterion refuses before any write", async () => {
+  const store = makeStore({ active: "run_prev" });
+  const broken = { ...criteriaByRef, "1.2": { ...criterion, range: [] } };
+  const result = await runCoverageImport({
+    store,
+    rows: rows("run_1"),
+    criteriaByRef: broken,
+    runId: "run_1",
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, RUN_FAILURE.INVALID_ROWS);
+  assert.equal(store.calls.staged, 0);
+  assert.equal(store.calls.promoted, 0);
+  assert.equal(store.pointer.active_run_id, "run_prev");
+});
+
 console.log(failed === 0 ? "\nAll coverage run checks passed." : `\n${failed} coverage run check(s) failed.`);
 if (failed > 0) process.exit(1);

@@ -56,6 +56,8 @@ export default function CriterionTable({ criteria = [] }) {
     <div className="space-y-2">
       {criteria.map((criterion) => {
         const total = criterion.covered.length + criterion.missing.length;
+        // 3.3 and 5.1 print no Range, so their targets are learning requirements.
+        const noun = criterion.has_explicit_range === false ? "requirement" : "range";
         return (
           <details key={criterion.ref} className="group rounded-xl border border-border bg-card">
             <summary className="flex cursor-pointer flex-wrap items-center gap-3 px-4 py-3">
@@ -64,7 +66,7 @@ export default function CriterionTable({ criteria = [] }) {
               </span>
               <span className="min-w-0 flex-1 text-sm font-medium text-slate-900">{criterion.title}</span>
               <span className="text-xs tabular-nums text-muted-foreground">
-                {criterion.covered.length}/{total} range
+                {criterion.covered.length}/{total} {noun}
               </span>
               <span className={`rounded-full px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-wide ${TONE[criterion.status] || TONE.missing}`}>
                 {criterion.status}
@@ -84,7 +86,7 @@ export default function CriterionTable({ criteria = [] }) {
 
               {criterion.missing.length ? (
                 <p className="text-sm text-red-700">
-                  <span className="font-semibold">Outstanding range: </span>
+                  <span className="font-semibold">Outstanding {noun}: </span>
                   {criterion.missing.join(", ")}
                 </p>
               ) : null}
