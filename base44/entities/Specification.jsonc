@@ -13,14 +13,12 @@
       "enum": [
         "a_level",
         "t_level",
-        "v_level",
-        "btec"
+        "v_level"
       ],
       "enumColors": [
         "blue",
         "green",
-        "purple",
-        "yellow"
+        "purple"
       ]
     },
     "awarding_body": {
