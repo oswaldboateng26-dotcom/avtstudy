@@ -301,7 +301,7 @@ export const people3Lessons = {
     "Each initiative has advantages, limitations and accessibility considerations.",
     "Evaluate using baseline and follow-up data, staff feedback, absence, turnover and satisfaction while protecting confidentiality."
   ]
-}
+},
     {
   "key": "l6",
   "title": "Staff development, induction, CPD and employee engagement",
