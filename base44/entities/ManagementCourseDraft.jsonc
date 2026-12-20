@@ -56,6 +56,12 @@
     },
     "source_version": {
       "type": "string"
+    },
+    "part_index": {
+      "type": "number"
+    },
+    "part_count": {
+      "type": "number"
     }
   },
   "required": [
