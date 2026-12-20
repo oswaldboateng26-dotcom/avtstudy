@@ -183,6 +183,24 @@ export const coverageMappings = [
     last_verified: "2026-12-20"
   },
   {
+    criterion_ref: "1.10",
+    topic_ref: "Business Behaviours",
+    lesson_key: "l4",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches integrity as honesty, dependability and consistent moral principles, and shows how respect is demonstrated through courtesy, listening, fair treatment, confidentiality and reliable follow-through. Learners apply these behaviours to stakeholder situations.",
+    activity: "practise",
+    range_covered: [
+      "Values - Integrity, respect."
+    ],
+    range_missing: [
+      "Culture - Principles, core beliefs, mission statements, vision."
+    ],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
     criterion_ref: "3.1",
     topic_ref: "Quality Compliance 1",
     lesson_key: "l1",
