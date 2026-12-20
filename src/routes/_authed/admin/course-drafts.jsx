@@ -136,6 +136,7 @@ function ManagementCourseDraftsPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-semibold text-primary">{draft.topic_ref}</span>
+                        {draft.part_count > 1 ? <span className="text-xs text-muted-foreground">Part {draft.part_index} of {draft.part_count}</span> : null}
                         <Status status={draft.status} />
                       </div>
                       <h4 className="mt-1 font-semibold text-slate-900">{draft.topic_title}</h4>
