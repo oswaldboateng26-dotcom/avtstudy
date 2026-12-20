@@ -142,6 +142,8 @@ Structure is the pattern of roles, reporting lines and groupings that decides wh
 - **Matrix** — staff report to both a function and a project. Good for sharing expertise; can create conflicting priorities.
 - **Flat** — few management layers. Fast decisions and short communication chains, but managers can be overloaded and progression unclear.
 
+[[interactive-diagram:organisation-structures]]
+
 Four terms describe the shape of that structure:
 
 - **Chain of command** — the line of authority from senior to junior.
