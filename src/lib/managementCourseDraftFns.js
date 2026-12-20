@@ -7,6 +7,24 @@ import { managementAndAdministration } from "@/lib/content/tlevel-management/ind
 
 const SPEC_CODE = "8715";
 const CORE_COMPONENT = "Core component — examined content";
+const MAX_DRAFT_RECORD_BYTES = 80_000;
+
+function splitTopicLessons(payload) {
+  const parts = [];
+  let current = [];
+  for (const lesson of payload.lessons || []) {
+    const candidate = [...current, lesson];
+    const size = new TextEncoder().encode(JSON.stringify({ ...payload, lessons: candidate })).length;
+    if (current.length && size > MAX_DRAFT_RECORD_BYTES) {
+      parts.push(current);
+      current = [lesson];
+    } else {
+      current = candidate;
+    }
+  }
+  if (current.length || !parts.length) parts.push(current);
+  return parts;
+}
 
 function requireAdmin(user) {
   if (!user || user.role !== "admin") throw httpError(403, "This area is for administrators.");
