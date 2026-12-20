@@ -23,7 +23,7 @@ const lessonsByTopic = {
 const topics = [...coreTopics, ...coreTopics2, ...coreTopics3, businessBehavioursTopic];
 const topicRefs = new Set(topics.map((topic) => topic.ref));
 
-assert.equal(coverageMappings.length, 10);
+assert.equal(coverageMappings.length, 15);
 assert.equal(new Set(coverageMappings.map((row) => row.criterion_ref)).size, coverageMappings.length);
 
 for (const mapping of coverageMappings) {
@@ -49,7 +49,7 @@ for (const mapping of coverageMappings) {
   assert.equal(mapping.last_verified, "2026-12-20");
 }
 
-const expectedStatuses = { "1.2": "complete", "1.10": "complete", "2.1": "complete", "2.2": "complete", "3.1": "complete", "5.1": "complete", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
+const expectedStatuses = { "1.2": "complete", "1.10": "complete", "2.1": "complete", "2.2": "complete", "2.3": "complete", "2.4": "complete", "2.5": "complete", "2.6": "complete", "2.7": "complete", "3.1": "complete", "5.1": "complete", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
 for (const mapping of coverageMappings) {
   assert.equal(
     criterionStatus(criteriaByRef[mapping.criterion_ref], [mapping]).status,
@@ -67,11 +67,23 @@ assert.match(peopleLaw.understand, /employee lifecycle/i);
 assert.match(peopleRecruitment.understand, /Recruitment channels/);
 assert.match(peopleRecruitment.understand, /employment status/i);
 assert.match(peopleRecruitment.practise, /person specification/i);
+const peopleEdi = people3Lessons["People 3"][3];
+const peopleWellbeing = people3Lessons["People 3"][4];
+const peopleDevelopment = people3Lessons["People 3"][5];
+const peopleTeams = people3Lessons["People 3"][6];
+assert.match(peopleEdi.understand, /protected characteristics/);
+assert.match(peopleEdi.understand, /groupthink/);
+assert.match(peopleWellbeing.understand, /Employee Assistance Programme/);
+assert.match(peopleWellbeing.understand, /Demands.*Control.*Support/s);
+assert.match(peopleDevelopment.understand, /SMART/);
+assert.match(peopleDevelopment.understand, /employee voice/i);
+assert.match(peopleTeams.understand, /Belbin/);
+assert.match(peopleTeams.understand, /recorded minutes/i);
 
 const result = validateStagedRows(coverageMappings, criteriaByRef);
 assert.equal(result.ok, true, result.problems.join("; "));
 
-console.log("PASS  ten evidence mappings point to real core teaching and activities");
+console.log("PASS  fifteen evidence mappings point to real core teaching and activities");
 console.log("PASS  every official target is explicitly covered or recorded as missing");
-console.log("PASS  all ten mapped criteria are complete against their canonical targets");
+console.log("PASS  all fifteen mapped criteria are complete against their canonical targets");
 console.log("PASS  staged mappings pass canonical validation");
