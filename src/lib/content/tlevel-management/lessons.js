@@ -335,7 +335,17 @@ Explain how the lived culture conflicts with the stated mission and values. Reco
 
 **Model answer**
 
-The organisation's behaviour does not match its stated values. Hiding mistakes conflicts with integrity because records and reporting are not honest; dismissing complaints and interrupting junior colleagues conflict with respect because people are not listened to or treated as contributors. Managers should introduce a safe, non-retaliatory route for raising concerns and review how complaints are acknowledged and resolved. They should also model respectful meeting behaviour, invite contributions and monitor staff feedback. Publishing new values without changing leadership behaviour would not repair the culture.`,
+The organisation's behaviour does not match its stated values. Hiding mistakes conflicts with integrity because records and reporting are not honest; dismissing complaints and interrupting junior colleagues conflict with respect because people are not listened to or treated as contributors. Managers should introduce a safe, non-retaliatory route for raising concerns and review how complaints are acknowledged and resolved. They should also model respectful meeting behaviour, invite contributions and monitor staff feedback. Publishing new values without changing leadership behaviour would not repair the culture.
+
+## Activity 5 — Plan a culture change
+
+A national charity has merged two regional teams. Staff report that the new structure has created an “us and them” culture. Volunteers feel ignored, service users experience inconsistent responses and managers promote the charity's values on its website but do not discuss them in team meetings.
+
+Explain the likely effects on three stakeholder groups. Recommend a practical plan to embed the values and reduce resistance. Include one internal and one external method of demonstrating the culture.
+
+**Model answer**
+
+Employees may lose trust, motivation and retention; volunteers may withdraw because they feel their contribution is not valued; service users may receive inconsistent support and lose confidence. The charity should explain the purpose of the merger, involve staff and volunteers in designing shared ways of working, agree observable behaviours linked to its values, train managers, include the behaviours in induction and supervision, recognise examples and provide a safe feedback route. It should monitor staff and volunteer feedback, response consistency and complaints, then adjust the approach. Internally it could use team briefings and induction materials; externally it could align its website, email signatures and service communications with the values. Leaders must model the behaviours or the message will not be credible.`,
       check: [
         {
           prompt: "In which structure does an employee most often have two managers?",
