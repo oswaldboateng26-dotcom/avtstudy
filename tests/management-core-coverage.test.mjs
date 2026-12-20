@@ -21,7 +21,7 @@ const lessonsByTopic = {
 const topics = [...coreTopics, ...coreTopics2, ...coreTopics3, businessBehavioursTopic];
 const topicRefs = new Set(topics.map((topic) => topic.ref));
 
-assert.equal(coverageMappings.length, 7);
+assert.equal(coverageMappings.length, 8);
 assert.equal(new Set(coverageMappings.map((row) => row.criterion_ref)).size, coverageMappings.length);
 
 for (const mapping of coverageMappings) {
@@ -47,7 +47,7 @@ for (const mapping of coverageMappings) {
   assert.equal(mapping.last_verified, "2026-12-20");
 }
 
-const expectedStatuses = { "1.2": "partial", "3.1": "partial", "5.1": "partial", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
+const expectedStatuses = { "1.2": "partial", "1.10": "partial", "3.1": "partial", "5.1": "partial", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
 for (const mapping of coverageMappings) {
   assert.equal(
     criterionStatus(criteriaByRef[mapping.criterion_ref], [mapping]).status,
@@ -61,5 +61,5 @@ assert.equal(result.ok, true, result.problems.join("; "));
 
 console.log("PASS  seven evidence mappings point to real core teaching and activities");
 console.log("PASS  every official target is explicitly covered or recorded as missing");
-console.log("PASS  three criteria remain honestly partial; four Business Behaviours criteria remain complete");
+console.log("PASS  four criteria remain honestly partial; four Business Behaviours criteria remain complete");
 console.log("PASS  staged mappings pass canonical validation");
