@@ -648,7 +648,9 @@ export const coverageMappings = [
     evidence: "Explains human resources, customer needs, business focus and priorities, competitors, KPIs, growth and globalisation as drivers of change; applies SWOT and PESTLE to internal and external factors and evaluates risks of acting or failing to change.",
     activity: "practise",
     range_covered: [
-      "Drivers of change - Human resources, changes in customers' needs, changes in business focus or organisational priorities, competitors, key performance indicators (KPIs), business growth, globalisation."
+      "Drivers - Human resources, changes in customer’s needs, changes in business focus/organisational priorities, competitors, Key Performance Indicators, business growth and globalisation.",
+      "SWOT - Strengths, Weaknesses, Opportunities, Threats.",
+      "PESTLE - Political, Economic, Social, Technological, Legal, Environmental."
     ],
     range_missing: [],
     spec_version: "v1.5",
@@ -664,7 +666,7 @@ export const coverageMappings = [
     evidence: "Explains why continuous improvement is needed in response to strategy, competition, global markets, informed consumers and dynamic environments; compares Kaizen and TQM; and evaluates innovation, customer outcomes, employee engagement and staff retention.",
     activity: "practise",
     range_covered: [
-      "Continuous improvement - Reasons - company strategy, competition, global marketplace, informed consumers, dynamic environments."
+      "Reasons - Company strategy, competition, global marketplace, informed consumers, dynamic environments."
     ],
     range_missing: [],
     spec_version: "v1.5",
@@ -680,7 +682,8 @@ export const coverageMappings = [
     evidence: "Compares Lewin, Kotter's eight steps, Nudge Theory, McKinsey 7S, ADKAR and the Kubler-Ross change curve; explains stages, strengths, limitations, ethical use and selection for different organisational contexts.",
     activity: "practise",
     range_covered: [
-      "Models - Lewin's Change Management Model, Kotter's 8 Step Change Model, Nudge Theory, McKinsey 7S Model, ADKAR Model, Kubler-Ross Change Curve."
+      "Theories - Kotter's change management theory, Nudge Theory.",
+      "Models - Lewin's Change Management Model, McKinsey 7 S Model, ADKAR model, Kubler-Ross."
     ],
     range_missing: [],
     spec_version: "v1.5",
@@ -696,7 +699,7 @@ export const coverageMappings = [
     evidence: "Explains PRINCE/PRINCE2 governance, Agile iterative delivery, Scrum roles and sprints, and Six Sigma DMAIC; compares strengths, limitations and project suitability and connects methods to the project life cycle.",
     activity: "practise",
     range_covered: [
-      "Methodologies - Six Sigma, PRINCE, Agile, Scrum."
+      "Methodologies - Six Sigma, PRINCE, Agile, SCRUM."
     ],
     range_missing: [],
     spec_version: "v1.5",
@@ -712,7 +715,7 @@ export const coverageMappings = [
     evidence: "Teaches dashboards, planning and scheduling, collaboration and document storage, reporting, critical-path/flow analysis, flowcharts, Gantt, PERT and Pareto charts, resource utilisation, budgets, PID and plan-on-a-page.",
     activity: "practise",
     range_covered: [
-      "Tools and approaches - Dashboards, planning and scheduling, collaboration tools, document storage, reporting, critical flow analysis, flowcharts, Gantt charts, PERT charts, Pareto charts, resource utilisation, project budget, Project Initiation Document (PID), project plan on a page."
+      "Tools and approaches - Dashboards, planning and scheduling, collaboration, storing documentation, reporting, generating diagrams (Gantt charts, Critical flow analysis, flowcharts, PERT, Pareto), resource management (including utilisation), managing the overall project budget, Project Initiation Document (PID), plan-on-a-page."
     ],
     range_missing: [],
     spec_version: "v1.5",
@@ -728,7 +731,9 @@ export const coverageMappings = [
     evidence: "Covers primary, secondary, quantitative and qualitative research; statements, logs, reports and data as evidence; decision matrices and cost-benefit analysis; feedback, surveys, field trials and post-mortems; and evidence-based conclusions, justifications and lessons learned.",
     activity: "practise",
     range_covered: [
-      "Research and evaluation - Research methods (primary, secondary, quantitative, qualitative), evidence (statements, logs, reports, data), decision-making tools (decision matrices, cost-benefit analysis), evaluation methods (feedback, surveys, post-mortems), conclusions and justifications."
+      "Research - Primary, secondary, quantitative, qualitative, case study, group discussion, survey, observations, field trials/test runs.",
+      "Evidence - Statements, testimonies, logs, reports, data, use of decision making tools/matrices, cost benefit analysis, Return on Investment (RoI).",
+      "Evaluation - Validity, reliability, analysis, feedback, surveys, project post-mortem, judgements, conclusions, justifications, lessons learned, outputs from decision making tools/matrices."
     ],
     range_missing: [],
     spec_version: "v1.5",
