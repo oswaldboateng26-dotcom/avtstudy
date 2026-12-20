@@ -1,0 +1,118 @@
+{
+  "name": "ContentDraft",
+  "type": "object",
+  "description": "AI-assisted teaching drafts. These records are never student-facing and never publish themselves.",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "criterion_id": {
+      "type": "string"
+    },
+    "criterion_ref": {
+      "type": "string"
+    },
+    "spec_version": {
+      "type": "string"
+    },
+    "topic_id": {
+      "type": "string"
+    },
+    "topic_title": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "lesson_payload": {
+      "type": "object",
+      "description": "Structured lesson in the AVT Study Understand, Example, Practise, Check format."
+    },
+    "source_targets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_map": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "review_report": {
+      "type": "object"
+    },
+    "generation_model": {
+      "type": "string"
+    },
+    "review_model": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "awaiting_human_review",
+        "needs_revision",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "red",
+        "green",
+        "gray"
+      ],
+      "default": "awaiting_human_review"
+    },
+    "human_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "specification_id",
+    "criterion_id",
+    "criterion_ref",
+    "spec_version",
+    "title",
+    "lesson_payload",
+    "source_targets",
+    "coverage_map",
+    "review_report",
+    "status",
+    "human_status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
