@@ -13,7 +13,7 @@ export const lessonsByRef = {
       key: "l1",
       title: "Purpose and ownership: why organisations exist and who owns them",
       objective:
-        "Explain the purpose of different organisations, distinguish the main ownership types, and describe what each type means for how work is managed and administered.",
+        "Explain how sector, size, purpose and ownership shape organisations, distinguish vision, mission and values, and describe the consequences for management and administration.",
       minutes: 30,
       understand: `## Why organisations exist
 
@@ -163,16 +163,17 @@ A growing training provider has 8 employees, one owner-manager and a mission to 
         },
       ],
       recap: [
-        "Sector describes purpose and ownership: private, public or third.",
+        "Sector describes purpose and ownership: private, public or third; size influences the scale and formality of administration.",
+        "Vision describes the desired future, mission explains the organisation’s work and values guide behaviour.",
         "Legal form decides liability, who decides, what must be filed and where money comes from.",
-        "Strong answers link ownership to consequences for management and administration, not just label the type.",
+        "Strong answers link sector, size, purpose and ownership to consequences for management and administration."
       ],
     },
     {
       key: "l2",
       title: "Structure and culture: how organisations organise and behave",
       objective:
-        "Distinguish common organisational structures and cultures, and explain how each affects decision-making, communication and administrative work.",
+        "Explain organisational structures, functions and roles, and analyse how culture and values affect stakeholders, behaviour, communication and organisational change.",
       minutes: 30,
       understand: `## Structure: how work is divided
 
@@ -382,7 +383,9 @@ Employees may lose trust, motivation and retention; volunteers may withdraw beca
       recap: [
         "Structure divides work and authority: functional, divisional, matrix or flat.",
         "Span of control, chain of command and centralisation describe how that authority operates.",
-        "Handy's power, role, task and person cultures explain how decisions really get made.",
+        "Handy’s power, role, task and person cultures explain how decisions really get made.",
+        "Functions such as finance, HR, ICT, operations and marketing depend on one another; roles carry different authority and accountability.",
+        "Culture affects employees, customers, suppliers, funders and communities, and must be embedded in daily systems and behaviour.",
         "Each pairing of structure and culture trades speed against control and documentation.",
       ],
     },
