@@ -14,8 +14,8 @@ import { CORE_CRITERIA_SECTIONS_6_7 } from "./criteria-core-6-7.js";
  * source metadata so every entry is stamped identically.
  *
  * `coverageMappings` contains the evidence-reviewed rows to date:
- * Business Behaviours 7.1–7.4, plus partial evidence for 1.2, 3.1 and 5.1.
- * Partial rows explicitly name both covered and missing official targets.
+ * Business Behaviours 7.1–7.4, plus partial evidence for 1.2, 1.10, 3.1
+ * and 5.1. Partial rows explicitly name covered and missing official targets.
  * All other criteria remain unmapped until their teaching is inspected
  * requirement by requirement; absence means missing, not assumed coverage.
  *
