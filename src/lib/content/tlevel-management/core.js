@@ -252,6 +252,43 @@ Identify the stakeholder, state their interest, then state the consequence of ig
     ],
   },
   {
+    ref: "Business Context 3",
+    title: "Business environment, impact, governance and digital change",
+    component: "Core component — examined content",
+    summary: "The external environment, CSR, legal entity types, objectives and strategy, regulatory frameworks and the impact of digital technologies.",
+    minutes: 195,
+    notes: `This topic extends Business Context 1 and 2. It teaches how organisations operate in changing environments, their economic/social/environmental impacts, legal structures, objectives and strategy, compliance frameworks and digital transformation. Learners should apply concepts to different organisation types and explain operational consequences.`,
+    objectives: [
+      "Analyse regional, political, social, economic, technological and cultural environments",
+      "Evaluate economic, social and environmental impacts and CSR approaches",
+      "Compare legal entity types, liability, governance and reasons for choosing a structure",
+      "Translate organisational aims into SMART objectives, strategies, plans and KPIs",
+      "Explain major regulatory frameworks, regulator roles and compliance systems",
+      "Evaluate the cost, training, process and operational impacts of emerging technologies"
+    ],
+    keyTerms: [
+      "CSR — organisational responsibility for the economic, social and environmental effects of its activities",
+      "Circular economy — keeping products and materials in use through repair, reuse, refurbishment and recycling",
+      "Legal entity — a form under which an organisation is legally recognised",
+      "SMART objective — specific, measurable, achievable, relevant and time-bound",
+      "Due diligence — reasonable steps to understand and manage risks"
+    ],
+    misconceptions: [
+      "A social enterprise is not one specific legal form",
+      "A franchise is a contractual business model, not a legal entity type",
+      "Limited liability does not remove all director or organisational responsibilities",
+      "A CSR claim must be supported by evidence and not merely marketing",
+      "Technology does not improve performance automatically; processes, training and security must be addressed"
+    ],
+    examTips: [
+      "Distinguish sector, legal entity, purpose and business model",
+      "Link external factors to specific operational consequences and management responses",
+      "Evaluate CSR using evidence and consider economic, social and environmental effects",
+      "When comparing legal forms, discuss ownership, liability, governance, finance and reporting",
+      "For technology questions, evaluate cost, training, process change, security and operational effectiveness"
+    ]
+  },
+  {
     ref: "Project 1",
     title: "Project planning, tools and risk",
     component: "Core component — examined content",
