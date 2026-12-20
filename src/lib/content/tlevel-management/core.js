@@ -1,7 +1,7 @@
 // T Level Management and Administration (City & Guilds 8715) — core component.
-// Platform-written revision content aligned to the published core content areas:
-// business context, project and change management, people and business behaviours,
-// quality and compliance, plus preparation for the employer-set project.
+// Platform-written revision content aligned to all seven published core sections:
+// business context, people, quality and compliance, finance, policies and procedures,
+// project and change management, and business behaviours, plus employer-set project preparation.
 
 export const coreMeta = {
   slug: "t-level-management-and-administration",
