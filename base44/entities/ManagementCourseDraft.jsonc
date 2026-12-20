@@ -1,0 +1,91 @@
+{
+  "name": "ManagementCourseDraft",
+  "type": "object",
+  "description": "Admin-only staged Management and Administration core topic content. Records are review copies and never student-facing.",
+  "properties": {
+    "specification_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "topic_ref": {
+      "type": "string"
+    },
+    "topic_title": {
+      "type": "string"
+    },
+    "existing_topic_id": {
+      "type": "string"
+    },
+    "existing_status": {
+      "type": "string"
+    },
+    "proposed_status": {
+      "type": "string"
+    },
+    "topic_payload": {
+      "type": "object",
+      "description": "Full proposed topic content including teaching, practice and answer keys, held in this admin-only entity until separately applied."
+    },
+    "lesson_count": {
+      "type": "number"
+    },
+    "knowledge_check_count": {
+      "type": "number"
+    },
+    "model_answer_count": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_review",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "pending_review"
+    },
+    "review_note": {
+      "type": "string"
+    },
+    "source_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "specification_id",
+    "run_id",
+    "topic_ref",
+    "topic_title",
+    "topic_payload",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
