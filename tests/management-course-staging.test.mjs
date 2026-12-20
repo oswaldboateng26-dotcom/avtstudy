@@ -8,6 +8,7 @@ const entity = JSON.parse(readFileSync(new URL("../base44/entities/ManagementCou
 assert.match(server, /\.middleware\(\[requireUser\]\)/);
 assert.match(server, /requireAdmin\(context\.user\)/);
 assert.match(server, /Expected 14 core and employer-set project topics/);
+assert.match(server, /There are already \$\{pendingDrafts\.length\} pending course-review records/);
 assert.match(server, /Expected 44 lessons/);
 assert.match(server, /Expected 160 knowledge checks/);
 assert.match(server, /MAX_DRAFT_RECORD_BYTES = 80_000/);
