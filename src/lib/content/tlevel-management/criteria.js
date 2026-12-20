@@ -93,4 +93,72 @@ export const coreCriteria = [
 }));
 
 /** One entry per teaching location per criterion. Empty until the criteria exist. */
-export const coverageMappings = [];
+export const coverageMappings = [
+  {
+    criterion_ref: "7.1",
+    topic_ref: "Business Behaviours",
+    lesson_key: "l1",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches verbal, non-verbal, written and visual communication; interpersonal and active-listening skills; audience, purpose and medium adaptation; professional versus personal communication; house style and procedures; and online/offline, attraction, push and pull marketing.",
+    activity: "practise",
+    range_covered: [
+      "Communication types – Verbal (speaking, asking questions), non-verbal (eye contact, body language, active listening, self-awareness), written (email, memo, report, forms, online content, social media posts, contract), visual (infographics, presentations, interactive content, motion graphics, images).",
+      "Social communication styles - Merging verbal and non-verbal skills, interpersonal skills.",
+      "Audience – Managers, peers, customers, suppliers, colleagues."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "7.2",
+    topic_ref: "Business Behaviours",
+    lesson_key: "l2",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches resilience, time management and punctuality, CPD and development tracking, learning preferences with an evidence caveat, objectives and contingency planning, adaptability, emotional intelligence, unconscious bias, prioritisation, accountability, decision-making, escalation, and giving and receiving feedback.",
+    activity: "practise",
+    range_covered: [
+      "Approaches - Resilience, time-management and punctuality, self-development including understanding of own learning style, emotional intelligence and unconscious bias, meeting objectives, adaptability and flexibility, prioritisation, accountability, decision-making and escalation, giving and receiving feedback."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "7.3",
+    topic_ref: "Business Behaviours",
+    lesson_key: "l3",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches HR, communication, behaviour and operational policies; codes of conduct and ethics; adapting behaviour through self-reflection and 360-degree feedback; all specified behaviour-change methods; and the organisational impact of ignoring or failing to change poor behaviour.",
+    activity: "practise",
+    range_covered: [
+      "Methods of promoting behaviour change - policies, procedures, leading by example, effective communications, recognition and reward, training, creating collective goals."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "7.4",
+    topic_ref: "Business Behaviours",
+    lesson_key: "l4",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches why integrity matters to business, practical workplace behaviours that demonstrate integrity, know/like/trust, communication that maintains trust, rapport with colleagues and stakeholders, and how to repair damaged trust through honest corrective action and follow-through.",
+    activity: "practise",
+    range_covered: [
+      "Integrity – Being dependable, honesty, strong moral principles, showing commitment.",
+      "Building trust – Through openness, honest communication, being reliable."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  }
+];
