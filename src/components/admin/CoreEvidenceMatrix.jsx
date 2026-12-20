@@ -15,6 +15,15 @@ export default function CoreEvidenceMatrix({ drafts }) {
   const groups=query.data;
   const parts=new Map(drafts.map(d=>[d.id,d]));
   const rows=groups.flatMap(g=>g.rows);
+  const queue = new Map();
+  for (const group of groups) for (const row of group.rows) {
+    if (!row.r7_queue) continue;
+    const { id, name } = row.r7_queue;
+    const entry = queue.get(id) || { name, count: 0, refs: new Set() };
+    entry.count += 1;
+    entry.refs.add(group.criterion_ref);
+    queue.set(id, entry);
+  }
   const solNotes=[...new Map(drafts.flatMap(d=>d.topic_payload?.r6_sol || []).map(note=>[note.batch,note.disposition]))];
   const stale=groups.length!==38 || new Set(groups.map(g=>g.criterion_ref)).size!==38 || rows.some(r=>!r.version || parts.get(r.part)?.updated_date!==r.version);
   return <section className="space-y-3 rounded-xl border bg-card p-4 text-sm">
@@ -26,6 +35,11 @@ export default function CoreEvidenceMatrix({ drafts }) {
       <summary className="cursor-pointer font-medium">Inherited Sol findings · R6 editorial follow-up</summary>
       <p className="my-2">These notes record what R6 addressed, not an independent re-review. Original findings are unchanged in each draft.</p>
       <ul className="space-y-2 pl-4">{solNotes.map(([batch, note]) => <li key={batch}><strong>{batch}:</strong> {note}</li>)}</ul>
+    </details>}
+    {queue.size > 0 && <details className="rounded-lg border p-3">
+      <summary className="cursor-pointer font-medium">R7 follow-up batches</summary>
+      <p className="my-2">Criterion-based queue for the remaining unflagged partial entries. Assignment to a batch is not verification.</p>
+      <ul className="space-y-2 pl-4">{[...queue].sort(([a], [b]) => a.localeCompare(b)).map(([id, entry]) => <li key={id}><strong>{id} · {entry.name}</strong> · {[...entry.refs].join(', ')} · {entry.count} partial</li>)}</ul>
     </details>}
     {groups.map(g=>{
       const subset=g.rows.filter(r=>stale || filter==='all'||filter===r.status);

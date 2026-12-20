@@ -14,7 +14,8 @@ export default function CoreEvidenceRow({ row, draft }) {
       <p><strong>AVT learning focus:</strong> {row.goal}</p>
       {row.previous_gap && <p><strong>Prior gap:</strong> {row.previous_gap}</p>}
       {row.before && <p><strong>{row.revision_batch} · {row.before.run_id?.split('_').at(-1)?.toUpperCase() || 'Previous'} reference:</strong> {row.before.topic} / {row.before.key} · Understand §{row.before.section} {row.before.heading} · {row.before.activity ? `Practise ${row.before.activity} ${row.before.task}` : 'No matching assessment'} · {row.before.status}</p>}
-      {row.r6_next_check && <p><strong>Remaining review:</strong> {row.r6_next_check}</p>}
+      {row.r6_next_check && row.status === 'partial' && !row.r7_review && <p><strong>Remaining review:</strong> {row.r6_next_check}</p>}
+      {row.r7_queue && <p><strong>R7 review queue {row.r7_queue.id}:</strong> {row.r7_queue.name} (not re-verified)</p>}
       <p>{row.reason}</p>
       {!same && <p role="alert">This draft differs from the evidence snapshot. Do not rely on its earlier rating.</p>}
       <p><strong>{row.topic} / {row.key}</strong> · {lesson?.title} · Understand §{row.section}</p>
