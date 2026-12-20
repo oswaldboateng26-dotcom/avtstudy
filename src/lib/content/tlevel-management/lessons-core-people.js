@@ -174,7 +174,15 @@ A disciplined improvement sequence is therefore: map the current process, establ
 
 Quality matters for more than avoiding mistakes. Better processes can increase **efficiency** by reducing rework, waste and waiting time. Clearer routes and ownership make it easier for customers or service users to contact the correct person or department. Reliable products and services improve satisfaction, the customer experience and confidence in the organisation. Better quality can also improve value for money: the customer receives a dependable outcome without avoidable cost, and the organisation uses its resources more effectively.
 
-Quality improvement is relevant in both private and public organisations, but the priorities and accountability can differ. A private business may focus on customer retention, reputation, competitiveness and profit; a public service may focus on access, safety, statutory standards, outcomes and value for public money. Both need evidence that the service provided meets the needs of its end users.`,
+Quality improvement is relevant in both private and public organisations, but the priorities and accountability can differ. A private business may focus on customer retention, reputation, competitiveness and profit; a public service may focus on access, safety, statutory standards, outcomes and value for public money. Both need evidence that the service provided meets the needs of its end users.
+
+## Maintaining quality and assuring the process
+
+**Maintaining quality** means keeping an established standard stable over time. It relies on routine controls such as clear procedures, competent staff, checklists, calibration or system checks, monitoring and corrective action when performance slips. **Improving quality** means changing the process or service so that performance becomes better than the previous baseline. Maintenance protects what is working; improvement raises the standard or removes a weakness.
+
+Quality assurance activities help identify and prevent issues before they reach the end user. They can include process checklists, documented standards, staff training and competency checks, supplier requirements, internal audits, reviews of records and documentary evidence showing that agreed processes were followed. The specification also names documentaries among examples of evidence; in practice, learners should understand the wider point that recorded evidence and audit trails allow a process to be checked.
+
+Organisations may use complaint-handling procedures to identify repeated service failures, process reviews to remove unnecessary steps, staff suggestions to improve work, and audits to check whether the controls are being followed. A complaint is not simply a problem to close: patterns in complaints can identify a root cause and inform a measured improvement.`,
       example: `## Example: invoice errors in a finance team
 
 **Scenario.** Twelve per cent of purchase invoices are returned by the finance manager each month for missing purchase order numbers, delaying supplier payment.
@@ -225,7 +233,20 @@ Explain how the council should use process mapping, benchmarking and PDSA to imp
 
 **Model answer**
 
-First map the current call journey: greeting, identity checks, question classification, transfer decisions, queue waits and final resolution. Use call samples and staff interviews to confirm what actually happens. Treat the other council's figures as a useful benchmark, not a target to copy blindly; check differences in service mix, definitions and demand. Identify the main avoidable transfer points, then plan a small trial such as a clearer enquiry-routing guide and staff training. Test it with one team, measure transfers and first-contact resolution against the 2.8 and 62% baseline, study resident feedback and errors, then standardise or adapt the change. Fewer transfers make it easier to reach the correct department and improve the resident experience; better routing also reduces repeat work, waiting time and cost, improving efficiency and value for public money.`,
+First map the current call journey: greeting, identity checks, question classification, transfer decisions, queue waits and final resolution. Use call samples and staff interviews to confirm what actually happens. Treat the other council's figures as a useful benchmark, not a target to copy blindly; check differences in service mix, definitions and demand. Identify the main avoidable transfer points, then plan a small trial such as a clearer enquiry-routing guide and staff training. Test it with one team, measure transfers and first-contact resolution against the 2.8 and 62% baseline, study resident feedback and errors, then standardise or adapt the change. Fewer transfers make it easier to reach the correct department and improve the resident experience; better routing also reduces repeat work, waiting time and cost, improving efficiency and value for public money.
+
+## Activity 4 — Maintain or improve?
+
+A private retailer has kept its order-picking accuracy at 98% for six months. A public-sector service has maintained its statutory response deadline but receives repeated complaints that customers are passed between departments.
+
+For each organisation, distinguish one quality-maintenance action from one quality-improvement action. Explain how the organisation could use assurance evidence to check whether its actions are working.
+
+**Model answer**
+
+- Retailer maintenance: continue staff competency checks, process checklists and sample audits to keep accuracy at 98%. Improvement: map the picking process, benchmark error types and trial barcode verification to raise accuracy above the baseline. Check audit results, error rates and customer returns.
+- Public service maintenance: retain the controls that ensure statutory deadlines are met and audit case records. Improvement: map the customer journey, analyse transfer and complaint patterns, test a named case owner or improved routing process, then measure repeat contacts and customer satisfaction. The service should not sacrifice its statutory deadline while improving the experience.
+
+The evidence should include the baseline, the process records, audit findings, complaint patterns and the results after the trial. A change is not proven simply because staff say it feels better.`,
       check: [
         {
           prompt: "Which is an example of quality assurance rather than quality control?",
