@@ -429,7 +429,62 @@ Numbered steps should each start with a verb and name an owner and a timescale: 
 
 Every document needs a **version number**, a **date**, an **owner** and a **review date**. Superseded versions are withdrawn, not left on shared drives where someone will use the wrong one. A review cycle (annual, or triggered by a legal change or an incident) keeps documents accurate; a policy that has not been reviewed for five years is a liability, because it may describe practice that has changed or law that has moved.
 
-**Communication and training** are part of implementation. A policy issued by email and never discussed is known to exist and not known in practice — which is exactly what an auditor will test.`,
+**Communication and training** are part of implementation. A policy issued by email and never discussed is known to exist and not known in practice — which is exactly what an auditor will test.
+
+## Why organisations have policies and procedures
+
+Well-designed policies and procedures:
+
+- support **consistent workflows**, so similar cases are handled to a reliable standard rather than depending on who is on duty;
+- help **maintain equality**, because decisions use clear criteria and staff can challenge inconsistent treatment;
+- **formalise processes**, making responsibilities, authority, hand-offs and records clear;
+- support **legal and regulatory compliance**, translating duties into practical steps and evidence.
+
+They also preserve organisational knowledge, support induction, reduce avoidable errors and make accountability possible. They should not create unnecessary bureaucracy: the control should be proportionate to the risk and useful to the people doing the work.
+
+## Different organisations, different policy needs
+
+The type and purpose of an organisation influence the policies it needs and the reason for them:
+
+- A **profit-making business** may need policies on pricing authority, sales practices, expenses, customer complaints, conflicts of interest and information security to protect customers, assets and commercial reputation.
+- A **not-for-profit organisation or charity** may need safeguarding, volunteer management, fundraising, grant conditions, trustee conflicts and the use of restricted funds, because it must protect beneficiaries and demonstrate that resources support its charitable purposes.
+- A **social enterprise** combines trading with a social or environmental mission, so it may need policies covering trading standards, impact reporting, reinvestment of surpluses and how it protects the people or communities it serves.
+- A **philanthropic organisation or funder** may need grant-making, eligibility, due diligence, conflicts of interest, monitoring and safeguarding policies so decisions are fair and donations are used for the intended purpose.
+
+There is no single universal policy pack. The organisation identifies its legal duties, risks, activities, stakeholders and commitments, then designs controls that fit.
+
+## Developing and approving a policy
+
+A sound development process is consultative and controlled:
+
+1. **Identify the need** — a new legal duty, audit finding, incident, service change, inequality concern or repeated inconsistency.
+2. **Research and scope** — check the law, regulator guidance, existing policies, risks and the people affected. Decide what the policy must achieve and who it applies to.
+3. **Draft with the right expertise** — involve the policy owner and relevant specialists such as HR, health and safety, data protection or legal advisers.
+4. **Consult those affected** — use staff meetings, representative groups, staff surveys and, where applicable, recognised trade unions. Consultation can reveal impractical steps, equality impacts and unintended consequences. Record the feedback and explain how it was considered.
+5. **Revise and check** — assess legal compliance, equality, cost, workload, accessibility, operational impact and consistency with other policies. Obtain board or committee feedback where governance arrangements require it.
+6. **Approve formally** — the authorised manager, committee or board approves the final version under the organisation's scheme of delegation. Record the decision, approver, date and version. A draft or consultation copy is not yet an approved policy.
+7. **Communicate, train and implement** — publish the controlled version, withdraw obsolete copies, explain responsibilities and provide training.
+8. **Monitor and review** — check whether it is followed and whether it achieves its purpose; review on a planned date or after a legal change, incident or audit finding.
+
+Meetings provide discussion and challenge; staff consultation tests how a rule works in practice; union consultation may be required by collective arrangements or be good practice where working conditions are affected; board feedback provides governance oversight. The exact approval authority depends on the organisation's constitution, delegation framework and policy.
+
+## Legal requirements and non-mandatory guidance
+
+Some duties arise directly from legislation. For example, employers have health and safety duties under the Health and Safety at Work etc. Act 1974, and organisations must comply with applicable equality, employment and data-protection law. The law requires the organisation to meet its duties; a particular document called a policy is not automatically mandated in every case. Organisations use policies and procedures to explain how they will meet those duties and to evidence compliance.
+
+Other documents may be **non-mandatory guidance**: they recommend a helpful approach but do not create the same binding requirement as legislation or an approved organisational procedure. A guideline must not be presented as if it overrides the law or a mandatory policy. If guidance is adopted as an instruction through an organisation's rules, staff may still be expected to follow it internally.
+
+## Assessing the impact of policies and procedures
+
+Before and after implementation, assess the likely and actual effect on:
+
+- staff workload, skills, confidence, autonomy and working conditions;
+- equality, accessibility and whether any group is disadvantaged;
+- customer or service-user experience, safety and quality;
+- costs, resources, time, systems and operational capacity;
+- legal exposure, consistency, accountability and reputation.
+
+Use evidence rather than assumption: consult affected staff and service users, assess equality and operational risks, estimate cost and training needs, pilot where appropriate, and monitor indicators such as errors, complaints, completion times, absence or audit findings. If the policy creates disproportionate burden or unintended harm, revise the process while preserving the underlying legal duty.`,
       example: `## Example: an expenses policy after a fraud
 
 **Scenario.** An internal audit finds three claims for taxis that were never taken, approved by the same manager who submitted them.
