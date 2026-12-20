@@ -44,6 +44,7 @@ const server = readFileSync(new URL("../src/lib/server-fns.js", import.meta.url)
 const limiter = readFileSync(new URL("../src/lib/rateLimit.server.js", import.meta.url), "utf8");
 const eventSchema = readFileSync(new URL("../base44/entities/MarkEvent.jsonc", import.meta.url), "utf8");
 const assistantPage = readFileSync(new URL("../src/routes/_authed/assistant.jsx", import.meta.url), "utf8");
+const markingServer = readFileSync(new URL("../src/lib/question-fns.js", import.meta.url), "utf8");
 
 assert.match(server, /model:\s*"gpt_6_luna"/);
 assert.match(server, /recordCall\(service, context\.user\.id, "assistant"\)/);
@@ -51,6 +52,8 @@ assert.match(limiter, /ASSISTANT_LIMIT_PER_HOUR\s*=\s*30/);
 assert.match(limiter, /kind:\s*"assistant"/);
 assert.match(eventSchema, /"assistant"/);
 assert.match(assistantPage, /Study assistant/);
+assert.match(markingServer, /model:\s*"gpt_6_sol"/);
+assert.match(markingServer, /response_json_schema:\s*MARK_SCHEMA/);
 
 console.log("PASS  tutor prompt follows an explicit teaching and retrieval-practice method");
 console.log("PASS  specification accuracy and untrusted-note boundaries are included");
