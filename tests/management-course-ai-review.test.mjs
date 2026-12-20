@@ -9,7 +9,7 @@ assert.match(reviewer, /SPEC_ID = "6b1593ec6277a2b77a59be12"/);
 assert.match(reviewer, /criteria\.length !== 38/);
 assert.match(reviewer, /verification_status !== "verified"/);
 assert.match(reviewer, /spec_version !== "v1\.5"/);
-assert.match(reviewer, /model: "gpt_6_astra"/);
+assert.match(reviewer, /model: "gpt_6_3_astra"/);
 assert.match(reviewer, /model: "gpt_6_sol"/);
 assert.match(reviewer, /targetResults\.length !== targets\.length/);
 assert.match(reviewer, /seenLessons\.size !== expectedLessons\.size/);

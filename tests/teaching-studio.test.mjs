@@ -9,7 +9,7 @@ const tabs = readFileSync(new URL("../src/routes/_authed/admin.jsx", import.meta
 
 assert.match(server, /requireAdmin\(context\.user\)/);
 assert.match(server, /verification_status !== "verified"/);
-assert.match(server, /model: "gpt_6_astra"/);
+assert.match(server, /model: "gpt_6_3_astra"/);
 assert.match(server, /model: "gpt_6_sol"/);
 assert.match(server, /response_json_schema: LESSON_SCHEMA/);
 assert.match(server, /response_json_schema: REVIEW_SCHEMA/);

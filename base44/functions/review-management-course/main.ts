@@ -239,7 +239,7 @@ Deno.serve(async (request) => {
       const [astraRaw, solRaw] = await Promise.all([
         service.integrations.Core.InvokeLLM({
           prompt: buildReviewPrompt(topic, lessons, topicCriteria, "Perform a rigorous, criterion-by-criterion audit. Look for hidden gaps, weak explanations, inaccuracies and weak assessment design."),
-          model: "gpt_6_astra",
+          model: "gpt_6_3_astra",
           response_json_schema: REVIEW_SCHEMA
         }),
         service.integrations.Core.InvokeLLM({

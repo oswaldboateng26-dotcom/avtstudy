@@ -201,7 +201,7 @@ export const generateTeachingDraft = createServerFn({ method: "POST" })
 
     const generatedRaw = await service.integrations.Core.InvokeLLM({
       prompt: generationPrompt,
-      model: "gpt_6_astra",
+      model: "gpt_6_3_astra",
       response_json_schema: LESSON_SCHEMA
     });
     const lesson = parseObject(generatedRaw);
@@ -246,7 +246,7 @@ export const generateTeachingDraft = createServerFn({ method: "POST" })
       source_targets: targets,
       coverage_map: lesson.coverage_map,
       review_report: review,
-      generation_model: "gpt_6_astra",
+      generation_model: "gpt_6_3_astra",
       review_model: "gpt_6_sol",
       status: reviewStatus,
       human_status: "pending"

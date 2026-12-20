@@ -60,7 +60,7 @@ function ManagementCourseDraftsPage() {
   }, {});
 
   const reviewMutation = useMutation({
-    mutationFn: () => base44.functions.invoke("review-management-course", { run_id: latestRun }),
+    mutationFn: async () => (await base44.functions.invoke("review-management-course", { run_id: latestRun })).data,
     onSuccess: async (result) => {
       setNotice(result.message || `Astra and Sol reviewed ${result.reviewed_topics || 0} topics.`);
       await queryClient.invalidateQueries({ queryKey: ["management-course-drafts"] });
@@ -192,6 +192,13 @@ function ManagementCourseDraftsPage() {
                               {"\n\nPRACTICE AND MODEL ANSWERS\n\n"}
                               {lesson.practise}
                             </div>
+                            <ol className="mt-3 space-y-3 text-sm">
+                              {lesson.check?.map((q, i) => <li key={i}>
+                                <strong>{i + 1}. {q.prompt}</strong>
+                                <ol className="ml-5 list-[upper-alpha]">{q.options.map(option => <li key={option}>{option}{option === q.answer && <strong> · Key</strong>}</li>)}</ol>
+                                <p className="text-muted-foreground">{q.feedback}</p>
+                              </li>)}
+                            </ol>
                           </details>
                         </div>
                       ))}
