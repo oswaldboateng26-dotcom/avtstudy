@@ -529,7 +529,15 @@ A local authority is redesigning its customer contact service. Residents want �
 
 **Model answer**
 
-The authority should identify which resident groups are affected, consult people with different access needs and define the requirement in testable terms. For example: “Residents can submit a request online or by phone, receive a reference number immediately and receive an update within two working days.” The service owner should be named, and measures could include acknowledgement time, resolution time, repeat contacts and satisfaction. The authority should publish how it will communicate updates and review results with residents and staff.`,
+The authority should identify which resident groups are affected, consult people with different access needs and define the requirement in testable terms. For example: “Residents can submit a request online or by phone, receive a reference number immediately and receive an update within two working days.” The service owner should be named, and measures could include acknowledgement time, resolution time, repeat contacts and satisfaction. The authority should publish how it will communicate updates and review results with residents and staff.
+
+## Activity 4 — Compare governance arrangements
+
+A charity is governed by trustees; a private company has a board of directors; a member-owned cooperative elects representatives. Explain one difference between these arrangements and identify how internal and external audit can support accountability.
+
+**Model answer**
+
+Trustees must protect the charity's purposes and assets and act in the charity's interests. Company directors have statutory duties to the company and oversee strategy and performance on behalf of the company and its shareholders. A cooperative gives members a formal role in ownership and democratic control, often through elected representatives. Internal audit reviews controls and processes so weaknesses can be corrected; external audit provides independent scrutiny of financial statements or other matters within its remit. Both support accountability, but neither replaces the board's responsibility to govern effectively.`,
       check: [
         {
           prompt: "A group has high power but low interest in a particular decision. Which approach does the power–interest matrix recommend?",
