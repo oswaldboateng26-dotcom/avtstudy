@@ -122,7 +122,7 @@ export const stageManagementCourseDrafts = createServerFn({ method: "POST" })
 
     for (const [index, source] of topics.entries()) {
       const existing = existingByRef[source.ref] || null;
-      const payload = {
+      const basePayload = {
         specification_id: spec.id,
         component_id: existing?.component_id || componentByName[source.component]?.id || "",
         component_name: source.component || "",
@@ -131,36 +131,47 @@ export const stageManagementCourseDrafts = createServerFn({ method: "POST" })
         sort_order: index + 1,
         summary: source.summary || "",
         notes: source.notes || "",
-        lessons: source.lessons || [],
         learning_objectives: source.objectives || [],
         key_terms: source.keyTerms || [],
         misconceptions: source.misconceptions || [],
         exam_tips: source.examTips || [],
         assessment_objectives: source.assessmentObjectives || [],
         estimated_minutes: source.minutes || 0,
+        lessons: source.lessons || [],
       };
-      staged.push(await base44.entities.ManagementCourseDraft.create({
-        specification_id: spec.id,
-        run_id: runId,
-        topic_ref: source.ref,
-        topic_title: source.title,
-        existing_topic_id: existing?.id || "",
-        existing_status: existing?.status || "",
-        proposed_status: existing?.status || "draft_created",
-        topic_payload: payload,
-        lesson_count: source.lessons.length,
-        knowledge_check_count: source.lessons.reduce((sum, lesson) => sum + lesson.check.length, 0),
-        model_answer_count: source.lessons.filter((lesson) => /\*\*Model answers?\*\*/i.test(lesson.practise || "")).length,
-        status: "pending_review",
-        review_note: "",
-        source_version: "City & Guilds 8715 v1.5",
-      }));
+      const lessonParts = splitTopicLessons(basePayload);
+      for (const [partIndex, lessons] of lessonParts.entries()) {
+        const payload = {
+          ...basePayload,
+          lessons,
+          review_part: { index: partIndex + 1, total: lessonParts.length },
+        };
+        staged.push(await base44.entities.ManagementCourseDraft.create({
+          specification_id: spec.id,
+          run_id: runId,
+          topic_ref: source.ref,
+          topic_title: source.title,
+          existing_topic_id: existing?.id || "",
+          existing_status: existing?.status || "",
+          proposed_status: existing?.status || "draft_created",
+          topic_payload: payload,
+          part_index: partIndex + 1,
+          part_count: lessonParts.length,
+          lesson_count: lessons.length,
+          knowledge_check_count: lessons.reduce((sum, lesson) => sum + lesson.check.length, 0),
+          model_answer_count: lessons.filter((lesson) => /\*\*Model answers?\*\*/i.test(lesson.practise || "")).length,
+          status: "pending_review",
+          review_note: "",
+          source_version: "City & Guilds 8715 v1.5",
+        }));
+      }
     }
 
     return {
       ok: true,
       runId,
-      topicCount: staged.length,
+      topicCount: topics.length,
+      draftRecordCount: staged.length,
       lessonCount: validation.lessonCount,
       knowledgeCheckCount: validation.knowledgeCheckCount,
       modelAnswerCount: validation.modelAnswerCount,
@@ -182,9 +193,13 @@ export const decideManagementCourseDraft = createServerFn({ method: "POST" })
     if (!draft || draft.status !== "pending_review") {
       throw httpError(409, "This draft has already been reviewed or no longer exists.");
     }
-    const result = await base44.entities.ManagementCourseDraft.update(draft.id, {
+    const related = asItems(await base44.entities.ManagementCourseDraft.filter(
+      { run_id: draft.run_id, topic_ref: draft.topic_ref, status: "pending_review" },
+      { limit: 20 },
+    ));
+    const results = await Promise.all(related.map((item) => base44.entities.ManagementCourseDraft.update(item.id, {
       status: data.decision,
       review_note: data.note || "",
-    });
-    return { ok: true, draft: result };
+    })));
+    return { ok: true, updatedParts: results.length, draft: results[0] || draft };
   });
