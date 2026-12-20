@@ -5,6 +5,7 @@ import { specialismTopics, specialisms } from "./specialisms";
 import { lessonsByRef } from "./lessons";
 import { projectLessons } from "./lessons-core-projects";
 import { peopleLessons } from "./lessons-core-people";
+import { people3Lessons } from "./people3";
 import { projectFinanceLessons } from "./lessons-project-finance";
 import { specialismLessons } from "./lessons-specialisms";
 import { businessBehavioursTopic } from "./business-behaviours";
@@ -26,6 +27,7 @@ const allLessons = {
   ...lessonsByRef,
   ...projectLessons,
   ...peopleLessons,
+  ...people3Lessons,
   ...projectFinanceLessons,
   ...specialismLessons,
 };
