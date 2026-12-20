@@ -7,7 +7,6 @@ import { asItems } from "@/lib/study";
 import PageHero from "@/components/site/PageHero";
 import SectionHead from "@/components/site/SectionHead";
 import Reveal from "@/components/site/Reveal";
-import { withoutHiddenQualifications } from "@/lib/qualifications";
 
 export const Route = createFileRoute("/_site/qualifications/")({
   head: () => ({
@@ -23,7 +22,7 @@ export const Route = createFileRoute("/_site/qualifications/")({
   component: QualificationsOverview,
 });
 
-const CATALOGUES = withoutHiddenQualifications([
+const CATALOGUES = [
   {
     to: "/topics",
     title: "Free topic previews",
@@ -46,20 +45,13 @@ const CATALOGUES = withoutHiddenQualifications([
     status: "One open · previews free",
   },
   {
-    to: "/qualifications/btec",
-    title: "BTEC",
-    meta: "Nationals · Tech Awards",
-    body: "The subjects we are preparing, listed so you can see what is planned. All BTEC courses are coming soon.",
-    status: "Coming soon",
-  },
-  {
     to: "/qualifications/v-level",
     title: "V Levels",
     meta: "First teaching September 2027",
     body: "Accounting and Finance, Digital Systems and Data, and Education — the first three V Levels.",
     status: "Coming soon",
   },
-]);
+];
 
 const BUILD_NOTES = [
   {
