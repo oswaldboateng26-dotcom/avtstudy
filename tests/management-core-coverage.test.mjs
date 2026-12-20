@@ -59,7 +59,7 @@ for (const mapping of coverageMappings) {
 const result = validateStagedRows(coverageMappings, criteriaByRef);
 assert.equal(result.ok, true, result.problems.join("; "));
 
-console.log("PASS  seven evidence mappings point to real core teaching and activities");
+console.log("PASS  eight evidence mappings point to real core teaching and activities");
 console.log("PASS  every official target is explicitly covered or recorded as missing");
 console.log("PASS  four criteria remain honestly partial; four Business Behaviours criteria remain complete");
 console.log("PASS  staged mappings pass canonical validation");
