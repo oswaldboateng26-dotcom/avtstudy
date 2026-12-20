@@ -63,7 +63,7 @@ const peopleRecruitment = people3Lessons["People 3"][2];
 assert.match(peopleLaw.understand, /Equality Act 2010/);
 assert.match(peopleLaw.understand, /1 January 2027/);
 assert.match(peopleLaw.understand, /National Minimum Wage/);
-assert.match(peopleLaw.practise, /employee lifecycle/i);
+assert.match(peopleLaw.understand, /employee lifecycle/i);
 assert.match(peopleRecruitment.understand, /Recruitment channels/);
 assert.match(peopleRecruitment.understand, /employment status/i);
 assert.match(peopleRecruitment.practise, /person specification/i);
