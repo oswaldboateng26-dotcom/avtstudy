@@ -405,10 +405,10 @@ Name the specific duty or principle, then the practical control that meets it, t
   },
   {
     ref: "Employer-set project",
-    title: "Employer-set project: research, planning and presenting",
+    title: "Employer-set project: research, planning, evaluation and presenting",
     component: "Employer-set project",
-    summary: "How to plan, research, deliver and present an employer-set project, with an original practice brief.",
-    minutes: 120,
+    summary: "How to plan, research, evaluate and present an employer-set project using reliable evidence, decision tools and justified conclusions.",
+    minutes: 55,
     notes: `## What the employer-set project assesses
 The employer-set project is externally assessed and sits within the core component. It tests whether you can plan and manage a piece of work for an employer, research and the right information, produce an outcome that meets the brief, present it, and evaluate your own performance.
 
