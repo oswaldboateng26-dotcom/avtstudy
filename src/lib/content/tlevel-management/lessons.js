@@ -561,7 +561,9 @@ The authority should identify which resident groups are affected, consult people
       recap: [
         "Stakeholders can be internal or external, primary or secondary.",
         "Power and interest decide the engagement approach: manage closely, keep satisfied, keep informed or monitor.",
-        "Governance is the accountability system — direction, scrutiny, minutes and declared conflicts.",
+        "Stakeholder needs should be translated into clear, measurable requirements with owners and review measures.",
+        "Governance arrangements include appointed, cooperative, membership and representative structures and advisory, administrative, management-team and policy-board forms.",
+        "Boards and trustees provide direction and scrutiny; internal and external audit help test controls and accountability.",
         "Engagement is decision-specific: map stakeholders for the decision in front of you.",
       ],
     },
@@ -712,11 +714,31 @@ For each situation, choose an appropriate method and channel, and explain one pr
           feedback:
             "The written summary standardises the message and creates evidence. It supports, rather than replaces, the conversation and any consultation duty.",
         },
+        {
+          prompt: "Which is a written communication channel used to make an approved public announcement?",
+          options: ["Press release", "Private team chat", "Informal corridor conversation", "Unrecorded phone call"],
+          answer: "Press release",
+          feedback:
+            "A press release is a written public communication. It should be accurate, authorised and suitable for wider public scrutiny.",
+        },
+        {
+          prompt: "Why should employees consider their digital footprint when using social media?",
+          options: [
+            "Posts are always private after a short time",
+            "Posts can be copied and shared beyond the intended audience and may affect people or the organisation",
+            "Social media is only used for internal communication",
+            "Public posts never affect professional reputation",
+          ],
+          answer: "Posts can be copied and shared beyond the intended audience and may affect people or the organisation",
+          feedback:
+            "Public content can persist and spread. Employees should follow organisational policy and protect confidential information.",
+        },
       ],
       recap: [
         "Decide purpose, audience, message and medium before you write.",
-        "Match channel to stakes: sensitive or recordable matters need a written element; quick clarification does not.",
-        "Register should fit the situation — mismatched tone undermines the message.",
+        "Methods include face-to-face, verbal and written communication; channels include email, phone, video, social media, intranet, internet, mobile apps, instant messaging and press releases.",
+        "Match channel to audience, urgency, sensitivity, accessibility and the need for a record.",
+        "Use professional etiquette, protect confidentiality and consider the digital footprint of public communication.",
         "Remove semantic, physical, psychological and organisational barriers deliberately.",
       ],
     },
