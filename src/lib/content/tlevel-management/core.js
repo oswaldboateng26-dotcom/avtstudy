@@ -290,10 +290,10 @@ Identify the stakeholder, state their interest, then state the consequence of ig
   },
   {
     ref: "Project 1",
-    title: "Project planning, tools and risk",
+    title: "Project planning, tools, methodologies and risk",
     component: "Core component — examined content",
-    summary: "How a project is scoped, scheduled, resourced and controlled from brief to closure.",
-    minutes: 45,
+    summary: "How projects are initiated, planned, governed, scheduled, resourced, delivered, monitored and evaluated using appropriate methodologies and tools.",
+    minutes: 101,
     notes: `## What a project is
 A project is a temporary piece of work with a defined start and end, a specific outcome, and constraints of **time, cost and quality** (the "triple constraint"). Change one and the others move.
 
@@ -405,10 +405,10 @@ For a scenario, identify the constraint (time, cost or quality), name the tool t
   },
   {
     ref: "Change Management 1",
-    title: "Change management models and leading change",
+    title: "Change management, continuous improvement and innovation",
     component: "Core component — examined content",
-    summary: "The models used to plan change and the reasons change programmes fail.",
-    minutes: 45,
+    summary: "Drivers of organisational change, SWOT and PESTLE, continuous improvement, innovation and the models used to plan and embed change.",
+    minutes: 113,
     notes: `## Why change fails
 Most change fails in implementation, not in the idea. People resist when they do not understand the reason, when they were not involved, or when they lose something they valued — status, certainty, competence or relationships.
 
