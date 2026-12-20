@@ -14,7 +14,7 @@ export const coreMeta = {
   summary:
     "Core business context, project and change management, professional behaviours and quality and compliance, with preparation for the knowledge tests and the employer-set project.",
   contentNote:
-    "Core component published: revision topics for the examined core plus employer-set project preparation. The City & Guilds 8715 specification (v1.5) organises the core into seven sections: Business Context; People; Quality and Compliance; Finance; Policies and Procedures; Project and Change Management; and Business Behaviours. Not every section is fully covered yet — we are still extending the course, so use the official specification for the complete content. The three occupational specialisms are published separately and appear only for the specialism you select. Content is platform-written revision material aligned to the City & Guilds 8715 specification — it is not official City & Guilds material, and the specification remains the source of truth.",
+    "AVT Study teaching content for the City & Guilds 8715-30 core and employer-set project preparation is mapped against all 38 core criteria in specification v1.5. The source course includes 44 lessons across the seven core sections and project preparation; each mapped criterion is linked to specific teaching and learner practice. This mapping is an internal quality-control aid, not an awarding-body endorsement or a substitute for checking the current official specification. The three occupational specialisms are separate and should only be studied by learners taking the relevant specialism. Content is platform-written by AVT Study and is not official City & Guilds material.",
 };
 
 export const coreTopics = [
