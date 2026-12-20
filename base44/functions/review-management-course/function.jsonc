@@ -1,4 +1,4 @@
 {
   "name": "review-management-course",
-  "entry": "entry.ts"
+  "entry": "main.ts"
 }
