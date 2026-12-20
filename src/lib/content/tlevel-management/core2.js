@@ -7,7 +7,7 @@ export const coreTopics2 = [
     title: "Professional communication in a business context",
     component: "Core component — examined content",
     summary: "Choosing the right channel and tone, writing clearly for business, and removing barriers to understanding.",
-    minutes: 40,
+    minutes: 30,
     notes: `## Purpose before channel
 Every message has a purpose: to inform, to request, to persuade, to record or to escalate. Choose the channel after the purpose.
 
