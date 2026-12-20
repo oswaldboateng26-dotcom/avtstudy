@@ -7,6 +7,7 @@ import { lessonsByRef } from "../src/lib/content/tlevel-management/lessons.js";
 import { projectLessons } from "../src/lib/content/tlevel-management/lessons-core-projects.js";
 import { peopleLessons } from "../src/lib/content/tlevel-management/lessons-core-people.js";
 import { people3Lessons } from "../src/lib/content/tlevel-management/people3.js";
+import { businessContext3Lessons } from "../src/lib/content/tlevel-management/business-context3.js";
 import { projectFinanceLessons } from "../src/lib/content/tlevel-management/lessons-project-finance.js";
 import { businessBehavioursTopic } from "../src/lib/content/tlevel-management/business-behaviours.js";
 import { criterionStatus, coverageTargets, validateStagedRows } from "../src/lib/criterionCoverage.js";
@@ -17,13 +18,14 @@ const lessonsByTopic = {
   ...projectLessons,
   ...peopleLessons,
   ...people3Lessons,
+  ...businessContext3Lessons,
   ...projectFinanceLessons,
   [businessBehavioursTopic.ref]: businessBehavioursTopic.lessons,
 };
 const topics = [...coreTopics, ...coreTopics2, ...coreTopics3, businessBehavioursTopic];
 const topicRefs = new Set(topics.map((topic) => topic.ref));
 
-assert.equal(coverageMappings.length, 15);
+assert.equal(coverageMappings.length, 25);
 assert.equal(new Set(coverageMappings.map((row) => row.criterion_ref)).size, coverageMappings.length);
 
 for (const mapping of coverageMappings) {
@@ -49,7 +51,7 @@ for (const mapping of coverageMappings) {
   assert.equal(mapping.last_verified, "2026-12-20");
 }
 
-const expectedStatuses = { "1.2": "complete", "1.10": "complete", "2.1": "complete", "2.2": "complete", "2.3": "complete", "2.4": "complete", "2.5": "complete", "2.6": "complete", "2.7": "complete", "3.1": "complete", "5.1": "complete", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
+const expectedStatuses = { "1.1": "complete", "1.2": "complete", "1.3": "complete", "1.4": "complete", "1.5": "complete", "1.6": "complete", "1.7": "complete", "1.8": "complete", "1.9": "complete", "1.10": "complete", "1.11": "complete", "2.1": "complete", "2.2": "complete", "2.3": "complete", "2.4": "complete", "2.5": "complete", "2.6": "complete", "2.7": "complete", "3.1": "complete", "5.1": "complete", "5.2": "complete", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
 for (const mapping of coverageMappings) {
   assert.equal(
     criterionStatus(criteriaByRef[mapping.criterion_ref], [mapping]).status,
@@ -80,10 +82,22 @@ assert.match(peopleDevelopment.understand, /employee voice/i);
 assert.match(peopleTeams.understand, /Belbin/);
 assert.match(peopleTeams.understand, /recorded minutes/i);
 
+const businessContextLessons = businessContext3Lessons["Business Context 3"];
+assert.equal(businessContextLessons.length, 6);
+assert.match(businessContextLessons[0].understand, /regional, political, social, economic, technological and cultural/);
+assert.match(businessContextLessons[1].understand, /circular economy/);
+assert.match(businessContextLessons[2].understand, /Community Interest Company/);
+assert.match(businessContextLessons[3].understand, /RAG rating/);
+assert.match(businessContextLessons[4].understand, /Data Protection Impact Assessment/);
+assert.match(businessContextLessons[5].understand, /artificial intelligence/);
+assert.match(lessonsByTopic["Business Context 2"][0].understand, /stakeholder requirements statement/i);
+assert.match(lessonsByTopic["Business Context 2"][0].understand, /appointed board/i);
+assert.match(lessonsByTopic["People 1"][0].understand, /press releases/i);
+
 const result = validateStagedRows(coverageMappings, criteriaByRef);
 assert.equal(result.ok, true, result.problems.join("; "));
 
-console.log("PASS  fifteen evidence mappings point to real core teaching and activities");
+console.log("PASS  twenty-five evidence mappings point to real core teaching and activities");
 console.log("PASS  every official target is explicitly covered or recorded as missing");
-console.log("PASS  all fifteen mapped criteria are complete against their canonical targets");
+console.log("PASS  all twenty-five mapped criteria are complete against their canonical targets");
 console.log("PASS  staged mappings pass canonical validation");
