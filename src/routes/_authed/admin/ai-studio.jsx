@@ -28,8 +28,8 @@ function TeachingStudio() {
   const [result, setResult] = useState(null);
 
   const { data, isLoading, refetch } = useQuery({
-    queryKey: ["teaching-studio-options"],
-    queryFn: () => getOptions()
+    queryKey: ["teaching-studio-options", specificationId],
+    queryFn: () => getOptions({ data: { specificationId: specificationId || undefined } })
   });
 
   useEffect(() => {
