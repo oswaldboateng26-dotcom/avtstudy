@@ -34,7 +34,7 @@ assert.match(prompt, /STUDENT'S LATEST MESSAGE\nGive me a worked example/);
 const bounded = buildStudyAssistantPrompt({
   ...data,
   notes: "N".repeat(6000),
-  history: Array.from({ length: 12 }, (_, i) => ({ role: "user", content: \`message-\${i}\` })),
+  history: Array.from({ length: 12 }, (_, i) => ({ role: "user", content: "message-" + i })),
 });
 assert.ok(bounded.length < 12000, "notes and transcript are bounded");
 assert.match(bounded, /message-11/);
