@@ -237,5 +237,38 @@ export const coverageMappings = [
     range_missing: [],
     spec_version: "v1.5",
     last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "2.1",
+    topic_ref: "People 3",
+    lesson_key: "l2",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches the difference between Acts and regulations, equality and diversity law, health and safety duties, employment rights, minimum wage, pensions, parental leave, duty of care and the employee lifecycle. It distinguishes current law from staged Employment Rights Act 2025 commencement dates and includes fair discipline and dismissal scenarios.",
+    activity: "practise",
+    range_covered: [
+      "Legislation - Equality and diversity legislation, Health and safety at work legislation and regulations, Employment legislation and regulations for employers and employees, wages, pensions and parental leave legislation and regulations, Duty of care legislation."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "2.2",
+    topic_ref: "People 3",
+    lesson_key: "l3",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches how business aims drive workforce planning, capacity and succession; compares internal recruitment, employer websites, intranets, agencies, social platforms and events; provides a fair documented selection process; and distinguishes permanent, fixed-term, temporary, full-time, part-time, agency, outsourced, consultant, freelance, associate and self-employed arrangements, including employment status and the 12-week agency-worker rule.",
+    activity: "practise",
+    range_covered: [
+      "Recruitment channels - Internal recruitment, employer website, intranet, external recruitment/employment agency, social media platforms, events",
+      "Employment contracts - Permanent, fixed term/temporary, full-time, part-time, short-term, outsourced/agency, consultant, freelance, associate, self-employed."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
   }
 ];
