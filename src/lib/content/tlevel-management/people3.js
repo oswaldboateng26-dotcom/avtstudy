@@ -177,7 +177,7 @@ export const people3Lessons = {
       "Permanent, fixed-term, temporary, part-time, agency, outsourced and consultant arrangements meet different needs and carry different risks.",
       "Employee, worker and self-employed are legal statuses; the real working relationship matters more than the contract label."
     ]
-  }
+  },
     {
   "key": "l4",
   "title": "Equality, diversity and inclusion at work",
