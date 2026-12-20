@@ -166,7 +166,7 @@ export const businessContext3Lessons = {
             "It must distribute all profits to shareholders",
             "It is the same as a public authority"
           ],
-          "answer": "It has an asset lock and community-interest requirements",
+          "answer": "It has an asset lock designed to protect community benefit",
           "feedback": "A CIC is designed to benefit a community and has safeguards to protect its purpose."
         },
         {
