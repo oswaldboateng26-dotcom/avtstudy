@@ -8,6 +8,7 @@ import { peopleLessons } from "./lessons-core-people";
 import { people3Lessons } from "./people3";
 import { businessContext3Lessons } from "./business-context3";
 import { qualityFinanceLessons } from "./quality-finance-lessons";
+import { projectCompletionLessons } from "./project-completion-lessons";
 import { projectFinanceLessons } from "./lessons-project-finance";
 import { specialismLessons } from "./lessons-specialisms";
 import { businessBehavioursTopic } from "./business-behaviours";
@@ -34,6 +35,7 @@ const allLessons = {
   ...projectFinanceLessons,
   ...specialismLessons,
   ...qualityFinanceLessons,
+  ...projectCompletionLessons,
   "Quality Compliance 2": [
     ...(peopleLessons["Quality Compliance 2"] ?? []),
     ...(qualityFinanceLessons["Quality Compliance 2"] ?? []),
@@ -41,6 +43,18 @@ const allLessons = {
   "Core — Finance for business managers": [
     ...(projectFinanceLessons["Core — Finance for business managers"] ?? []),
     ...(qualityFinanceLessons["Core — Finance for business managers"] ?? []),
+  ],
+  "Change Management 1": [
+    ...(projectLessons["Change Management 1"] ?? []),
+    ...(projectCompletionLessons["Change Management 1"] ?? []),
+  ],
+  "Project 1": [
+    ...(projectLessons["Project 1"] ?? []),
+    ...(projectCompletionLessons["Project 1"] ?? []),
+  ],
+  "Employer-set project": [
+    ...(projectFinanceLessons["Employer-set project"] ?? []),
+    ...(projectCompletionLessons["Employer-set project"] ?? []),
   ],
 };
 
