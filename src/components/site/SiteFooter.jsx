@@ -3,7 +3,6 @@ import { Linkedin } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
 import { openCookieSettings } from "@/components/site/CookieConsent";
 import Snowdrift from "@/components/christmas/Snowdrift";
-import { withoutHiddenQualifications } from "@/lib/qualifications";
 
 export const SOCIAL = [{ label: "LinkedIn", href: "https://www.linkedin.com/company/avtstudy/", icon: Linkedin }];
 
@@ -22,7 +21,6 @@ const GROUPS = [
       { label: "A Levels", to: "/qualifications/a-level" },
       { label: "T Levels", to: "/qualifications/t-level" },
       { label: "Free topic previews", to: "/topics" },
-      { label: "BTEC", to: "/qualifications/btec" },
       { label: "V Levels", to: "/qualifications/v-level" },
     ],
   },
@@ -46,7 +44,7 @@ const GROUPS = [
       { label: "Cookie settings", action: "cookies" },
     ],
   },
-].map((group) => ({ ...group, links: withoutHiddenQualifications(group.links) }));
+];
 
 export default function SiteFooter() {
   return (
