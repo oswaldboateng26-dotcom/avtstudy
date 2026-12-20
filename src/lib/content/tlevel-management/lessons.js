@@ -14,7 +14,7 @@ export const lessonsByRef = {
       title: "Purpose and ownership: why organisations exist and who owns them",
       objective:
         "Explain the purpose of different organisations, distinguish the main ownership types, and describe what each type means for how work is managed and administered.",
-      minutes: 18,
+      minutes: 30,
       understand: `## Why organisations exist
 
 An organisation is a group of people working together towards a purpose they could not achieve alone. That purpose shapes almost everything a manager or administrator does, because it decides what counts as success.
@@ -109,7 +109,21 @@ A charity is opening a second site. Explain **two** ways its ownership type affe
 
 - Funding cannot be raised by issuing shares, so the charity must rely on reserves, grants, donations or borrowing, which may require trustee approval and lender conditions.
 - Trustees remain accountable for charitable purposes and for the charity's assets, so the decision needs minuting at board level and evidence that the new site furthers the charity's objects.
-- Any surplus from the new site must be reinvested in the charity's purposes, so the business case is judged on charitable impact and sustainability rather than profit alone.`,
+- Any surplus from the new site must be reinvested in the charity's purposes, so the business case is judged on charitable impact and sustainability rather than profit alone.
+
+## Activity 3 — Size and purpose
+
+A growing training provider has 8 employees, one owner-manager and a mission to make technical education accessible to adults who are changing careers. It is considering opening three regional centres and employing 120 people over the next two years.
+
+1. Explain how its management and administrative needs are likely to change as it grows from a micro/small operation towards a medium-sized organisation.
+2. Write one suitable vision statement and one mission statement for the provider. Explain the difference between them.
+3. Suggest two values and one observable behaviour for each value.
+
+**Model answer**
+
+- At its current size, the owner may approve spending, recruit staff and oversee delivery directly. As it expands, it will need clearer departmental responsibilities, delegated budgets, formal recruitment and induction, consistent procedures across sites, reliable management information and specialist HR/finance support. Growth increases coordination and control needs; it does not remove the need to meet legal duties at the smaller size.
+- Vision: “A future in which adults can access the skills to move into rewarding technical careers.” Mission: “We provide flexible, employer-informed technical training and support for adults changing careers.” The vision describes the desired future; the mission explains what the organisation does and for whom.
+- Integrity: publish accurate course outcomes and disclose limitations honestly. Inclusion: provide accessible learning materials and make reasonable adjustments. Values become meaningful when translated into actions that staff and learners can observe.`,
       check: [
         {
           prompt: "A company limited by guarantee with charitable status makes a surplus. What normally happens to it?",
@@ -159,7 +173,7 @@ A charity is opening a second site. Explain **two** ways its ownership type affe
       title: "Structure and culture: how organisations organise and behave",
       objective:
         "Distinguish common organisational structures and cultures, and explain how each affects decision-making, communication and administrative work.",
-      minutes: 20,
+      minutes: 30,
       understand: `## Structure: how work is divided
 
 Structure is the pattern of roles, reporting lines and groupings that decides who does what and who answers to whom.
@@ -249,7 +263,17 @@ A organisation has a strong role culture. A manager wants staff to suggest servi
 
 - Job descriptions define narrow responsibilities, so suggesting changes outside them may feel like overstepping and risking criticism.
 - Decisions are expected to follow procedure and hierarchy, so staff may assume ideas must be approved upwards before being raised at all, and there is no routine channel for proposals.
-- A helpful change: a short, scheduled improvement forum with a visible commitment that proposals are recorded, assessed within a set time and answered — plus recognition for contributors, which shifts the culture without abandoning the controls a role culture provides.`,
+- A helpful change: a short, scheduled improvement forum with a visible commitment that proposals are recorded, assessed within a set time and answered — plus recognition for contributors, which shifts the culture without abandoning the controls a role culture provides.
+
+## Activity 3 — Test the stated values
+
+An organisation's mission statement says it provides “safe, respectful and reliable support”. Its values include integrity and respect. Staff report that managers hide mistakes, dismiss complaints and interrupt junior colleagues in meetings.
+
+Explain how the lived culture conflicts with the stated mission and values. Recommend two practical actions that would help close the gap.
+
+**Model answer**
+
+The organisation's behaviour does not match its stated values. Hiding mistakes conflicts with integrity because records and reporting are not honest; dismissing complaints and interrupting junior colleagues conflict with respect because people are not listened to or treated as contributors. Managers should introduce a safe, non-retaliatory route for raising concerns and review how complaints are acknowledged and resolved. They should also model respectful meeting behaviour, invite contributions and monitor staff feedback. Publishing new values without changing leadership behaviour would not repair the culture.`,
       check: [
         {
           prompt: "In which structure does an employee most often have two managers?",
