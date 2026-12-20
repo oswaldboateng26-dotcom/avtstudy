@@ -6,6 +6,7 @@ import { coreTopics3 } from "../src/lib/content/tlevel-management/finance.js";
 import { lessonsByRef } from "../src/lib/content/tlevel-management/lessons.js";
 import { projectLessons } from "../src/lib/content/tlevel-management/lessons-core-projects.js";
 import { peopleLessons } from "../src/lib/content/tlevel-management/lessons-core-people.js";
+import { people3Lessons } from "../src/lib/content/tlevel-management/people3.js";
 import { projectFinanceLessons } from "../src/lib/content/tlevel-management/lessons-project-finance.js";
 import { businessBehavioursTopic } from "../src/lib/content/tlevel-management/business-behaviours.js";
 import { criterionStatus, coverageTargets, validateStagedRows } from "../src/lib/criterionCoverage.js";
@@ -15,13 +16,14 @@ const lessonsByTopic = {
   ...lessonsByRef,
   ...projectLessons,
   ...peopleLessons,
+  ...people3Lessons,
   ...projectFinanceLessons,
   [businessBehavioursTopic.ref]: businessBehavioursTopic.lessons,
 };
 const topics = [...coreTopics, ...coreTopics2, ...coreTopics3, businessBehavioursTopic];
 const topicRefs = new Set(topics.map((topic) => topic.ref));
 
-assert.equal(coverageMappings.length, 8);
+assert.equal(coverageMappings.length, 10);
 assert.equal(new Set(coverageMappings.map((row) => row.criterion_ref)).size, coverageMappings.length);
 
 for (const mapping of coverageMappings) {
@@ -47,7 +49,7 @@ for (const mapping of coverageMappings) {
   assert.equal(mapping.last_verified, "2026-12-20");
 }
 
-const expectedStatuses = { "1.2": "complete", "1.10": "complete", "3.1": "complete", "5.1": "complete", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
+const expectedStatuses = { "1.2": "complete", "1.10": "complete", "2.1": "complete", "2.2": "complete", "3.1": "complete", "5.1": "complete", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
 for (const mapping of coverageMappings) {
   assert.equal(
     criterionStatus(criteriaByRef[mapping.criterion_ref], [mapping]).status,
@@ -56,10 +58,20 @@ for (const mapping of coverageMappings) {
   );
 }
 
+const peopleLaw = people3Lessons["People 3"][1];
+const peopleRecruitment = people3Lessons["People 3"][2];
+assert.match(peopleLaw.understand, /Equality Act 2010/);
+assert.match(peopleLaw.understand, /1 January 2027/);
+assert.match(peopleLaw.understand, /National Minimum Wage/);
+assert.match(peopleLaw.practise, /employee lifecycle/i);
+assert.match(peopleRecruitment.understand, /Recruitment channels/);
+assert.match(peopleRecruitment.understand, /employment status/i);
+assert.match(peopleRecruitment.practise, /person specification/i);
+
 const result = validateStagedRows(coverageMappings, criteriaByRef);
 assert.equal(result.ok, true, result.problems.join("; "));
 
-console.log("PASS  eight evidence mappings point to real core teaching and activities");
+console.log("PASS  ten evidence mappings point to real core teaching and activities");
 console.log("PASS  every official target is explicitly covered or recorded as missing");
-console.log("PASS  all eight mapped criteria are complete against their canonical targets");
+console.log("PASS  all ten mapped criteria are complete against their canonical targets");
 console.log("PASS  staged mappings pass canonical validation");
