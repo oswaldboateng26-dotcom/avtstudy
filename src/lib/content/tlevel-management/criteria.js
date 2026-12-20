@@ -162,5 +162,66 @@ export const coverageMappings = [
     range_missing: [],
     spec_version: "v1.5",
     last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "1.2",
+    topic_ref: "Business Context 1",
+    lesson_key: "l1",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches the distinctions between private, public and third-sector organisations, including their ownership, funding and primary purpose. It does not teach the specification's organisation-size categories or the specific vision, mission-statement and values content.",
+    activity: "practise",
+    range_covered: [
+      "Sector - Private, public, non-profit/voluntary."
+    ],
+    range_missing: [
+      "Size - Micro businesses, small enterprises, medium enterprises, large enterprises.",
+      "Purpose - Vision, mission statement, values."
+    ],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "3.1",
+    topic_ref: "Quality Compliance 1",
+    lesson_key: "l1",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Defines quality assurance as building quality into processes and teaches documented procedures, trained staff, defined standards, supplier requirements and review points as assurance activities. Learners distinguish assurance from control and apply a PDSA improvement cycle in a scenario.",
+    activity: "practise",
+    range_covered: [
+      "Quality assurance - Quality assurance processes, quality maintenance activities"
+    ],
+    range_missing: [
+      "Quality improvement - PDSA (Plan, Do, Study, Act), map, benchmark, change, test, measure",
+      "Reasons - increased efficiencies, improve services provided to end users, easy to contact the correct person/department, satisfaction with product/service, services provided to the customer, customer experience, value for money, customer satisfaction"
+    ],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "5.1",
+    topic_ref: "Core — Policies and procedures",
+    lesson_key: "l1",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Distinguishes policy, procedure, guidance and process, and teaches the purpose and working structure of policies and procedures: purpose, scope, responsibilities, ordered steps, records, related documents, ownership, approval, version control and review. Learners classify examples and rewrite an unclear procedure step so it can be followed and audited.",
+    activity: "practise",
+    range_covered: [
+      "The difference between an organisation’s policy (e.g., code of conduct, health and safety, diversity, and inclusion) and procedures (e.g., complaints, on-boarding, workplace safety).",
+      "The features and characteristics of policies and procedures."
+    ],
+    range_missing: [
+      "The purpose of having policies and procedures for an organisation, to include: • Supporting consistent workflows. • Maintain equality. • Formalisation of processes. • Compliance with legal and regulatory obligations.",
+      "The different types of policies and procedures developed by different organisation types (profit, not-for-profit, social enterprise, philanthropy), and the reason for these.",
+      "The process organisations use to develop policies and procedures and the role of meetings, consultations with staff, consultations with unions (if applicable) and board feedback. How new policies or procedures are approved.",
+      "The different policies and procedures that are required by law such as health and safety, and how these differ to non-mandatory policies and procedures that exist, such as guidelines.",
+      "The potential impact policies and procedures have on staff and the organisation and how the impacts are assessed."
+    ],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
   }
 ];
