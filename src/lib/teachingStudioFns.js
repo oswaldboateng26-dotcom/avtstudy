@@ -247,3 +247,57 @@ export const generateTeachingDraft = createServerFn({ method: "POST" })
       models: { generation: "GPT-6 Astra", review: "GPT-6 Sol" }
     };
   });
+
+/** Small, admin-only catalogue payload for the Teaching Studio UI. */
+export const getTeachingStudioOptions = createServerFn({ method: "GET" })
+  .middleware([requireUser])
+  .handler(async ({ context }) => {
+    requireAdmin(context.user);
+    const service = context.getBase44().asServiceRole;
+    const [specPage, criterionPage, topicPage, draftPage] = await Promise.all([
+      service.entities.Specification.filter({}, { limit: 200 }),
+      service.entities.Criterion.filter({}, { limit: 500 }),
+      service.entities.Topic.filter({}, { limit: 500 }),
+      service.entities.ContentDraft.filter({}, { sort: "-created_date", limit: 30 })
+    ]);
+    const items = (page) => Array.isArray(page) ? page : page?.items || [];
+    return {
+      specifications: items(specPage).map((s) => ({
+        id: s.id, subject_name: s.subject_name, awarding_body: s.awarding_body,
+        code: s.code || "", version: s.version || "", qualification_type: s.qualification_type
+      })),
+      criteria: items(criterionPage).map((c) => ({
+        id: c.id, specification_id: c.specification_id, ref: c.ref,
+        title: c.title, spec_version: c.spec_version,
+        verification_status: c.verification_status,
+        target_count: (c.has_explicit_range === false ? c.learning_requirements : c.range)?.length || 0
+      })),
+      topics: items(topicPage).map((t) => ({
+        id: t.id, specification_id: t.specification_id, title: t.title,
+        spec_ref: t.spec_ref || "", status: t.status
+      })),
+      drafts: items(draftPage).map((d) => ({
+        id: d.id, title: d.title, criterion_ref: d.criterion_ref,
+        topic_title: d.topic_title || "", status: d.status,
+        human_status: d.human_status, created_date: d.created_date
+      }))
+    };
+  });
+
+/** Records an explicit administrator decision; approval never publishes a topic. */
+export const decideTeachingDraft = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ draftId: Id, decision: z.enum(["approved", "rejected"]) }))
+  .handler(async ({ data, context }) => {
+    requireAdmin(context.user);
+    const service = context.getBase44().asServiceRole;
+    const draft = await service.entities.ContentDraft.get(data.draftId).catch(() => null);
+    if (!draft) fail(404, "Teaching draft not found.");
+    if (draft.human_status !== "pending") fail(409, "A human decision has already been recorded for this draft.");
+    const nextStatus = data.decision === "approved" ? "approved" : "rejected";
+    await service.entities.ContentDraft.update(draft.id, {
+      human_status: data.decision,
+      status: nextStatus
+    });
+    return { id: draft.id, human_status: data.decision, status: nextStatus, published: false };
+  });
