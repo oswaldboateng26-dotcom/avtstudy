@@ -2,7 +2,8 @@
  * Ascend lessons for the Management and Administration People 3 topic.
  * Existing draft lesson l1 is preserved; l2 and l3 add specification-aligned teaching.
  */
-export const people3Lessons = [
+export const people3Lessons = {
+  "People 3": [
   {
     "key": "l1",
     "title": "Approaches to managing and leading people",
@@ -177,4 +178,5 @@ export const people3Lessons = [
       "Employee, worker and self-employed are legal statuses; the real working relationship matters more than the contract label."
     ]
   }
-];
+  ]
+};
