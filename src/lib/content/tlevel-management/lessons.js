@@ -207,6 +207,26 @@ Culture is visible in ordinary things: whether meetings have agendas, how quickl
 
 The two interact. A role culture usually pairs with a functional, centralised structure; a task culture with project teams and wider spans of control. A restructure that changes the chart without changing behaviour often fails, because people keep working the way the culture expects.
 
+## Organisational functions and roles
+
+Most organisations combine functions, even when one person carries several of them:
+
+- **Operations** delivers the product or service and manages day-to-day capacity and quality.
+- **Finance** plans budgets, monitors income and expenditure, controls payments and reports financial performance.
+- **Human resources (HR)** supports recruitment, contracts, employee relations, training, performance and wellbeing.
+- **Information and communications technology (ICT)** provides systems, devices, access, data security and technical support.
+- **Marketing and sales** understand the market, promote the organisation and generate or support demand.
+- **Procurement** sources goods and services, manages suppliers and checks value, quality and contractual requirements.
+- **Customer service** handles enquiries, complaints, feedback and ongoing relationships.
+
+Functions depend on one another. A marketing campaign can create demand that operations cannot meet; finance may need to approve resources before HR recruits; ICT may need to protect customer data while customer service changes its process.
+
+Roles differ because people hold different expertise, authority and accountability. A **chief executive officer (CEO)** leads the organisation and is accountable for overall performance; a **finance director** oversees financial strategy and control; an **HR manager** leads people processes; an **operations manager** coordinates delivery; a **team leader** allocates and monitors frontline work; an **administrator** maintains records, schedules, communications and process support. The exact titles vary, but decision rights and responsibilities should be clear.
+
+## How structure affects working relationships
+
+Structure influences communication routes, decision timescales, complexity and responsibility. A tall hierarchy can provide clear escalation but slow decisions as information passes through layers. A flat structure can speed communication but create wide spans of control and unclear accountability. A matrix can share specialist skills but creates dual reporting and competing priorities. Informal networks — trusted colleagues, peer groups and cross-team contacts — can help information move quickly, but they must not replace formal approval, accurate records or secure communication. Managers should understand informal networks without allowing rumours or unofficial decisions to become the organisation's control system.
+
 ## Organisational principles, core beliefs, vision and mission
 
 Culture is shaped by the organisation's **principles and core beliefs**: the assumptions about what matters, what is acceptable and how people should treat one another. These may be expressed through stated values, but they are also revealed by what leaders model, what gets rewarded and how difficult decisions are made.
@@ -227,7 +247,39 @@ A gap between these creates cynicism. If an organisation claims to value opennes
 
 **Respect** means recognising the dignity, rights and contribution of other people. In practice it includes listening, using appropriate language, protecting confidentiality, challenging discrimination, considering different perspectives and treating people fairly. Respect does not mean avoiding difficult conversations: a manager can challenge poor work firmly while remaining fair and courteous.
 
-Values should be translated into observable behaviours. A value such as integrity might mean recording accurate figures and declaring a supplier relationship; respect might mean giving colleagues a fair opportunity to contribute and making reasonable adjustments. This makes values teachable, measurable and useful in decisions rather than decorative words on a poster.`,
+Values should be translated into observable behaviours. A value such as integrity might mean recording accurate figures and declaring a supplier relationship; respect might mean giving colleagues a fair opportunity to contribute and making reasonable adjustments. This makes values teachable, measurable and useful in decisions rather than decorative words on a poster.
+
+## How culture and values affect stakeholders
+
+Culture affects everyone who deals with the organisation:
+
+- **Employees** experience the culture through workload, leadership, fairness, recognition, voice and whether it feels safe to raise concerns. A respectful culture can support motivation and retention; a blame culture can lead to silence, errors and turnover.
+- **Customers and service users** experience it through reliability, courtesy, accessibility, complaint handling and whether promises are kept. A customer-focused culture should be visible in the service, not only in advertising.
+- **Suppliers and partners** experience it through honest negotiations, prompt communication, fair payment and whether commitments are honoured.
+- **Owners, funders, regulators and communities** judge whether the organisation is well governed, responsible and consistent with its stated purpose. Culture can strengthen or undermine trust even when formal policies look sound.
+
+Organisations develop different cultures because their purpose, sector, size, history, leadership, workforce, operating environment and stakeholder expectations differ. A safety-critical service may prioritise consistency and challenge; a creative agency may value experimentation; a charity may emphasise mission and stewardship. These are tendencies, not excuses for poor conduct.
+
+## Embedding and changing culture
+
+Values become embedded when they shape ordinary systems and decisions:
+
+- recruit and promote people against clearly stated behaviours, not only technical skills;
+- include the mission, values and expected conduct in induction and ongoing training;
+- reflect values in objectives, supervision, performance reviews and recognition;
+- make procedures and service standards consistent with the values;
+- ensure leaders model the behaviours, especially when there is pressure or a difficult trade-off;
+- listen to staff and stakeholder feedback, investigate concerns and act on what is learned.
+
+Culture change is difficult because people may fear losing status, routines, autonomy or job security. Other barriers include mistrust of leaders, change fatigue, workload, weak communication, conflicting incentives, established subcultures and managers who say one thing but reward another. Announcing new values does not change these conditions.
+
+A practical change approach is to explain why change is needed, involve staff in shaping it, identify the behaviours that must change, provide training and support, equip managers to model the change, remove systems that reward the old behaviour, and monitor evidence over time. Resistance should be explored rather than dismissed: it may reveal a genuine operational problem or an unintended impact.
+
+## Demonstrating culture internally and externally
+
+Organisations reinforce culture internally through induction, codes of conduct, team meetings, internal branding, intranet messages, recognition, appraisal criteria, workplace design and the behaviour leaders tolerate or challenge. Externally, culture may be communicated through the brand, mission statement, website, letterheads, email signatures, customer communications, social media and the way complaints are handled.
+
+Employees demonstrate culture by applying the organisation's standards in decisions, communication, service, record keeping, teamwork and how they treat colleagues and customers. A brand promise is credible only when the actual experience supports it.`,
       example: `## Example: two organisations, same task
 
 **Scenario.** Both organisations must introduce a new records system. In Organisation A the decision takes four months; in Organisation B it takes three weeks.
@@ -264,6 +316,16 @@ A organisation has a strong role culture. A manager wants staff to suggest servi
 - Job descriptions define narrow responsibilities, so suggesting changes outside them may feel like overstepping and risking criticism.
 - Decisions are expected to follow procedure and hierarchy, so staff may assume ideas must be approved upwards before being raised at all, and there is no routine channel for proposals.
 - A helpful change: a short, scheduled improvement forum with a visible commitment that proposals are recorded, assessed within a set time and answered — plus recognition for contributors, which shifts the culture without abandoning the controls a role culture provides.
+
+## Activity 4 — Functions, roles and structure
+
+A medium-sized organisation is opening a second site. The project involves recruiting staff, buying equipment, setting up the IT network, marketing the service and monitoring the budget.
+
+Identify the main organisational functions that need to work together. Name a suitable role for coordinating the project and two specialist roles, and explain how a matrix structure could help or complicate the work.
+
+**Model answer**
+
+Operations coordinates service delivery and site readiness; HR plans recruitment and induction; finance sets and monitors the budget; ICT provides the network, devices and access controls; procurement sources equipment; marketing prepares launch communications; customer service plans enquiries and feedback. A project manager can coordinate the work, with the finance director monitoring financial control and the HR manager overseeing staffing. A matrix structure lets specialists contribute while remaining in their departments, but dual reporting can create competing priorities. A project charter, agreed time allocations, named decision owners and an escalation route reduce the risk.
 
 ## Activity 3 — Test the stated values
 
