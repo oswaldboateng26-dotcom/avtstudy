@@ -37,6 +37,12 @@
     "model_answer_count": {
       "type": "number"
     },
+    "part_index": {
+      "type": "number"
+    },
+    "part_count": {
+      "type": "number"
+    },
     "status": {
       "type": "string",
       "enum": [
@@ -56,12 +62,6 @@
     },
     "source_version": {
       "type": "string"
-    },
-    "part_index": {
-      "type": "number"
-    },
-    "part_count": {
-      "type": "number"
     }
   },
   "required": [
