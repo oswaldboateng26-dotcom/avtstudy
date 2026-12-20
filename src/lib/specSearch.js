@@ -21,7 +21,6 @@ export const QUALIFICATION_LABELS = {
   a_level: "A Level",
   t_level: "T Level",
   v_level: "V Level",
-  btec: "BTEC",
 };
 
 export function qualificationLabel(type) {
