@@ -20,10 +20,10 @@ const lessonsByTopic = {
   ...peopleLessons,
   ...people3Lessons,
   ...businessContext3Lessons,
+  ...projectFinanceLessons,
   ...qualityFinanceLessons,
   "Quality Compliance 2": [...(peopleLessons["Quality Compliance 2"] ?? []), ...(qualityFinanceLessons["Quality Compliance 2"] ?? [])],
   "Core — Finance for business managers": [...(projectFinanceLessons["Core — Finance for business managers"] ?? []), ...(qualityFinanceLessons["Core — Finance for business managers"] ?? [])],
-  ...projectFinanceLessons,
   [businessBehavioursTopic.ref]: businessBehavioursTopic.lessons,
 };
 const topics = [...coreTopics, ...coreTopics2, ...coreTopics3, businessBehavioursTopic];
