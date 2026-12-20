@@ -404,6 +404,8 @@ A stakeholder is any person or group affected by, or able to affect, an organisa
 
 - **Internal** — employees, managers, owners, investors, board members and volunteers; customers can also be internal stakeholders where they are members or users of an organisation's internal service.
 - **External** — suppliers, contractors, customers, service users, shareholders, creditors, society, local community, government, regulators and trade unions.
+- **Primary** — essential to day-to-day operation, such as staff, customers and key suppliers.
+- **Secondary** — affected but not directly involved in operations, such as the wider community or media.
 
 Stakeholders can also be grouped by whether they are primary or secondary, but the classification depends on the decision. A major supplier may be primary for a production change, while the local community may be a key stakeholder for a planning decision.
 
@@ -418,9 +420,6 @@ Stakeholder views should be translated into clear requirements that the organisa
 - how success will be measured and when it will be reviewed.
 
 For example, “students need reliable access to learning materials” can be turned into a requirement that course materials are available on mobile devices, downloadable for offline use and supported by an accessible help route. This is more useful than recording a general comment such as “students want better technology”.
-
-- **Primary** — essential to day-to-day operation, such as staff, customers and key suppliers.
-- **Secondary** — affected but not directly involved in operations, such as the wider community or media.
 
 Organisations should set expectations early, communicate regularly, monitor whether commitments are met and involve relevant stakeholders in major decisions and projects. Stakeholder opinions can change priorities, reveal risks and influence how a service is designed. Not every stakeholder gets their preferred outcome, but the organisation should explain decisions and record how significant views were considered.
 
