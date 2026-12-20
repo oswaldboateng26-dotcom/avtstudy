@@ -84,7 +84,7 @@ assert.match(peopleTeams.understand, /recorded minutes/i);
 
 const businessContextLessons = businessContext3Lessons["Business Context 3"];
 assert.equal(businessContextLessons.length, 6);
-assert.match(businessContextLessons[0].understand, /regional, political, social, economic, technological and cultural/);
+assert.match(businessContextLessons[0].understand, /Regional environment/);
 assert.match(businessContextLessons[1].understand, /circular economy/);
 assert.match(businessContextLessons[2].understand, /Community Interest Company/);
 assert.match(businessContextLessons[3].understand, /RAG rating/);
