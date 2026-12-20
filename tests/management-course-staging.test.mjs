@@ -10,6 +10,11 @@ assert.match(server, /requireAdmin\(context\.user\)/);
 assert.match(server, /Expected 14 core and employer-set project topics/);
 assert.match(server, /Expected 44 lessons/);
 assert.match(server, /Expected 160 knowledge checks/);
+assert.match(server, /MAX_DRAFT_RECORD_BYTES = 80_000/);
+assert.match(server, /splitTopicLessons\(basePayload\)/);
+assert.match(server, /part_index: partIndex \+ 1/);
+assert.match(server, /part_count: lessonParts\.length/);
+assert.match(server, /updatedParts: results\.length/);
 assert.match(server, /question\.options\.includes\(question\.answer\)/);
 assert.match(server, /Model answers?/);
 assert.match(server, /existing\?\.status \|\| "draft_created"/);
@@ -24,6 +29,7 @@ for (const operation of ["read", "create", "update", "delete"]) {
 }
 assert.match(route, /Stage course for review/);
 assert.match(route, /Approve review/);
+assert.match(route, /Part \{draft\.part_index\} of \{draft\.part_count\}/);
 assert.match(route, /do not update student-facing/);
 assert.match(route, /does not import or publish the topic/);
 
