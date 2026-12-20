@@ -5,11 +5,12 @@ import { criterionStatus, validateStagedRows } from "../src/lib/criterionCoverag
 
 const criteriaByRef = Object.fromEntries(coreCriteria.map((criterion) => [criterion.ref, criterion]));
 const lessonsByKey = Object.fromEntries(businessBehavioursTopic.lessons.map((lesson) => [lesson.key, lesson]));
+const businessBehaviourMappings = coverageMappings.filter((row) => row.topic_ref === businessBehavioursTopic.ref);
 
-assert.deepEqual(coverageMappings.map((row) => row.criterion_ref), ["7.1", "7.2", "7.3", "7.4"]);
-assert.equal(new Set(coverageMappings.map((row) => row.criterion_ref)).size, 4);
+assert.deepEqual(businessBehaviourMappings.map((row) => row.criterion_ref), ["7.1", "7.2", "7.3", "7.4"]);
+assert.equal(new Set(businessBehaviourMappings.map((row) => row.criterion_ref)).size, 4);
 
-for (const mapping of coverageMappings) {
+for (const mapping of businessBehaviourMappings) {
   const criterion = criteriaByRef[mapping.criterion_ref];
   const lesson = lessonsByKey[mapping.lesson_key];
   assert.ok(criterion, `Unknown criterion ${mapping.criterion_ref}`);
@@ -26,7 +27,7 @@ for (const mapping of coverageMappings) {
   assert.equal(criterionStatus(criterion, [mapping]).status, "complete");
 }
 
-const result = validateStagedRows(coverageMappings, criteriaByRef);
+const result = validateStagedRows(businessBehaviourMappings, criteriaByRef);
 assert.equal(result.ok, true, result.problems.join("; "));
 console.log("PASS  four Business Behaviours criteria map to the correct lessons");
 console.log("PASS  every official Range entry is explicitly accounted for");
