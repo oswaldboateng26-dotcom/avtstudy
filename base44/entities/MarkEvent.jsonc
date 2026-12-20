@@ -11,15 +11,17 @@
         "check",
         "reveal",
         "mark",
-        "assistant"
+        "assistant",
+        "studio"
       ],
       "enumColors": [
         "blue",
         "gray",
         "purple",
-        "green"
+        "green",
+        "purple"
       ],
-      "description": "Which server-authoritative call this records, so marking and AI tutor calls can be capped separately from deterministic checks."
+      "description": "Which server-authoritative call this records, so marking, AI tutor and content-generation calls can be capped separately from deterministic checks."
     }
   },
   "required": [
