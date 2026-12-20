@@ -7,6 +7,7 @@ import { projectLessons } from "./lessons-core-projects";
 import { peopleLessons } from "./lessons-core-people";
 import { projectFinanceLessons } from "./lessons-project-finance";
 import { specialismLessons } from "./lessons-specialisms";
+import { businessBehavioursTopic } from "./business-behaviours";
 
 /**
  * All Ascend lessons for this course, keyed by specification reference.
@@ -128,5 +129,5 @@ export const managementAndAdministration = {
       note: "Department for Education overview of the core content and the occupational specialisms.",
     },
   ],
-  topics: withLessons([...coreTopics, ...coreTopics2, ...coreTopics3, ...specialismTopics]),
+  topics: withLessons([...coreTopics, ...coreTopics2, ...coreTopics3, ...specialismTopics, businessBehavioursTopic]),
 };
