@@ -129,7 +129,7 @@ You must tell a colleague that their monthly report has been late three times. C
       title: "Quality management and continuous improvement",
       objective:
         "Distinguish quality control from quality assurance, apply the plan-do-check-act cycle to a workplace problem, and explain the cost of poor quality.",
-      minutes: 17,
+      minutes: 30,
       understand: `## What quality means
 
 Quality is **fitness for purpose** — meeting the standard the customer needs, consistently, at a cost the organisation can sustain. It is not perfection, and it is not luxury: a bus timetable that is accurate and readable is high quality; a beautiful one that is wrong is not.
@@ -215,7 +215,17 @@ A team receives complaints that callers wait too long for a reply to voicemails.
 - **Plan**: measure the current position — for example log the time between voicemail and callback for two weeks. Suppose the average is 26 hours. Set a target of under 4 working hours, and identify the likely cause: nobody owns the shared voicemail box.
 - **Do**: for one month, assign the voicemail box to a named person on each shift and add a 10:00 and 15:00 check to the daily routine.
 - **Study**: compare the average callback time with the 26-hour baseline and read the complaint log. If it falls to three hours with no rise in complaints, the change worked.
-- **Act**: write the shift ownership into the office procedure and the induction pack so it survives staff changes; if it only partly worked, examine whether the remaining delay is at busy periods and adjust the check times.`,
+- **Act**: write the shift ownership into the office procedure and the induction pack so it survives staff changes; if it only partly worked, examine whether the remaining delay is at busy periods and adjust the check times.
+
+## Activity 3 — Map, benchmark and justify
+
+A council contact centre wants to improve how residents reach the correct department. Residents are transferred an average of 2.8 times and only 62% of enquiries are resolved at first contact. A comparable council reports 1.4 transfers and 78% first-contact resolution, although its service mix is slightly different.
+
+Explain how the council should use process mapping, benchmarking and PDSA to improve the service. Give two reasons why the improvement matters to residents and the organisation.
+
+**Model answer**
+
+First map the current call journey: greeting, identity checks, question classification, transfer decisions, queue waits and final resolution. Use call samples and staff interviews to confirm what actually happens. Treat the other council's figures as a useful benchmark, not a target to copy blindly; check differences in service mix, definitions and demand. Identify the main avoidable transfer points, then plan a small trial such as a clearer enquiry-routing guide and staff training. Test it with one team, measure transfers and first-contact resolution against the 2.8 and 62% baseline, study resident feedback and errors, then standardise or adapt the change. Fewer transfers make it easier to reach the correct department and improve the resident experience; better routing also reduces repeat work, waiting time and cost, improving efficiency and value for public money.`,
       check: [
         {
           prompt: "Which is an example of quality assurance rather than quality control?",
