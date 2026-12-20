@@ -196,9 +196,12 @@ export const markAnswer = createServerFn({ method: "POST" })
 
     const { prompt, total } = buildMarkPrompt(question, data.answer);
 
+    // Written-response marking needs stronger reasoning than routine tutor
+    // chat. The stored mark scheme remains authoritative and normaliseMark
+    // still clamps the returned score to the question's real maximum.
     const raw = await base44.asServiceRole.integrations.Core.InvokeLLM({
       prompt,
-      model: "gemini_3_flash",
+      model: "gpt_6_sol",
       response_json_schema: MARK_SCHEMA,
     });
 
