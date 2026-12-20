@@ -40,10 +40,14 @@ export const getEnquiryProtection = createServerFn({ method: "GET" }).handler(as
   return { enabled, siteKey };
 });
 
-/** Sets the HTTP status the caller should see and still returns the structured outcome. */
-function failure(reason, status) {
+/**
+ * Sets the HTTP status the caller should see and still returns the structured
+ * outcome. `stored` says whether the enquiry record itself was written, which is
+ * what the site counts — it is never implied by the email.
+ */
+function failure(reason, status, stored) {
   setResponseStatus(status);
-  return { sent: false, reason };
+  return { sent: false, reason, stored: Boolean(stored) };
 }
 
 function buildEmail(data) {
@@ -144,6 +148,6 @@ export const notifyEnquiry = createServerFn({ method: "POST" })
       },
     });
 
-    if (outcome.sent) return { sent: true };
-    return failure(outcome.reason, outcome.status);
+    if (outcome.sent) return { sent: true, stored: true };
+    return failure(outcome.reason, outcome.status, outcome.stored);
   });

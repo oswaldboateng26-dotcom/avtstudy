@@ -6,6 +6,7 @@ import { registerVLevelInterest } from "@/lib/vlevel-fns";
 import { getEnquiryProtection } from "@/lib/enquiry-fns";
 import TurnstileWidget from "@/components/site/TurnstileWidget";
 import { useCatalogue } from "@/hooks/useStudy";
+import { trackEvent } from "@/lib/trackEvent";
 import PageHero from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -81,6 +82,9 @@ function VLevelPage() {
         },
       });
       if (!result?.saved) throw new Error("We could not save that just now. Please try again.");
+      // Counted once the request is saved: a failed save never reaches here, and
+      // the form is replaced on success so it cannot be submitted twice.
+      trackEvent("v_level_interest_requested");
       setStatus("sent");
       setEmail("");
     } catch (err) {

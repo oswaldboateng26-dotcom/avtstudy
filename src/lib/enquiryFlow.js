@@ -34,7 +34,7 @@ export function newSubmissionId() {
  */
 export async function runEnquirySubmission({ input, deps }) {
   // A real visitor never fills the honeypot in. Nothing is recorded or sent.
-  if (input.website) return { sent: false, reason: "honeypot", status: 200 };
+  if (input.website) return { sent: false, reason: "honeypot", status: 200, stored: false };
 
   const existing = await deps.findExisting(input.submissionId);
 
@@ -44,19 +44,20 @@ export async function runEnquirySubmission({ input, deps }) {
       deps.countTotal(),
     ]);
     if (isRateLimited({ fromSender, total })) {
-      return { sent: false, reason: "rate_limited", status: 429 };
+      return { sent: false, reason: "rate_limited", status: 429, stored: false };
     }
     await deps.createRecord(input);
   }
 
+  // From here the enquiry is in the database, whatever happens to its email.
   // Fail closed: an unverifiable challenge is not a passed one.
   if (!(await deps.verifyToken(input.turnstileToken))) {
-    return { sent: false, reason: "challenge", status: 403 };
+    return { sent: false, reason: "challenge", status: 403, stored: true };
   }
 
   if (!(await deps.sendEmail(input))) {
-    return { sent: false, reason: "email_failed", status: 502 };
+    return { sent: false, reason: "email_failed", status: 502, stored: true };
   }
 
-  return { sent: true, status: 200 };
+  return { sent: true, status: 200, stored: true };
 }

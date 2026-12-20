@@ -12,6 +12,7 @@ import { filterBySpecialism } from "@/lib/specialisms";
 import { recordAnswer } from "@/lib/practice";
 import { getQuestions } from "@/lib/question-fns";
 import { awardXp, logStudy } from "@/lib/session";
+import { trackEvent } from "@/lib/trackEvent";
 import { useActivityTimer } from "@/lib/timer";
 import QuestionRunner from "@/components/app/QuestionRunner";
 import { Button } from "@/components/ui/button";
@@ -110,6 +111,18 @@ function PracticePage() {
     });
     return [...byTopic.values()];
   }, [answers, questions]);
+
+  // One practice session per page load, counted the first time a sitting has
+  // questions to show. Practising again on this page is the same visit.
+  const sessionCounted = useRef(false);
+  useEffect(() => {
+    if (sessionCounted.current || isLoading || finished || questions.length === 0) return;
+    sessionCounted.current = true;
+    trackEvent("practice_session_started", {
+      subject: activeEnrolment?.subject_name || null,
+      mixed,
+    });
+  }, [isLoading, finished, questions.length, mixed, activeEnrolment]);
 
   const reset = () => {
     setAnswers([]);

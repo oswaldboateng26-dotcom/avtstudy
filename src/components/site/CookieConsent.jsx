@@ -2,13 +2,14 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ANALYTICS_CHOICE_KEY } from "@/lib/trackEvent";
 
 /**
  * Analytics consent. The choice is stored in localStorage and reported through
  * Google Consent Mode v2, so any script that waits for consent sees the answer.
  * Nothing optional runs before an explicit "accept".
  */
-const STORAGE_KEY = "avt-analytics-choice";
+const STORAGE_KEY = ANALYTICS_CHOICE_KEY;
 const OPEN_EVENT = "avt:open-cookie-settings";
 
 export function openCookieSettings() {

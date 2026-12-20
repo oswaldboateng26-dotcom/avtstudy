@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { getEnquiryProtection, notifyEnquiry } from "@/lib/enquiry-fns";
 import { enquiryNotice } from "@/lib/enquiryMessages";
 import { outcomeFromError, outcomeFromResult } from "@/lib/enquiryResult";
 import { newSubmissionId } from "@/lib/enquiryFlow";
+import { trackEvent } from "@/lib/trackEvent";
 import TurnstileWidget from "@/components/site/TurnstileWidget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,6 +30,8 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
   // Identifies this enquiry across retries, so a second attempt updates the
   // record the server already wrote instead of creating another one.
   const [submissionId, setSubmissionId] = useState("");
+  // Enquiries already counted, so a retry of the same one is never counted again.
+  const counted = useRef(new Set());
   const sendNotification = useServerFn(notifyEnquiry);
   const loadProtection = useServerFn(getEnquiryProtection);
 
@@ -71,6 +74,14 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
       })
         .then(outcomeFromResult)
         .catch(outcomeFromError);
+
+      // One event per enquiry: the server says whether the record was written,
+      // so a failed save is never counted and a retry of the same enquiry is
+      // counted once.
+      if (outcome.stored === true && !counted.current.has(id)) {
+        counted.current.add(id);
+        trackEvent("enquiry_submitted", { role: form.role || null, topic });
+      }
 
       if (outcome.sent) {
         setStatus("sent");

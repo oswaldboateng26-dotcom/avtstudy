@@ -65,7 +65,7 @@ console.log("— successful submission —");
 {
   const h = harness();
   const out = await runEnquirySubmission({ input: input(), deps: h.deps });
-  check("returns sent", out, { sent: true, status: 200 });
+  check("returns sent", out, { sent: true, status: 200, stored: true });
   check("records exactly one enquiry", h.state.created, 1);
   check("sends exactly one email", h.state.emails, 1);
 }
@@ -74,7 +74,7 @@ console.log("\n— honeypot —");
 {
   const h = harness();
   const out = await runEnquirySubmission({ input: input({ website: "spam" }), deps: h.deps });
-  check("rejected silently", out, { sent: false, reason: "honeypot", status: 200 });
+  check("rejected silently", out, { sent: false, reason: "honeypot", status: 200, stored: false });
   check("no record written", h.state.created, 0);
   check("no email sent", h.state.emails, 0);
 }
@@ -83,14 +83,14 @@ console.log("\n— Turnstile —");
 {
   const h = harness();
   const out = await runEnquirySubmission({ input: input({ turnstileToken: "forged" }), deps: h.deps });
-  check("invalid token rejected", out, { sent: false, reason: "challenge", status: 403 });
+  check("invalid token rejected", out, { sent: false, reason: "challenge", status: 403, stored: true });
   check("invalid token: enquiry still saved", h.state.created, 1);
   check("invalid token: no email", h.state.emails, 0);
 }
 {
   const h = harness();
   const out = await runEnquirySubmission({ input: input({ turnstileToken: undefined }), deps: h.deps });
-  check("missing token rejected", out, { sent: false, reason: "challenge", status: 403 });
+  check("missing token rejected", out, { sent: false, reason: "challenge", status: 403, stored: true });
   check("missing token: no email", h.state.emails, 0);
 }
 
@@ -98,7 +98,7 @@ console.log("\n— email failure after the record is written —");
 {
   const h = harness({ emailWorks: false });
   const out = await runEnquirySubmission({ input: input(), deps: h.deps });
-  check("reports email failure", out, { sent: false, reason: "email_failed", status: 502 });
+  check("reports email failure", out, { sent: false, reason: "email_failed", status: 502, stored: true });
   check("record is kept", h.state.created, 1);
   check("record is present", h.state.records.length, 1);
 }
@@ -110,7 +110,7 @@ console.log("\n— retry reuses the original record —");
   h.state.emailWorks = true;
   const retry = await runEnquirySubmission({ input: input(), deps: h.deps });
   check("first attempt failed", first.reason, "email_failed");
-  check("retry delivered", retry, { sent: true, status: 200 });
+  check("retry delivered", retry, { sent: true, status: 200, stored: true });
   check("still exactly one record written", h.state.created, 1);
   check("still exactly one record stored", h.state.records.length, 1);
   check("email delivered once", h.state.emails, 1);
@@ -139,6 +139,7 @@ console.log("\n— per-sender limit —");
     sent: false,
     reason: "rate_limited",
     status: 429,
+    stored: false,
   });
   check("blocked submission writes nothing", h.state.created, 0);
   check("blocked submission sends nothing", h.state.emails, 0);
