@@ -10,8 +10,7 @@
       "enum": [
         "a_level",
         "t_level",
-        "v_level",
-        "btec"
+        "v_level"
       ]
     },
     "subject_name": {
