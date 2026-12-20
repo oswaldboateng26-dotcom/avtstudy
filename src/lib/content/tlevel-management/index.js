@@ -20,8 +20,8 @@ import { businessBehavioursTopic } from "./business-behaviours";
  * with a sequence number for the second topic inside a theme. The number is
  * this course's ordering within the theme, not an official sub-reference: the
  * specification's own sub-headings have not been verified. The two "Core —"
- * topics are legacy AVT-authored core content whose official classification is
- * still unconfirmed, so they deliberately claim no theme.
+ * topic references are retained for continuity with existing content and are
+ * now explicitly mapped to the official core criteria they teach.
  * Core content is taught in the examined core lessons; each occupational
  * specialism has its own lessons so specialism teaching stays separate.
  */
