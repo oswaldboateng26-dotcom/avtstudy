@@ -13,9 +13,10 @@ export const coreTopics3 = [
     component: "Core component — examined content",
     ref: "Core — Finance for business managers",
     title: "Finance for business managers",
+    component: "Core component — examined content",
     summary:
-      "How money moves through an organisation: budgets, cost, cash flow and the financial documents a manager reads, with the calculations the core papers ask for.",
-    minutes: 45,
+      "Financial terminology, reporting, sources of finance, expenditure, budgets, bookkeeping and financial controls for management decisions.",
+    minutes: 200,
     objectives: [
       "Explain the purpose of budgeting and the stages of the budgeting cycle",
       "Distinguish revenue expenditure from capital expenditure",
@@ -178,9 +179,10 @@ Use a structure: what is proposed, what it costs, what it saves or earns, when t
     component: "Core component — examined content",
     ref: "Core — Policies and procedures",
     title: "Policies, procedures and workplace documentation",
+    component: "Core component — examined content",
     summary:
       "The difference between a policy and a procedure, how both are written, version-controlled and kept compliant, and how an organisation monitors whether they are actually followed.",
-    minutes: 40,
+    minutes: 35,
     objectives: [
       "Distinguish a policy from a procedure and explain why an organisation needs both",
       "Describe the stages of writing and approving a workplace procedure",
