@@ -160,7 +160,21 @@ Rework, complaints, refunds, credit notes, wasted staff time, regulatory penalti
 
 ## Making improvement real
 
-Improvement needs a **measure**. "Improve the invoice process" cannot be evaluated; "reduce invoice errors from 6% to under 2% within three months" can. Without a baseline and a target, improvement is opinion.`,
+Improvement needs a **measure**. "Improve the invoice process" cannot be evaluated; "reduce invoice errors from 6% to under 2% within three months" can. Without a baseline and a target, improvement is opinion.
+
+## Mapping and benchmarking improvement
+
+A **process map** shows the steps, decisions, hand-offs and waiting points in a process. It helps a team see where errors, duplication, delay or unclear ownership occur. Map what actually happens before redesigning it; the written procedure may not match everyday practice.
+
+A **benchmark** is a point of comparison. An organisation can compare performance with its own previous results, another department, a sector average or a recognised external standard. Check that the comparison is fair: definitions, service complexity, customer groups and time periods must be sufficiently similar. A benchmark identifies a performance gap; it does not automatically explain its cause.
+
+A disciplined improvement sequence is therefore: map the current process, establish a baseline, compare it with a relevant target or benchmark, identify a cause, select a change, test it on a small scale, measure the result and decide whether to standardise or adapt it. This joins process mapping and benchmarking to the PDSA cycle rather than treating them as separate activities.
+
+## Why organisations maintain and improve quality
+
+Quality matters for more than avoiding mistakes. Better processes can increase **efficiency** by reducing rework, waste and waiting time. Clearer routes and ownership make it easier for customers or service users to contact the correct person or department. Reliable products and services improve satisfaction, the customer experience and confidence in the organisation. Better quality can also improve value for money: the customer receives a dependable outcome without avoidable cost, and the organisation uses its resources more effectively.
+
+Quality improvement is relevant in both private and public organisations, but the priorities and accountability can differ. A private business may focus on customer retention, reputation, competitiveness and profit; a public service may focus on access, safety, statutory standards, outcomes and value for public money. Both need evidence that the service provided meets the needs of its end users.`,
       example: `## Example: invoice errors in a finance team
 
 **Scenario.** Twelve per cent of purchase invoices are returned by the finance manager each month for missing purchase order numbers, delaying supplier payment.
