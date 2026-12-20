@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import BudgetLab from '@/components/app/BudgetLab';
 
 const STRUCTURES = {
   functional: {
@@ -174,6 +175,7 @@ function OrganisationStructureExplorer() {
 }
 
 export default function InteractiveDiagram({ type }) {
+  if (type === "budget-variance") return <BudgetLab />;
   if (type === "organisation-structures") return <OrganisationStructureExplorer />;
   return null;
 }

@@ -7,6 +7,8 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { readServerError } from "@/lib/serverError";
 import { Button } from "@/components/ui/button";
+import Notes from "@/components/app/Notes";
+import DraftEvidence from '@/components/admin/DraftEvidence';
 import {
   decideManagementCourseDraft,
   getManagementCourseDrafts,
@@ -52,7 +54,8 @@ function ManagementCourseDraftsPage() {
     () => [...(query.data?.drafts || [])].sort((a, b) => (b.created_date || "").localeCompare(a.created_date || "")),
     [query.data],
   );
-  const latestRun = drafts[0]?.run_id || "";
+  const [selectedRun, setSelectedRun] = useState('');
+  const latestRun = selectedRun || drafts[0]?.run_id || "";
   const latest = drafts.filter((draft) => draft.run_id === latestRun);
   const counts = latest.reduce((result, draft) => {
     result[draft.status] = (result[draft.status] || 0) + 1;
@@ -136,8 +139,11 @@ function ManagementCourseDraftsPage() {
         <section className="space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h3 className="font-semibold text-slate-900">Latest review batch</h3>
-              <p className="text-xs text-muted-foreground">{latestRun}</p>
+              <label className="block font-semibold">Review batch
+                <select className="mt-1 block w-full max-w-[70vw] rounded-md border bg-card p-2 text-xs" value={latestRun} onChange={e=>{setSelectedRun(e.target.value);setNotice('')}}>
+                  {[...new Set(drafts.map(d=>d.run_id))].map(id=><option key={id} value={id}>{id}</option>)}
+                </select>
+              </label>
             </div>
             <div className="flex gap-2 text-xs">
               <span className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-800">{counts.pending_review || 0} pending</span>
@@ -146,6 +152,7 @@ function ManagementCourseDraftsPage() {
             </div>
           </div>
 
+          <DraftEvidence drafts={latest} />
           <div className="space-y-3">
             {latest.map((draft) => {
               const lessons = draft.topic_payload?.lessons || [];
@@ -186,11 +193,11 @@ function ManagementCourseDraftsPage() {
                           <details className="mt-2">
                             <summary className="cursor-pointer text-xs font-semibold text-primary">Read teaching and worked example</summary>
                             <div className="mt-2 whitespace-pre-wrap text-xs leading-5 text-slate-700">
-                              {lesson.understand}
-                              {"\n\nWORKED EXAMPLE\n\n"}
-                              {lesson.example}
-                              {"\n\nPRACTICE AND MODEL ANSWERS\n\n"}
-                              {lesson.practise}
+                              {lesson.editorial_ref && <p>AVT extension · {lesson.editorial_ref} · Requires review</p>}
+                              <Notes>{lesson.understand}</Notes>
+                              <Notes>{lesson.example}</Notes>
+                              <Notes>{lesson.practise}</Notes>
+                              <Notes>{lesson.recap?.map(point => `- ${point}`).join('\n')}</Notes>
                             </div>
                             <ol className="mt-3 space-y-3 text-sm">
                               {lesson.check?.map((q, i) => <li key={i}>
@@ -207,7 +214,7 @@ function ManagementCourseDraftsPage() {
 
                   {draft.review_note ? (
                     <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-5 text-slate-700">
-                      <p className="mb-1 font-semibold text-slate-900">Astra + Sol review · advisory only</p>
+                      <p className="mb-1 font-semibold text-slate-900">Review notes · advisory only</p>
                       <p className="whitespace-pre-wrap">{draft.review_note}</p>
                     </div>
                   ) : null}

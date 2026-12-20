@@ -40,9 +40,11 @@ const REVIEW_SCHEMA = {
                 status: { type: "string", enum: ["taught", "partial", "missing"] },
                 lesson_key: { type: "string" },
                 evidence: { type: "string" },
+                application: { type: "string" },
+                assessment: { type: "string" },
                 notes: { type: "string" }
               },
-              required: ["target", "status", "lesson_key", "evidence", "notes"]
+              required: ["target", "status", "lesson_key", "evidence", "application", "assessment", "notes"]
             }
           },
           notes: { type: "string" }
@@ -83,9 +85,7 @@ function parseObject(value) {
 }
 
 function expectedTargets(criterion) {
-  return criterion.has_explicit_range === false
-    ? (criterion.learning_requirements || [])
-    : (criterion.range || []);
+  return [...new Set([...(criterion.range || []), ...(criterion.learning_requirements || [])])];
 }
 
 function validateReview(review, criteria, lessons) {
@@ -111,6 +111,14 @@ function validateReview(review, criteria, lessons) {
     }
     if (targetResults.some((x) => !targets.includes(x.target) || x.status !== "taught")) {
       issues.push("Criterion " + criterion.ref + " has a partial, missing or non-canonical target result.");
+    }
+    for (const item of targetResults) {
+      const lesson = lessons.find(l => l.key === item.lesson_key);
+      const cites = (text, quote) => Boolean(quote?.trim().length >= 12 && text?.includes(quote.trim()));
+      if (!lesson || !cites(lesson.understand, item.evidence) || !cites(lesson.example + '\n' + lesson.practise, item.application) ||
+          ![...lesson.check.map(q => q.prompt), ...lesson.practise.split(/^## /m).map(part => part.split(/\*\*Model answers?\*\*/i)[0])].some(text => cites(text, item.assessment))) {
+        issues.push('Criterion ' + criterion.ref + ' lacks traceable teaching, application or assessment evidence.');
+      }
     }
     if (result.status !== "good") issues.push("Criterion " + criterion.ref + " needs work.");
   }
@@ -149,7 +157,7 @@ function buildReviewPrompt(topic, lessons, criteria, modelRole) {
     topic_ref: topic.topic_ref,
     topic_title: topic.topic_title,
     official_criteria: criterionSource,
-    topic_content: topic.topic_payload,
+    topic_content: { ...topic.topic_payload, evidence_review: undefined, lessons: undefined },
     lessons
   };
 
@@ -168,7 +176,7 @@ function buildReviewPrompt(topic, lessons, criteria, modelRole) {
     "- Mark a target 'taught' only if a learner is explicitly taught it with accurate explanation and meaningful application. A mention, heading, keyword or superficial reference is not teaching.",
     "- Mark it 'partial' if treatment is shallow, inaccurate, incomplete or lacks application; mark 'missing' if not taught.",
     "- Identify the exact lesson_key and evidence from the lesson. Never invent evidence.",
-    "- For criteria with no printed Range, use every supplied learning requirement as a separate target.",
+    "- Assess every Range entry AND every learning requirement separately. Without a Range use every learning requirement. For grouped targets examine every element. Never award taught unless all elements are explained, applied AND assessed. Supply exact continuous excerpts of at least 12 characters from understand (evidence), example or practise (application), and a check prompt or practise task before its answer (assessment), all from the indicated lesson. Leave unsupported excerpts empty and describe gaps in notes.",
     "- Assess each lesson's depth, sequencing, clarity, worked examples, authentic practice, model answers, question accuracy, plausible distractors, feedback and recap.",
     "- Check for internal contradictions, ambiguous correct answers, repeated filler, unsupported legal claims, stale terminology and anything that could mislead a learner.",
     "- Check whether teaching supports both recall and applied scenario responses at Level 3.",
@@ -225,7 +233,7 @@ Deno.serve(async (request) => {
     const results = [];
     for (const [topicRef, parts] of grouped.entries()) {
       const alreadyReviewed = parts.every((part) => String(part.review_note || "").includes("[GPT-6 Astra + GPT-6 Sol review]"));
-      if (alreadyReviewed) {
+      if (alreadyReviewed || parts.some(p => p.status !== 'pending_review')) {
         results.push({ topic_ref: topicRef, skipped: true });
         continue;
       }
@@ -265,9 +273,11 @@ Deno.serve(async (request) => {
         "Model review is advisory. Human approval and final source verification are still required."
       ].join("\n").slice(0, 7000);
 
-      await Promise.all(sortedParts.map((part) => service.entities.ManagementCourseDraft.update(part.id, {
-        review_note: findings
-      })));
+      const writes = await Promise.all(sortedParts.map((part) => service.entities.ManagementCourseDraft.updateMany({ id: part.id, run_id: runId, status: 'pending_review', updated_date: part.updated_date }, { $set: {
+        review_note: findings + (part.review_note ? '\n\n' + part.review_note : ''),
+        topic_payload: { ...part.topic_payload, evidence_review: { astra, sol } }
+      } })));
+      if (writes.some(w => w.updated !== 1)) throw new Error('Draft changed during review. Reconcile the topic before retrying.');
 
       results.push({
         topic_ref: topicRef,

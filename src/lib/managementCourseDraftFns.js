@@ -209,7 +209,7 @@ export const decideManagementCourseDraft = createServerFn({ method: "POST" })
     ));
     const results = await Promise.all(related.map((item) => base44.entities.ManagementCourseDraft.update(item.id, {
       status: data.decision,
-      review_note: data.note || "",
+      review_note: [item.review_note, data.note].filter(Boolean).join("\n\n"),
     })));
     return { ok: true, updatedParts: results.length, draft: results[0] || draft };
   });
