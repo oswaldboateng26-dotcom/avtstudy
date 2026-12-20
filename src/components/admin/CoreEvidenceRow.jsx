@@ -13,6 +13,7 @@ export default function CoreEvidenceRow({ row, draft }) {
       <p><strong>Specification transcription:</strong> {row.exact}</p>
       <p><strong>AVT learning focus:</strong> {row.goal}</p>
       {row.previous_gap && <p><strong>Prior gap:</strong> {row.previous_gap}</p>}
+      {row.before && <p><strong>{row.revision_batch} · R4 reference:</strong> {row.before.topic} / {row.before.key} · Understand §{row.before.section} {row.before.heading} · {row.before.activity ? `Practise ${row.before.activity} ${row.before.task}` : 'No matching assessment'} · {row.before.status}</p>}
       <p>{row.reason}</p>
       {!same && <p role="alert">This draft differs from the evidence snapshot. Do not rely on its earlier rating.</p>}
       <p><strong>{row.topic} / {row.key}</strong> · {lesson?.title} · Understand §{row.section}</p>

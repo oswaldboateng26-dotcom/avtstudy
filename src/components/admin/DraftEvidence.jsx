@@ -3,7 +3,7 @@ import { coreCriteria, coverageMappings, SOURCE } from '@/lib/content/tlevel-man
 import CoreEvidenceMatrix from '@/components/admin/CoreEvidenceMatrix';
 
 export default function DraftEvidence({ drafts }) {
-  if (drafts[0]?.run_id === '8715_v15_evidence_r4') return <CoreEvidenceMatrix drafts={drafts} />;
+  if (['8715_v15_evidence_r4', '8715_v15_evidence_r5'].includes(drafts[0]?.run_id)) return <CoreEvidenceMatrix drafts={drafts} />;
   return <details className="rounded-xl border bg-card p-4 text-sm">
     <summary className="cursor-pointer font-semibold">Core evidence review · {coreCriteria.length} criteria</summary>
     <p className="my-3">Compare the transcription with the <a className="underline" href={SOURCE.url} target="_blank" rel="noreferrer">official 8715 v1.5 PDF</a>. AVT mappings are leads, not proof of coverage. Check each named element against teaching, application and assessment. No automatic completion.</p>
