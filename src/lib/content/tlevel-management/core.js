@@ -140,7 +140,7 @@ Name the type, then say what that means for the scenario: who decides, who pays,
     title: "Stakeholders, governance and organisational impact",
     component: "Core component — examined content",
     summary: "Who has an interest in an organisation, how it is governed and the effect it has on society and the environment.",
-    minutes: 40,
+    minutes: 35,
     notes: `## Stakeholders
 A stakeholder is anyone affected by, or able to affect, the organisation.
 
