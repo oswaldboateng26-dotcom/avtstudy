@@ -183,8 +183,8 @@ An improvement begins with an accurate map of the process as it. Walk it, watch 
 - **Swimlane map** — one lane per role, so responsibility and waiting are visible.
 - **Value stream view** — separate value-adding steps (the customer would pay for them) from non-value-adding steps (waiting, checking, moving, reworking).
 
-## The eight wastes (TIMWOOD)
-Transport, Inventory, Motion, Waiting, Over-production, Over-processing, Defects, Skills (unused talent). In an office, the most common are waiting (approvals, information), over-processing (duplicate data entry, unnecessary reports) and defects (rework).
+## The eight wastes (TIMWOODS)
+Transport, Inventory, Motion, Waiting, Over-production, Over-processing, Defects, Skills (unused talent). Lean originally listed seven wastes (TIMWOOD); unused skills is now widely added as the eighth, which gives TIMWOODS. In an office, the most common are waiting (approvals, information), over-processing (duplicate data entry, unnecessary reports) and defects (rework).
 
 ## Finding the cause
 - **5 Whys** — ask 'why' repeatedly until the answer is a process cause, not a person.
@@ -207,7 +207,7 @@ Show the map and the data. An improvement claim without a baseline and a measure
     objectives: [
       "Produce a process map showing steps, decisions and handoffs",
       "Identify value-adding and non-value-adding steps",
-      "Classify waste using TIMWOOD",
+      "Classify waste using the eight wastes (TIMWOODS)",
       "Use 5 Whys, fishbone and Pareto to find a root cause",
       "Recommend an improvement with a control that keeps it in place",
     ],
@@ -230,7 +230,7 @@ Show the map and the data. An improvement claim without a baseline and a measure
       "Every recommendation needs a control that stops the problem returning.",
     ],
     cards: [
-      { front: "What does TIMWOOD stand for?", back: "Transport, Inventory, Motion, Waiting, Over-production, Over-processing, Defects, Skills (unused talent).", difficulty: "medium" },
+      { front: "What does TIMWOODS stand for?", back: "Transport, Inventory, Motion, Waiting, Over-production, Over-processing, Defects, Skills (unused talent).", difficulty: "medium" },
       { front: "What is a handoff and why does it matter?", back: "The transfer of work between people or teams; it is where delay and errors concentrate.", difficulty: "medium" },
       { front: "What does Pareto analysis tell you?", back: "That a small number of causes usually produce most of the effect, so fix the largest first.", difficulty: "easy" },
       { front: "Give an office example of over-processing.", back: "Re-keying the same data into a second system, or producing a report nobody uses.", difficulty: "easy" },

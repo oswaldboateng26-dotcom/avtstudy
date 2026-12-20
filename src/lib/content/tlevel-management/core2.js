@@ -207,7 +207,7 @@ Quality is **fitness for purpose**: meeting the standard the customer expects, c
 External failure is the most damaging because it includes lost future revenue, which never appears in a quality report. This is the core argument for spending on prevention.
 
 ## Frameworks
-- **PDCA (Deming) cycle** — Plan, Do, Check, Act. Small, repeated improvements beat one large change.
+- **PDSA cycle** — Plan, Do, Study, Act: the improvement cycle named in the specification. It is the same four-stage cycle that many organisations call **PDCA** (Plan, Do, Check, Act); W. Edwards Deming, who popularised it, preferred 'Study' because that stage is about learning from the results, not just checking them. Small, repeated improvements beat one large change.
 - **Kaizen** — continuous incremental improvement involving the people doing the work.
 - **TQM** — total quality management: everyone responsible, customer-defined standards, measurement, and no blame for reporting problems.
 - **Six Sigma** — reducing variation using data; defines what was reduced, statistically.
@@ -230,7 +230,7 @@ Distinguish prevention from inspection explicitly, and quantify the cost of fail
     objectives: [
       "Distinguish quality control from quality assurance with examples",
       "Classify the costs of quality into prevention, appraisal and failure",
-      "Apply the PDCA cycle to a process improvement",
+      "Apply the PDSA (Plan, Do, Study, Act) cycle to a process improvement",
       "Select appropriate quality measures and KPIs",
       "Explain how root cause analysis prevents recurrence",
     ],
@@ -249,12 +249,12 @@ Distinguish prevention from inspection explicitly, and quantify the cost of fail
     ],
     examTips: [
       "Name the stage (prevention, appraisal, failure) when discussing cost.",
-      "Use PDCA to structure an improvement answer — it is a ready-made sequence.",
+      "Use PDSA to structure an improvement answer — it is a ready-made sequence.",
       "For a KPI, give the measure and what a good result looks like.",
     ],
     cards: [
       { front: "What is the difference between quality control and quality assurance?", back: "Quality control inspects output and rejects defects; quality assurance builds the standard into the process to prevent defects.", difficulty: "medium" },
-      { front: "What are the four stages of the PDCA cycle?", back: "Plan, Do, Check, Act.", difficulty: "easy" },
+      { front: "What are the four stages of the PDSA cycle?", back: "Plan, Do, Study, Act. The same cycle is also widely called PDCA (Plan, Do, Check, Act).", difficulty: "easy" },
       { front: "Which cost of quality is usually the most expensive?", back: "External failure — compensation, lost customers, regulatory action and reputational damage.", difficulty: "medium" },
       { front: "What does a 5 Whys analysis produce?", back: "The root cause of a problem, rather than the symptom that was first noticed.", difficulty: "easy" },
       { front: "Give three quality KPIs for a customer service team.", back: "First-time fix rate, average response time, complaint rate per 1,000 contacts.", difficulty: "medium" },

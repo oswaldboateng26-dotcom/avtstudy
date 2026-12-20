@@ -14,7 +14,7 @@ export const coreMeta = {
   summary:
     "Core business context, project and change management, professional behaviours and quality and compliance, with preparation for the knowledge tests and the employer-set project.",
   contentNote:
-    "Core component written and published: nine topics covering the four core content areas plus employer-set project preparation. The three occupational specialisms are published separately and appear only for the specialism you select. Content is platform-written revision material aligned to the City & Guilds 8715 core content areas — it is not official City & Guilds material, and the specification remains the source of truth.",
+    "Core component published: revision topics for the examined core plus employer-set project preparation. The City & Guilds 8715 specification (v1.5) organises the core into seven sections: Business Context; People; Quality and Compliance; Finance; Policies and Procedures; Project and Change Management; and Business Behaviours. Not every section is fully covered yet — we are still extending the course, so use the official specification for the complete content. The three occupational specialisms are published separately and appear only for the specialism you select. Content is platform-written revision material aligned to the City & Guilds 8715 specification — it is not official City & Guilds material, and the specification remains the source of truth.",
 };
 
 export const coreTopics = [
@@ -37,13 +37,13 @@ Every core exam question sits inside an organisation. Naming its type, purpose a
 | Public sector body | Government and taxpayers | Public service, not profit | Taxation and government funding |
 | Charity / social enterprise | Trustees or members | A social or environmental mission | Grants, donations, trading surplus |
 
-**Limited liability** means the owners' personal assets are protected if the organisation deems insolvent. A sole trader or ordinary partner is *unlimited* liable.
+**Limited liability** means a company's owners (its shareholders) can lose only what they paid, or agreed to pay, for their shares: their personal assets are protected if the company becomes insolvent. A sole trader or an ordinary partner has *unlimited* liability, so their personal assets can be used to pay the business's debts.
 
 ## Purpose: from mission to cause
 - **Mission** — why the organisation exists, in one sentence.
 - **Vision** — the future state it is working towards.
 - **Values** — the behaviours it expects, e.g. integrity, customer first, sustainability.
-- **Objectives** — specific, measurable steps towards the mission. Well written objectives are **SMART**: measurable, measurable, achievable, relevant and time-bound.
+- **Objectives** — specific, measurable steps towards the mission. Well written objectives are **SMART**: specific, measurable, achievable, relevant and time-bound.
 - **Strategy** — the long-term plan that decides where resources go.
 
 Objectives cascade: corporate objectives are broken into team objectives, which become individual targets used in appraisal.

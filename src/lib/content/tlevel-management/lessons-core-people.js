@@ -147,11 +147,11 @@ Rework, complaints, refunds, credit notes, wasted staff time, regulatory penalti
 
 ## Continuous improvement
 
-**PDCA (plan–do–check–act)** is the workhorse:
+**PDSA (plan–do–study–act)** is the workhorse. Many organisations call the same cycle PDCA (plan–do–check–act); the specification uses PDSA:
 
 1. **Plan** — define the problem with data, identify the cause, decide the change and the measure of success.
 2. **Do** — trial the change on a small scale.
-3. **Check** — compare the result with the baseline. Did it actually improve?
+3. **Study** — compare the result with the baseline and learn from it. Did it actually improve, and why?
 4. **Act** — standardise it if it worked, or adjust and repeat if not.
 
 **Kaizen** is the principle of many small improvements made by the people doing the work, rather than occasional large projects. **Six Sigma** is a data-driven approach aimed at reducing variation and defects. Both share the assumption that improvement is continuous and measured, not a one-off campaign.
@@ -169,7 +169,7 @@ Improvement needs a **measure**. "Improve the invoice process" cannot be evaluat
 
 **Do.** For one month, the form is changed to make the PO number mandatory, and the two departments are briefed on why. Nothing else changes, so the effect can be attributed.
 
-**Check.** Returns fall to 14 of 340 invoices — about 4%. The improvement is real, but the remaining returns come from telephone orders where no form is used.
+**Study.** Returns fall to 14 of 340 invoices — about 4%. The improvement is real, but the remaining returns come from telephone orders where no form is used.
 
 **Act.** The form change is made permanent and written into the purchasing procedure. A second cycle begins on telephone orders, where the cause is different: a verbal order with no reference created at the time.
 
@@ -194,13 +194,13 @@ Classify each as quality control or quality assurance, and state one weakness of
 
 ## Activity 2 — Run the cycle
 
-A team receives complaints that callers wait too long for a reply to voicemails. Write one action for each PDCA stage, including a measure. (4 marks)
+A team receives complaints that callers wait too long for a reply to voicemails. Write one action for each PDSA stage, including a measure. (4 marks)
 
 **Model answer**
 
 - **Plan**: measure the current position — for example log the time between voicemail and callback for two weeks. Suppose the average is 26 hours. Set a target of under 4 working hours, and identify the likely cause: nobody owns the shared voicemail box.
 - **Do**: for one month, assign the voicemail box to a named person on each shift and add a 10:00 and 15:00 check to the daily routine.
-- **Check**: compare the average callback time with the 26-hour baseline and read the complaint log. If it falls to three hours with no rise in complaints, the change worked.
+- **Study**: compare the average callback time with the 26-hour baseline and read the complaint log. If it falls to three hours with no rise in complaints, the change worked.
 - **Act**: write the shift ownership into the office procedure and the induction pack so it survives staff changes; if it only partly worked, examine whether the remaining delay is at busy periods and adjust the check times.`,
       check: [
         {
@@ -216,7 +216,7 @@ A team receives complaints that callers wait too long for a reply to voicemails.
             "Assurance prevents defects by designing quality into the process. Inspecting and proofreading find defects afterwards; a refund is a consequence of failure.",
         },
         {
-          prompt: "In PDCA, what should happen immediately after trialling a change on a small scale?",
+          prompt: "In PDSA, what should happen immediately after trialling a change on a small scale?",
           options: [
             "Roll it out across the organisation",
             "Compare the result with the baseline measure",
@@ -225,7 +225,7 @@ A team receives complaints that callers wait too long for a reply to voicemails.
           ],
           answer: "Compare the result with the baseline measure",
           feedback:
-            "Check comes before act. Without comparing against the baseline you cannot know whether the change improved anything, and rolling out unproven change creates risk.",
+            "Study comes before act. Without comparing against the baseline you cannot know whether the change improved anything, and rolling out unproven change creates risk.",
         },
         {
           prompt: "Why is a measure essential to a continuous improvement project?",
@@ -243,7 +243,7 @@ A team receives complaints that callers wait too long for a reply to voicemails.
       recap: [
         "Quality is fitness for purpose, delivered consistently at sustainable cost.",
         "Control finds defects; assurance prevents them. Both are needed, with emphasis on prevention.",
-        "PDCA: define and measure, trial small, compare with baseline, standardise or adjust.",
+        "PDSA: define and measure, trial small, study the result against the baseline, standardise or adjust.",
         "Improvement needs a baseline and a target, or it cannot be evaluated.",
       ],
     },

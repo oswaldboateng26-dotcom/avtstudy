@@ -58,7 +58,7 @@ A **cost centre** is a department or activity whose costs are recorded separatel
 - **Revenue expenditure** is day-to-day running cost: salaries, stationery, rent, utilities, training. It is charged to the period in which it is incurred.
 - **Capital expenditure** buys or improves an asset used for more than a year: a building, a vehicle, computer equipment. The cost is spread over the asset's useful life through **depreciation** rather than hitting one year's budget in full.
 
-Confusing the two is a common and expensive error: treating a capital purchase as a running cost understates the year's true running cost and overstates the profit.
+Confusing the two is a common and expensive error: treating a capital purchase as a running cost charges its whole cost to a single year, so that year's running costs are overstated and its reported profit is understated, while the later years that use the asset carry none of its cost and their profit is overstated.
 
 ## Variances
 
@@ -69,8 +69,8 @@ A variance is the difference between the budgeted figure and the actual figure.
 For **costs**, spending more than budget is **adverse** (bad); spending less is **favourable**. For income, more than budget is favourable.
 
 Worked example: the administration team budgeted £2,400 for stationery for the quarter and spent £2,760.
-- Variance = £2,760 − £2,400 = £276.
-- It is an adverse variance of £2,760 − £2,400 = £360 over... check: the overspend is £360. The variance is £360 adverse.
+- Variance = £2,760 − £2,400 = £360.
+- Actual spending is above budget on a cost line, so the variance is **£360 adverse**.
 
 State it plainly: spending was £360 (15%) above budget, which is adverse. A variance is only useful if it is investigated: was the cause price (a supplier increase), volume (more printing than planned) or waste?
 

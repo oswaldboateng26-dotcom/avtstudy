@@ -51,8 +51,8 @@ Common misconception: that "public sector" means "open to the public". It refers
 
 **Reasoning, step by step:**
 
-1. **Liability.** As partners, each is personally exposed to the practice's debts. Incorporation limits liability to the company, protecting personal assets — the partners' main motive.
-2. **Ownership.** Shares would be issued to the three partners. Ownership and control become separate: the partners become directors, and decisions are taken as the board rather than informally between partners.
+1. **Liability.** As partners, each is personally exposed to the practice's debts. Once incorporated, the company is a separate legal person that owes its own debts, and each shareholder's liability is limited to what they paid, or agreed to pay, for their shares. Protecting personal assets is the partners' main motive.
+2. **Ownership.** Shares would be issued to the three partners. The three partners would become the shareholders (the owners) and would usually also be appointed as the directors (who control the company). In law these are different roles, but in a small company the same people often hold both, so ownership and control are not separated in practice. What changes is that the company is a separate legal person and decisions are taken formally by the board, rather than informally between partners.
 3. **Administration.** The practice would need to register at Companies House, file annual accounts and a confirmation statement, and operate PAYE and corporation tax rather than partners' self-assessment for drawings.
 4. **Reporting.** Accounts become publicly available. Competitors and clients can see turnover and net assets, which is a genuine commercial consideration.
 5. **Culture and staffing.** Nothing changes for the twelve staff in day-to-day work, but a formal board and documented decision-making can slow routine approvals.
@@ -106,7 +106,7 @@ A charity is opening a second site. Explain **two** ways its ownership type affe
           ],
           answer: "Decision-making becomes the responsibility of a board of directors",
           feedback:
-            "Incorporation separates ownership from control: directors act for the company, and accounts must be filed publicly. Tax is still payable, as corporation tax.",
+            "A company is a separate legal person whose decisions are taken by its board of directors. Shareholders own it; in a small company they are often also the directors, so the same people may both own and control it. Accounts must be filed publicly, and tax is still payable, as corporation tax.",
         },
         {
           prompt: "An organisation is described as being in the public sector. What does this tell you?",
