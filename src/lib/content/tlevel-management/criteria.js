@@ -270,5 +270,86 @@ export const coverageMappings = [
     range_missing: [],
     spec_version: "v1.5",
     last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "2.3",
+    topic_ref: "People 3",
+    lesson_key: "l4",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Defines equality, diversity and inclusion; identifies the nine Equality Act protected characteristics; teaches inclusive recruitment methods and supporting policies; distinguishes values from benefits; and applies creativity, reduced groupthink, reputation, retention, motivation, innovation, access to talent and different perspectives to an organisational case.",
+    activity: "practise",
+    range_covered: [
+      "Value and benefits - Enhancing creativity and reducing ‘group think’, reputation, retention, staff motivation, promotes innovation, opportunities for new talent, different points of view."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "2.4",
+    topic_ref: "People 3",
+    lesson_key: "l5",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Defines wellbeing and workforce resilience; explains work and personal factors affecting wellbeing; compares exercise, mindfulness, workplace environment, health benefits, discounts, EAPs, first aiders and supportive work design; evaluates advantages and limitations; and teaches monitoring through staff feedback, absence, turnover, satisfaction and action-plan review.",
+    activity: "practise",
+    range_covered: [
+      "Importance - Creating a resilient workforce, increasing staff retention, supporting mental health and well-being.",
+      "Impact - Reduced sickness absence, reduced staff turnover, increased staff satisfaction in the workplace."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "2.5",
+    topic_ref: "People 3",
+    lesson_key: "l1",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches organisational ways of working, individual preferences and access needs, all specified management and leadership styles, remote/dispersed management, direct and indirect reporting, outsourced suppliers, agency workers and people not directly employed. It applies style choice to differing competence, commitment and contractual relationships.",
+    activity: "practise",
+    range_covered: [
+      "Approaches - Organisational ways of working, personal preferences, management styles, leadership styles, remote/dispersed working, outsourced workers."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "2.6",
+    topic_ref: "People 3",
+    lesson_key: "l6",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Covers development across the employee lifecycle, induction, staff ownership of CPD, feedback and performance reviews, learning and development plans, SMART goals and KPIs, internal and external training, on-the-job learning, job rotation, coaching, mentoring, employee engagement, employee voice and motivational theory.",
+    activity: "practise",
+    range_covered: [
+      "Approaches - Induction process, feedback, and performance reviews, learning development plans (e.g., CPD) and goals, internal and external training and on the job learning, coaching and mentoring, motivational theory."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "2.7",
+    topic_ref: "People 3",
+    lesson_key: "l7",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches functional, temporary project, cross-functional, stakeholder and remote teams; Belbin's nine roles and team dynamics; shared objectives, conflict resolution, accountability, capability support and disciplinary distinction; peer development; and selection of action plans, project plans, agendas, minutes, progress reports and digital or hard-copy communications.",
+    activity: "practise",
+    range_covered: [
+      "Methods of working - Different communication methods, different learning styles, team roles, use of collaborative working to achieve results and shared goals, the types of organisation function each team member could be responsible for."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
   }
 ];
