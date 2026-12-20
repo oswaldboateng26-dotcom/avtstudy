@@ -394,7 +394,7 @@ A firm's revenue rises 10% while gross margin falls from 32% to 27%. Net margin 
       key: "l1",
       title: "Policies, procedures and workplace documentation",
       objective:
-        "Distinguish a policy from a procedure, structure both so they can be followed and audited, and manage version control and review.",
+        "Explain the purpose and types of organisational policies and procedures, how they are developed and approved, how legal duties differ from guidance, and how their impacts are assessed.",
       minutes: 35,
       understand: `## Policy, procedure, guidance
 
@@ -582,6 +582,9 @@ A medium-sized social enterprise is introducing a new policy for handling custom
         "Policy states intent; procedure states steps; guidance advises; process describes what actually happens.",
         "Documentation exists for consistency, compliance, quality, fairness and onboarding.",
         "Every procedure needs owner, steps, records, version and review date.",
+        "Policy development should involve relevant expertise, staff and unions where applicable, board feedback and formal approval.",
+        "Legal duties must be met; non-mandatory guidance advises but does not replace legislation or approved organisational rules.",
+        "Assess effects on staff, equality, customers, costs, capacity, compliance and reputation before and after implementation.",
         "A step is auditable when it names who, what, where and when.",
       ],
     },
