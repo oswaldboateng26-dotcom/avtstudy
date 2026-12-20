@@ -24,7 +24,7 @@ for (const operation of ["read", "create", "update", "delete"]) {
 }
 assert.match(route, /Stage course for review/);
 assert.match(route, /Approve review/);
-assert.match(route, /does not update student-facing topics/);
+assert.match(route, /do not update student-facing/);
 assert.match(route, /does not import or publish the topic/);
 
 console.log("PASS  course staging is admin-only and validates all 14 topics, 44 lessons and 160 checks");
