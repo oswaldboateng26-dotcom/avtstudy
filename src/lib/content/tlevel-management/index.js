@@ -16,13 +16,12 @@ import { businessBehavioursTopic } from "./business-behaviours";
 /**
  * All Ascend lessons for this course, keyed by specification reference.
  *
- * References follow the six official City & Guilds v1.5 core themes
- * (Business Context, People, Quality Compliance, Project, Change Management, Business Behaviours)
- * with a sequence number for the second topic inside a theme. The number is
- * this course's ordering within the theme, not an official sub-reference: the
- * specification's own sub-headings have not been verified. The two "Core —"
- * topic references are retained for continuity with existing content and are
- * now explicitly mapped to the official core criteria they teach.
+ * References follow the seven official City & Guilds v1.5 core sections:
+ * Business Context; People; Quality and Compliance; Finance; Policies and
+ * Procedures; Project and Change Management; and Business Behaviours. Topic
+ * references are AVT Study's internal groupings, not official sub-references.
+ * The two "Core —" topic references are retained for continuity with existing
+ * content and are explicitly mapped to the official core criteria they teach.
  * Core content is taught in the examined core lessons; each occupational
  * specialism has its own lessons so specialism teaching stays separate.
  */
