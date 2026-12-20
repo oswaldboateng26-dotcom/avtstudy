@@ -15,12 +15,18 @@ export default function CoreEvidenceMatrix({ drafts }) {
   const groups=query.data;
   const parts=new Map(drafts.map(d=>[d.id,d]));
   const rows=groups.flatMap(g=>g.rows);
+  const solNotes=[...new Map(drafts.flatMap(d=>d.topic_payload?.r6_sol || []).map(note=>[note.batch,note.disposition]))];
   const stale=groups.length!==38 || new Set(groups.map(g=>g.criterion_ref)).size!==38 || rows.some(r=>!r.version || parts.get(r.part)?.updated_date!==r.version);
   return <section className="space-y-3 rounded-xl border bg-card p-4 text-sm">
     <h3 className="font-semibold">Private core evidence matrix · 8715 v1.5</h3>
     <p>AVT review of draft evidence only. Verified means an explanation, applied task and model answer were checked together. Partial links are candidates, not proof. Missing means no matching assessment and marking evidence was established. Project rehearsals do not certify core competence.</p>
     {stale ? <p role="alert">Incomplete or changed batch. Recheck the evidence before using totals.</p> : <div className="flex flex-wrap gap-2">{['all','missing','partial','verified'].map(s=><button type="button" key={s} aria-pressed={filter===s} onClick={()=>setFilter(s)} className="rounded-md border px-3 py-2 capitalize aria-pressed:bg-primary aria-pressed:text-primary-foreground">{s} · {s==='all'?rows.length:rows.filter(r=>r.status===s).length}</button>)}</div>}
     <p className="text-xs">R = AVT subdivision of a printed Range line. L = learning statement in printed order. These are not additional City &amp; Guilds references. Totals count both, not unique skills.</p>
+    {solNotes.length > 0 && <details className="rounded-lg border p-3">
+      <summary className="cursor-pointer font-medium">Inherited Sol findings · R6 editorial follow-up</summary>
+      <p className="my-2">These notes record what R6 addressed, not an independent re-review. Original findings are unchanged in each draft.</p>
+      <ul className="space-y-2 pl-4">{solNotes.map(([batch, note]) => <li key={batch}><strong>{batch}:</strong> {note}</li>)}</ul>
+    </details>}
     {groups.map(g=>{
       const subset=g.rows.filter(r=>stale || filter==='all'||filter===r.status);
       if(!subset.length) return null;
