@@ -9,6 +9,7 @@ import { peopleLessons } from "../src/lib/content/tlevel-management/lessons-core
 import { people3Lessons } from "../src/lib/content/tlevel-management/people3.js";
 import { businessContext3Lessons } from "../src/lib/content/tlevel-management/business-context3.js";
 import { qualityFinanceLessons } from "../src/lib/content/tlevel-management/quality-finance-lessons.js";
+import { projectCompletionLessons } from "../src/lib/content/tlevel-management/project-completion-lessons.js";
 import { projectFinanceLessons } from "../src/lib/content/tlevel-management/lessons-project-finance.js";
 import { businessBehavioursTopic } from "../src/lib/content/tlevel-management/business-behaviours.js";
 import { criterionStatus, coverageTargets, validateStagedRows } from "../src/lib/criterionCoverage.js";
@@ -22,14 +23,18 @@ const lessonsByTopic = {
   ...businessContext3Lessons,
   ...projectFinanceLessons,
   ...qualityFinanceLessons,
+  ...projectCompletionLessons,
   "Quality Compliance 2": [...(peopleLessons["Quality Compliance 2"] ?? []), ...(qualityFinanceLessons["Quality Compliance 2"] ?? [])],
   "Core — Finance for business managers": [...(projectFinanceLessons["Core — Finance for business managers"] ?? []), ...(qualityFinanceLessons["Core — Finance for business managers"] ?? [])],
+  "Change Management 1": [...(projectLessons["Change Management 1"] ?? []), ...(projectCompletionLessons["Change Management 1"] ?? [])],
+  "Project 1": [...(projectLessons["Project 1"] ?? []), ...(projectCompletionLessons["Project 1"] ?? [])],
+  "Employer-set project": [...(projectFinanceLessons["Employer-set project"] ?? []), ...(projectCompletionLessons["Employer-set project"] ?? [])],
   [businessBehavioursTopic.ref]: businessBehavioursTopic.lessons,
 };
 const topics = [...coreTopics, ...coreTopics2, ...coreTopics3, businessBehavioursTopic];
 const topicRefs = new Set(topics.map((topic) => topic.ref));
 
-assert.equal(coverageMappings.length, 32);
+assert.equal(coverageMappings.length, 38);
 assert.equal(new Set(coverageMappings.map((row) => row.criterion_ref)).size, coverageMappings.length);
 
 for (const mapping of coverageMappings) {
@@ -55,7 +60,7 @@ for (const mapping of coverageMappings) {
   assert.equal(mapping.last_verified, "2026-12-20");
 }
 
-const expectedStatuses = { "1.1": "complete", "1.2": "complete", "1.3": "complete", "1.4": "complete", "1.5": "complete", "1.6": "complete", "1.7": "complete", "1.8": "complete", "1.9": "complete", "1.10": "complete", "1.11": "complete", "2.1": "complete", "2.2": "complete", "2.3": "complete", "2.4": "complete", "2.5": "complete", "2.6": "complete", "2.7": "complete", "3.1": "complete", "3.2": "complete", "3.3": "complete", "4.1": "complete", "4.2": "complete", "4.3": "complete", "4.4": "complete", "4.5": "complete", "5.1": "complete", "5.2": "complete", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
+const expectedStatuses = { "1.1": "complete", "1.2": "complete", "1.3": "complete", "1.4": "complete", "1.5": "complete", "1.6": "complete", "1.7": "complete", "1.8": "complete", "1.9": "complete", "1.10": "complete", "1.11": "complete", "2.1": "complete", "2.2": "complete", "2.3": "complete", "2.4": "complete", "2.5": "complete", "2.6": "complete", "2.7": "complete", "3.1": "complete", "3.2": "complete", "3.3": "complete", "4.1": "complete", "4.2": "complete", "4.3": "complete", "4.4": "complete", "4.5": "complete", "5.1": "complete", "5.2": "complete", "6.1": "complete", "6.2": "complete", "6.3": "complete", "6.4": "complete", "6.5": "complete", "6.6": "complete", "7.1": "complete", "7.2": "complete", "7.3": "complete", "7.4": "complete" };
 for (const mapping of coverageMappings) {
   assert.equal(
     criterionStatus(criteriaByRef[mapping.criterion_ref], [mapping]).status,
@@ -107,11 +112,20 @@ assert.match(qualityFinance["Core — Finance for business managers"][1].underst
 assert.match(qualityFinance["Core — Finance for business managers"][2].understand, /Cash advance/);
 assert.match(qualityFinance["Core — Finance for business managers"][3].understand, /employer pension contributions/);
 assert.match(qualityFinance["Core — Finance for business managers"][4].understand, /double-entry bookkeeping/);
+assert.equal(projectCompletionLessons["Change Management 1"].length, 3);
+assert.equal(projectCompletionLessons["Project 1"].length, 2);
+assert.equal(projectCompletionLessons["Employer-set project"].length, 1);
+assert.match(projectCompletionLessons["Change Management 1"][0].understand, /PESTLE/);
+assert.match(projectCompletionLessons["Change Management 1"][1].understand, /Kaizen/);
+assert.match(projectCompletionLessons["Change Management 1"][2].understand, /ADKAR/);
+assert.match(projectCompletionLessons["Project 1"][0].understand, /Six Sigma/);
+assert.match(projectCompletionLessons["Project 1"][1].understand, /PERT network/);
+assert.match(projectCompletionLessons["Employer-set project"][0].understand, /decision matrix/);
 
 const result = validateStagedRows(coverageMappings, criteriaByRef);
 assert.equal(result.ok, true, result.problems.join("; "));
 
-console.log("PASS  thirty-two evidence mappings point to real core teaching and activities");
+console.log("PASS  thirty-eight evidence mappings point to real core teaching and activities");
 console.log("PASS  every official target is explicitly covered or recorded as missing");
-console.log("PASS  all thirty-two mapped criteria are complete against their canonical targets");
+console.log("PASS  all thirty-eight mapped criteria are complete against their canonical targets");
 console.log("PASS  staged mappings pass canonical validation");
