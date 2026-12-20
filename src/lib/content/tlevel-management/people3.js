@@ -20,7 +20,9 @@ export const people3Lessons = {
           "Directive — give clear, specific instructions and check they are followed",
           "Participative — hold a meeting to agree a way forward",
           "Pacesetting — set a high standard and expect the team to match it"
-        ]
+        ],
+        "answer": "Directive — give clear, specific instructions and check they are followed",
+        "feedback": "An immediate safety risk requires clear instructions to stop the unsafe activity, make the area safe and escalate through the correct procedure. Consultation can follow once people are safe."
       },
       {
         "prompt": "You manage a team that includes a worker supplied by an agency and a service delivered by an outsourced supplier. Which statement is correct?",
@@ -29,7 +31,9 @@ export const people3Lessons = {
           "You direct the agency worker's day-to-day work and hold the supplier to its contract; neither person is your employee",
           "You cannot give instructions to either of them",
           "The agency worker becomes your employee for all purposes after twelve weeks"
-        ]
+        ],
+        "answer": "You direct the agency worker's day-to-day work and hold the supplier to its contract; neither person is your employee",
+        "feedback": "An agency worker may be under the hirer's day-to-day supervision, while an outsourced supplier is managed through the service contract and agreed service levels."
       },
       {
         "prompt": "A long-serving administrator's accuracy has slipped over three months. There is no evidence of misconduct. What is the most appropriate first step?",
@@ -38,7 +42,9 @@ export const people3Lessons = {
           "Issue a written warning so the concern is on record",
           "Check the cause — clarity of the expectation, training, tools, workload or a health issue — and agree objectives with review dates",
           "Begin redeployment to a role with less responsibility"
-        ]
+        ],
+        "answer": "Check the cause — clarity of the expectation, training, tools, workload or a health issue — and agree objectives with review dates",
+        "feedback": "A capability concern should begin with evidence and diagnosis, including whether expectations, training, tools, workload or reasonable adjustments are appropriate. It is not automatically misconduct."
       }
     ],
     "recap": [
