@@ -170,33 +170,31 @@ export const coverageMappings = [
     qualification_scope: "core",
     content_origin: "official",
     evidence_section: "understand",
-    evidence: "Teaches the distinctions between private, public and third-sector organisations, including their ownership, funding and primary purpose. It does not teach the specification's organisation-size categories or the specific vision, mission-statement and values content.",
+    evidence: "Teaches private, public and third-sector organisations, all four specification size categories and how size changes structure and administration, plus vision, mission statement and values and how sector, size and purpose combine to shape organisational priorities. Learners classify organisations and explain management consequences.",
     activity: "practise",
     range_covered: [
+      "Size - Micro businesses, small enterprises, medium enterprises, large enterprises.",
+      "Purpose - Vision, mission statement, values.",
       "Sector - Private, public, non-profit/voluntary."
     ],
-    range_missing: [
-      "Size - Micro businesses, small enterprises, medium enterprises, large enterprises.",
-      "Purpose - Vision, mission statement, values."
-    ],
+    range_missing: [],
     spec_version: "v1.5",
     last_verified: "2026-12-20"
   },
   {
     criterion_ref: "1.10",
-    topic_ref: "Business Behaviours",
-    lesson_key: "l4",
+    topic_ref: "Business Context 1",
+    lesson_key: "l2",
     qualification_scope: "core",
     content_origin: "official",
     evidence_section: "understand",
-    evidence: "Teaches integrity as honesty, dependability and consistent moral principles, and shows how respect is demonstrated through courtesy, listening, fair treatment, confidentiality and reliable follow-through. Learners apply these behaviours to stakeholder situations.",
+    evidence: "Teaches culture through principles, core beliefs, stated and lived culture, vision and mission statements, and explains integrity and respect as observable organisational values. Learners compare stated values with actual workplace behaviour and apply them to a scenario.",
     activity: "practise",
     range_covered: [
+      "Culture - Principles, core beliefs, mission statements, vision.",
       "Values - Integrity, respect."
     ],
-    range_missing: [
-      "Culture - Principles, core beliefs, mission statements, vision."
-    ],
+    range_missing: [],
     spec_version: "v1.5",
     last_verified: "2026-12-20"
   },
@@ -207,15 +205,14 @@ export const coverageMappings = [
     qualification_scope: "core",
     content_origin: "official",
     evidence_section: "understand",
-    evidence: "Defines quality assurance as building quality into processes and teaches documented procedures, trained staff, defined standards, supplier requirements and review points as assurance activities. Learners distinguish assurance from control and apply a PDSA improvement cycle in a scenario.",
+    evidence: "Defines quality assurance and maintenance activities, distinguishes assurance from control, teaches PDSA, process mapping, benchmarking, controlled testing and measurement, and explains why quality improvement supports efficiency, service access, customer experience, satisfaction and value for money in public and private sectors. Learners apply the improvement cycle to a measured workplace problem.",
     activity: "practise",
     range_covered: [
-      "Quality assurance - Quality assurance processes, quality maintenance activities"
-    ],
-    range_missing: [
+      "Quality assurance - Quality assurance processes, quality maintenance activities",
       "Quality improvement - PDSA (Plan, Do, Study, Act), map, benchmark, change, test, measure",
       "Reasons - increased efficiencies, improve services provided to end users, easy to contact the correct person/department, satisfaction with product/service, services provided to the customer, customer experience, value for money, customer satisfaction"
     ],
+    range_missing: [],
     spec_version: "v1.5",
     last_verified: "2026-12-20"
   },
@@ -226,19 +223,18 @@ export const coverageMappings = [
     qualification_scope: "core",
     content_origin: "official",
     evidence_section: "understand",
-    evidence: "Distinguishes policy, procedure, guidance and process, and teaches the purpose and working structure of policies and procedures: purpose, scope, responsibilities, ordered steps, records, related documents, ownership, approval, version control and review. Learners classify examples and rewrite an unclear procedure step so it can be followed and audited.",
+    evidence: "Distinguishes policy, procedure, guidance and process; teaches document features, organisational purposes, policy differences across profit, not-for-profit, social enterprise and philanthropic organisations, consultation and approval processes, legal duties versus non-mandatory guidance, and how staff and organisational impacts are assessed. Learners classify documents and rewrite an unclear procedure step so it can be followed and audited.",
     activity: "practise",
     range_covered: [
       "The difference between an organisation’s policy (e.g., code of conduct, health and safety, diversity, and inclusion) and procedures (e.g., complaints, on-boarding, workplace safety).",
-      "The features and characteristics of policies and procedures."
-    ],
-    range_missing: [
+      "The features and characteristics of policies and procedures.",
       "The purpose of having policies and procedures for an organisation, to include: • Supporting consistent workflows. • Maintain equality. • Formalisation of processes. • Compliance with legal and regulatory obligations.",
       "The different types of policies and procedures developed by different organisation types (profit, not-for-profit, social enterprise, philanthropy), and the reason for these.",
       "The process organisations use to develop policies and procedures and the role of meetings, consultations with staff, consultations with unions (if applicable) and board feedback. How new policies or procedures are approved.",
       "The different policies and procedures that are required by law such as health and safety, and how these differ to non-mandatory policies and procedures that exist, such as guidelines.",
       "The potential impact policies and procedures have on staff and the organisation and how the impacts are assessed."
     ],
+    range_missing: [],
     spec_version: "v1.5",
     last_verified: "2026-12-20"
   }
