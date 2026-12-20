@@ -316,10 +316,10 @@ Distinguish prevention from inspection explicitly, and quantify the cost of fail
   },
   {
     ref: "Quality Compliance 2",
-    title: "Compliance, data protection and audit",
+    title: "Compliance, data protection, quality standards and inspections",
     component: "Core component — examined content",
-    summary: "The legal and regulatory duties that shape administrative work, and how organisations prove they meet them.",
-    minutes: 40,
+    summary: "The legal and regulatory duties that shape administrative work, how organisations prove compliance, and how standards and inspections support quality.",
+    minutes: 84,
     notes: `## Why compliance matters
 Compliance is meeting the legal, regulatory and internal rules that apply to the organisation. Failure brings fines, restricted trading, compensation, personal liability for directors and reputational damage. In an administrative or managerial role, compliance is usually delivered through everyday actions: correct records, correct consent, correct retention, correct reporting.
 
