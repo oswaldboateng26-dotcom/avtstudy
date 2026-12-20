@@ -63,8 +63,7 @@ export async function importTLevelCourse(base44, course) {
     counts.subjectCreated += 1;
   }
 
-  // A catalogue placeholder (e.g. a BTEC subject seeded as coming soon) becomes
-  // the live subject once its content is loaded.
+  // A catalogue placeholder becomes the live subject once its content is loaded.
   if (subject) {
     subject = await base44.entities.Subject.update(subject.id, {
       status: "active",
