@@ -3,7 +3,7 @@ import { coreCriteria, coverageMappings, SOURCE } from '@/lib/content/tlevel-man
 export default function DraftEvidence({ drafts }) {
   return <details className="rounded-xl border bg-card p-4 text-sm">
     <summary className="cursor-pointer font-semibold">Core evidence review · {coreCriteria.length} criteria</summary>
-    <p className="my-3">Official text from the <a className="underline" href={SOURCE.url} target="_blank" rel="noreferrer">8715 v1.5 transcription</a> requires comparison with the PDF. AVT mappings are leads, not proof of coverage. Check each named element against teaching, application and assessment. No automatic completion.</p>
+    <p className="my-3">Compare the transcription with the <a className="underline" href={SOURCE.url} target="_blank" rel="noreferrer">official 8715 v1.5 PDF</a>. AVT mappings are leads, not proof of coverage. Check each named element against teaching, application and assessment. No automatic completion.</p>
     {coreCriteria.map(c => {
       const links = coverageMappings.filter(m=>m.criterion_ref===c.ref && m.qualification_scope==='core' && m.content_origin==='official');
       const matches = links.flatMap(m=>drafts.filter(d=>d.topic_ref===m.topic_ref).flatMap(d=>(d.topic_payload.lessons||[]).filter(l=>l.key===m.lesson_key).map(l=>({m,l}))));

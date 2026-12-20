@@ -9,6 +9,7 @@ import { readServerError } from "@/lib/serverError";
 import { Button } from "@/components/ui/button";
 import Notes from "@/components/app/Notes";
 import DraftEvidence from '@/components/admin/DraftEvidence';
+import RevisionChanges from '@/components/admin/RevisionChanges';
 import {
   decideManagementCourseDraft,
   getManagementCourseDrafts,
@@ -187,6 +188,7 @@ function ManagementCourseDraftsPage() {
                         <div key={lesson.key} className="rounded-lg bg-slate-50 p-3">
                           <p className="text-sm font-semibold text-slate-900">{lesson.key} · {lesson.title}</p>
                           <p className="mt-1 text-sm text-slate-700">{lesson.objective}</p>
+                          {draft.topic_payload.editorial_parent && <RevisionChanges lesson={lesson} original={drafts.find(item => item.id === draft.topic_payload.editorial_parent)?.topic_payload?.lessons?.find(item => item.key === lesson.key)} />}
                           <p className="mt-2 text-xs text-muted-foreground">
                             {lesson.minutes} minutes · {lesson.check?.length || 0} checks · {lesson.recap?.length || 0} recap points
                           </p>
