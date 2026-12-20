@@ -13,9 +13,11 @@ import { CORE_CRITERIA_SECTIONS_6_7 } from "./criteria-core-6-7.js";
  * per-section modules beside this file, in printed order; this module adds the
  * source metadata so every entry is stamped identically.
  *
- * `coverageMappings` is still empty: mapping a criterion to the AVT lesson that
- * teaches it is the next phase, and inventing one would make every completeness
- * claim unsound.
+ * `coverageMappings` currently contains the first evidence-reviewed batch:
+ * Business Behaviours criteria 7.1–7.4, each mapped to its dedicated lesson.
+ * The remaining criteria are deliberately unmapped until their live teaching
+ * has been inspected requirement by requirement; absence means missing, not
+ * assumed coverage.
  *
  * coreCriteria entry:
  *   {
@@ -92,7 +94,7 @@ export const coreCriteria = [
   sort_order: index + 1,
 }));
 
-/** One entry per teaching location per criterion. Empty until the criteria exist. */
+/** One entry per inspected teaching location per criterion; unmapped criteria remain missing. */
 export const coverageMappings = [
   {
     criterion_ref: "7.1",
