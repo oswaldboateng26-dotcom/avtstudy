@@ -13,11 +13,11 @@ import { CORE_CRITERIA_SECTIONS_6_7 } from "./criteria-core-6-7.js";
  * per-section modules beside this file, in printed order; this module adds the
  * source metadata so every entry is stamped identically.
  *
- * `coverageMappings` currently contains the first evidence-reviewed batch:
- * Business Behaviours criteria 7.1–7.4, each mapped to its dedicated lesson.
- * The remaining criteria are deliberately unmapped until their live teaching
- * has been inspected requirement by requirement; absence means missing, not
- * assumed coverage.
+ * `coverageMappings` contains the evidence-reviewed rows to date:
+ * Business Behaviours 7.1–7.4, plus partial evidence for 1.2, 3.1 and 5.1.
+ * Partial rows explicitly name both covered and missing official targets.
+ * All other criteria remain unmapped until their teaching is inspected
+ * requirement by requirement; absence means missing, not assumed coverage.
  *
  * coreCriteria entry:
  *   {
