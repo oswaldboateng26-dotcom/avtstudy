@@ -186,6 +186,42 @@ Link the theory to the behaviour you would see and the effect on performance. 'H
     ],
   },
   {
+    ref: "People 3",
+    title: "Managing and developing people",
+    component: "Core component — examined content",
+    summary: "Employment law, recruitment, contracts, inclusion, wellbeing, people management and staff development across the employee lifecycle.",
+    minutes: 210,
+    notes: `This topic develops the people-management requirements of the Management and Administration core. It covers employment legislation and the employee lifecycle, recruitment and contract choices, equality and inclusion, wellbeing and resilience, management approaches, staff development and team working. The lessons use current UK legal guidance and distinguish rules in force from future commencement dates.`,
+    objectives: [
+      "Explain key legislation and regulations that protect people through the employee lifecycle",
+      "Compare recruitment channels and apply a fair, transparent selection process",
+      "Distinguish contract arrangements from legal employment status",
+      "Explain the value of equality, diversity and inclusion to organisations",
+      "Evaluate wellbeing initiatives and their effect on employees and organisational performance",
+      "Select management, leadership and development approaches for different situations",
+      "Apply team roles, communication methods and conflict-resolution approaches to shared goals"
+    ],
+    keyTerms: [
+      "Employee lifecycle — the stages from recruitment and selection through employment, development and termination",
+      "Duty of care — an obligation to take reasonable care to avoid foreseeable harm",
+      "Workforce planning — forecasting the roles, skills and capacity needed to meet organisational aims",
+      "Person specification — the essential and desirable knowledge, skills, experience and behaviours required for a role",
+      "Employment status — the legal classification of an individual as employee, worker or self-employed"
+    ],
+    misconceptions: [
+      "That a contract label alone determines employment status; the real working relationship matters",
+      "That leave entitlement and statutory pay eligibility are always identical",
+      "That a recruitment process is fair simply because every applicant is asked the same questions; criteria must also be relevant and reasonable adjustments considered",
+      "That wellbeing initiatives are only benefits; they should be evaluated for effectiveness and accessibility"
+    ],
+    examTips: [
+      "Name the legal duty, apply it to the facts and explain the action the organisation should take",
+      "For recruitment questions, connect the business aim to the role, channel, selection criteria and contract arrangement",
+      "Distinguish employee, worker and self-employed status from contract duration or working hours",
+      "For wellbeing and development, evaluate both employee outcomes and organisational measures"
+    ]
+  },
+  {
     ref: "Quality Compliance 1",
     title: "Quality management and continuous improvement",
     component: "Core component — examined content",
