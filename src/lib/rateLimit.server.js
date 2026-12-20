@@ -1,5 +1,8 @@
 import { CHECK_LIMIT_PER_HOUR, MARK_LIMIT_PER_HOUR, isOverLimit } from "@/lib/questionLogic";
 
+/** AI tutor calls are more expensive than deterministic checks. */
+export const ASSISTANT_LIMIT_PER_HOUR = 30;
+
 /**
  * Counts this student's recent calls and records a new one.
  *
@@ -14,15 +17,19 @@ import { CHECK_LIMIT_PER_HOUR, MARK_LIMIT_PER_HOUR, isOverLimit } from "@/lib/qu
 export async function recordCall(service, userId, kind) {
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
-  const [total, marks] = await Promise.all([
+  const [total, marks, assistantCalls] = await Promise.all([
     service.entities.MarkEvent.count({ user_id: userId, created_date: { $gte: since } }),
     kind === "mark"
       ? service.entities.MarkEvent.count({ user_id: userId, kind: "mark", created_date: { $gte: since } })
+      : Promise.resolve(0),
+    kind === "assistant"
+      ? service.entities.MarkEvent.count({ user_id: userId, kind: "assistant", created_date: { $gte: since } })
       : Promise.resolve(0),
   ]);
 
   if (isOverLimit(total, CHECK_LIMIT_PER_HOUR)) return false;
   if (kind === "mark" && isOverLimit(marks, MARK_LIMIT_PER_HOUR)) return false;
+  if (kind === "assistant" && isOverLimit(assistantCalls, ASSISTANT_LIMIT_PER_HOUR)) return false;
 
   await service.entities.MarkEvent.create({ user_id: userId, kind });
   return true;

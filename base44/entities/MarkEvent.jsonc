@@ -10,14 +10,16 @@
       "enum": [
         "check",
         "reveal",
-        "mark"
+        "mark",
+        "assistant"
       ],
       "enumColors": [
         "blue",
         "gray",
-        "purple"
+        "purple",
+        "green"
       ],
-      "description": "Which server-authoritative call this records, so marking can be capped separately from cheap lookups."
+      "description": "Which server-authoritative call this records, so marking and AI tutor calls can be capped separately from deterministic checks."
     }
   },
   "required": [
