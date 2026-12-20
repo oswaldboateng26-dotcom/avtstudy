@@ -128,7 +128,7 @@ You must tell a colleague that their monthly report has been late three times. C
       key: "l1",
       title: "Quality management and continuous improvement",
       objective:
-        "Distinguish quality control from quality assurance, apply the plan-do-check-act cycle to a workplace problem, and explain the cost of poor quality.",
+        "Distinguish quality maintenance, control and assurance from improvement; use process mapping, benchmarking and PDSA to test changes and justify quality improvement.",
       minutes: 30,
       understand: `## What quality means
 
@@ -289,6 +289,9 @@ The evidence should include the baseline, the process records, audit findings, c
         "Quality is fitness for purpose, delivered consistently at sustainable cost.",
         "Control finds defects; assurance prevents them. Both are needed, with emphasis on prevention.",
         "PDSA: define and measure, trial small, study the result against the baseline, standardise or adjust.",
+        "Process maps show hand-offs and delays; benchmarks compare like with like and help identify performance gaps.",
+        "Quality assurance uses procedures, training, standards, checklists and audits to maintain reliable performance.",
+        "Quality improvement can increase efficiency, improve access and customer experience, satisfaction and value for money.",
         "Improvement needs a baseline and a target, or it cannot be evaluated.",
       ],
     },
