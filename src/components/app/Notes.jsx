@@ -1,5 +1,28 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import InteractiveDiagram from "@/components/app/InteractiveDiagram";
+
+const DIAGRAM_MARKER = /\[\[interactive-diagram:([a-z-]+)\]\]/g;
+
+function splitLessonContent(content) {
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+  DIAGRAM_MARKER.lastIndex = 0;
+
+  while ((match = DIAGRAM_MARKER.exec(content)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push({ type: "markdown", content: content.slice(lastIndex, match.index) });
+    }
+    parts.push({ type: "diagram", name: match[1] });
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < content.length) {
+    parts.push({ type: "markdown", content: content.slice(lastIndex) });
+  }
+  return parts;
+}
 
 const components = {
   h1: ({ children }) => <h3>{children}</h3>,
@@ -21,11 +44,19 @@ const components = {
 
 export default function Notes({ children }) {
   if (!children) return null;
+  const parts = splitLessonContent(children);
+
   return (
     <div className="prose-notes">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {children}
-      </ReactMarkdown>
+      {parts.map((part, index) =>
+        part.type === "diagram" ? (
+          <InteractiveDiagram key={index} type={part.name} />
+        ) : (
+          <ReactMarkdown key={index} remarkPlugins={[remarkGfm]} components={components}>
+            {part.content}
+          </ReactMarkdown>
+        ),
+      )}
     </div>
   );
 }
