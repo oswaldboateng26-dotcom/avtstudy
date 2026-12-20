@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { BookOpen, CheckCircle2, ClipboardCheck, Loader2, RefreshCw, ShieldAlert, XCircle } from "lucide-react";
+import { BookOpen, CheckCircle2, ClipboardCheck, Loader2, RefreshCw, ShieldAlert, Sparkles, XCircle } from "lucide-react";
+import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { readServerError } from "@/lib/serverError";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,14 @@ function ManagementCourseDraftsPage() {
     return result;
   }, {});
 
+  const reviewMutation = useMutation({
+    mutationFn: () => base44.functions.invoke("review-management-course", { run_id: latestRun }),
+    onSuccess: async (result) => {
+      setNotice(result.message || `Astra and Sol reviewed ${result.reviewed_topics || 0} topics.`);
+      await queryClient.invalidateQueries({ queryKey: ["management-course-drafts"] });
+    },
+  });
+
   if (isLoadingAuth) return <div className="py-12 text-sm text-muted-foreground">Checking administrator access…</div>;
   if (!isAdmin) {
     return (
@@ -68,7 +77,7 @@ function ManagementCourseDraftsPage() {
     );
   }
 
-  const error = stageMutation.error || decisionMutation.error || query.error;
+  const error = stageMutation.error || decisionMutation.error || reviewMutation.error || query.error;
   const errorMessage = error ? readServerError(error).message : "";
 
   return (
@@ -92,15 +101,27 @@ function ManagementCourseDraftsPage() {
             <p className="font-semibold text-slate-900">Stage the complete source course</p>
             <p className="mt-1 text-sm text-muted-foreground">14 topics · 44 lessons · 160 knowledge checks</p>
           </div>
-          <Button
-            onClick={() => stageMutation.mutate()}
-            disabled={stageMutation.isPending}
-            className="rounded-full"
-          >
-            {stageMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
-            {stageMutation.isPending ? "Validating and staging…" : "Stage course for review"}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              onClick={() => stageMutation.mutate()}
+              disabled={stageMutation.isPending}
+              className="rounded-full"
+            >
+              {stageMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
+              {stageMutation.isPending ? "Validating and staging…" : "Stage course for review"}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => reviewMutation.mutate()}
+              disabled={reviewMutation.isPending || !latestRun || !latest.length}
+              className="rounded-full"
+            >
+              {reviewMutation.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+              {reviewMutation.isPending ? "Running Astra + Sol…" : "Run Astra + Sol review"}
+            </Button>
+          </div>
         </div>
+        <p className="mt-3 text-xs text-muted-foreground">The AI review runs two independent model checks per topic using GPT-6 Astra and GPT-6 Sol. It uses advanced AI integration credits. Results are advisory; human approval is still required, and nothing is imported or published.</p>
         {notice ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{notice}</p> : null}
         {errorMessage ? <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">{errorMessage}</p> : null}
       </section>
@@ -174,6 +195,13 @@ function ManagementCourseDraftsPage() {
                           </details>
                         </div>
                       ))}
+                    </div>
+                  ) : null}
+
+                  {draft.review_note ? (
+                    <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-5 text-slate-700">
+                      <p className="mb-1 font-semibold text-slate-900">Astra + Sol review · advisory only</p>
+                      <p className="whitespace-pre-wrap">{draft.review_note}</p>
                     </div>
                   ) : null}
 
