@@ -104,7 +104,7 @@ assert.match(qualityFinance["Quality Compliance 2"][0].understand, /ISO 9001/);
 assert.match(qualityFinance["Quality Compliance 2"][1].understand, /unannounced/);
 assert.match(qualityFinance["Core — Finance for business managers"][0].understand, /Break-even units/);
 assert.match(qualityFinance["Core — Finance for business managers"][1].understand, /cash-flow report/);
-assert.match(qualityFinance["Core — Finance for business managers"][2].understand, /cash advances/);
+assert.match(qualityFinance["Core — Finance for business managers"][2].understand, /Cash advance/);
 assert.match(qualityFinance["Core — Finance for business managers"][3].understand, /employer pension contributions/);
 assert.match(qualityFinance["Core — Finance for business managers"][4].understand, /double-entry bookkeeping/);
 
