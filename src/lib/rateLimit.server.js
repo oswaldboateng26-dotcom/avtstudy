@@ -2,6 +2,8 @@ import { CHECK_LIMIT_PER_HOUR, MARK_LIMIT_PER_HOUR, isOverLimit } from "@/lib/qu
 
 /** AI tutor calls are more expensive than deterministic checks. */
 export const ASSISTANT_LIMIT_PER_HOUR = 30;
+/** Expensive admin authoring runs are deliberately limited. */
+export const STUDIO_LIMIT_PER_HOUR = 5;
 
 /**
  * Counts this student's recent calls and records a new one.
@@ -17,7 +19,7 @@ export const ASSISTANT_LIMIT_PER_HOUR = 30;
 export async function recordCall(service, userId, kind) {
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
-  const [total, marks, assistantCalls] = await Promise.all([
+  const [total, marks, assistantCalls, studioCalls] = await Promise.all([
     service.entities.MarkEvent.count({ user_id: userId, created_date: { $gte: since } }),
     kind === "mark"
       ? service.entities.MarkEvent.count({ user_id: userId, kind: "mark", created_date: { $gte: since } })
@@ -25,11 +27,15 @@ export async function recordCall(service, userId, kind) {
     kind === "assistant"
       ? service.entities.MarkEvent.count({ user_id: userId, kind: "assistant", created_date: { $gte: since } })
       : Promise.resolve(0),
+    kind === "studio"
+      ? service.entities.MarkEvent.count({ user_id: userId, kind: "studio", created_date: { $gte: since } })
+      : Promise.resolve(0),
   ]);
 
   if (isOverLimit(total, CHECK_LIMIT_PER_HOUR)) return false;
   if (kind === "mark" && isOverLimit(marks, MARK_LIMIT_PER_HOUR)) return false;
   if (kind === "assistant" && isOverLimit(assistantCalls, ASSISTANT_LIMIT_PER_HOUR)) return false;
+  if (kind === "studio" && isOverLimit(studioCalls, STUDIO_LIMIT_PER_HOUR)) return false;
 
   await service.entities.MarkEvent.create({ user_id: userId, kind });
   return true;
