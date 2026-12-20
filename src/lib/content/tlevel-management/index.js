@@ -6,6 +6,7 @@ import { lessonsByRef } from "./lessons";
 import { projectLessons } from "./lessons-core-projects";
 import { peopleLessons } from "./lessons-core-people";
 import { people3Lessons } from "./people3";
+import { businessContext3Lessons } from "./business-context3";
 import { projectFinanceLessons } from "./lessons-project-finance";
 import { specialismLessons } from "./lessons-specialisms";
 import { businessBehavioursTopic } from "./business-behaviours";
@@ -25,6 +26,7 @@ import { businessBehavioursTopic } from "./business-behaviours";
  */
 const allLessons = {
   ...lessonsByRef,
+  ...businessContext3Lessons,
   ...projectLessons,
   ...peopleLessons,
   ...people3Lessons,
