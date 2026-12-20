@@ -395,7 +395,7 @@ A firm's revenue rises 10% while gross margin falls from 32% to 27%. Net margin 
       title: "Policies, procedures and workplace documentation",
       objective:
         "Distinguish a policy from a procedure, structure both so they can be followed and audited, and manage version control and review.",
-      minutes: 18,
+      minutes: 35,
       understand: `## Policy, procedure, guidance
 
 These are different documents with different jobs:
@@ -523,7 +523,23 @@ Rewrite this procedure step so it can be followed and audited: "Complaints shoul
 **Model answer**
 
 - "The administrator records every complaint on the case system within one working day, using the complaint reference and the client's contact details. The team leader reviews new complaints each morning and assigns an owner. Any complaint alleging a safeguarding risk, a financial loss over £500 or a data breach is escalated to the operations manager the same day, who decides whether to notify the regulator."
-- The rewrite adds an owner, a system, a timescale and defined escalation triggers, which are the four things that make a step auditable. "Promptly" and "serious" are judgements that two people would apply differently, so neither can be evidenced to an auditor.`,
+- The rewrite adds an owner, a system, a timescale and defined escalation triggers, which are the four things that make a step auditable. "Promptly" and "serious" are judgements that two people would apply differently, so neither can be evidenced to an auditor.
+
+## Activity 3 — Develop, consult and assess
+
+A medium-sized social enterprise is introducing a new policy for handling customer complaints. It has 70 employees, volunteers and a board of trustees. The draft would require all complaints to be submitted online, with a response within two working days.
+
+1. Identify the people who should be consulted before approval and explain why.
+2. Outline how the policy should be developed, approved and introduced.
+3. Identify two possible impacts on staff or customers and explain how the organisation should assess them.
+4. Distinguish a legal duty from non-mandatory guidance in this context.
+
+**Model answer**
+
+- Consult customer-facing staff, volunteers, managers, people who use the service, accessibility representatives and the relevant union or employee representatives where applicable. The board or delegated committee should provide governance feedback. Online-only reporting may exclude people with limited digital access or disabilities, while frontline staff can identify unrealistic response targets.
+- Identify the need and legal context; define scope and responsibilities; draft with the complaints owner; consult affected groups through meetings and accessible feedback routes; assess equality, capacity and cost; revise; obtain formal approval from the authorised board or committee; publish a controlled version; train staff and volunteers; monitor outcomes and review.
+- Possible impacts include increased workload and missed response targets, and exclusion of customers who cannot use online forms. Assess these through workload estimates, a pilot, complaint data, accessibility testing and feedback. Provide alternative routes where needed and monitor response times and resolution quality.
+- The organisation must comply with applicable legal duties, such as equality and data-protection law. A recommended template or good-practice guide may be non-mandatory guidance unless adopted as an internal requirement; it cannot override legislation.`,
       check: [
         {
           prompt: "What is the essential difference between a policy and a procedure?",
