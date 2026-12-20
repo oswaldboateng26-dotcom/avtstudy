@@ -44,7 +44,34 @@ Ownership decides three things that show up in everyday administrative work:
 2. **What must be recorded and published** — company accounts, confirmation statements and registers are legal requirements, not optional good practice.
 3. **Where money comes from** — share capital, taxation, grants, donations or trading income, each with its own reporting conditions.
 
-Common misconception: that "public sector" means "open to the public". It refers to ownership and funding, so a privately owned care home can serve the public while remaining a private sector organisation.`,
+Common misconception: that "public sector" means "open to the public". It refers to ownership and funding, so a privately owned care home can serve the public while remaining a private sector organisation.
+
+## Size: micro, small, medium and large organisations
+
+Organisations are also described by size. The specification expects you to recognise **micro businesses, small enterprises, medium enterprises and large enterprises**. Size is not just a label: it affects the amount of management structure, specialist expertise, finance and formal administration an organisation is likely to need. Exact legal size tests can use measures such as employee numbers, turnover and balance-sheet totals, and thresholds can change; do not assume one headcount alone defines every organisation.
+
+| Size category | Typical characteristics | Likely management and administration impact |
+| --- | --- | --- |
+| **Micro business** | Very small operation, often with the owner closely involved in daily work | Short decision chains and flexible roles; limited capacity for specialist HR, finance or compliance staff, so the owner may carry several responsibilities |
+| **Small enterprise** | A small workforce with a more established customer base and defined roles | Some delegation and basic procedures become necessary; absence of one key person can disrupt operations |
+| **Medium enterprise** | More departments, managers and specialist roles | Greater need for coordination, reporting, budgets, recruitment processes and consistent policies across teams |
+| **Large enterprise** | Many employees, sites, functions or markets | Formal governance, specialist departments, layered approvals, standardised systems and stronger internal controls are more likely to be required |
+
+Size influences the **scale and formality** of administration, not whether an organisation must obey the law. A micro employer still has legal responsibilities; it may simply use external advisers rather than employ a full HR or compliance department.
+
+## Purpose: vision, mission statement and values
+
+An organisation's purpose is often expressed through three connected statements:
+
+- **Vision** — the future the organisation wants to help create: its long-term ambition or desired position.
+- **Mission statement** — what the organisation does, for whom and how it works towards the vision. It translates ambition into the organisation's present role.
+- **Values** — the principles that guide decisions and behaviour, such as integrity, respect, inclusion, safety or innovation.
+
+These are related but not interchangeable. A vision describes a desired future; a mission explains the organisation's work; values guide how people carry it out. They should influence objectives, strategy, recruitment, service standards, resource allocation and everyday decisions. A statement on a website has little value if managers reward behaviour that contradicts it.
+
+## How size, purpose and sector combine
+
+Do not analyse these factors in isolation. A large public-sector hospital, a micro private-sector consultancy and a medium-sized charity may all provide services, but they face different expectations. The hospital must meet public duties and serve a broad population at scale; the consultancy may prioritise commercial survival and specialist client service; the charity must use its resources to further its mission and demonstrate stewardship to funders and beneficiaries. Their size affects the formality and capacity of their systems, while their purpose and sector affect what outcomes they prioritise.`,
       example: `## Example: a partnership incorporates
 
 **Scenario.** Harrow and Finch is an accountancy practice with three partners and twelve staff. The partners are considering becoming a private limited company.
@@ -164,7 +191,29 @@ Culture is visible in ordinary things: whether meetings have agendas, how quickl
 
 ## Structure and culture together
 
-The two interact. A role culture usually pairs with a functional, centralised structure; a task culture with project teams and wider spans of control. A restructure that changes the chart without changing behaviour often fails, because people keep working the way the culture expects.`,
+The two interact. A role culture usually pairs with a functional, centralised structure; a task culture with project teams and wider spans of control. A restructure that changes the chart without changing behaviour often fails, because people keep working the way the culture expects.
+
+## Organisational principles, core beliefs, vision and mission
+
+Culture is shaped by the organisation's **principles and core beliefs**: the assumptions about what matters, what is acceptable and how people should treat one another. These may be expressed through stated values, but they are also revealed by what leaders model, what gets rewarded and how difficult decisions are made.
+
+The **vision** describes the future the organisation wants to create. The **mission statement** explains its present purpose — what it does, for whom and how. Both help give direction to strategy and culture. For example, a care provider whose mission is to deliver dignified, person-centred support should design rotas, training, complaints handling and performance measures around residents' needs, not only the number of tasks completed.
+
+A useful test is to compare three things:
+
+1. **Stated culture** — what the organisation says it believes, through its vision, mission and values.
+2. **Expected behaviour** — what policies, leadership and procedures tell staff to do.
+3. **Lived culture** — what actually happens when people are busy, under pressure or making a difficult choice.
+
+A gap between these creates cynicism. If an organisation claims to value openness but staff are punished for raising errors, the lived culture is not open.
+
+## Values: integrity and respect
+
+**Integrity** means being honest, dependable and consistent with sound moral principles, including when nobody is checking. It includes declaring conflicts of interest, correcting mistakes, keeping commitments and not manipulating records.
+
+**Respect** means recognising the dignity, rights and contribution of other people. In practice it includes listening, using appropriate language, protecting confidentiality, challenging discrimination, considering different perspectives and treating people fairly. Respect does not mean avoiding difficult conversations: a manager can challenge poor work firmly while remaining fair and courteous.
+
+Values should be translated into observable behaviours. A value such as integrity might mean recording accurate figures and declaring a supplier relationship; respect might mean giving colleagues a fair opportunity to contribute and making reasonable adjustments. This makes values teachable, measurable and useful in decisions rather than decorative words on a poster.`,
       example: `## Example: two organisations, same task
 
 **Scenario.** Both organisations must introduce a new records system. In Organisation A the decision takes four months; in Organisation B it takes three weeks.
