@@ -12,7 +12,7 @@ import { businessBehavioursTopic } from "./business-behaviours";
 /**
  * All Ascend lessons for this course, keyed by specification reference.
  *
- * References follow the five official City & Guilds v1.5 core themes
+ * References follow the six official City & Guilds v1.5 core themes
  * (Business Context, People, Quality Compliance, Project, Change Management)
  * with a sequence number for the second topic inside a theme. The number is
  * this course's ordering within the theme, not an official sub-reference: the
