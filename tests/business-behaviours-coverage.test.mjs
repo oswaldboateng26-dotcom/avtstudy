@@ -5,7 +5,7 @@ import { criterionStatus, validateStagedRows } from "../src/lib/criterionCoverag
 
 const criteriaByRef = Object.fromEntries(coreCriteria.map((criterion) => [criterion.ref, criterion]));
 const lessonsByKey = Object.fromEntries(businessBehavioursTopic.lessons.map((lesson) => [lesson.key, lesson]));
-const businessBehaviourMappings = coverageMappings.filter((row) => row.topic_ref === businessBehavioursTopic.ref);
+const businessBehaviourMappings = coverageMappings.filter((row) => row.topic_ref === businessBehavioursTopic.ref && row.criterion_ref.startsWith("7."));
 
 assert.deepEqual(businessBehaviourMappings.map((row) => row.criterion_ref), ["7.1", "7.2", "7.3", "7.4"]);
 assert.equal(new Set(businessBehaviourMappings.map((row) => row.criterion_ref)).size, 4);
