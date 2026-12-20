@@ -10,6 +10,7 @@ const TABS = [
   { to: "/admin", label: "Overview" },
   { to: "/admin/catalogue", label: "Qualifications" },
   { to: "/admin/content", label: "Content" },
+  { to: "/admin/ai-studio", label: "AI Teaching Studio" },
   { to: "/admin/exams", label: "Exam timetable" },
   { to: "/admin/teachers", label: "Teachers" },
   { to: "/admin/ai-access", label: "AI access" },
