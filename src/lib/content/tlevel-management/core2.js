@@ -190,7 +190,7 @@ Link the theory to the behaviour you would see and the effect on performance. 'H
     title: "Managing and developing people",
     component: "Core component — examined content",
     summary: "Employment law, recruitment, contracts, inclusion, wellbeing, people management and staff development across the employee lifecycle.",
-    minutes: 210,
+    minutes: 115,
     notes: `This topic develops the people-management requirements of the Management and Administration core. It covers employment legislation and the employee lifecycle, recruitment and contract choices, equality and inclusion, wellbeing and resilience, management approaches, staff development and team working. The lessons use current UK legal guidance and distinguish rules in force from future commencement dates.`,
     objectives: [
       "Explain key legislation and regulations that protect people through the employee lifecycle",
