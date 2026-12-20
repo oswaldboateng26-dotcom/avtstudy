@@ -518,5 +518,124 @@ export const coverageMappings = [
     range_missing: [],
     spec_version: "v1.5",
     last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "3.2",
+    topic_ref: "Quality Compliance 2",
+    lesson_key: "l2",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Compares EFQM, ISO, BSI, ISO certification and people-based accreditation; explains certification versus regulation, benefits for consistency, reputation, confidence and tendering, the costs and limitations, and how audits, corrective action and surveillance maintain the system.",
+    activity: "practise",
+    range_covered: [
+      "Quality standards - European Foundation for Quality Management (EFQM), International Organisation for Standardization (ISO), British Standards Institution (BSI), ISO accreditations, people-based accreditations."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "3.3",
+    topic_ref: "Quality Compliance 2",
+    lesson_key: "l3",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Explains sector-specific regulators and inspection differences, the need for compliance, powers including prohibition, suspension and closure, planned/risk-based/unannounced inspection purposes and preparation, and the risks of non-compliance with practical readiness and corrective-action methods.",
+    activity: "practise",
+    range_covered: [
+      "That each industry has different regulatory bodies and associated inspections, audits and reviews which vary greatly depending on the nature of the organisation, for example the difference in regulatory bodies for the healthcare sector (e.g., General Medical Council) and education sector (e.g., Ofsted/inspection).",
+      "The importance of organisations ensuring they are compliant with the relevant regulatory authority.",
+      "The powers that regulatory authorities have in terms of issuing prohibition notices, closure, and suspension.",
+      "The purpose and frequency of inspections, the preparation an organisation needs to make in relation to inspections.",
+      "The impacts and risks of being regulatory non-compliant to an organisation. The approaches that organisations follow to be compliant."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "4.1",
+    topic_ref: "Core — Finance for business managers",
+    lesson_key: "l3",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Defines all specified financial terms, including turnover, revenue, profit/loss, accounting period, balances, gross/net profit, break-even, statements, adjustments, stakeholders, costs, assets, liabilities, cash flow, corporation/income tax, VAT, margins and retained profit; includes worked calculations.",
+    activity: "practise",
+    range_covered: [
+      "Terms - Sales turnover, revenue, profit and loss, accounting period, balance, gross profit, net profit, break-even point, income statement, balance sheet, adjustment, stakeholders, costs, assets, liabilities, cash flow, corporation tax, income tax, VAT, profit margins, retained profit."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "4.2",
+    topic_ref: "Core — Finance for business managers",
+    lesson_key: "l4",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Explains the role of finance in tracking, analysing and reporting activity, snapshotting metrics and managing financial health; covers income, resource usage, cash-flow forecasting, performance monitoring, decision-making and informed action through reports and worked variances.",
+    activity: "practise",
+    range_covered: [
+      "Role - Track, analyse and report on financial activities, take snapshot of metrics, manage financial health of organisation.",
+      "Purpose - To report on business income, examine resource usage, forecast and manage cash flow, monitor business performance, aid decision making, enable informed actions."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "4.3",
+    topic_ref: "Core — Finance for business managers",
+    lesson_key: "l5",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Compares internal savings, retained profit, asset sales and owners' capital with external private equity, loans, credit cards, overdrafts, cash advances, crowdfunding, shareholder/VC/angel investment, grants, invoice factoring, donations, leasing and hire purchase; relates sources to sole traders, partnerships, PLCs, Ltd companies, charities and social enterprises.",
+    activity: "practise",
+    range_covered: [
+      "Internal sources - Savings, retained profit, selling assets, owners' capital.",
+      "External sources - Private equity, bank loans, credit cards, overdrafts, cash advances, crowd funding, investor funding – shareholders, venture capitalists, angel investors, grant funding, invoice factoring, donations, leasing, hire purchase.",
+      "Organisations - Sole Trader, Partnership, Public Limited Company (PLC), Private Limited Company, Charity, Social Enterprise."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "4.4",
+    topic_ref: "Core — Finance for business managers",
+    lesson_key: "l6",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Covers payroll and employer pension contributions, bank and interest fees, premises rent, utilities, insurance, vehicles, materials, machinery, equipment and software; distinguishes capital/revenue, fixed/variable, direct/indirect and controllable/uncontrollable expenditure.",
+    activity: "practise",
+    range_covered: [
+      "Expenditure - Staff payroll including employer pension contributions, bank fees and interest fees, premises rent, general utilities (electricity, gas, water and internet), insurance, company vehicles, materials/machinery/equipment, software."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
+  },
+  {
+    criterion_ref: "4.5",
+    topic_ref: "Core — Finance for business managers",
+    lesson_key: "l7",
+    qualification_scope: "core",
+    content_origin: "official",
+    evidence_section: "understand",
+    evidence: "Teaches double-entry bookkeeping, budgeting, financial reporting including balance sheets and income statements, spending limits, authorisation, segregation of duties, reconciliations, audit trails, accounting software and auditing.",
+    activity: "practise",
+    range_covered: [
+      "Tracked and controlled - Double entry bookkeeping, budgeting, reporting (including balance sheets and profit and loss accounts/income statements), se1ng spending limits, auditing."
+    ],
+    range_missing: [],
+    spec_version: "v1.5",
+    last_verified: "2026-12-20"
   }
 ];
