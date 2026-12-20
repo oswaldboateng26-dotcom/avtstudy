@@ -419,9 +419,10 @@ Stakeholder views should be translated into clear requirements that the organisa
 
 For example, “students need reliable access to learning materials” can be turned into a requirement that course materials are available on mobile devices, downloadable for offline use and supported by an accessible help route. This is more useful than recording a general comment such as “students want better technology”.
 
-Organisations should set expectations early, communicate regularly, monitor whether commitments are met and involve relevant stakeholders in major decisions and projects. Stakeholder opinions can change priorities, reveal risks and influence how a service is designed. Not every stakeholder gets their preferred outcome, but the organisation should explain decisions and record how significant views were considered.
 - **Primary** — essential to day-to-day operation, such as staff, customers and key suppliers.
 - **Secondary** — affected but not directly involved in operations, such as the wider community or media.
+
+Organisations should set expectations early, communicate regularly, monitor whether commitments are met and involve relevant stakeholders in major decisions and projects. Stakeholder opinions can change priorities, reveal risks and influence how a service is designed. Not every stakeholder gets their preferred outcome, but the organisation should explain decisions and record how significant views were considered.
 
 ## The power–interest matrix (Mendelow)
 
@@ -433,10 +434,6 @@ Two questions decide how much attention a group needs: how much **power** it has
 | **Low power** | **Monitor** — minimal effort, occasional general information | **Keep informed** — clear, regular communication; these groups are often your advocates |
 
 Judgements are decision-specific: a regulator may have low interest in a stationery contract but high power and interest in a data-protection change.
-
-## Governance
-
-Governance is the system of accountability — who sets direction, who scrutinises performance, and how decisions are legitimised. In a company, the board of directors sets strategy and is answerable to shareholders, with non-executive directors providing independent challenge. In a charity, trustees hold the equivalent role. Good governance separates setting direction from checking it, keeps minutes of decisions, and manages conflicts of interest.
 
 ## Governance
 
@@ -576,7 +573,7 @@ The authority should identify which resident groups are affected, consult people
       key: "l1",
       title: "Choosing the channel, tone and format",
       objective:
-        "Select an appropriate communication channel and register for a business purpose and audience, and identify barriers that can stop a message landing.",
+        "Select appropriate face-to-face, verbal and written methods and internal or external communication channels; adapt content, tone and etiquette to the audience and purpose.",
       minutes: 30,
       understand: `## Start with four questions
 
