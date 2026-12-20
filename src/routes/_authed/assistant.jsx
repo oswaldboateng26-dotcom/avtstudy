@@ -145,9 +145,14 @@ function AssistantPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-[1.5rem] font-semibold text-slate-900">Study assistant</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-[1.5rem] font-semibold text-slate-900">Study assistant</h1>
+          <span className="rounded-full border border-primary/20 bg-primary/5 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-primary">
+            GPT-6 POWERED
+          </span>
+        </div>
         <p className="mt-1 text-[0.875rem] text-slate-600">
-          It answers about your subject and topic, and is told to say when it is unsure rather than invent specification detail.
+          A course-aware tutor that explains concepts, works through examples, spots misconceptions and helps you practise — while staying careful about official specification requirements.
         </p>
       </div>
 
