@@ -71,7 +71,7 @@ const peopleEdi = people3Lessons["People 3"][3];
 const peopleWellbeing = people3Lessons["People 3"][4];
 const peopleDevelopment = people3Lessons["People 3"][5];
 const peopleTeams = people3Lessons["People 3"][6];
-assert.match(peopleEdi.understand, /protected characteristics/);
+assert.match(peopleEdi.understand, /nine characteristics/);
 assert.match(peopleEdi.understand, /groupthink/);
 assert.match(peopleWellbeing.understand, /Employee Assistance Programme/);
 assert.match(peopleWellbeing.understand, /Demands.*Control.*Support/s);
