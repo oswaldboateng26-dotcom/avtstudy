@@ -71,11 +71,26 @@ function validateLesson(lesson, targets) {
       issues.push("Lesson field is missing or too short: " + field);
     }
   }
-  if (!Array.isArray(lesson?.check) || lesson.check.length < 3) issues.push("At least three knowledge checks are required.");
+  if (!Number.isFinite(Number(lesson?.minutes)) || Number(lesson.minutes) < 5 || Number(lesson.minutes) > 60) issues.push("Lesson duration must be between 5 and 60 minutes.");
+  if (!Array.isArray(lesson?.check) || lesson.check.length < 3) {
+    issues.push("At least three knowledge checks are required.");
+  } else {
+    for (const [index, item] of lesson.check.entries()) {
+      if (!item?.prompt || !Array.isArray(item.options) || item.options.length < 3 || !item.options.includes(item.answer) || !item.feedback) {
+        issues.push("Knowledge check " + (index + 1) + " must have at least three options, an answer that matches one option and feedback.");
+      }
+    }
+  }
+  if (!/model answer/i.test(lesson?.practise || "")) issues.push("Practice must include worked model answers.");
   if (!Array.isArray(lesson?.recap) || lesson.recap.length < 3) issues.push("At least three recap points are required.");
   if (!Array.isArray(lesson?.coverage_map)) {
     issues.push("The requirement-by-requirement coverage map is missing.");
     return issues;
+  }
+  for (const [index, item] of lesson.coverage_map.entries()) {
+    if (!item?.evidence || !item?.lesson_section || !item?.learner_activity) {
+      issues.push("Coverage map entry " + (index + 1) + " lacks teaching evidence or learner activity.");
+    }
   }
   const mapped = lesson.coverage_map.map((item) => item?.target);
   for (const target of targets) {
@@ -251,13 +266,18 @@ export const generateTeachingDraft = createServerFn({ method: "POST" })
 /** Small, admin-only catalogue payload for the Teaching Studio UI. */
 export const getTeachingStudioOptions = createServerFn({ method: "GET" })
   .middleware([requireUser])
-  .handler(async ({ context }) => {
+  .validator(z.object({ specificationId: Id.optional() }))
+  .handler(async ({ data, context }) => {
     requireAdmin(context.user);
     const service = context.getBase44().asServiceRole;
     const [specPage, criterionPage, topicPage, draftPage] = await Promise.all([
       service.entities.Specification.filter({}, { limit: 200 }),
-      service.entities.Criterion.filter({}, { limit: 500 }),
-      service.entities.Topic.filter({}, { limit: 500 }),
+      data.specificationId
+        ? service.entities.Criterion.filter({ specification_id: data.specificationId }, { limit: 500 })
+        : Promise.resolve([]),
+      data.specificationId
+        ? service.entities.Topic.filter({ specification_id: data.specificationId }, { limit: 100 })
+        : Promise.resolve([]),
       service.entities.ContentDraft.filter({}, { sort: "-created_date", limit: 30 })
     ]);
     const items = (page) => Array.isArray(page) ? page : page?.items || [];
