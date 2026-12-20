@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { coreCriteria, coverageMappings } from "../src/lib/content/tlevel-management/criteria.js";
-import { coreTopics } from "../src/lib/content/tlevel-management/core.js";
+import { coreMeta, coreTopics } from "../src/lib/content/tlevel-management/core.js";
 import { coreTopics2 } from "../src/lib/content/tlevel-management/core2.js";
 import { coreTopics3 } from "../src/lib/content/tlevel-management/finance.js";
 import { lessonsByRef } from "../src/lib/content/tlevel-management/lessons.js";
@@ -33,6 +33,34 @@ const lessonsByTopic = {
 };
 const topics = [...coreTopics, ...coreTopics2, ...coreTopics3, businessBehavioursTopic];
 const topicRefs = new Set(topics.map((topic) => topic.ref));
+
+const allCoreAndProjectTopics = [...coreTopics, ...coreTopics2, ...coreTopics3, businessBehavioursTopic];
+const allCoreAndProjectLessons = allCoreAndProjectTopics.flatMap((topic) =>
+  (lessonsByTopic[topic.ref] || []).map((lesson) => ({ ...lesson, topicRef: topic.ref })),
+);
+assert.equal(allCoreAndProjectTopics.length, 14, "The core and employer-set project preparation should have fourteen topics");
+assert.equal(allCoreAndProjectLessons.length, 44, "All authored core and project-preparation lessons should be present");
+assert.match(coreMeta.contentNote, /all 38 core criteria/);
+assert.doesNotMatch(coreMeta.contentNote, /Not every section is fully covered yet/);
+
+for (const lesson of allCoreAndProjectLessons) {
+  assert.ok(lesson.key && lesson.title && lesson.objective, `Missing lesson identity or objective: ${lesson.topicRef}/${lesson.key}`);
+  assert.ok(lesson.minutes >= 5 && lesson.minutes <= 60, `Invalid duration: ${lesson.topicRef}/${lesson.key}`);
+  assert.ok(lesson.understand.length >= 500, `Teaching explanation too short: ${lesson.topicRef}/${lesson.key}`);
+  assert.ok(lesson.example.length >= 100, `Worked example too short: ${lesson.topicRef}/${lesson.key}`);
+  assert.ok(lesson.practise.length >= 100, `Practice activity too short: ${lesson.topicRef}/${lesson.key}`);
+  assert.match(lesson.practise, /\*\*Model answers?\*\*/i, `Missing model answer: ${lesson.topicRef}/${lesson.key}`);
+  assert.ok(lesson.check.length >= 3, `Fewer than three knowledge checks: ${lesson.topicRef}/${lesson.key}`);
+  assert.ok(lesson.recap.length >= 3, `Fewer than three recap points: ${lesson.topicRef}/${lesson.key}`);
+  for (const [index, question] of lesson.check.entries()) {
+    assert.ok(question.prompt, `Missing question prompt: ${lesson.topicRef}/${lesson.key}/${index}`);
+    assert.ok(question.options.length >= 3, `Too few answer options: ${lesson.topicRef}/${lesson.key}/${index}`);
+    assert.ok(question.answer && question.options.includes(question.answer), `Answer does not match an option: ${lesson.topicRef}/${lesson.key}/${index}`);
+    assert.ok(question.feedback, `Missing explanatory feedback: ${lesson.topicRef}/${lesson.key}/${index}`);
+  }
+}
+
+assert.equal(allCoreAndProjectLessons.reduce((total, lesson) => total + lesson.check.length, 0), 160);
 
 assert.equal(coverageMappings.length, 38);
 assert.equal(new Set(coverageMappings.map((row) => row.criterion_ref)).size, coverageMappings.length);
