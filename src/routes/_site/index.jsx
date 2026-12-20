@@ -22,9 +22,8 @@ import HomeFeatures from "@/components/site/HomeFeatures";
 import { useAuth } from "@/lib/AuthContext";
 import Ornaments from "@/components/christmas/Ornaments";
 import FestivePals from "@/components/christmas/FestivePals";
-import { withoutHiddenQualifications } from "@/lib/qualifications";
 
-const QUALIFICATIONS = withoutHiddenQualifications([
+const QUALIFICATIONS = [
 {
   name: "T Levels",
   to: "/qualifications/t-level",
@@ -44,15 +43,6 @@ const QUALIFICATIONS = withoutHiddenQualifications([
   tone: "soon"
 },
 {
-  name: "BTEC",
-  to: "/qualifications/btec",
-  meta: "Nationals · Tech Awards",
-  detail:
-  "BTEC Nationals and Tech Awards are being written now. The subjects we are preparing are listed in the catalogue, marked coming soon until their content is finished.",
-  status: "Coming soon",
-  tone: "soon"
-},
-{
   name: "V Levels",
   to: "/qualifications/v-level",
   meta: "First teaching September 2027",
@@ -60,7 +50,7 @@ const QUALIFICATIONS = withoutHiddenQualifications([
   "Accounting and Finance, Digital Systems and Data, and Education. Register your interest and we will tell you when revision material opens.",
   status: "Coming soon",
   tone: "soon"
-}]);
+}];
 
 
 const FACTS = [
