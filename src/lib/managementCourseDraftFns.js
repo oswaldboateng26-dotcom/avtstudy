@@ -105,6 +105,16 @@ export const stageManagementCourseDrafts = createServerFn({ method: "POST" })
       return { ok: false, message: "The 8715 specification is missing or duplicated. Nothing was staged." };
     }
     const spec = specs[0];
+    const pendingDrafts = asItems(await base44.entities.ManagementCourseDraft.filter(
+      { specification_id: spec.id, status: "pending_review" },
+      { limit: 200 },
+    ));
+    if (pendingDrafts.length) {
+      return {
+        ok: false,
+        message: `There are already ${pendingDrafts.length} pending course-review records. Review or reject that batch before staging another copy. Nothing was changed.`,
+      };
+    }
     const topics = managementAndAdministration.topics.filter(
       (topic) => topic.component === CORE_COMPONENT || topic.ref === "Employer-set project",
     );
