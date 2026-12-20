@@ -13,7 +13,6 @@ export const coreTopics3 = [
     component: "Core component — examined content",
     ref: "Core — Finance for business managers",
     title: "Finance for business managers",
-    component: "Core component — examined content",
     summary:
       "Financial terminology, reporting, sources of finance, expenditure, budgets, bookkeeping and financial controls for management decisions.",
     minutes: 200,
@@ -179,7 +178,6 @@ Use a structure: what is proposed, what it costs, what it saves or earns, when t
     component: "Core component — examined content",
     ref: "Core — Policies and procedures",
     title: "Policies, procedures and workplace documentation",
-    component: "Core component — examined content",
     summary:
       "The difference between a policy and a procedure, how both are written, version-controlled and kept compliant, and how an organisation monitors whether they are actually followed.",
     minutes: 35,
