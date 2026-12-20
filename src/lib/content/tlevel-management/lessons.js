@@ -396,14 +396,30 @@ Employees may lose trust, motivation and retention; volunteers may withdraw beca
       key: "l1",
       title: "Mapping stakeholders and choosing how to engage them",
       objective:
-        "Identify an organisation's stakeholders, classify them by power and interest, and select an engagement approach that fits each group.",
-      minutes: 17,
+        "Identify internal and external stakeholders, translate their needs into requirements, select an engagement approach and explain how governance provides accountability and scrutiny.",
+      minutes: 35,
       understand: `## Who counts as a stakeholder
 
 A stakeholder is any person or group affected by, or able to affect, an organisation's decisions.
 
-- **Internal** — employees, managers, directors, owners or shareholders, volunteers.
-- **External** — customers, suppliers, regulators, local community, pressure groups, lenders, trade unions.
+- **Internal** — employees, managers, owners, investors, board members and volunteers; customers can also be internal stakeholders where they are members or users of an organisation's internal service.
+- **External** — suppliers, contractors, customers, service users, shareholders, creditors, society, local community, government, regulators and trade unions.
+
+Stakeholders can also be grouped by whether they are primary or secondary, but the classification depends on the decision. A major supplier may be primary for a production change, while the local community may be a key stakeholder for a planning decision.
+
+## Turning stakeholder needs into requirements
+
+Stakeholder views should be translated into clear requirements that the organisation can act on. A **stakeholder requirements statement** or similar document can record:
+
+- who the stakeholder is and why they are affected;
+- their needs, priorities and expectations;
+- the requirement in clear, testable language;
+- how the organisation will meet it and who owns the action;
+- how success will be measured and when it will be reviewed.
+
+For example, “students need reliable access to learning materials” can be turned into a requirement that course materials are available on mobile devices, downloadable for offline use and supported by an accessible help route. This is more useful than recording a general comment such as “students want better technology”.
+
+Organisations should set expectations early, communicate regularly, monitor whether commitments are met and involve relevant stakeholders in major decisions and projects. Stakeholder opinions can change priorities, reveal risks and influence how a service is designed. Not every stakeholder gets their preferred outcome, but the organisation should explain decisions and record how significant views were considered.
 - **Primary** — essential to day-to-day operation, such as staff, customers and key suppliers.
 - **Secondary** — affected but not directly involved in operations, such as the wider community or media.
 
@@ -421,6 +437,44 @@ Judgements are decision-specific: a regulator may have low interest in a station
 ## Governance
 
 Governance is the system of accountability — who sets direction, who scrutinises performance, and how decisions are legitimised. In a company, the board of directors sets strategy and is answerable to shareholders, with non-executive directors providing independent challenge. In a charity, trustees hold the equivalent role. Good governance separates setting direction from checking it, keeps minutes of decisions, and manages conflicts of interest.
+
+## Governance
+
+Governance is the system of accountability — who sets direction, who scrutinises performance, and how decisions are legitimised. In a company, the board of directors sets strategy and is answerable to shareholders, with non-executive directors providing independent challenge. In a charity, trustees hold the equivalent role. Good governance separates setting direction from checking it, keeps minutes of decisions, and manages conflicts of interest.
+
+### Types of governance
+
+The governance arrangement should fit the organisation's constitution, purpose and membership:
+
+- **Appointed board** — members are selected or appointed to oversee the organisation and provide direction and scrutiny.
+- **Cooperative governance** — members have a formal role in ownership and democratic control, often using one-member-one-vote principles.
+- **Membership governance** — members elect or influence representatives and may approve key decisions under the organisation's rules.
+- **Representative governance** — people or groups select representatives to speak and vote on their behalf.
+
+### Forms of governance
+
+- **Advisory board** — provides specialist advice and challenge but may not hold the same decision-making powers as the formal governing body.
+- **Administrative board** — focuses on compliance, resources, records and the orderly running of the organisation.
+- **Management team** — senior executives coordinate operational delivery and implement the board's direction.
+- **Policy board** — concentrates on purpose, policy, strategic direction and monitoring rather than day-to-day operations.
+
+These forms can overlap. The organisation's constitution, legal form and scheme of delegation determine who has authority.
+
+### Responsibilities, roles and assurance
+
+A board or trustee body should protect the organisation's purpose and resources, set direction, oversee risk, monitor performance, ensure legal compliance and scrutinise financial information. In public-sector organisations, this includes accountability for public money and value for money. In private companies, directors have duties to the company and shareholders; in charities, trustees must act in the charity's interests and protect charitable assets.
+
+Roles within governance include:
+- **Finance director or treasurer** — oversees financial planning, accounts, controls and financial reporting.
+- **Head of department** — translates organisational policy into departmental delivery and reports performance and risk.
+- **Administrator or governance officer** — prepares papers, records decisions, maintains registers, tracks actions and supports transparent processes.
+- **Non-executive director or trustee** — provides oversight, challenge and independent scrutiny, according to the organisation's legal structure.
+
+**Internal audit** reviews controls and processes from within or on behalf of the organisation. **External audit** provides independent scrutiny of financial statements or other matters within its remit. Audit findings should lead to action, not simply be filed.
+
+Governance differs between public and private organisations because their purposes, sources of finance, accountability and legal constitutions differ. Both need proper controls, but a public body may have additional duties around public money, transparency, procurement and public accountability. Companies, charities, cooperatives and regulated organisations also have different rules and oversight bodies.
+
+Failure of governance can lead to misuse of funds, fraud, poor decisions, unmanaged conflicts, regulatory action, loss of funding, legal claims, insolvency and loss of trust. The organisation should know which laws, regulations, codes and financial rules apply to its own structure and activities.
 
 ## Organisational impact
 
@@ -471,7 +525,15 @@ Explain why a board should minute a decision to award a large contract to a comp
 - There is a conflict of interest, so the decision must be shown to have been taken on proper grounds rather than personal connection.
 - The director concerned should declare the interest and withdraw from the discussion and vote; a minute records that this happened.
 - Minuting the decision, the alternatives considered and the reasons provides an audit trail for auditors, regulators or funders.
-- It protects the organisation's reputation and the director's own position if the award is later questioned.`,
+- It protects the organisation's reputation and the director's own position if the award is later questioned.
+
+## Activity 3 — Turn a stakeholder view into a requirement
+
+A local authority is redesigning its customer contact service. Residents want “a quicker and easier way to get help”. Explain how the organisation could turn this broad view into a stakeholder requirement and how it should monitor whether the requirement is met.
+
+**Model answer**
+
+The authority should identify which resident groups are affected, consult people with different access needs and define the requirement in testable terms. For example: “Residents can submit a request online or by phone, receive a reference number immediately and receive an update within two working days.” The service owner should be named, and measures could include acknowledgement time, resolution time, repeat contacts and satisfaction. The authority should publish how it will communicate updates and review results with residents and staff.`,
       check: [
         {
           prompt: "A group has high power but low interest in a particular decision. Which approach does the power–interest matrix recommend?",
@@ -515,7 +577,7 @@ Explain why a board should minute a decision to award a large contract to a comp
       title: "Choosing the channel, tone and format",
       objective:
         "Select an appropriate communication channel and register for a business purpose and audience, and identify barriers that can stop a message landing.",
-      minutes: 16,
+      minutes: 30,
       understand: `## Start with four questions
 
 Before writing anything, decide:
@@ -550,7 +612,27 @@ Write so the reader can act: a clear subject line, the point in the first two se
 - **Psychological** — distrust of the sender, stress, defensiveness, previous experience.
 - **Organisational** — too many layers, unclear responsibility, information overload.
 
-Reduce them with plain language, structure, checking understanding, and choosing a channel the audience actually uses.`,
+Reduce them with plain language, structure, checking understanding, and choosing a channel the audience actually uses.
+
+## Communication methods and channels
+
+A **method** describes how information is exchanged; a **channel** is the route or tool used. Methods include:
+
+- **Face-to-face** — useful for sensitive discussions, negotiation, coaching and situations where body language and immediate clarification matter.
+- **Verbal** — spoken communication in person, by telephone, video or audio message; useful when a quick response or discussion is needed.
+- **Written** — letters, emails, reports, policies, minutes, messages and press releases; useful where detail, consistency or a record is required.
+
+Channels include email, telephone, video conferencing, social media, intranet, internet, mobile applications, instant messaging tools and live chat, as well as formal letters, reports and press releases. The same channel can be used for different purposes, but the content and tone must fit.
+
+Internal communication may include team briefings, intranet updates, staff emails, meetings, policies and project reports. External communication may include customer emails, telephone support, websites, social media posts, press releases, supplier letters and public reports. Formal methods are appropriate for contracts, decisions and sensitive matters; informal methods can support routine teamwork but should not replace an official record when a decision or instruction must be traceable.
+
+## Adapting content and professional etiquette
+
+Choose the channel by considering the audience, purpose, urgency, sensitivity, accessibility, confidentiality and need for evidence. Adapt the tone and format: a customer update should use clear language and explain what happens next; a board report should present evidence, risks and recommendations; a press release should be accurate, approved and suitable for public scrutiny.
+
+Professional etiquette includes using an appropriate greeting and tone, checking names and facts, protecting confidential information, avoiding discriminatory or inflammatory language, responding within agreed timescales, using accessible formats and keeping records where required. In meetings, listen, do not interrupt and confirm actions. In email or instant messaging, avoid unclear abbreviations and consider whether the message could be misunderstood when read without context.
+
+Public channels create a **digital footprint**. Social media posts can be copied, shared and viewed beyond the intended audience. Employees should follow organisational policy, protect confidential information, distinguish personal views from official statements and avoid posting material that could harm customers, colleagues or the organisation. A press release or public statement should be authorised by the appropriate person.`,
       example: `## Example: two messages, two channels
 
 **Message A.** An organisation must tell 60 staff that their office is moving in eight weeks, that parking will not be provided, and that individual circumstances should be raised with line managers.
@@ -590,7 +672,23 @@ Rewrite for staff, keeping the meaning, and state one barrier you have removed. 
 
 - "Your desk will change from today because of the restructure. Your line manager will confirm your new desk by the end of the week."
 - Barrier removed: semantic — "pursuant to the aforementioned" and "subject to reassignment" are vague and legalistic, so readers could not tell what was happening to them or when.
-- The rewrite states the change, the reason and the timescale, which gives the reader something to act on.`,
+- The rewrite states the change, the reason and the timescale, which gives the reader something to act on.
+
+## Activity 3 — Choose the method and channel
+
+For each situation, choose an appropriate method and channel, and explain one professional or security consideration.
+
+1. A company must announce a product recall to customers and the public.
+2. A manager needs to discuss a sensitive performance concern with an employee.
+3. A project team needs to share progress and assign actions to colleagues at different sites.
+4. A business wants to publish a statement about a major service change.
+
+**Model answer**
+
+1. Written communication through an approved website notice and press release, supported by direct customer contact. The information must be accurate, clear and authorised.
+2. A private face-to-face or secure video meeting, followed by a factual written record. Protect confidentiality and give the employee an opportunity to respond.
+3. A collaboration platform or video meeting, supported by an action plan and recorded minutes. Use approved systems and make sure actions have owners and deadlines.
+4. A formal written press release and website update, approved by the authorised communications lead. Check facts, tone, accessibility and the organisation's public digital footprint.`,
       check: [
         {
           prompt: "Which channel is least suitable for telling an employee they have not passed probation?",
