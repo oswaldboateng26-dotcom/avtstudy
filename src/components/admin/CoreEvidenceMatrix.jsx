@@ -38,7 +38,7 @@ export default function CoreEvidenceMatrix({ drafts }) {
     </details>}
     {queue.size > 0 && <details className="rounded-lg border p-3">
       <summary className="cursor-pointer font-medium">R7 follow-up batches</summary>
-      <p className="my-2">Criterion-based queue for the remaining unflagged partial entries. Assignment to a batch is not verification.</p>
+      <p className="my-2">The original R7 criterion groups, showing entries still partial in this revision. A place in the queue is not verification.</p>
       <ul className="space-y-2 pl-4">{[...queue].sort(([a], [b]) => a.localeCompare(b)).map(([id, entry]) => <li key={id}><strong>{id} · {entry.name}</strong> · {[...entry.refs].join(', ')} · {entry.count} partial</li>)}</ul>
     </details>}
     {groups.map(g=>{
