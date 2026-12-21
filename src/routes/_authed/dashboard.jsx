@@ -20,28 +20,12 @@ import EmptyState from "@/components/app/EmptyState";
 import HeroStats from "@/components/app/dashboard/HeroStats";
 import { DashboardSkeleton, LoadErrorState } from "@/components/app/Skeletons";
 import FestivePals from "@/components/christmas/FestivePals";
-import FrostWord from "@/components/christmas/FrostWord";
+import StudyBrief from "@/components/app/dashboard/StudyBrief";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authed/dashboard")({
   component: DashboardPage,
 });
-
-const MESSAGES = [
-  "Three focused sessions beat one long one.",
-  "Retrieving an answer is what makes it stick — not rereading it.",
-  "Start with the topic you least want to open.",
-  "A short session today keeps tomorrow's review easy.",
-  "You do not need to finish everything. You need to start something.",
-];
-
-// December only, and about the work rather than the decorations.
-const FESTIVE_MESSAGES = [
-  "A short session today, then put the books down.",
-  "One topic finished is a better present than a perfect plan.",
-  "Ten quiet minutes still count over the holidays.",
-  "Keep the streak ticking — it is easier than restarting it.",
-];
 
 function DashboardPage() {
   const { user, profile, enrolments, isLoading } = useStudy();
@@ -221,13 +205,7 @@ function DashboardPage() {
     celebrateBig();
   }, [planComplete]);
 
-  const hour = new Date().getHours();
-  const festive = new Date().getMonth() === 11;
-  const greeting = festive ? "Happy Christmas" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  const name = profile?.first_name || (user?.full_name || "").split(" ")[0] || "there";
-  const message = festive
-    ? FESTIVE_MESSAGES[new Date().getDate() % FESTIVE_MESSAGES.length]
-    : MESSAGES[new Date().getDate() % MESSAGES.length];
+  const name = profile?.first_name || (user?.full_name || '').split(' ')[0] || 'student';
 
   if (isLoading) {
     return <DashboardSkeleton />;
@@ -269,95 +247,13 @@ function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="order-1 overflow-hidden rounded-2xl border border-slate-200">
-        <div className="relative overflow-hidden bg-slate-900 px-6 py-7 sm:px-8">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden="true" />
-          {/*
-            * The same two drifting glows, drawn as radial gradients instead of a
-            * 64px blur filter. A blurred layer has to be re-rasterised as it
-            * moves; a gradient is simply painted, so the drift costs nothing on
-            * a low-powered phone and the panel looks the same.
-            */}
-          <div
-            className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 animate-drift rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.22),transparent_70%)]"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-24 left-1/3 h-44 w-44 animate-float rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.12),transparent_70%)]"
-            aria-hidden="true"
-          />
-          <div className="relative flex flex-wrap items-start justify-between gap-4">
-            <div className="animate-rise">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" })}
-              </p>
-              <h1 className="mt-1 font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight text-white">
-                {greeting}, {name}
-              </h1>
-              <p className="mt-1.5 max-w-md text-[0.875rem] text-slate-300">{message}</p>
-              {/*
-                * The frosted accent bar, moved here from the homepage hero. It sits
-                * on the dark greeting panel because the slab is white and only reads
-                * against a dark surface, and it wraps no text, so it cannot cover any.
-                */}
-              <span className="mt-3 block" aria-hidden="true">
-                <FrostWord className="w-16 sm:w-20" />
-              </span>
-            </div>
-            <Link
-              to="/progress"
-              aria-label="Open your full progress: XP, level, streak and study time"
-              className="block rounded-2xl transition-transform hover:-translate-y-0.5"
-            >
-              <HeroStats
-                xp={profile?.xp || 0}
-                streak={streak}
-                minutesToday={weekBars[weekBars.length - 1]?.minutes || 0}
-                goal={profile?.daily_minutes || 30}
-                week={weekBars}
-              />
-            </Link>
-          </div>
-        </div>
+      <StudyBrief name={name} date={new Date().toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'long',timeZone:'Europe/London'})} starters={starters} lastStudied={lastStudied}/>
+      <section className="order-1 grid items-center gap-4 bg-ink p-5 text-white md:grid-cols-[1fr_auto]" aria-labelledby="study-rhythm">
+        <div><p className="text-xs font-semibold uppercase tracking-wider text-sun">Study activity</p><h2 id="study-rhythm" className="mt-2 text-2xl font-semibold">Your study rhythm</h2></div>
+        <Link to="/progress" aria-label="Open your full progress: XP, level, streak and study time" className="block rounded-md hover:bg-secondary/10">
+          <HeroStats xp={profile?.xp || 0} streak={streak} minutesToday={weekBars[weekBars.length - 1]?.minutes || 0} goal={profile?.daily_minutes || 30} week={weekBars}/>
+        </Link>
       </section>
-
-      {/* Decoration: moved to the end on a phone so the study actions come first.
-          Deferred as well, so the dozen animations inside it do no work while it
-          is below the fold. */}
-      <section className="defer-render order-5 lg:order-2">
-        <LiveDiagramStrip variant="student" />
-      </section>
-
-      {starters.length > 0 && (
-        <section className="order-2 rounded-lg border border-border bg-card p-5 lg:order-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-[1.0625rem] font-semibold text-ink">Start with</h2>
-            <span className="text-[11px] font-medium text-slate-600">
-              Chosen from your specifications and your progress so far
-            </span>
-          </div>
-          <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            {starters.map((s, i) => (
-              <Link
-                key={s.topic_id + s.activity}
-                {...ACTIVITY_HREF[s.activity](s.enrolment_id, s.topic_id)}
-                style={{ animationDelay: `${i * 80}ms` }}
-                className="group animate-rise rounded-md border border-border bg-surface/70 p-3 transition-all hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_40px_-28px_rgba(33,31,24,0.35)]"
-              >
-                <p className="label-meta">{s.subject_name}</p>
-                <p className="mt-1 text-[0.8125rem] font-semibold leading-snug text-ink">{s.topic_title}</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                  {s.reason} · {s.minutes} min
-                </p>
-                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-ink">
-                  Start
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/*
         * On a phone the four cards stack in the order a student needs them —
@@ -507,7 +403,7 @@ function DashboardPage() {
                     initial={{ height: 0 }}
                     animate={{ height: `${Math.round((d.minutes / maxMinutes) * 100)}%` }}
                     transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full rounded-t-md bg-gradient-to-t from-primary/50 via-primary/80 to-primary"
+                    className="w-full rounded-t-sm bg-primary"
                     title={`${d.minutes} minutes`}
                   />
                 </div>
@@ -521,6 +417,7 @@ function DashboardPage() {
           Progress percentages describe how much of the specification you have studied. They are not a predicted grade.
         </p>
       </section>
+      <section className="defer-render order-last"><LiveDiagramStrip variant="student" /></section>
     </div>
   );
 }

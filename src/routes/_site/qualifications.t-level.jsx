@@ -53,7 +53,7 @@ function TLevelCatalogue() {
     <>
       <PageHero
         eyebrow="T Levels"
-        title="Built around the T Level structure, not an A Level one"
+        title="Explore T Level courses and specialisms"
         body="A T Level is a core component, an employer-set project and an occupational specialism — not a list of topics borrowed from a related A Level. Each course below shows the specialisms recorded for it and its current enrolment status."
       >
         <div className="flex flex-wrap gap-2">

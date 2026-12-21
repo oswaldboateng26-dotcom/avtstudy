@@ -39,7 +39,7 @@ export default function TeacherShell() {
         key={item.to}
         to={item.to}
         className="flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2.5 text-[0.8125rem] font-medium text-slate-700 transition-colors hover:bg-secondary hover:text-ink"
-        activeProps={{ className: "bg-primary/25 text-ink hover:bg-primary/25" }}
+        activeProps={{ className: "border-l-2 border-primary bg-secondary font-semibold text-foreground" }}
         activeOptions={{ exact: item.exact }}
       >
         <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -83,13 +83,13 @@ export default function TeacherShell() {
 
       <div className="lg:pl-64">
         <SkipLink />
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:h-16 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-card px-4 lg:h-16 lg:px-8">
           <div className="lg:hidden">
             <Wordmark />
           </div>
           <div className="hidden min-w-0 lg:block">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Teacher dashboard
+              School workspace
             </p>
             <p className="truncate text-[0.9375rem] font-semibold text-ink">
               {institution?.name || "No institution set"}

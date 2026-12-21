@@ -1,26 +1,14 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Layers } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 const paths = [
-  ['T Levels','t-level',BriefcaseBusiness,'Management and Administration','Open in beta'],
-  ['A Levels','a-level',BookOpen,'Browse subjects and exam boards','Coming soon'],
-  ['V Levels','v-level',Layers,'Explore routes and register interest','Coming soon'],
+  ['T Levels','/qualifications/t-level','Management and Administration','Open in beta'],
+  ['A Levels','/qualifications/a-level','Browse subjects and exam boards','Coming soon'],
+  ['V Levels','/qualifications/v-level','Explore routes and register interest','Coming soon'],
 ];
 export default function QualificationPaths(){
-  return <section id="qualifications" className="stage py-12 lg:py-16">
-    <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
-      <h2 className="text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Explore qualifications</h2>
-      <Link to="/qualifications" className="inline-flex items-center gap-2 py-2 text-sm font-semibold hover:underline">View all qualifications <ArrowRight size={17}/></Link>
-    </div>
-    <div className="grid gap-5 md:grid-cols-3">
-      {paths.map(([name,slug,Icon,detail,status],i)=><Link key={slug} to={`/qualifications/${slug}`} className="group rounded-2xl border bg-card p-6 transition-colors hover:border-support lg:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className={`grid size-12 place-items-center rounded-xl ${i===0?'bg-primary/25':i===1?'bg-support/20':'bg-secondary'}`}><Icon size={26} strokeWidth={1.7}/></span>
-          <span className={`flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ${i===0?'bg-mastery/10 text-mastery':'bg-muted text-muted-foreground'}`}>{!i && <span aria-hidden="true" className="size-1.5 rounded-full bg-current"/>}{status}</span>
-        </div>
-        <h3 className="mt-6 flex items-center justify-between text-2xl font-semibold">{name}<ArrowUpRight size={22} className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-1"/></h3>
-        <p className="mt-1 text-sm text-muted-foreground">{detail}</p>
-      </Link>)}
-    </div>
+  return <section id="qualifications" className="stage grid gap-6 py-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16 lg:py-20">
+    <div><p className="label-meta">Course index</p><h2 className="mt-3 text-4xl font-semibold leading-tight tracking-[-.045em]">Find your qualification</h2><Link to="/qualifications" className="mt-4 inline-flex items-center gap-2 py-2 text-sm font-semibold underline decoration-primary decoration-2 underline-offset-4">View the catalogue <ArrowRight size={16} aria-hidden="true"/></Link></div>
+    <ol className="divide-y border-y">{paths.map(([name,to,detail,status],i)=><li key={to}><Link to={to} className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-2 py-4 hover:bg-secondary sm:gap-5 sm:px-4"><span className="font-mono text-sm text-goldbar" aria-hidden="true">0{i+1}</span><span><strong className="block text-xl font-semibold">{name}</strong><span className="text-sm text-muted-foreground">{detail} · {status}</span></span><ArrowUpRight size={20} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5"/></Link></li>)}</ol>
   </section>;
 }

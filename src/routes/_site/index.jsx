@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, CirclePlay, BookOpenCheck, Layers, ChartNoAxesColumnIncreasing } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
-import StudyAtlas from '@/components/site/StudyAtlas';
+import CashFlowLab from '@/components/site/CashFlowLab';
 import QualificationPaths from '@/components/site/QualificationPaths';
 import StudyLab from '@/components/site/StudyLab';
 import ScrollStory from '@/components/site/ScrollStory';
@@ -15,27 +15,25 @@ export const Route = createFileRoute('/_site/')({
 function HomePage() {
   const {isAuthenticated} = useAuth();
   return <>
-    <section className="overflow-hidden bg-ink text-white">
-      <div className="stage grid items-center gap-7 py-12 sm:py-16 lg:grid-cols-[1.06fr_1fr] lg:gap-3 lg:py-10 xl:py-12">
-        <div className="relative z-10">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[.17em] text-sun"><span className="h-0.5 w-9 bg-primary"/>Post-16 revision</p>
-          <h1 className="mt-6 text-[clamp(2.35rem,9.3vw,5.375rem)] font-semibold leading-[1.04] tracking-[-.058em] lg:text-[clamp(3.5rem,5.75vw,5.375rem)]">Study smarter.<br/><span className="relative inline-block text-sun">Step by step.<svg aria-hidden="true" className="absolute -bottom-[.17em] right-0 w-[60%]" viewBox="0 0 300 20"><path fill="currentColor" d="M1 16Q106 -10 298 10Q302 12 294 13Q150 6 5 20Z"/></svg></span></h1>
-          <p className="mt-8 max-w-[31rem] text-lg leading-relaxed text-slate-300 sm:text-xl">Follow your course specification with guided lessons, smart flashcards and exam-style practice. See what you know and what to revise next.</p>
-          <div className="mt-8 flex flex-wrap gap-3 font-semibold">
-            <Link to={isAuthenticated?'/dashboard':'/qualifications/t-level'} className="inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded-lg bg-primary px-6 text-primary-foreground transition hover:brightness-105">{isAuthenticated?'Go to dashboard':'Start revising'} <ArrowRight size={19}/></Link>
-            <Link to="/" hash="try" className="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-lg border border-white/50 px-6 transition-colors hover:bg-white/10"><CirclePlay size={20}/>Try a lesson</Link>
+    <section className="border-b bg-card"><div className="stage py-8 sm:py-12 xl:py-14">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-border pb-3 font-mono text-xs uppercase tracking-wider text-muted-foreground"><span>Post-16 revision</span><span>Built around your specification</span></div>
+      <div className="grid items-start gap-9 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] xl:gap-16">
+        <div className="min-w-0 md:pt-9">
+          <h1 className="max-w-[12ch] text-[clamp(2.65rem,6vw,5.4rem)] font-semibold leading-[.99] tracking-[-.067em]">Learn the theory. <span className="block">Make the call.</span></h1>
+          <p className="mt-6 max-w-[37ch] text-lg leading-relaxed text-muted-foreground">Study your exact qualification with guided lessons, workplace problems and exam-style practice.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+            <Link to={isAuthenticated?'/dashboard':'/qualifications/t-level'} className="inline-flex min-h-12 items-center gap-3 rounded-sm bg-ink px-4 text-white hover:brightness-125">{isAuthenticated?'Open study workspace':'Explore the T Level beta'} <ArrowRight size={18} aria-hidden="true"/></Link>
+            <Link to="/" hash="try" className="inline-flex min-h-12 items-center gap-2 underline decoration-primary decoration-2 underline-offset-4">Try more practice <ArrowUpRight size={15} aria-hidden="true"/></Link>
           </div>
-          <p className="mt-6 flex items-baseline gap-2.5 text-sm text-slate-300"><span className="size-2 shrink-0 rounded-full bg-primary"/>T Level Management and Administration is open in beta.</p>
+          <div className="mt-7 max-w-md border-l-4 border-primary pl-4 sm:mt-10"><p className="label-meta">Open for enrolment · Beta</p><Link to="/qualifications/t-level" className="mt-1 inline-block text-base font-semibold underline decoration-primary decoration-2 underline-offset-4">T Level Management and Administration</Link><p className="text-sm text-muted-foreground">City &amp; Guilds 8715 · Independent revision support</p></div>
         </div>
-        <div className="pointer-events-none mx-auto w-full max-w-sm lg:max-w-none"><StudyAtlas/></div>
+        <CashFlowLab/>
       </div>
-    </section>
+    </div></section>
     <QualificationPaths/>
     <StudyLab/>
     <ScrollStory/>
-    <section className="stage grid gap-8 py-16 md:grid-cols-3">
-      {[[BookOpenCheck,'Specification references','Check each topic against the course code and awarding organisation. AVT Study is independent of awarding organisations.'],[Layers,'Practice with feedback','Apply what you learn to a workplace example, then compare your reasoning with the points in a model answer.'],[ChartNoAxesColumnIncreasing,'Progress you can interpret','Use topic coverage, practice accuracy and flashcard reviews to choose your next session. These figures do not predict a grade.']].map(([Icon,title,text])=><div key={title}><Icon size={30} className="mb-4 text-goldbar"/><h2 className="text-xl font-semibold">{title}</h2><p className="mt-2 text-muted-foreground">{text}</p></div>)}
-    </section>
+    <section className="stage py-12"><div className="grid gap-5 border-y py-7 md:grid-cols-[.9fr_1.1fr] md:gap-10"><h2 className="text-2xl font-semibold">Know what you’re working towards</h2><p className="max-w-prose text-muted-foreground">Topic references let you check your course against the specification. Your practice accuracy shows how you answered; topic coverage shows what you studied. Neither predicts a grade.</p></div></section>
     <QuickAnswers/>
     <section className="bg-ink text-white"><div className="stage flex flex-wrap items-center justify-between gap-7 py-16"><div><h2 className="text-4xl font-semibold">Ready for your next topic?</h2><p className="mt-3 text-slate-300">T Level Management and Administration · City &amp; Guilds 8715</p></div><Link to={isAuthenticated?'/dashboard':'/register'} className="inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-4 font-semibold text-primary-foreground hover:brightness-105">{isAuthenticated?'Continue studying':'Create a free account'} <ArrowRight size={18}/></Link></div></section>
   </>;

@@ -118,22 +118,22 @@ function QualificationsOverview() {
     <>
       <PageHero
         eyebrow="Qualifications"
-        title="Pick the qualification. Then the exact specification."
-        body="Two students taking “Psychology” can be sitting entirely different courses. The catalogue is organised so you choose your awarding organisation and specification code, and everything you see after that matches that course."
+        title="Find the course you’re actually taking"
+        body="Start with your qualification. Then check the awarding organisation and specification code against your class materials or exam entry. The catalogue shows which courses are open."
       >
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <Link
-            to="/qualifications/a-level"
-            className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
+            to="/qualifications/t-level"
+            className="inline-flex min-h-11 items-center justify-center rounded-sm bg-ink px-5 text-sm font-semibold text-white hover:brightness-125"
           >
-            Browse A Levels
+            Explore the T Level beta
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
-            to="/qualifications/t-level"
-            className="inline-flex h-11 items-center justify-center rounded-md border border-border bg-card px-5 text-[0.875rem] font-semibold text-ink hover:bg-secondary"
+            to="/qualifications/a-level"
+            className="inline-flex min-h-11 items-center justify-center rounded-sm border border-input bg-card px-5 text-sm font-semibold hover:bg-secondary"
           >
-            Browse T Levels
+            Browse A Levels
           </Link>
         </div>
       </PageHero>

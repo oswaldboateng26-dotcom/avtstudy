@@ -222,7 +222,7 @@ function LessonPage() {
   const stepIndex = STEPS.findIndex((s) => s.key === step);
 
   return (
-    <div className="space-y-4 pb-6">
+    <div className="mx-auto max-w-5xl space-y-5 pb-6">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[0.8125rem]">
         <Link
           to="/topics/$topicId"
@@ -237,12 +237,12 @@ function LessonPage() {
         </span>
       </div>
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-5">
+      <header className="border-y border-l-4 border-l-primary bg-card p-5 sm:p-8">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
           {data.topic.component_name || "Topic"}
           {data.topic.spec_ref ? ` · ${data.topic.spec_ref}` : ""}
         </p>
-        <h1 className="mt-1 text-[clamp(1.3rem,2.4vw,1.6rem)] font-semibold leading-tight text-slate-900">{lesson.title}</h1>
+        <h1 className="mt-1 text-[clamp(1.65rem,3.6vw,2.75rem)] font-semibold leading-tight text-slate-900">{lesson.title}</h1>
         <p className="mt-1.5 max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">{lesson.objective}</p>
         <p className="mt-2 text-[0.75rem] font-medium text-slate-500">Your time is measured as you work</p>
 
@@ -255,7 +255,7 @@ function LessonPage() {
                   type="button"
                   onClick={() => setStep(s.key)}
                   className={
-                    "rounded-full px-3 py-1.5 text-[0.75rem] font-semibold transition-colors " +
+                    "min-h-11 rounded-sm px-3 text-sm font-semibold transition-colors " +
                     (state === "current"
                       ? "bg-primary text-primary-foreground"
                       : state === "done"

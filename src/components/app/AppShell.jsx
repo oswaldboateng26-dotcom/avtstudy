@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
 import ThemeToggle from "@/components/site/ThemeToggle";
-import { AmbientBackdrop } from "@/components/motion/Ambient";
 import MobileTabBar from "@/components/app/MobileTabBar";
 import SkipLink from "@/components/site/SkipLink";
 import { useAuth } from "@/lib/AuthContext";
@@ -55,8 +54,7 @@ export default function AppShell() {
 
   return (
     <div className="relative isolate min-h-screen bg-background">
-      <AmbientBackdrop />
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-slate-200 bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r bg-card lg:flex">
         <div className="flex h-16 items-center px-5">
           <Wordmark />
         </div>
@@ -78,7 +76,7 @@ export default function AppShell() {
                 to={item.to}
                 params={item.params}
                 className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[0.8125rem] font-medium text-slate-700 transition-colors hover:bg-secondary hover:text-ink"
-                activeProps={{ className: "bg-primary/25 text-ink hover:bg-primary/25 hover:text-ink" }}
+                activeProps={{ className: "border-l-2 border-primary bg-secondary font-semibold text-foreground" }}
                 activeOptions={{ exact: item.to === "/dashboard" }}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -111,7 +109,7 @@ export default function AppShell() {
 
       <div className="lg:pl-60">
         <SkipLink />
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:h-16 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-card px-4 lg:h-16 lg:px-8">
           <div className="lg:hidden">
             <Wordmark />
           </div>

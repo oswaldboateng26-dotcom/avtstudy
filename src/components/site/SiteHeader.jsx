@@ -30,7 +30,7 @@ export default function SiteHeader() {
           <Popover><PopoverTrigger aria-label="Appearance and contrast" className="grid size-10 place-items-center rounded-full hover:bg-secondary"><Sun size={20}/></PopoverTrigger><PopoverContent className="w-fit p-2"><ThemeToggle /></PopoverContent></Popover>
           {isLoadingAuth ? <div className="h-11 w-36"/> : <>
             {!isAuthenticated && <Link to="/login" onClick={close} className="py-2 text-sm font-semibold hover:underline">Log in</Link>}
-            <Link to={isAuthenticated?'/dashboard':'/register'} onClick={close} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:brightness-105">{isAuthenticated?'Dashboard':'Get started'} <ArrowRight size={17}/></Link>
+            <Link to={isAuthenticated?'/dashboard':'/register'} onClick={close} className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 text-sm font-semibold text-white hover:brightness-125">{isAuthenticated?'Dashboard':'Get started'} <ArrowRight size={17}/></Link>
           </>}
         </div>
       </div>

@@ -34,12 +34,12 @@ function AdminLayout() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Administration</p>
-        <h1 className="mt-1 text-[1.5rem] font-semibold text-slate-900">Content management</h1>
-      </div>
+      <header className="border-y border-l-4 border-l-primary bg-card px-5 py-6 sm:px-8">
+        <p className="label-meta">Administration</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Content management</h1>
+      </header>
 
-      <div className="flex gap-1 overflow-x-auto border-b border-slate-200 pb-px">
+      <nav aria-label="Administration" className="flex flex-wrap gap-x-3 border-b bg-card px-3 pt-2">
         {TABS.map((t) => (
           <Link
             key={t.to}
@@ -51,7 +51,7 @@ function AdminLayout() {
             {t.label}
           </Link>
         ))}
-      </div>
+      </nav>
 
       <Outlet />
     </div>
