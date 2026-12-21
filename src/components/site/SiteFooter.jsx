@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
 import { openCookieSettings } from "@/components/site/CookieConsent";
-import Snowdrift from "@/components/christmas/Snowdrift";
+
 
 export const SOCIAL = [{ label: "LinkedIn", href: "https://www.linkedin.com/company/avtstudy/", icon: Linkedin }];
 
@@ -27,6 +27,7 @@ const GROUPS = [
   {
     title: "Who we are",
     links: [
+      { label: "About AVT Study", to: "/info/about" },
       { label: "Our mission", to: "/info/mission" },
       { label: "Safety, safeguarding and parents", to: "/info/safety" },
     ],
@@ -49,17 +50,13 @@ const GROUPS = [
 export default function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      {/* A bank of snow rising into the footer. */}
-      <div className="bg-surface">
-        <Snowdrift className="text-card" />
-      </div>
+
       <div className="stage py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.4fr_repeat(5,1fr)]">
           <div>
             <Wordmark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
-              All your qualifications. One revision platform. Built around the official specifications for T Levels, A
-              Levels and the V Levels arriving in 2027.
+              Specification-led revision for post-16 learners. T Level Management and Administration is open in beta.
             </p>
             <ul className="mt-5 flex items-center gap-2">
               {SOCIAL.map((item) => {

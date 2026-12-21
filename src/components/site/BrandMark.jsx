@@ -1,22 +1,14 @@
 import { Link } from "@tanstack/react-router";
 
-/**
- * AVT Study identity: the angular Solar Yellow "A" with a charcoal stepped base,
- * locked up with the two-line AVT / Study wordmark. Charcoal on yellow, never white.
- */
-export default function BrandMark({ tone = "dark" }) {
-  const ink = tone === "light" ? "text-white" : "text-ink";
-
+// Original AVT artwork, cropped to its visible bounds.
+export default function BrandMark({ tone = 'dark' }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="AVT Study home">
-      <svg viewBox="0 0 100 100" className="h-9 w-9 shrink-0" role="img" aria-hidden="true">
-        <path d="M6 94 40 6h20l34 88H66L50 44 34 94Z" fill="#F5C928" />
-        <path d="M4 94V80h13V66h13V52h12v42Z" fill="#211F18" />
+    <Link to="/" aria-label="AVT Study home" className={`inline-flex shrink-0 items-center gap-2 text-[1.42rem] font-bold tracking-[-.055em] ${tone === 'light' ? 'text-white' : 'text-foreground'}`}>
+      <svg viewBox="230 250 518 524" className="h-10 w-10" aria-hidden="true">
+        <path fill="currentColor" d="M232 719 495 252 588 305 432 582H590V637H401L325 772Z" />
+        <path fill="currentColor" className="text-sun" d="M590 337H629V434H668V532H707V629H745V745H590Z" />
       </svg>
-      <span className="flex flex-col justify-center">
-        <span className={`text-[1.0625rem] font-bold leading-[0.86] tracking-[-0.03em] ${ink}`}>AVT</span>
-        <span className={`text-[1.0625rem] font-bold leading-[0.86] tracking-[-0.03em] ${ink}`}>Study</span>
-      </span>
+      AVT Study
     </Link>
   );
 }

@@ -4,7 +4,7 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import CookieConsent from "@/components/site/CookieConsent";
-import Snowfall from "@/components/christmas/Snowfall";
+
 import { AuthProvider } from "@/lib/AuthContext";
 import { ThemeProvider } from "@/lib/theme";
 import { Base44Scripts } from "base44:document";
@@ -59,7 +59,7 @@ function RootComponent() {
             anyone whose device asks for reduced motion, and keeps opacity. */}
         <MotionConfig reducedMotion="user">
           <Outlet />
-          <Snowfall />
+
           <Toaster />
           <CookieConsent />
         </MotionConfig>

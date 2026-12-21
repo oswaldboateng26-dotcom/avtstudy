@@ -34,10 +34,10 @@ const STEPS = [
     panel: (
       <div className="space-y-2">
         {[
-          { ref: "Core A1", title: "Business contexts and structures", status: "Published" },
-          { ref: "Core A2", title: "Project management fundamentals", status: "Published" },
-          { ref: "Core B1", title: "Financial planning and control", status: "Published" },
-          { ref: "ESP", title: "Employer-set project", status: "In progress" },
+          { ref: "1", title: "Business Context", status: "Core" },
+          { ref: "4", title: "Finance", status: "Core" },
+          { ref: "6", title: "Project and Change Management", status: "Core" },
+          { ref: "7", title: "Business Behaviours", status: "Core" },
         ].map((t) => (
           <div key={t.ref} className="flex items-center gap-3 rounded-md border border-border bg-card px-3 py-2.5">
             <span className="font-mono text-[10.5px] font-semibold text-slate-500">{t.ref}</span>
@@ -59,13 +59,11 @@ const STEPS = [
           Explain two ways a business could improve its gross profit margin.
         </p>
         <div className="mt-3 space-y-1.5">
-          <div className="h-2 w-full rounded-full bg-secondary" />
-          <div className="h-2 w-11/12 rounded-full bg-secondary" />
-          <div className="h-2 w-8/12 rounded-full bg-secondary" />
+          <p className="text-sm text-muted-foreground">“Negotiate a lower unit cost so more of each sale remains as gross profit at the same price. Raise selling prices.”</p>
         </div>
         <div className="mt-3 flex items-center gap-2 border-t border-border pt-3">
           <CheckCircle2 className="h-3.5 w-3.5 text-mastery" aria-hidden="true" />
-          <p className="text-[11px] font-semibold text-ink">3 of 4 marks · one point missing</p>
+          <p className="text-[11px] font-semibold text-ink">Example feedback: explain how a higher selling price changes the margin if unit cost stays fixed.</p>
         </div>
       </div>
     ),
@@ -109,23 +107,20 @@ export default function ScrollStory() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden border-b border-border bg-card lg:h-[280vh] lg:overflow-visible"
+      className="relative overflow-hidden border-b border-border bg-card lg:h-[max(280vh,90rem)] lg:overflow-visible"
     >
       {/*
        * The pinning and the fixed height exist only from lg up. Below it the
        * section is ordinary flow, so nothing is clipped and every step can be
        * read without scrolling the page to drive a reveal.
        */}
-      <div className="lg:sticky lg:top-[5.5rem] lg:flex lg:h-[calc(100vh-5.5rem)] lg:items-center lg:overflow-hidden">
-        <div
-          className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 animate-drift rounded-full bg-primary/20 blur-3xl"
-          aria-hidden="true"
-        />
+      <div className="lg:sticky lg:top-[5.5rem] lg:flex lg:min-h-[calc(100vh-5.5rem)] lg:items-center">
+
         <div className="stage relative grid w-full gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-0">
           <div>
             <p className="label-meta">The process, as you scroll</p>
             <h2 className="mt-3 font-display text-[clamp(1.6rem,2.8vw,2.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
-              From signing up to a plan that runs itself
+              From choosing a course to reviewing a topic
             </h2>
 
             <div className="relative mt-8 pl-6">
@@ -144,7 +139,7 @@ export default function ScrollStory() {
                       }`}
                       aria-hidden="true"
                     />
-                    <div className={`transition-opacity duration-300 ${i === active ? "" : "lg:opacity-[0.42]"}`}>
+                    <div className={`transition-opacity duration-300 ${i === active ? "" : "lg:text-muted-foreground"}`}>
                       <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{step.tag}</p>
                       <h3 className="mt-1 text-[0.9375rem] font-semibold leading-snug text-ink">{step.title}</h3>
 
@@ -175,7 +170,7 @@ export default function ScrollStory() {
           <div className="hidden lg:block">
             <div className="rounded-lg border border-border bg-background p-4 shadow-[0_30px_60px_-45px_rgba(33,31,24,0.5)]">
               <div className="mb-3 flex items-center justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">In the product</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Illustrative study journey</span>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
                   {active + 1} / {STEPS.length}
                 </span>

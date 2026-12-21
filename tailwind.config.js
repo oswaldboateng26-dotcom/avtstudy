@@ -1,24 +1,7 @@
 import animate from "tailwindcss-animate";
 
-/**
- * AVT Study palette.
- *
- * `slate` is remapped to a warm neutral ramp anchored on the brand's Charcoal
- * (#211F18) and Warm Grey (#E7E2D6), so every existing component that uses
- * slate reads as on-brand without being rewritten.
- */
-const warmNeutral = {
-  50: "hsl(48 45% 97%)",
-  100: "hsl(39 41% 93%)",
-  200: "hsl(42 27% 88%)",
-  300: "hsl(42 22% 80%)",
-  400: "hsl(42 13% 45%)",
-  500: "hsl(44 11% 35%)",
-  600: "hsl(43 12% 26%)",
-  700: "hsl(40 12% 21%)",
-  800: "hsl(43 14% 16%)",
-  900: "hsl(48 16% 11%)",
-  950: "hsl(45 17% 8%)",
+const neutral = {
+  50:'hsl(220 33% 97%)',100:'hsl(218 40% 94%)',200:'hsl(var(--border))',300:'hsl(217 34% 81%)',400:'hsl(218 19% 46%)',500:'hsl(218 21% 39%)',600:'hsl(220 31% 32%)',700:'hsl(221 41% 26%)',800:'hsl(221 56% 21%)',900:'hsl(var(--ink))',950:'hsl(222 80% 10%)'
 };
 
 /** @type {import('tailwindcss').Config} */
@@ -34,7 +17,8 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
-  			slate: warmNeutral,
+            slate: neutral,
+            support: 'hsl(var(--support))',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			ink: 'hsl(var(--ink))',

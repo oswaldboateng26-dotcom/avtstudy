@@ -29,7 +29,7 @@ const QUESTIONS = [
   },
   {
     q: "Is my work private?",
-    a: "Your notes, answers, flashcard history and progress are visible only to you. Leaderboards are off by default, and turning one on shares your study activity — never your notes or answers.",
+    a: "Leaderboards are opt-in. If you join a class, read the sharing notice before agreeing to share progress with your teacher. Your notes and written answers are not shown on leaderboards.",
   },
 ];
 

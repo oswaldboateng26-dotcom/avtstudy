@@ -55,7 +55,8 @@ export default function QuickQuiz() {
         </span>
       </div>
 
-      <p className="mt-2 text-[0.9375rem] font-medium leading-snug text-ink">{question.stem}</p>
+      <progress aria-label="Questions attempted this round" max={QUESTIONS.length} value={index + Number(picked !== null)} className="my-4 block h-2 w-full accent-current" />
+      <p aria-live="polite" className="text-base font-medium leading-snug text-ink">{question.stem}</p>
 
       <div className="mt-3 space-y-1.5">
         {question.options.map((option, i) => {
@@ -69,7 +70,7 @@ export default function QuickQuiz() {
               onClick={() => setPicked(i)}
               disabled={reveal}
               className={cn(
-                "flex w-full items-center gap-2 rounded-md border px-3 py-2 text-left text-[0.8125rem] transition-colors",
+                "flex min-h-11 w-full items-center gap-2 rounded-md border px-3 py-2 text-left text-sm transition-colors",
                 !reveal && "border-border text-ink hover:border-ink hover:bg-secondary/60",
                 reveal && isAnswer && "border-emerald-500/60 bg-emerald-50 text-emerald-900",
                 reveal && chosen && !isAnswer && "border-red-400/60 bg-red-50 text-red-800",
@@ -85,7 +86,7 @@ export default function QuickQuiz() {
       </div>
 
       {picked != null && (
-        <div className="mt-3 animate-rise rounded-md bg-surface px-3 py-2.5">
+        <div aria-live="polite" className="mt-3 animate-rise rounded-md bg-surface px-3 py-2.5">
           <p className={cn("text-[11px] font-semibold uppercase tracking-wider", correct ? "text-mastery" : "text-amber-800")}>
             {correct ? "Correct" : "Not quite"}
           </p>
@@ -93,10 +94,10 @@ export default function QuickQuiz() {
           <button
             type="button"
             onClick={next}
-            className="mt-2 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-ink hover:underline"
+            className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink hover:underline"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
-            Another question
+            {index === QUESTIONS.length - 1 ? 'Repeat practice' : 'Another question'}
           </button>
         </div>
       )}
