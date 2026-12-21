@@ -1,6 +1,6 @@
 export default function PageHero({ eyebrow, title, body, children }) {
   return (
-    <section className="border-b border-border bg-background">
+    <section className="border-b-4 border-primary bg-card">
       <div className="stage py-12 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
           <div>
@@ -10,7 +10,7 @@ export default function PageHero({ eyebrow, title, body, children }) {
                 {eyebrow}
               </p>
             )}
-            <h1 className="mt-4 max-w-3xl font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
+            <h1 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
               {title}
             </h1>
           </div>

@@ -167,11 +167,11 @@ export default function EnquiryForm({ topic = "general", title = "Get in touch",
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-      <h2 className="text-[1.0625rem] font-semibold text-slate-900">{title}</h2>
+    <form onSubmit={submit} className="min-w-0 rounded-2xl border border-t-4 border-t-primary bg-card p-5 sm:p-8 [&_input]:text-base [&_textarea]:text-base">
+      <h2 className="text-2xl font-semibold">{title}</h2>
       {description && <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{description}</p>}
       <p className="mt-1.5 text-[0.75rem] leading-relaxed text-slate-500">
-        Every message goes to hello@avtstudy.co.uk and is read by a person.
+        Please leave out passwords and private student information.
       </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">

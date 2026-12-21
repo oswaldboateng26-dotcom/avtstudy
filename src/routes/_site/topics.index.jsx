@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Check, Lock } from "lucide-react";
-import PageHero from "@/components/site/PageHero";
+
 import PreviewCourseCard from "@/components/site/PreviewCourseCard";
 import { getPublicPreviewIndex } from "@/lib/preview-fns";
 
@@ -29,7 +29,7 @@ const ACCESS = [
   {
     icon: BookOpen,
     title: "Free with an account",
-    body: "The full teaching notes for every topic, the guided lessons, flashcards and marked practice, and a study plan built from your specification.",
+    body: "For open courses, an account gives access to study tools including guided lessons, flashcards, practice and planning.",
   },
   {
     icon: Lock,
@@ -44,26 +44,19 @@ function PreviewHub() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Free topic previews"
-        title="Read the teaching before you create an account"
-        body="These are real topics from the courses we are building — the introduction, the learning objectives, the specification reference and a sample of the explanation. Nothing is hidden behind a sign-up form to read."
-      >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8125rem] text-slate-600">
-          <span>
-            <strong className="font-semibold text-ink">{totalTopics}</strong> topics readable free
-          </span>
-          <span>
-            <strong className="font-semibold text-ink">{courses.length}</strong> courses
-          </span>
-          <span>
-            <strong className="font-semibold text-ink">{openCourses.length}</strong> enrolling now
-          </span>
+      <header className="border-b bg-card"><div className="stage grid items-center gap-8 py-12 lg:grid-cols-[1.35fr_1fr] lg:py-16">
+        <div><p className="label-meta">Free topic previews</p>
+          <h1 className="my-4 text-4xl font-semibold tracking-[-.05em] sm:text-5xl xl:text-6xl">Learning resources</h1>
+          <p className="max-w-xl text-lg text-muted-foreground">Explore T Level topics without signing up. Read an explanation, check key terms and find the reference in your specification.</p>
+          <div className="mt-6 flex flex-wrap gap-5 font-semibold underline decoration-primary decoration-2 underline-offset-4"><Link to="/qualifications">Browse qualifications</Link><Link to="/" hash="try">Try an interactive lesson</Link></div>
         </div>
-      </PageHero>
-
+        <dl className="grid grid-cols-3 divide-x divide-support/50 rounded-2xl bg-ink py-7 text-white">
+          {[[totalTopics,'Free topics'],[courses.length,'Courses'],[openCourses.length,'Enrolling now']].map(([n,label])=><div className="flex flex-col-reverse items-center justify-end gap-2 px-2 text-center" key={label}><dt className="text-sm">{label}</dt><dd className="text-4xl font-semibold tabular-nums text-sun">{n}</dd></div>)}
+        </dl>
+      </div></header>
       <section className="stage py-10 lg:py-12">
-        <div className="grid gap-4 md:grid-cols-2">
+        {courses.length ? <nav aria-label="Jump to course" className="mb-8 flex flex-wrap items-center gap-3"><span className="label-meta mr-3">Jump to course</span>{courses.map(c=><Link className="rounded-lg border bg-card px-4 py-3 text-sm font-medium hover:border-support" key={c.slug} to="/topics" hash={`course-${c.slug}`}>{c.name}</Link>)}</nav> : <p>No free topic previews are currently listed.</p>}
+        <div className="grid items-start gap-6 lg:grid-cols-2">
           {courses.map((course) => (
             <PreviewCourseCard key={course.slug} course={course} />
           ))}
@@ -89,8 +82,7 @@ function PreviewHub() {
 
         <div className="mt-10 flex flex-col items-start gap-3 border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-[0.8125rem] leading-relaxed text-slate-600">
-            Studying T Level Management and Administration now? That course is fully open in controlled beta, with
-            lessons, flashcards and marked practice for every topic.
+            Studying T Level Management and Administration? Check enrolment status and course details in the T Level catalogue.
           </p>
           <div className="flex shrink-0 flex-wrap gap-2">
             <Link

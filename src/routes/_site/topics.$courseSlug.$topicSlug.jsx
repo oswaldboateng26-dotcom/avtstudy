@@ -87,7 +87,7 @@ function TopicPreviewPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
 
-      <section className="border-b border-border bg-background">
+      <section className="border-b-4 border-primary bg-card">
         <div className="stage py-9 lg:py-12">
           <nav aria-label="Breadcrumb" className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500">
             <Link to="/topics" className="hover:text-ink">
@@ -96,14 +96,14 @@ function TopicPreviewPage() {
             <span className="mx-2 text-slate-400" aria-hidden="true">
               /
             </span>
-            <span className="text-slate-600">{course.name}</span>
+            <Link to="/qualifications/t-level" className="hover:underline">{course.name}</Link>
           </nav>
 
           <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
             {course.name} · {course.awardingBody}
             {course.code ? ` ${course.code}` : ""}
           </p>
-          <h1 className="mt-2 max-w-3xl font-display text-[clamp(1.7rem,3vw,2.4rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-ink">
+          <h1 className="mt-2 max-w-3xl font-display text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-ink">
             {topic.title}
           </h1>
           <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-slate-600">{topic.summary}</p>
@@ -131,7 +131,7 @@ function TopicPreviewPage() {
       </section>
 
       <section className="stage grid gap-10 py-10 lg:grid-cols-[1.6fr_0.85fr] lg:gap-14 lg:py-12">
-        <div>
+        <div className="min-w-0 rounded-2xl border bg-card p-5 [overflow-wrap:anywhere] sm:p-9">
           {topic.objectives.length > 0 && (
             <div>
               <h2 className="font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-ink">
@@ -162,8 +162,7 @@ function TopicPreviewPage() {
                 <ReactMarkdown components={markdownComponents}>{topic.sample}</ReactMarkdown>
               </div>
               <p className="mt-4 border-l-2 border-primary pl-3 text-[0.8125rem] leading-relaxed text-slate-600">
-                This is the opening of the teaching notes for this topic. With an account you get the rest of them,
-                plus the guided lesson, flashcards and marked practice questions written for it.
+                This extract comes from AVT Study’s teaching notes. {course.open ? 'Sign up to continue studying this course.' : 'You can explore the free previews while enrolment is closed.'}
               </p>
             </div>
           )}

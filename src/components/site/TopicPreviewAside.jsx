@@ -9,7 +9,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 export default function TopicPreviewAside({ course, topic, siblings, sharedWith }) {
   return (
     <aside className="space-y-6">
-      <div className="border border-border bg-card p-5">
+      <div className="rounded-xl border border-t-4 border-t-support bg-card p-6">
         <p className="label-meta">In this component</p>
         <p className="mt-1.5 text-[0.9375rem] font-semibold leading-snug text-ink">{topic.component}</p>
         {siblings.length > 0 ? (
@@ -40,20 +40,19 @@ export default function TopicPreviewAside({ course, topic, siblings, sharedWith 
         <div className="border border-border bg-secondary/60 p-5">
           <p className="label-meta">Shared core content</p>
           <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-700">
-            This core topic is taught identically on {sharedWith.join(" and ")}. The notes are the awarding
-            organisation&rsquo;s core content, so we publish them once.
+            This topic is shared with {sharedWith.join(" and ")}. AVT Study provides one set of notes for this shared core content.
           </p>
         </div>
       )}
 
-      <div className="border border-border bg-card p-5">
+      <div className="rounded-xl border border-t-4 border-t-support bg-card p-6">
         <div className="flex items-start gap-3">
           <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
           <div>
             <p className="text-[0.875rem] font-semibold text-ink">The full {course.name} course</p>
             <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">
               {course.open
-                ? `All ${course.topicCount} topics, each with a guided lesson, flashcards and marked practice.`
+                ? `Explore ${course.topicCount} topics and study with guided lessons, flashcards and marked practice.`
                 : `All ${course.topicCount} previewed topics, with the rest of the course being written before enrolment opens.`}
             </p>
           </div>

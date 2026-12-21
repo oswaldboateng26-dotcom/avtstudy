@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Repeat, Shuffle, Timer } from "lucide-react";
-import PageHero from "@/components/site/PageHero";
+
 import SectionHead from "@/components/site/SectionHead";
 import Reveal from "@/components/site/Reveal";
 import DiagramStrip from "@/components/site/Diagrams";
@@ -31,7 +31,7 @@ const STEPS = [
     title: "Add your qualifications and subjects",
     body: "Choose T Level or A Level, then the subject, the awarding organisation and the exact specification code.",
     detail:
-      "Add as many as you study — two A Levels and a T Level is a normal combination here. For T Levels you also choose your occupational specialism. You can add, remove or change subjects at any time.",
+      "Check availability before choosing a course. For T Levels you also choose your occupational specialism. You can change your subject choices later.",
   },
   {
     title: "Learn by retrieving, not rereading",
@@ -92,19 +92,12 @@ const PROMISES = [
 function HowItWorks() {
   return (
     <>
-      <PageHero
-        eyebrow="How it works"
-        title="Four steps, then a dashboard that knows what you are sitting"
-        body="The platform is built around your specification rather than around a generic subject. That is what makes the topic order, the papers and the exam dates line up with your actual course."
-      >
-        <Link
-          to="/register"
-          className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
-        >
-          Start revising
-          <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-        </Link>
-      </PageHero>
+      <header className="bg-card text-center"><div className="stage py-12 lg:py-16">
+        <p className="label-meta">How it works</p>
+        <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-[-.05em] sm:text-5xl">From your specification to a study routine</h1>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">Choose your course so the topics, papers and exam dates on your dashboard match what you’re studying.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3 font-semibold"><Link to="/register" className="inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3 text-primary-foreground hover:brightness-105">Start revising <ArrowRight size={18}/></Link><Link to="/topics" className="rounded-lg border border-input px-6 py-3 hover:bg-secondary">Explore free resources</Link></div>
+      </div></header>
 
       <section className="stage py-14 lg:py-16">
         <ol className="border-t border-border">
@@ -115,7 +108,7 @@ function HowItWorks() {
               delay={i * 0.06}
               className="group grid gap-3 border-b border-border py-7 md:grid-cols-[auto_0.9fr_1.1fr] md:gap-10"
             >
-              <span className="font-mono text-[11px] font-semibold text-slate-500">0{i + 1}</span>
+              <span className="grid size-12 place-items-center rounded-xl bg-ink text-xl font-semibold text-sun">0{i + 1}</span>
               <div>
                 <h2 className="font-display text-[1.15rem] font-semibold leading-snug tracking-[-0.01em] text-ink">
                   {step.title}
@@ -135,7 +128,7 @@ function HowItWorks() {
             <div>
               <p className="label-meta">Spaced repetition</p>
               <h2 className="mt-3 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
-                A card comes back just before you would forget it
+                Your rating sets the next review
               </h2>
             </div>
             <p className="max-w-xl text-[0.875rem] leading-relaxed text-slate-600">

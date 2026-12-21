@@ -18,10 +18,10 @@ export default function PreviewCourseCard({ course }) {
   }
 
   return (
-    <article className="flex h-full flex-col border border-border bg-card p-5 sm:p-6">
+    <article id={`course-${course.slug}`} className="flex min-w-0 flex-col rounded-2xl border border-t-4 border-t-primary bg-card p-5 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-[1.0625rem] font-semibold leading-snug text-ink">{course.name}</h2>
+          <h2 className="font-display text-2xl font-semibold leading-snug text-ink">{course.name}</h2>
           <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">
             {course.awardingBody}
             {course.code ? ` · ${course.code}` : ""}
@@ -34,7 +34,7 @@ export default function PreviewCourseCard({ course }) {
 
       <p className="mt-3 text-[0.8125rem] leading-relaxed text-slate-600">
         {course.open
-          ? `${course.topics.length} topics are readable free. An account adds the guided lessons, flashcards and marked practice for every one of them.`
+          ? `${course.topics.length} topics are readable free. An account adds guided lessons, flashcards and marked practice.`
           : `${course.topics.length} topics are readable free while this course is prepared for enrolment. Enrolment is not open yet.`}
       </p>
 
@@ -50,7 +50,7 @@ export default function PreviewCourseCard({ course }) {
                   <Link
                     to="/topics/$courseSlug/$topicSlug"
                     params={{ courseSlug: course.slug, topicSlug: topic.slug }}
-                    className="group flex items-start justify-between gap-3 text-[0.8125rem] leading-relaxed text-slate-700 hover:text-ink"
+                    className="group flex min-h-11 flex-wrap items-center justify-between gap-x-3 rounded-md px-2 py-2 text-sm leading-relaxed hover:bg-secondary"
                   >
                     <span className="underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-primary">
                       {topic.title}

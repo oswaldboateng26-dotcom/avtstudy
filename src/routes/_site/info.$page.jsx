@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
-import { INFO_PAGES } from "@/lib/siteContent";
-import EnquiryForm from "@/components/site/EnquiryForm";
-import Reveal from "@/components/site/Reveal";
+import { INFO_PAGES } from '@/lib/siteContent';
+import AboutStudy from '@/components/site/AboutStudy';
+import ContactStudy from '@/components/site/ContactStudy';
+import InfoGuide from '@/components/site/InfoGuide';
 
 export const Route = createFileRoute("/_site/info/$page")({
   head: ({ params }) => {
@@ -28,7 +28,7 @@ function InfoPage() {
   const { page } = Route.useParams();
   const content = INFO_PAGES[page];
 
-  if (!content) {
+  if (!Object.hasOwn(INFO_PAGES, page) || !content) {
     return (
       <section className="stage py-20 text-center">
         <h1 className="text-[1.75rem] font-semibold text-slate-900">Page not found</h1>
@@ -40,75 +40,18 @@ function InfoPage() {
     );
   }
 
-  return (
-    <>
-      <section className="border-b border-slate-200/70 bg-white">
-        <div className="stage py-10 lg:py-14">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-slate-600 hover:text-slate-900">
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Home
-          </Link>
-          <p className="label-meta mt-5">{content.eyebrow}</p>
-          <h1 className="mt-3 font-display text-[clamp(1.875rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.02em] text-slate-900">
-            {content.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-slate-600">{content.intro}</p>
-          {content.updated && (
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-              Last updated {content.updated}
-            </p>
-          )}
-        </div>
-      </section>
-
-      <section className="stage py-10">
-        <div className={content.form ? "grid gap-8 lg:grid-cols-[1.2fr_1fr]" : "max-w-3xl"}>
-          <div className="space-y-7">
-            {content.sections.map((section, i) => (
-              <Reveal key={section.heading} delay={Math.min(i, 4) * 0.05}>
-                <h2 className="text-[1.0625rem] font-semibold text-slate-900">{section.heading}</h2>
-                {(section.paragraphs || []).map((p) => (
-                  <p key={p} className="mt-2 text-[0.875rem] leading-relaxed text-slate-600">
-                    {p}
-                  </p>
-                ))}
-                {section.bullets && (
-                  <ul className="mt-2 space-y-1.5">
-                    {section.bullets.map((b) => (
-                      <li key={b} className="flex gap-2 text-[0.875rem] leading-relaxed text-slate-600">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </Reveal>
-            ))}
-
-            {content.faq && (
-              <Reveal>
-                <div>
-                  <h2 className="text-[1.0625rem] font-semibold text-slate-900">Common questions</h2>
-                  <dl className="mt-3 divide-y divide-border border-t border-border">
-                    {content.faq.map((item) => (
-                      <div key={item.q} className="py-3">
-                        <dt className="text-[0.875rem] font-semibold text-slate-900">{item.q}</dt>
-                        <dd className="mt-1 text-[0.875rem] leading-relaxed text-slate-600">{item.a}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </Reveal>
-            )}
-          </div>
-
-          {content.form && (
-            <div>
-              <EnquiryForm topic={content.form.topic} title={content.form.title} />
-            </div>
-          )}
-        </div>
-      </section>
-    </>
-  );
+  const Page = page==='about' ? AboutStudy : page==='contact' ? ContactStudy : InfoGuide;
+  const related = {
+    safety: ['parents','privacy','contact'], parents:['safety','help','contact'],
+    terms:['privacy','accessibility','contact'], privacy:['terms','safety','contact'],
+    contact:['help','safety','privacy'], mission:['about','qualification-information'],
+    accessibility:['help','contact'], help:['qualification-information','contact'],
+  };
+  return <>
+    <Page key={page} content={content} page={page}/>
+    <nav aria-label="Related pages" className="border-t bg-card"><div className="stage flex flex-wrap items-center gap-x-8 gap-y-3 py-7 text-sm font-semibold [&_a:hover]:underline">
+      <Link to="/qualifications">Qualifications →</Link><Link to="/topics">Learning resources →</Link>
+      {(related[page] || ['mission','contact']).map(item=><Link key={item} to="/info/$page" params={{page:item}}>{['terms','privacy'].includes(item)?INFO_PAGES[item].title:INFO_PAGES[item].eyebrow} →</Link>)}
+    </div></nav>
+  </>;
 }

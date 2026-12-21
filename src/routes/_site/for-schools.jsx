@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import { GraduationCap, LayoutDashboard, ShieldCheck, Users } from "lucide-react";
-import PageHero from "@/components/site/PageHero";
+
 import SectionHead from "@/components/site/SectionHead";
 import Reveal from "@/components/site/Reveal";
 import EnquiryForm from "@/components/site/EnquiryForm";
@@ -39,7 +39,7 @@ const POINTS = [
   {
     icon: Users,
     title: "Mixed cohorts supported",
-    body: "A Levels, T Levels and mixed programmes live in one account — useful for students on combined timetables.",
+    body: "Students can use one account for multiple qualifications as courses open. Check the catalogue for current availability.",
   },
 ];
 
@@ -68,15 +68,17 @@ const SAFEGUARDING = [
 function ForSchools() {
   return (
     <>
-      <PageHero
-        eyebrow="For schools and colleges"
-        title="Supporting students without adding to your workload"
-        body="Students can create their own account today and choose their exact specification. Institution accounts — for teachers, heads of department and administrators — are being prepared."
-      >
-        <div className="flex flex-col gap-2.5 sm:flex-row">
+      <header className="bg-ink text-white"><div className="stage grid items-center gap-8 py-14 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:py-20">
+        <div><p className="text-xs font-semibold uppercase tracking-[.15em] text-sun">For schools and colleges</p>
+        <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-[-.045em] sm:text-5xl">Independent revision for your students</h1>
+        <p className="mt-6 max-w-xl text-lg text-slate-300">Students can choose an open specification and study independently. Contact us about access for your school or college.</p></div>
+        <div className="flex flex-col items-start gap-4 border-l-2 border-primary pl-6 text-foreground sm:pl-9">
+          <Link to="/for-schools" hash="interest" className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">Register your school’s interest ↓</Link>
+          <Link to="/topics" className="font-semibold text-white hover:underline">Review free learning resources →</Link>
+        <div className="flex flex-wrap gap-2.5">
           <Link
             to="/info/contact"
-            className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
+            className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-primary-foreground hover:bg-primary/90"
           >
             Talk to us
           </Link>
@@ -87,7 +89,8 @@ function ForSchools() {
             Safeguarding overview
           </Link>
         </div>
-      </PageHero>
+        </div>
+      </div></header>
 
       <section className="stage py-14 lg:py-16">
         <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
@@ -96,8 +99,8 @@ function ForSchools() {
             return (
               <Reveal key={c.title} delay={i * 0.06}>
                 <div className="border-t border-border pt-4">
-                  <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                  <h2 className="mt-2 text-[0.9375rem] font-semibold text-ink">{c.title}</h2>
+                  <Icon className="size-8 text-goldbar" aria-hidden="true" />
+                  <h2 className="mt-4 text-xl font-semibold">{c.title}</h2>
                   <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">{c.body}</p>
                 </div>
               </Reveal>
@@ -140,12 +143,12 @@ function ForSchools() {
         </div>
       </section>
 
-      <section className="stage grid gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-16">
+      <section id="interest" className="stage grid items-start gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-16">
         <div>
           <SectionHead
             label="Next"
             title="What institution accounts will include"
-            lede="We are building this next. Nothing below is available yet — we would rather say so than describe a feature that does not exist."
+            lede="These are our plans for institution access. Contact the team to confirm what is available to your school during the beta."
           />
           <ul className="mt-6 border-t border-slate-300">
             {PLANNED.map((item) => (

@@ -34,7 +34,7 @@ export const INFO_PAGES = {
     eyebrow: "Contact",
     title: "Get in touch",
     intro:
-      "Questions about a specification, a correction to content, a problem with your account, or interest from a school or college — send a message and it reaches the team. Every enquiry is delivered to hello@avtstudy.co.uk and answered by a person.",
+      "Ask about a qualification, report a problem with your account or tell us about a correction. Schools and colleges can also contact the team here.",
     form: { topic: "general", title: "Send a message" },
     sections: [
       {
@@ -48,9 +48,9 @@ export const INFO_PAGES = {
         bullets: [
           "Sign up with any email address — a school or college address is not required.",
           "Your specification code is on your exam entry statement and usually on your class materials.",
-          "You can add several qualifications, including a mix of A Levels and a T Level.",
+          "You can add multiple qualifications as they open for enrolment. Check the catalogue for current availability.",
           "A paper shows a date only once the awarding organisation has published it.",
-          "Your notes, answers and progress are visible only to you.",
+          "Joining a class can share progress with your teacher. Read the sharing notice before joining.",
         ],
       },
     ],
@@ -69,7 +69,7 @@ export const INFO_PAGES = {
       },
       {
         q: "Can I study A Levels and a T Level together?",
-        a: "Yes. Add each qualification separately and they share one dashboard, one plan and one set of exam countdowns.",
+        a: "The dashboard can bring multiple qualifications together. Check which courses are open for enrolment before planning a combination.",
       },
       {
         q: "Who can see my answers and notes?",
@@ -87,7 +87,7 @@ export const INFO_PAGES = {
         bullets: [
           "Sign up with any email address — a school or college address is not required.",
           "After verifying your email, onboarding asks for your year group and then your qualifications.",
-          "You can add several qualifications, including a mix of A Levels and a T Level.",
+          "You can add multiple qualifications as they open for enrolment. Check the catalogue for current availability.",
           "Change your subjects at any time from My qualifications.",
         ],
       },
