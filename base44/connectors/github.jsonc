@@ -1,7 +1,8 @@
 {
   "type": "github",
   "scopes": [
+    "read:user",
     "read:org",
-    "read:user"
+    "repo"
   ]
 }
