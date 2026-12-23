@@ -1,8 +1,14 @@
 {
   "type": "github",
   "scopes": [
-    "read:user",
+    "repo",
+    "repo:status",
+    "repo_deployment",
+    "public_repo",
+    "repo:invite",
+    "admin:repo_hook",
     "read:org",
-    "repo"
+    "read:user",
+    "user:email"
   ]
 }
