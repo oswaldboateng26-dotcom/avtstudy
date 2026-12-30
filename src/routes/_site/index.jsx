@@ -20,8 +20,6 @@ import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import ScrollStory from "@/components/site/ScrollStory";
 import HomeFeatures from "@/components/site/HomeFeatures";
 import { useAuth } from "@/lib/AuthContext";
-import Ornaments from "@/components/christmas/Ornaments";
-import FestivePals from "@/components/christmas/FestivePals";
 
 const QUALIFICATIONS = [
 {
@@ -91,23 +89,18 @@ function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-background">
-        <div
-          className="pointer-events-none absolute -right-40 -top-40 h-[26rem] w-[26rem] rounded-full bg-primary/[0.13] blur-3xl"
-          aria-hidden="true" />
-        <Ornaments className="hidden sm:block" />
-
         <div className="stage relative grid gap-8 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
             <p className="flex animate-rise items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
               <span className="h-[3px] w-6 shrink-0 rounded-full bg-primary" aria-hidden="true" />
               Controlled beta · T Level Management and Administration open now
             </p>
-            <h1 className="mt-4 animate-rise font-display text-[clamp(1.9rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink [animation-delay:80ms] sm:mt-5">
+            <h1 className="mt-4 animate-rise font-display text-[clamp(2.25rem,5.4vw,4.1rem)] font-semibold leading-[1] tracking-[-0.045em] text-ink [animation-delay:80ms] sm:mt-5">
               Revision built around
               <br />
               <span className="relative inline-block">
                 <span className="relative z-10">the course you&rsquo;re actually studying.</span>
-                <span className="absolute inset-x-0 bottom-[0.12em] z-0 h-[0.34em] bg-primary" aria-hidden="true" />
+                <span className="absolute -bottom-[0.14em] left-0 z-0 h-[0.09em] w-[2.4em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
             <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. T Level Accounting is recorded but not open for new enrolment in the beta, as are the other T Levels, A Levels and V Levels.
@@ -131,8 +124,6 @@ function HomePage() {
               </Button>
             </div>
 
-            <FestivePals className="mt-7 animate-rise [animation-delay:300ms]" />
-
             <dl className="mt-8 grid gap-px border-t border-border pt-5 sm:grid-cols-3 lg:mt-10">
               {FACTS.map((fact) =>
               <div key={fact.value} className="pr-4">
@@ -147,12 +138,14 @@ function HomePage() {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-lg border border-border bg-card p-2 shadow-[0_30px_60px_-40px_rgba(33,31,24,0.45)]">
-            
-            <div className="flex items-center justify-between px-1.5 pb-2 pt-0.5">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Student dashboard</span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Preview</span>
-            </div>
+            className="relative px-4 pb-6 pt-4 sm:px-10 sm:pb-12 sm:pt-6">
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full text-ink"
+              aria-hidden="true">
+              <path d="M0 100V78H25V54H50V30H75V6H100V100Z" fill="currentColor" />
+            </svg>
             <DashboardPreview />
           </motion.div>
         </div>
@@ -191,13 +184,13 @@ function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-4 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
-            <div className="bg-card p-5">
+          <div className="mt-5 grid gap-x-12 gap-y-6 md:grid-cols-[1.35fr_1fr]">
+            <div className="border-t-4 border-primary bg-card p-6 md:row-span-2 lg:p-9">
               <p className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mastery">
                 <span className="h-2 w-2 rounded-full bg-mastery" aria-hidden="true" />
                 Available now
               </p>
-              <p className="mt-2.5 text-[1rem] font-semibold leading-snug text-ink">
+              <p className="mt-4 max-w-md font-display text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
                 T Level Management and Administration
               </p>
               <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">
@@ -205,7 +198,7 @@ function HomePage() {
               </p>
               <Link
                 to={isAuthenticated ? "/dashboard" : "/register"}
-                className="mt-3.5 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:decoration-ink">
+                className="mt-8 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:decoration-ink">
                 {isAuthenticated ? "Go to your dashboard" : "Create an account"}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
@@ -223,7 +216,7 @@ function HomePage() {
                 note: "A separate qualification from Accounting. Not open for enrolment in the beta.",
               },
             ].map((course) => (
-              <div key={course.name} className="bg-card/50 p-5">
+              <div key={course.name} className="border-t border-slate-300 pt-5">
                 <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-500">Coming soon</p>
                 <p className="mt-2.5 text-[0.9375rem] font-semibold leading-snug text-ink">{course.name}</p>
                 <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">{course.meta}</p>
@@ -268,7 +261,7 @@ function HomePage() {
               className="group grid gap-2 border-b border-border py-6 transition-colors hover:bg-card md:grid-cols-[0.9fr_1.8fr_auto] md:items-center md:gap-10">
               
                 <div>
-                  <p className="font-display text-[1.3rem] font-semibold tracking-[-0.01em] text-ink">{q.name}</p>
+                  <p className="font-display text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-none tracking-[-0.035em] text-ink">{q.name}</p>
                   <p className="mt-1 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-slate-500">{q.meta}</p>
                 </div>
                 <p className="max-w-2xl text-[0.875rem] leading-relaxed text-slate-600">{q.detail}</p>
@@ -298,14 +291,14 @@ function HomePage() {
       <ScienceSection />
 
       {/* Mixed qualifications */}
-      <section className="defer-render bg-ink">
+      <section className="defer-render border-y border-border bg-surface">
         <div className="stage grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-20">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Mixed qualifications</p>
-            <h2 className="mt-4 font-display text-[clamp(1.65rem,2.8vw,2.3rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+            <p className="label-meta">Mixed qualifications</p>
+            <h2 className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
               A Levels and a T Level, side by side
             </h2>
-            <p className="mt-4 max-w-xl text-[0.875rem] leading-relaxed text-slate-300">
+            <p className="mt-4 max-w-xl text-[0.875rem] leading-relaxed text-slate-600">
               Plenty of students mix qualifications — two A Levels, or a T Level with an A Level. Most revision
               sites make you choose one type. Here each qualification keeps its own structure, content and exam dates, and
               they all appear in the same dashboard.
@@ -316,8 +309,8 @@ function HomePage() {
               "Separate topic structures — T Level core content is never squeezed into an A Level layout.",
               "Exam countdowns per paper, per board, per series."].
               map((item) =>
-              <li key={item} className="flex gap-3 text-[0.8125rem] leading-relaxed text-slate-300">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sun" aria-hidden="true" />
+              <li key={item} className="flex gap-3 text-[0.8125rem] leading-relaxed text-slate-600">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-mastery" aria-hidden="true" />
                   {item}
                 </li>
               )}
@@ -330,7 +323,7 @@ function HomePage() {
             </Button>
           </Reveal>
 
-          <Reveal delay={0.12} className="border border-white/15">
+          <Reveal delay={0.12} className="bg-ink">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Example account</p>
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">2 qualifications</span>
@@ -366,7 +359,7 @@ function HomePage() {
       {/* Schools */}
       <section className="stage py-12">
         <Reveal>
-          <div className="flex flex-col items-start justify-between gap-5 border border-border bg-card p-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-5 border-l-2 border-primary py-2 pl-6 sm:flex-row sm:items-center">
             <div className="flex items-start gap-4">
               <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
               <div>
@@ -436,7 +429,7 @@ function HomePage() {
             </p>
           </div>
           <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
-            <Button asChild className="h-11 rounded-md px-6 font-semibold">
+            <Button asChild variant="gold" className="h-11 rounded-md px-6 font-semibold">
               <Link to="/register">Create your account</Link>
             </Button>
             <Button

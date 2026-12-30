@@ -3,22 +3,21 @@ import animate from "tailwindcss-animate";
 /**
  * AVT Study palette.
  *
- * `slate` is remapped to a warm neutral ramp anchored on the brand's Charcoal
- * (#211F18) and Warm Grey (#E7E2D6), so every existing component that uses
- * slate reads as on-brand without being rewritten.
+ * `slate` is remapped to a neutral ramp tinted with the brand navy (#0B1F4D),
+ * so every component that uses slate reads as on-brand.
  */
-const warmNeutral = {
-  50: "hsl(48 45% 97%)",
-  100: "hsl(39 41% 93%)",
-  200: "hsl(42 27% 88%)",
-  300: "hsl(42 22% 80%)",
-  400: "hsl(42 13% 45%)",
-  500: "hsl(44 11% 35%)",
-  600: "hsl(43 12% 26%)",
-  700: "hsl(40 12% 21%)",
-  800: "hsl(43 14% 16%)",
-  900: "hsl(48 16% 11%)",
-  950: "hsl(45 17% 8%)",
+const navyNeutral = {
+  50: "hsl(220 30% 98%)",
+  100: "hsl(220 26% 95%)",
+  200: "hsl(220 20% 89%)",
+  300: "hsl(220 16% 80%)",
+  400: "hsl(221 14% 45%)",
+  500: "hsl(221 16% 36%)",
+  600: "hsl(222 20% 29%)",
+  700: "hsl(222 28% 23%)",
+  800: "hsl(222 45% 19%)",
+  900: "hsl(221.8 75% 17.3%)",
+  950: "hsl(222 75% 10%)",
 };
 
 /** @type {import('tailwindcss').Config} */
@@ -34,16 +33,17 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
-  			slate: warmNeutral,
+  			slate: navyNeutral,
+  			action: {
+  				DEFAULT: 'hsl(var(--action) / <alpha-value>)',
+  				foreground: 'hsl(var(--action-foreground))'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			ink: 'hsl(var(--ink))',
   			surface: 'hsl(var(--surface))',
-  			pine: 'hsl(var(--pine))',
-  			holly: 'hsl(var(--holly))',
   			gold: 'hsl(var(--gold))',
   			goldbar: 'hsl(var(--gold-bar))',
-  			snow: 'hsl(var(--snow))',
   			vlevel: 'hsl(var(--violet))',
   			mastery: 'hsl(var(--mastery))',
   			deadline: 'hsl(var(--deadline))',

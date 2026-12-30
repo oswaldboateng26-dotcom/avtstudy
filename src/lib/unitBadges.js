@@ -1,27 +1,23 @@
-import { Gift, GraduationCap, Snowflake, Star, TreePine } from "lucide-react";
+import { BookOpenCheck, Flame, GraduationCap, Library, Star } from "lucide-react";
 import { lessonCompletion } from "@/lib/lessons";
 
 /**
- * Seasonal badges.
- *
- * Each one describes something the student genuinely did, using the data the
- * platform already records: a revision unit finished (every lesson in a topic
- * marked complete), five or ten of them, a seven-day streak, or a course whose
- * topics have all been studied. They are stored in the same Achievement table
- * as the year-round badges under their own keys, so nothing is awarded twice.
+ * Badges for finished revision units, a seven-day streak or a completed course,
+ * read from data the platform already records. The keys are the ones already
+ * stored on students' Achievement records: changing one would award it twice.
  */
-export const FESTIVE_BADGES = [
+export const UNIT_BADGES = [
   {
     key: "festive_finisher",
-    title: "Festive Finisher",
+    title: "Unit Finisher",
     description: "Complete a revision unit — every lesson in one topic.",
     xp: 20,
-    icon: TreePine,
+    icon: BookOpenCheck,
     check: (s) => s.units >= 1,
   },
   {
     key: "christmas_star",
-    title: "Christmas Star",
+    title: "Five Units",
     description: "Complete five revision units.",
     xp: 50,
     icon: Star,
@@ -29,23 +25,23 @@ export const FESTIVE_BADGES = [
   },
   {
     key: "gift_of_knowledge",
-    title: "Gift of Knowledge",
+    title: "Ten Units",
     description: "Complete ten revision units.",
     xp: 80,
-    icon: Gift,
+    icon: Library,
     check: (s) => s.units >= 10,
   },
   {
     key: "winter_streak",
-    title: "Winter Streak",
+    title: "Seven-Day Streak",
     description: "Revise on seven days in a row.",
     xp: 70,
-    icon: Snowflake,
+    icon: Flame,
     check: (s) => s.streak >= 7,
   },
   {
     key: "reindeer_scholar",
-    title: "Reindeer Scholar",
+    title: "Course Scholar",
     description: "Study every topic in one of your courses.",
     xp: 100,
     icon: GraduationCap,

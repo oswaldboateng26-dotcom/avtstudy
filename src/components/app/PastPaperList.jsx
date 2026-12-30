@@ -47,7 +47,7 @@ export default function PastPaperList({ papers, onSit }) {
             <button
               type="button"
               onClick={() => onSit(paper)}
-              className="mt-3 inline-flex h-9 items-center rounded-md bg-primary px-4 text-[0.8125rem] font-semibold text-primary-foreground hover:bg-primary/90"
+              className="mt-3 inline-flex h-9 items-center rounded-md bg-action px-4 text-[0.8125rem] font-semibold text-action-foreground hover:bg-action/90"
             >
               Sit a marked mock on this paper
             </button>

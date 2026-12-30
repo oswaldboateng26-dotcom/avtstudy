@@ -13,7 +13,7 @@ export default function EmptyState({ icon: Icon, title, body, actionLabel, actio
       {actionLabel && actionTo && (
         <Link
           to={actionTo}
-          className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-[0.8125rem] font-semibold text-white hover:bg-primary/90"
+          className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-action px-5 text-[0.8125rem] font-semibold text-action-foreground hover:bg-action/90"
         >
           {actionLabel}
         </Link>
@@ -22,7 +22,7 @@ export default function EmptyState({ icon: Icon, title, body, actionLabel, actio
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-[0.8125rem] font-semibold text-white hover:bg-primary/90"
+          className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-action px-5 text-[0.8125rem] font-semibold text-action-foreground hover:bg-action/90"
         >
           {actionLabel}
         </button>

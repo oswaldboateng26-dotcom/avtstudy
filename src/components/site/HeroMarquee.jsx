@@ -24,7 +24,7 @@ export default function HeroMarquee() {
   const { paused, toggle } = useMarqueePause();
 
   return (
-    <div className="relative overflow-hidden border-y border-border bg-ink py-3">
+    <div className="relative overflow-hidden border-y border-border bg-card py-3">
       <div
         aria-hidden="true"
         className="flex w-max animate-marquee gap-8 whitespace-nowrap"
@@ -33,7 +33,7 @@ export default function HeroMarquee() {
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center gap-8">
             {ITEMS.map((item) => (
-              <span key={item} className="flex items-center gap-8 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-300">
+              <span key={item} className="flex items-center gap-8 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-500">
                 {item}
                 <span className="h-1 w-1 rounded-full bg-primary" />
               </span>

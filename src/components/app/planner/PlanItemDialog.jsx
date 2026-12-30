@@ -186,7 +186,7 @@ export default function PlanItemDialog({ open, onClose, draft, enrolments, topic
               <button
                 type="submit"
                 disabled={saving}
-                className="h-10 rounded-lg bg-primary px-4 text-[0.875rem] font-semibold text-ink hover:bg-primary/90 disabled:opacity-60"
+                className="h-10 rounded-lg bg-action px-4 text-[0.875rem] font-semibold text-action-foreground hover:bg-action/90 disabled:opacity-60"
               >
                 {saving ? "Saving..." : editing ? "Save changes" : "Add to week"}
               </button>

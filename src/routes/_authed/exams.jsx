@@ -117,7 +117,7 @@ function ExamsPage() {
       <div className="flex flex-wrap gap-2">
         <Link
           to="/exam-prep"
-          className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-[0.8125rem] font-semibold text-primary-foreground hover:bg-primary/90"
+          className="inline-flex h-10 items-center rounded-lg bg-action px-4 text-[0.8125rem] font-semibold text-action-foreground hover:bg-action/90"
         >
           Exam preparation — marked exam-style questions and sample papers
         </Link>

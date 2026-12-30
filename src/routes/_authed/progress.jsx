@@ -8,8 +8,8 @@ import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, currentStreak, formatDate, progressPercent } from "@/lib/study";
 import ProgressBar from "@/components/app/ProgressBar";
-import FestiveBadges from "@/components/app/FestiveBadges";
-import { FESTIVE_BADGES, completedUnits } from "@/lib/festiveBadges";
+import UnitBadges from "@/components/app/UnitBadges";
+import { UNIT_BADGES, completedUnits } from "@/lib/unitBadges";
 
 export const Route = createFileRoute("/_authed/progress")({
   component: ProgressPage,
@@ -99,7 +99,7 @@ function ProgressPage() {
     if (!data || awarded.current || !user) return;
     awarded.current = true;
     const existing = new Set(data.achievements.map((a) => a.key));
-    const toCreate = [...ACHIEVEMENTS, ...FESTIVE_BADGES].filter((a) => !existing.has(a.key) && a.check(stats)).map((a) => ({
+    const toCreate = [...ACHIEVEMENTS, ...UNIT_BADGES].filter((a) => !existing.has(a.key) && a.check(stats)).map((a) => ({
       user_id: user.id,
       key: a.key,
       title: a.title,
@@ -174,7 +174,7 @@ function ProgressPage() {
                 </div>
                 <ProgressBar
                   value={s.percent}
-                  tone="festive"
+                  tone="bg-action"
                   className="mt-1.5"
                   label={`${s.enrolment.subject_name}: ${s.percent}% of topics started`}
                 />
@@ -253,7 +253,7 @@ function ProgressPage() {
         </section>
       </div>
 
-      <FestiveBadges earned={unlocked} />
+      <UnitBadges earned={unlocked} />
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
         <h2 className="text-[1.0625rem] font-semibold text-slate-900">Recent activity</h2>

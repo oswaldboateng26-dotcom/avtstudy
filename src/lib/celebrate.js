@@ -1,4 +1,4 @@
-const COLOURS = ["#DCAB2E", "#24704F", "#A8232F", "#FEFCF6", "#14261E"];
+const COLOURS = ["#F5B82D", "#0B1F4D", "#FFFFFF"];
 
 /**
  * A small burst of confetti. Loaded on demand so the library never lands in the
@@ -30,10 +30,10 @@ export function celebrateBig() {
 }
 
 /**
- * The same burst, in the Christmas palette and with a few stars in it. Fired
- * when a student finishes the last lesson of a revision unit.
+ * A larger burst with a few stars in it. Fired when a student finishes the last
+ * lesson of a revision unit.
  */
-export function celebrateFestive() {
+export function celebrateUnit() {
   celebrate({
     particleCount: 110,
     spread: 84,

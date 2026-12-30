@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
 import { Wordmark } from "@/components/site/SiteHeader";
 import { openCookieSettings } from "@/components/site/CookieConsent";
-import Snowdrift from "@/components/christmas/Snowdrift";
 
 export const SOCIAL = [{ label: "LinkedIn", href: "https://www.linkedin.com/company/avtstudy/", icon: Linkedin }];
 
@@ -49,10 +48,6 @@ const GROUPS = [
 export default function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      {/* A bank of snow rising into the footer. */}
-      <div className="bg-surface">
-        <Snowdrift className="text-card" />
-      </div>
       <div className="stage py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>

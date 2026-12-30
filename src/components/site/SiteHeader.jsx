@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
 import BrandMark from "@/components/site/BrandMark";
 import ThemeToggle from "@/components/site/ThemeToggle";
-import ChristmasLights from "@/components/christmas/ChristmasLights";
 
 const NAV = [
   { label: "Home", to: "/" },
@@ -21,8 +20,9 @@ export function Wordmark({ tone = "dark" }) {
 /** The beta message. Rendered in the sticky header on desktop and above it on mobile. */
 function BetaBanner() {
   return (
-    <p className="stage py-1.5 text-center text-[11px] font-medium leading-snug text-ink">
-      <span className="font-semibold">Controlled beta</span> · T Level Management and Administration is open now —
+    <p className="stage py-1.5 text-center text-[11px] font-medium leading-snug text-slate-600">
+      <span className="mr-2 inline-block h-1.5 w-1.5 bg-primary align-middle" aria-hidden="true" />
+      <span className="font-semibold text-ink">Controlled beta</span> · T Level Management and Administration is open now —
       T Level Accounting is recorded but not open for new enrolment, as are the other T Levels, A Levels and V Levels.
     </p>
   );
@@ -40,13 +40,12 @@ export default function SiteHeader() {
        * of a phone screen permanently. The message stays at the top of the page,
        * and the hero repeats it in full.
        */}
-      <div className="bg-primary lg:hidden">
+      <div className="border-b border-border bg-surface lg:hidden">
         <BetaBanner />
       </div>
 
       <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
-        <ChristmasLights />
-        <div className="hidden bg-primary lg:block">
+        <div className="hidden border-b border-border bg-surface lg:block">
           <BetaBanner />
         </div>
         <div className="stage flex h-16 items-center justify-between gap-4">

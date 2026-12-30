@@ -19,8 +19,6 @@ import PlanTaskList from "@/components/app/PlanTaskList";
 import EmptyState from "@/components/app/EmptyState";
 import HeroStats from "@/components/app/dashboard/HeroStats";
 import { DashboardSkeleton, LoadErrorState } from "@/components/app/Skeletons";
-import FestivePals from "@/components/christmas/FestivePals";
-import FrostWord from "@/components/christmas/FrostWord";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authed/dashboard")({
@@ -36,13 +34,6 @@ const MESSAGES = [
 ];
 
 // December only, and about the work rather than the decorations.
-const FESTIVE_MESSAGES = [
-  "A short session today, then put the books down.",
-  "One topic finished is a better present than a perfect plan.",
-  "Ten quiet minutes still count over the holidays.",
-  "Keep the streak ticking — it is easier than restarting it.",
-];
-
 function DashboardPage() {
   const { user, profile, enrolments, isLoading } = useStudy();
   const queryClient = useQueryClient();
@@ -222,12 +213,9 @@ function DashboardPage() {
   }, [planComplete]);
 
   const hour = new Date().getHours();
-  const festive = new Date().getMonth() === 11;
-  const greeting = festive ? "Happy Christmas" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const name = profile?.first_name || (user?.full_name || "").split(" ")[0] || "there";
-  const message = festive
-    ? FESTIVE_MESSAGES[new Date().getDate() % FESTIVE_MESSAGES.length]
-    : MESSAGES[new Date().getDate() % MESSAGES.length];
+  const message = MESSAGES[new Date().getDate() % MESSAGES.length];
 
   if (isLoading) {
     return <DashboardSkeleton />;
@@ -295,14 +283,6 @@ function DashboardPage() {
                 {greeting}, {name}
               </h1>
               <p className="mt-1.5 max-w-md text-[0.875rem] text-slate-300">{message}</p>
-              {/*
-                * The frosted accent bar, moved here from the homepage hero. It sits
-                * on the dark greeting panel because the slab is white and only reads
-                * against a dark surface, and it wraps no text, so it cannot cover any.
-                */}
-              <span className="mt-3 block" aria-hidden="true">
-                <FrostWord className="w-16 sm:w-20" />
-              </span>
             </div>
             <Link
               to="/progress"
@@ -459,10 +439,7 @@ function DashboardPage() {
 
       <section className="order-4 rounded-2xl border border-slate-200 bg-white p-5 lg:order-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-4">
-            <h2 className="text-[1.0625rem] font-semibold text-slate-900">Progress overview</h2>
-            <FestivePals className="hidden sm:flex" />
-          </div>
+          <h2 className="text-[1.0625rem] font-semibold text-slate-900">Progress overview</h2>
           <Link to="/progress" className="text-[11.5px] font-semibold text-primary hover:underline">
             Full progress
           </Link>

@@ -4,53 +4,50 @@
 
 /*
  * AVT Study colour system.
- * Solar Yellow is the signature and is only ever used with charcoal text on it.
- * Warm White / Pale Sand are the reading backgrounds, White the cards,
- * Warm Grey the borders, Forest the success colour and Amber the second accent.
+ * Navy #0B1F4D carries text and actions, gold #F5B82D is the accent and always
+ * has navy text on it. Light neutrals are the reading surfaces. `action` is the
+ * button colour: navy on light pages, gold on dark ones.
  */
 @layer base {
   :root {
-    --background: 40 55% 98%; /* Snow Cream #FEFCF6 */
-    --foreground: 158 32% 12%; /* Pine Ink #14261E */
-    --card: 0 0% 100%; /* White */
-    --card-foreground: 158 32% 12%;
+    --background: 40 20% 98%;
+    --foreground: 221.8 75% 17.3%; /* Navy #0B1F4D */
+    --card: 0 0% 100%;
+    --card-foreground: 221.8 75% 17.3%;
     --popover: 0 0% 100%;
-    --popover-foreground: 158 32% 12%;
-    --primary: 43 76% 50%; /* Bauble Gold #DCAB2E */
-    --primary-foreground: 158 32% 12%; /* pine ink, for accessible contrast */
-    --secondary: 145 26% 93%; /* Frosted Mint #E8F1EB */
-    --secondary-foreground: 158 32% 12%;
-    --muted: 145 22% 94%;
-    --muted-foreground: 158 14% 33%;
-    --accent: 350 62% 95%; /* Holly Blush #FBEDEF */
-    --accent-foreground: 158 32% 12%;
-    --destructive: 352 66% 40%; /* Holly Red #A8232F */
+    --popover-foreground: 221.8 75% 17.3%;
+    --primary: 41.7 90.9% 56.9%; /* Gold #F5B82D */
+    --primary-foreground: 221.8 75% 17.3%;
+    --action: 221.8 75% 17.3%;
+    --action-foreground: 0 0% 100%;
+    --secondary: 220 24% 94%;
+    --secondary-foreground: 221.8 75% 17.3%;
+    --muted: 220 22% 95%;
+    --muted-foreground: 221 16% 36%;
+    --accent: 42 60% 93%;
+    --accent-foreground: 221.8 75% 17.3%;
+    --destructive: 0 68% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 145 18% 86%; /* Frost Grey */
-    --input: 145 18% 86%;
-    --ring: 43 76% 50%;
+    --border: 220 18% 88%;
+    --input: 220 18% 84%;
+    --ring: 221.8 75% 17.3%;
     --radius: 0.75rem;
 
-    --ink: 158 34% 13%; /* Deep Evergreen panel */
-    --surface: 145 26% 95%; /* Frosted Mint */
-    --violet: 158 14% 40%;
-    --vlevel: 158 14% 40%; /* muted pine grey for "not open yet" */
-    --mastery: 152 52% 30%; /* Evergreen #24704F */
-    --deadline: 352 66% 44%; /* Holly Red */
+    --ink: 221.8 75% 17.3%;
+    --surface: 40 18% 95%;
+    --violet: 221 14% 42%;
+    --vlevel: 221 14% 42%;
+    --mastery: 158 60% 27%;
+    --deadline: 24 85% 38%;
 
-    /* The Christmas palette: pine panels, holly accents, gold trim, snow white. */
-    --pine: 158 34% 13%;
-    --holly: 352 66% 44%;
-    --gold: 43 76% 50%;
-    --gold-bar: 38 88% 34%; /* darkened gold for graphics: 4.5:1 on white, 3.8:1 on the track */
-    --snow: 200 35% 97%;
-    --flake: 200 40% 76%; /* snow is tinted on a cream page, or it vanishes */
+    --gold: 41.7 90.9% 56.9%;
+    --gold-bar: 38 88% 34%; /* darkened gold for graphics: 4.5:1 on white */
 
-    --chart-1: 43 76% 50%;
-    --chart-2: 352 66% 44%;
-    --chart-3: 152 52% 30%;
-    --chart-4: 158 34% 13%;
-    --chart-5: 158 14% 44%;
+    --chart-1: 41.7 90.9% 56.9%;
+    --chart-2: 221.8 75% 17.3%;
+    --chart-3: 158 60% 27%;
+    --chart-4: 217 50% 48%;
+    --chart-5: 221 14% 46%;
 
     --font-heading: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -68,34 +65,32 @@
   }
 
   .dark {
-    --background: 160 26% 7%;
-    --foreground: 42 45% 96%;
-    --card: 160 20% 11%;
-    --card-foreground: 42 45% 96%;
-    --popover: 160 20% 11%;
-    --popover-foreground: 42 45% 96%;
-    --primary: 43 78% 58%;
-    --primary-foreground: 160 30% 8%;
-    --secondary: 160 16% 16%;
-    --secondary-foreground: 42 35% 96%;
-    --muted: 160 16% 16%;
-    --muted-foreground: 42 18% 72%;
-    --accent: 350 26% 20%;
-    --accent-foreground: 42 35% 96%;
-    --border: 160 16% 23%;
-    --input: 160 16% 23%;
-    --ring: 43 78% 58%;
-    --mastery: 152 45% 48%;
-    --deadline: 352 70% 60%;
-    --violet: 158 14% 70%;
-    --surface: 160 16% 14%;
-    --ink: 160 30% 6%;
-    --pine: 160 26% 9%;
-    --holly: 352 70% 58%;
-    --gold: 43 78% 58%;
-    --gold-bar: 43 78% 58%; /* on a dark track the bright gold is the readable one */
-    --snow: 200 22% 90%;
-    --flake: 200 60% 98%;
+    --background: 222 45% 8%;
+    --foreground: 220 30% 96%;
+    --card: 222 36% 12%;
+    --card-foreground: 220 30% 96%;
+    --popover: 222 36% 12%;
+    --popover-foreground: 220 30% 96%;
+    --primary: 41.7 90.9% 56.9%;
+    --primary-foreground: 221.8 75% 17.3%;
+    --action: 41.7 90.9% 56.9%;
+    --action-foreground: 221.8 75% 17.3%;
+    --secondary: 222 28% 18%;
+    --secondary-foreground: 220 30% 96%;
+    --muted: 222 28% 17%;
+    --muted-foreground: 220 18% 74%;
+    --accent: 222 28% 22%;
+    --accent-foreground: 220 30% 96%;
+    --border: 222 22% 25%;
+    --input: 222 22% 28%;
+    --ring: 41.7 90.9% 56.9%;
+    --mastery: 155 45% 52%;
+    --deadline: 28 90% 62%;
+    --violet: 220 16% 70%;
+    --surface: 222 34% 10%;
+    --ink: 222 55% 15%;
+    --gold: 41.7 90.9% 56.9%;
+    --gold-bar: 41.7 90.9% 56.9%;
     --sidebar-background: 45 14% 12%;
     --sidebar-foreground: 45 30% 96%;
     --sidebar-border: 45 14% 22%;
@@ -129,12 +124,10 @@
     --surface: 0 0% 95%;
     --mastery: 153 90% 21%;
     --deadline: 32 95% 30%;
-    --pine: 0 0% 0%;
-    --holly: 352 100% 27%;
+    --action: 0 0% 0%;
+    --action-foreground: 0 0% 100%;
     --gold: 43 100% 34%;
     --gold-bar: 43 100% 26%;
-    --snow: 0 0% 100%;
-    --flake: 0 0% 42%;
   }
 
   .dark.contrast-high {
@@ -155,12 +148,10 @@
     --ring: 0 0% 100%;
     --ink: 0 0% 14%;
     --surface: 0 0% 12%;
-    --pine: 0 0% 0%;
-    --holly: 352 100% 72%;
+    --action: 0 0% 100%;
+    --action-foreground: 0 0% 0%;
     --gold: 43 100% 62%;
     --gold-bar: 43 100% 62%;
-    --snow: 0 0% 100%;
-    --flake: 0 0% 100%;
   }
 }
 
@@ -363,7 +354,7 @@
     --tw-ring-color: rgb(180 83 9 / 0.5);
   }
   .dark .bg-slate-900 {
-    background-color: hsl(45 14% 11%);
+    background-color: hsl(var(--ink));
   }
   .dark .text-slate-900,
   .dark .text-slate-800 {
@@ -592,159 +583,17 @@
   .bg-slate-900 .text-slate-500,
   .bg-ink .text-slate-600,
   .bg-slate-900 .text-slate-600 {
-    color: hsl(45 22% 78%);
+    color: hsl(220 24% 80%);
   }
 
   .bg-ink .text-slate-300,
   .bg-slate-900 .text-slate-300 {
-    color: hsl(45 25% 86%);
+    color: hsl(220 28% 89%);
   }
-}
-
-/*
- * Christmas.
- *
- * The palette itself lives in the tokens above (pine, holly, gold, snow). This
- * is the moving part: falling snow, a twinkling garland, swaying ornaments and
- * snow resting on a word. Everything animates transform and opacity only, and
- * every piece switches off for a visitor who has asked for reduced motion.
- */
-@keyframes snowfall {
-  0% {
-    transform: translate3d(0, -12vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: var(--flake-opacity, 0.9);
-  }
-  90% {
-    opacity: var(--flake-opacity, 0.9);
-  }
-  100% {
-    transform: translate3d(var(--flake-drift, 40px), 112vh, 0) rotate(320deg);
-    opacity: 0;
-  }
-}
-
-@keyframes bulb-glow {
-  0%,
-  100% {
-    opacity: 0.4;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-}
-
-@keyframes garland-sway {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-0.6deg);
-  }
-  50% {
-    transform: translateY(1.5px) rotate(0.6deg);
-  }
-}
-
-@keyframes ornament-sway {
-  0%,
-  100% {
-    transform: rotate(-4deg) translateY(0);
-  }
-  50% {
-    transform: rotate(4deg) translateY(5px);
-  }
-}
-
-@keyframes frost-sparkle {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-
-.snowfall {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.snowflake {
-  position: absolute;
-  top: -12vh;
-  border-radius: 9999px;
-  background: hsl(var(--flake));
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
-  animation-name: snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform, opacity;
-}
-
-.christmas-garland {
-  animation: garland-sway 6s ease-in-out infinite;
-  transform-origin: top center;
-}
-
-.christmas-bulb {
-  animation: bulb-glow 2.6s ease-in-out infinite;
-}
-
-.ornament {
-  animation: ornament-sway 7s ease-in-out infinite;
-  transform-origin: top center;
-}
-
-/* Snow resting on the top edge of a word, with a few twinkling crystals. */
-.frost-word {
-  position: relative;
-  display: inline-block;
-}
-
-.frost-word::before {
-  content: "";
-  position: absolute;
-  left: -0.06em;
-  right: -0.06em;
-  top: -0.16em;
-  height: 0.62em;
-  z-index: 2;
-  border-radius: 999px;
-  background: radial-gradient(
-    120% 100% at 50% 0%,
-    #fff 0%,
-    rgba(255, 255, 255, 0.8) 42%,
-    rgba(255, 255, 255, 0) 74%
-  );
-  pointer-events: none;
-}
-
-.frost-word::after {
-  content: "";
-  position: absolute;
-  inset: -0.3em -0.22em -0.18em;
-  z-index: 2;
-  pointer-events: none;
-  background-image: radial-gradient(circle, #fff 0 1.3px, transparent 1.7px),
-    radial-gradient(circle, #fff 0 1px, transparent 1.4px);
-  background-size: 46% 64%, 40% 56%;
-  background-position: 14% 24%, 74% 66%;
-  background-repeat: no-repeat;
-  opacity: 0.9;
-  animation: frost-sparkle 3.6s ease-in-out infinite;
 }
 
 /* A finished progress bar gets a slow gold sheen. */
-@keyframes festive-sweep {
+@keyframes completion-sweep {
   from {
     background-position: -200% 0;
   }
@@ -754,20 +603,19 @@
 }
 
 /* One pass, then it stops: a completion flourish, not a loop. */
-.festive-sheen::after {
+.completion-sheen::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image: linear-gradient(100deg, transparent 25%, hsl(0 0% 100% / 0.5) 50%, transparent 75%);
   background-size: 200% 100%;
-  animation: festive-sweep 1.8s ease-out 0.3s 1 both;
+  animation: completion-sweep 1.8s ease-out 0.3s 1 both;
 }
 
 /*
  * Reduced motion.
  *
- * Every decorative movement in the product stops here: the festive snow, the
- * garland and ornaments, both marquees, the drifting orbs and dots, the small
+ * Every decorative movement in the product stops here: the drifting orbs, the small
  * entrance offsets and the pulse placeholders. Each element is left in its
  * finished state, so nothing vanishes or ends up invisible.
  *
@@ -794,21 +642,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowfall {
-    display: none;
-  }
-
   /*
    * The two marquees are deliberately not listed here: their movement is
    * paused by their own control through animationPlayState, so a visitor can
    * still choose to play one. Killing the animation in CSS would leave a
    * "play" control that does nothing while reporting itself as running.
    */
-  .christmas-garland,
-  .christmas-bulb,
-  .ornament,
-  .frost-word::after,
-  .festive-sheen::after,
+  .completion-sheen::after,
   .animate-drift,
   .animate-float,
   .animate-twinkle,

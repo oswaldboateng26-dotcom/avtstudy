@@ -26,7 +26,7 @@ export default function LessonPath({ topic, rows }) {
           <Link
             to="/lesson/$topicId/$lessonKey"
             params={{ topicId: topic.id, lessonKey: next.key }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[0.8125rem] font-semibold text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-action px-4 py-2 text-[0.8125rem] font-semibold text-action-foreground hover:opacity-90"
           >
             {done ? "Continue" : "Start"} lesson {lessons.findIndex((l) => l.key === next.key) + 1}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -124,7 +124,7 @@ function QualificationsOverview() {
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <Link
             to="/qualifications/a-level"
-            className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-[0.875rem] font-semibold text-ink hover:bg-primary/90"
+            className="inline-flex h-11 items-center justify-center rounded-md bg-action px-5 text-[0.875rem] font-semibold text-action-foreground hover:bg-action/90"
           >
             Browse A Levels
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />

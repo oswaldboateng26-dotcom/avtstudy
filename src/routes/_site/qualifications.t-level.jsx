@@ -171,7 +171,7 @@ function TLevelCatalogue() {
           </p>
           <Link
             to="/register"
-            className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
+            className="mt-4 inline-flex h-10 items-center rounded-md bg-action px-5 text-[0.8125rem] font-semibold text-action-foreground hover:bg-action/90"
           >
             Add a T Level to your account
           </Link>

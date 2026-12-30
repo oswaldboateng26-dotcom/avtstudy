@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2, TreePine } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { LessonSkeleton, LoadErrorState } from "@/components/app/Skeletons";
 
 import { base44 } from "@/api/base44Client";
@@ -14,7 +14,7 @@ import { useActivityTimer } from "@/lib/timer";
 import { findLesson, lessonCompletion, lessonList, nextLesson } from "@/lib/lessons";
 import { topicProgressAfterLesson } from "@/lib/topicProgress";
 import { getTopic } from "@/lib/lesson-fns";
-import { celebrate, celebrateFestive } from "@/lib/celebrate";
+import { celebrate, celebrateUnit } from "@/lib/celebrate";
 import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
 import LessonCheck from "@/components/app/LessonCheck";
@@ -178,7 +178,7 @@ function LessonPage() {
     const unit = lessonCompletion(data.topic, rowsAfter);
     const finishedUnit = unit.total > 0 && unit.done === unit.total;
     setUnitFinished(finishedUnit);
-    if (finishedUnit) celebrateFestive();
+    if (finishedUnit) celebrateUnit();
     else celebrate({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
   };
 
@@ -318,11 +318,11 @@ function LessonPage() {
             {unitFinished && (
               <div className="mt-4 rounded-xl border border-gold/50 bg-primary/10 p-4">
                 <p className="flex items-center gap-2 text-[0.8125rem] font-semibold text-ink">
-                  <TreePine className="h-4 w-4 text-mastery" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-mastery" aria-hidden="true" />
                   Revision unit complete
                 </p>
                 <p className="mt-1 text-[11.5px] leading-relaxed text-slate-700">
-                  Every lesson in {data.topic.title} is finished. Open Progress to see your Christmas badges.
+                  Every lesson in {data.topic.title} is finished. Open Progress to see your unit badges.
                 </p>
               </div>
             )}

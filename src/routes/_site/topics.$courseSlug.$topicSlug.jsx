@@ -211,7 +211,7 @@ function TopicPreviewPage() {
             <div className="mt-4 flex flex-wrap gap-2">
               <Link
                 to="/register"
-                className="inline-flex h-10 items-center gap-1.5 rounded-md bg-primary px-4 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md bg-action px-4 text-[0.8125rem] font-semibold text-action-foreground hover:bg-action/90"
               >
                 {course.open ? "Create an account" : "Register for updates"}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

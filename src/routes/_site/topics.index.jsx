@@ -95,7 +95,7 @@ function PreviewHub() {
           <div className="flex shrink-0 flex-wrap gap-2">
             <Link
               to="/register"
-              className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-[0.8125rem] font-semibold text-ink hover:bg-primary/90"
+              className="inline-flex h-10 items-center rounded-md bg-action px-4 text-[0.8125rem] font-semibold text-action-foreground hover:bg-action/90"
             >
               Create an account
             </Link>

@@ -53,7 +53,7 @@ function MyClassesPage() {
         </div>
         <Link
           to="/join-class"
-          className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-[0.8125rem] font-semibold text-white hover:bg-primary/90"
+          className="inline-flex h-10 items-center justify-center rounded-md bg-action px-5 text-[0.8125rem] font-semibold text-action-foreground hover:bg-action/90"
         >
           Join a class
         </Link>
