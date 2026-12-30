@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, CalendarClock, Clock, ExternalLink, Loader2, ShieldCheck } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { daysUntil, formatDate } from "@/lib/study";
+import { daysUntil, formatDate, formatTime } from "@/lib/study";
 import { ExamStatusBadge, Pill } from "@/components/app/Badges";
 
 export const Route = createFileRoute("/_authed/exams_/$examId")({
@@ -62,7 +62,7 @@ function ExamDetailPage() {
           })
         : "Not yet confirmed",
     },
-    { label: "Start time", value: exam.start_time || "Not published" },
+    { label: "Start time", value: formatTime(exam.start_time) || "Not published" },
     { label: "Duration", value: duration || "Not published" },
     { label: "Series", value: exam.series || "—" },
     { label: "Paper code", value: exam.paper_code || "—" },
@@ -146,7 +146,7 @@ function ExamDetailPage() {
           {exam.start_time && (
             <span className="flex items-center gap-1.5 text-slate-500">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              {exam.start_time}
+              {formatTime(exam.start_time)}
             </span>
           )}
         </div>

@@ -74,6 +74,11 @@ export function formatDate(dateStr, opts) {
   return d.toLocaleDateString("en-GB", opts || { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" });
 }
 
+/** "09:30:00" and "09:30" both read as 09:30. */
+export function formatTime(time) {
+  return (time || "").slice(0, 5);
+}
+
 /** Simplified SM-2 scheduling for flashcard reviews. */
 export function scheduleNext(rating, prev = {}) {
   let ease = typeof prev.ease === "number" ? prev.ease : 2.5;

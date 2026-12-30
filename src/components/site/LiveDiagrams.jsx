@@ -59,21 +59,6 @@ function Orbit() {
   );
 }
 
-function ClockSweep() {
-  return (
-    <div className="relative flex h-40 items-center justify-center" aria-hidden="true">
-      <span className="absolute h-28 w-28 rounded-full border-2 border-border" />
-      <span className="absolute h-28 w-28 animate-spin-slow">
-        <span className="absolute left-1/2 top-1/2 h-1 w-11 origin-left -translate-y-1/2 rounded-full bg-primary" />
-      </span>
-      <span className="absolute h-28 w-28 animate-spin-slow [animation-duration:6s]">
-        <span className="absolute left-1/2 top-1/2 h-0.5 w-7 origin-left -translate-y-1/2 rounded-full bg-ink" />
-      </span>
-      <span className="h-3 w-3 rounded-full bg-ink" />
-    </div>
-  );
-}
-
 function TickingList() {
   return (
     <div className="flex h-40 flex-col justify-center gap-2.5 px-2" aria-hidden="true">
@@ -157,11 +142,6 @@ const SETS = {
     { title: "A whole class in a minute", caption: "Students pick their own specification and start. No imports, no spreadsheet, no setup for the teacher.", art: Orbit },
     { title: "See who needs help", caption: "Topic confidence shows where a class is stuck, so you can reteach the thing that actually failed.", art: RisingBars },
     { title: "Homework that marks itself", caption: "Set practice as homework and every answer is marked with feedback before the next lesson.", art: TickingList },
-  ],
-  student: [
-    { title: "Your week at a glance", caption: "Each bar is a day. Fill the week and the streak keeps growing.", art: StreakBars },
-    { title: "Time left, not time spent", caption: "The countdown runs to your next paper, so the plan is built around what is actually left.", art: ClockSweep },
-    { title: "Confidence per topic", caption: "Topics move from learning to confident as you answer correctly, so you know what to revisit.", art: FocusRings },
   ],
 };
 

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
 import { useCatalogue, useStudy } from "@/hooks/useStudy";
 import { asItems, progressPercent } from "@/lib/study";
+import { filterBySpecialism } from "@/lib/specialisms";
 import { saveEnrolments } from "@/lib/enrolments";
 import SubjectCard from "@/components/app/SubjectCard";
 import SpecPicker from "@/components/app/SpecPicker";
@@ -30,7 +31,7 @@ function MyQualificationsPage() {
   const queryClient = useQueryClient();
 
   const [editing, setEditing] = useState(false);
-  const [type, setType] = useState("a_level");
+  const [type, setType] = useState("t_level");
   const [saving, setSaving] = useState(false);
   const [restoring, setRestoring] = useState(null);
   const [selections, setSelections] = useState([]);
@@ -41,11 +42,12 @@ function MyQualificationsPage() {
     queryKey: ["my-subjects", user?.id, specIds.join(",")],
     enabled: !!user && enrolments.length > 0,
     queryFn: async () => {
-      const [topicPage, progressPage] = await Promise.all([
-        base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { limit: 400 }),
+      const [specPage, topicPage, progressPage] = await Promise.all([
+        base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 50 }),
+        base44.entities.Topic.filter({ specification_id: { $in: specIds }, status: "published" }, { limit: 400 }),
         base44.entities.TopicProgress.filter({ user_id: user.id }, { limit: 500 }),
       ]);
-      const topics = asItems(topicPage);
+      const topics = filterBySpecialism(asItems(topicPage), asItems(specPage), enrolments);
       const progress = asItems(progressPage);
       const byTopic = {};
       progress.forEach((p) => {

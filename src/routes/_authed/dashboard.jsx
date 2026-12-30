@@ -1,503 +1,265 @@
-import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, Layers, Sparkles, Target, Timer } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
-import { useAuth } from "@/lib/AuthContext";
-import { motion } from "framer-motion";
-import { asItems, currentStreak, progressPercent, todayISO } from "@/lib/study";
+import { addDaysISO, asItems, currentStreak, progressPercent, todayISO } from "@/lib/study";
+import { isSpecSelectable } from "@/lib/catalogue";
+import { filterBySpecialism } from "@/lib/specialisms";
+import { lessonCompletion } from "@/lib/lessons";
+import { buildNextSteps } from "@/lib/nextSteps";
 import { celebrate, celebrateBig } from "@/lib/celebrate";
-import LiveDiagramStrip from "@/components/site/LiveDiagrams";
-import { ACTIVITY_HREF, buildPlan } from "@/lib/plan";
-import { logStudy } from "@/lib/session";
+import { logStudy, XP_PER_LEVEL } from "@/lib/session";
 import { getDashboardTopics } from "@/lib/dashboard-fns";
-import ExamCard from "@/components/app/ExamCard";
-import SubjectCard from "@/components/app/SubjectCard";
 import PlanTaskList from "@/components/app/PlanTaskList";
-import EmptyState from "@/components/app/EmptyState";
-import HeroStats from "@/components/app/dashboard/HeroStats";
+import NextUp from "@/components/app/dashboard/NextUp";
+import WeekPanel from "@/components/app/dashboard/WeekPanel";
+import StudyTools from "@/components/app/dashboard/StudyTools";
+import CourseList from "@/components/app/dashboard/CourseList";
+import ExamList from "@/components/app/dashboard/ExamList";
+import NoCourse from "@/components/app/dashboard/NoCourse";
 import { DashboardSkeleton, LoadErrorState } from "@/components/app/Skeletons";
-import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authed/dashboard")({
+  head: () => ({ meta: [{ title: "Dashboard — AVT Study" }] }),
   component: DashboardPage,
 });
 
-const MESSAGES = [
-  "Three focused sessions beat one long one.",
-  "Retrieving an answer is what makes it stick — not rereading it.",
-  "Start with the topic you least want to open.",
-  "A short session today keeps tomorrow's review easy.",
-  "You do not need to finish everything. You need to start something.",
-];
+const sum = (rows, field) => rows.reduce((total, row) => total + (row[field] || 0), 0);
 
-// December only, and about the work rather than the decorations.
 function DashboardPage() {
-  const { user, profile, enrolments, isLoading } = useStudy();
+  const { user, profile, enrolments, isLoading, isError, refetch: refetchStudy } = useStudy();
   const queryClient = useQueryClient();
   const fetchDashboardTopics = useServerFn(getDashboardTopics);
-  const [plan, setPlan] = useState([]);
-  const planInit = useRef(false);
 
   const specIds = enrolments.map((e) => e.specification_id);
-  const specKey = specIds.join(",");
+  const queryKey = ["dashboard", user?.id, specIds.join(",")];
 
-  const { data, isLoading: dataLoading, isError: dataError, refetch: refetchDashboard } = useQuery({
-    queryKey: ["dashboard", user?.id, specKey],
+  const { data, isLoading: dataLoading, refetch } = useQuery({
+    queryKey,
     enabled: !!user && enrolments.length > 0,
     queryFn: async () => {
-      // Topics arrive projected to the six fields this page reads: the lesson
-      // bodies and notes on each record are ~95% of its weight and are never
-      // touched here. Filter, limit and order are unchanged.
-      const [topics, progressPage, sessionPage, examPage, planPage] = await Promise.all([
+      const mine = { user_id: user.id };
+      const [topics, specs, progress, lessons, recent, minutes, exams, plan] = await Promise.all([
         fetchDashboardTopics({ data: { specificationIds: specIds } }),
-        base44.entities.TopicProgress.filter({ user_id: user.id }, { limit: 500 }),
-        base44.entities.StudySession.filter({ user_id: user.id }, { sort: "-created_date", limit: 200 }),
+        base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 50 }),
+        base44.entities.TopicProgress.filter(mine, { limit: 500 }),
+        base44.entities.LessonProgress.filter(mine, { limit: 500 }),
+        base44.entities.StudySession.filter({ ...mine, session_date: { $gte: addDaysISO(-6) } }, { limit: 500 }),
+        base44.entities.StudySession.aggregate({ query: mine, sum: ["minutes"] }),
         base44.entities.ExamEntry.filter({ specification_id: { $in: specIds } }, { limit: 100 }),
-        base44.entities.PlanItem.filter({ user_id: user.id, plan_date: todayISO() }, { limit: 20 }),
+        base44.entities.PlanItem.filter({ ...mine, plan_date: todayISO() }, { limit: 20 }),
       ]);
-
-      const progress = asItems(progressPage);
-      const sessions = asItems(sessionPage);
-      const exams = asItems(examPage);
-      const planItems = asItems(planPage);
-
-      const progressByTopic = {};
-      progress.forEach((p) => {
-        progressByTopic[p.topic_id] = p;
-      });
-
-      const statsByEnrolment = {};
-      enrolments.forEach((e) => {
-        const list = topics.filter((t) => t.specification_id === e.specification_id);
-        const studied = list.filter((t) => {
-          const p = progressByTopic[t.id];
-          return p && p.status && p.status !== "not_started";
-        }).length;
-        statsByEnrolment[e.id] = {
-          total: list.length,
-          studied,
-          remaining: Math.max(0, list.length - studied),
-          percent: progressPercent(studied, list.length),
-        };
-      });
-
-      const minutes = sessions.reduce((sum, s) => sum + (s.minutes || 0), 0);
-      const cards = progress.reduce((sum, p) => sum + (p.cards_reviewed || 0), 0);
-      const attempted = progress.reduce((sum, p) => sum + (p.questions_attempted || 0), 0);
-      const correct = progress.reduce((sum, p) => sum + (p.questions_correct || 0), 0);
-      const studiedTotal = Object.values(statsByEnrolment).reduce((sum, s) => sum + s.studied, 0);
-
-      const week = [];
-      for (let i = 6; i >= 0; i -= 1) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        const key = d.toISOString().slice(0, 10);
-        week.push({
-          date: key,
-          label: d.toLocaleDateString("en-GB", { weekday: "narrow", timeZone: "Europe/London" }),
-          minutes: sessions.filter((s) => s.session_date === key).reduce((sum, s) => sum + (s.minutes || 0), 0),
-        });
-      }
-
       return {
         topics,
-        progress,
-        exams,
-        planItems,
-        statsByEnrolment,
-        stats: {
-          minutes,
-          studied: studiedTotal,
-          cards,
-          attempted,
-          accuracy: attempted ? Math.round((correct / attempted) * 100) : null,
-          week,
-        },
+        specs: asItems(specs),
+        progress: asItems(progress),
+        lessons: asItems(lessons),
+        recent: asItems(recent),
+        minutes: minutes.rows[0]?.sum_minutes || 0,
+        exams: asItems(exams),
+        plan: asItems(plan),
       };
     },
   });
 
-  // The plan belongs to the student: the dashboard shows what they planned in
-  // the planner, and never writes tasks on their behalf.
-  useEffect(() => {
-    if (!data || planInit.current) return;
-    planInit.current = true;
-    setPlan(data.planItems);
-  }, [data]);
-
-  const upcoming = useMemo(() => {
-    const list = data?.exams || [];
-    const withDate = list.filter((e) => e.exam_date).sort((a, b) => a.exam_date.localeCompare(b.exam_date));
-    const without = list.filter((e) => !e.exam_date);
-    return [...withDate, ...without].slice(0, 3);
-  }, [data]);
-
-  // "Start with" — the first things to do, drawn from this student's own
-  // specifications and progress: overdue reviews, weak topics, then new material.
-  const starters = useMemo(() => {
-    if (!data?.topics?.length) return [];
-    let built = [];
-    try {
-      built = buildPlan({
-        enrolments,
-        topics: data.topics,
-        progress: data.progress || [],
-        dailyMinutes: profile?.daily_minutes || 30,
-      }).filter((s) => s && s.topic_id && ACTIVITY_HREF[s.activity]);
-    } catch {
-      built = [];
-    }
-    if (built.length) return built.slice(0, 3);
-
-    // Never leave the student without a way in: fall back to the first topic of
-    // each of their courses.
-    const seen = new Set();
-    return data.topics
-      .filter((t) => {
-        if (seen.has(t.specification_id)) return false;
-        seen.add(t.specification_id);
-        return true;
-      })
-      .slice(0, 3)
-      .map((t) => {
-        const enrolment = enrolments.find((e) => e.specification_id === t.specification_id);
-        return {
-          topic_id: t.id,
-          enrolment_id: enrolment?.id || "",
-          subject_name: enrolment?.subject_name || t.component_name || "Your course",
-          topic_title: t.title,
-          activity: "learn",
-          reason: "Start this topic",
-          minutes: 15,
-        };
-      });
-  }, [data, enrolments, profile?.daily_minutes]);
-
-  const lastStudied = useMemo(() => {
-    if (!data?.topics) return null;
-    const withTopic = enrolments.find((e) => e.last_topic_id);
-    if (!withTopic) return null;
-    const topic = data.topics.find((t) => t.id === withTopic.last_topic_id);
-    if (!topic) return null;
-    return { enrolment: withTopic, topic };
-  }, [enrolments, data]);
+  const setDone = (id, done) =>
+    queryClient.setQueryData(queryKey, (old) => ({
+      ...old,
+      plan: old.plan.map((item) => (item.id === id ? { ...item, done } : item)),
+    }));
 
   const togglePlan = async (item) => {
-    const next = !item.done;
-    setPlan((p) => p.map((i) => (i.id === item.id ? { ...i, done: next } : i)));
-    await base44.entities.PlanItem.update(item.id, { done: next });
-    if (next) {
-      await logStudy({
-        userId: user.id,
-        profile,
-        enrolment: enrolments.find((e) => e.id === item.enrolment_id),
-        topic: { id: item.topic_id },
-        activity: item.activity,
-        minutes: item.minutes,
-      });
-      queryClient.invalidateQueries({ queryKey: ["study"] });
-      celebrate({ particleCount: 50, spread: 62, origin: { y: 0.7 } });
+    const done = !item.done;
+    setDone(item.id, done);
+    try {
+      await base44.entities.PlanItem.update(item.id, { done });
+    } catch (error) {
+      setDone(item.id, item.done);
+      throw error;
     }
+    if (!done) return;
+
+    if (data.plan.every((other) => other.id === item.id || other.done)) celebrateBig();
+    else celebrate({ particleCount: 50, spread: 62, origin: { y: 0.7 } });
+
+    // Zero minutes, as in the planner: study time only ever comes from the timer
+    // on the activity itself, never from a task's planned length.
+    await logStudy({
+      userId: user.id,
+      enrolment: enrolments.find((e) => e.id === item.enrolment_id),
+      topic: { id: item.topic_id },
+      activity: item.activity,
+      minutes: 0,
+    });
+    queryClient.invalidateQueries({ queryKey: ["study"] });
   };
 
-  // Every ticked task gets a small burst; finishing the whole plan gets the big one.
-  const planComplete = plan.length > 0 && plan.every((item) => item.done);
-  const celebrated = useRef(false);
-  useEffect(() => {
-    if (!planComplete || celebrated.current) return;
-    celebrated.current = true;
-    celebrateBig();
-  }, [planComplete]);
-
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  const name = profile?.first_name || (user?.full_name || "").split(" ")[0] || "there";
-  const message = MESSAGES[new Date().getDate() % MESSAGES.length];
-
-  if (isLoading) {
-    return <DashboardSkeleton />;
-  }
-
-  if (!enrolments.length) {
-    return (
-      <div className="mx-auto max-w-xl py-10">
-        <EmptyState
-          icon={Target}
-          title="Add your first qualification"
-          body="Choose your subject, exam board and specification, and your dashboard fills with the right topics and papers."
-          actionLabel="Add my subjects"
-          actionTo="/my-qualifications"
-        />
-      </div>
-    );
-  }
-
-  if (dataLoading) {
-    return <DashboardSkeleton />;
-  }
+  if (isLoading || dataLoading) return <DashboardSkeleton />;
 
   // A failed request must never look like an empty dashboard.
-  if (dataError || !data) {
+  if (isError || (enrolments.length > 0 && !data)) {
     return (
       <LoadErrorState
         title="We could not load your dashboard"
         message="Your progress and plan are safe. This was a problem reading them just now."
-        onRetry={() => refetchDashboard()}
+        onRetry={() => (isError ? refetchStudy() : refetch())}
       />
     );
   }
 
-  const statsByEnrolment = data?.statsByEnrolment || {};
-  const weekBars = data?.stats?.week || [];
-  const maxMinutes = Math.max(1, ...weekBars.map((d) => d.minutes));
-  const streak = currentStreak(profile);
+  const name = profile?.first_name || (user?.full_name || "").split(" ")[0] || "there";
+  if (!enrolments.length) return <NoCourse name={name} />;
+
+  const { progress, lessons } = data;
+  const topics = filterBySpecialism(data.topics, data.specs, enrolments);
+  const today = todayISO();
+
+  const courses = enrolments.map((enrolment) => {
+    const spec = data.specs.find((s) => s.id === enrolment.specification_id);
+    const list = topics.filter((t) => t.specification_id === enrolment.specification_id);
+    const completed = list.filter((t) => {
+      const { done, total } = lessonCompletion(t, lessons.filter((r) => r.topic_id === t.id));
+      return total > 0 && done === total;
+    }).length;
+    const started = list.filter((t) => progress.some((p) => p.topic_id === t.id && p.status && p.status !== "not_started"));
+    return {
+      enrolment,
+      spec,
+      open: isSpecSelectable(spec),
+      total: list.length,
+      started: started.length,
+      completed,
+      percent: progressPercent(completed, list.length),
+    };
+  });
+
+  const openCourses = courses.filter((c) => c.open);
+  const openEnrolments = openCourses.map((c) => c.enrolment);
+  const openTopics = topics.filter((t) => openEnrolments.some((e) => e.specification_id === t.specification_id));
+  const [next, ...later] = buildNextSteps({
+    enrolments: openEnrolments,
+    topics: openTopics,
+    progress,
+    lessonRows: lessons,
+  });
+  const dueTopics = progress.filter(
+    (p) => p.review_due && p.review_due <= today && openTopics.some((t) => t.id === p.topic_id),
+  ).length;
+
+  const exams = [
+    ...data.exams.filter((e) => e.exam_date >= today && e.exam_date).sort((a, b) => a.exam_date.localeCompare(b.exam_date)),
+    ...data.exams.filter((e) => !e.exam_date),
+  ].slice(0, 4);
+
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const date = addDaysISO(i - 6);
+    return {
+      date,
+      name: new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }),
+      minutes: Math.round(sum(data.recent.filter((s) => s.session_date === date), "minutes")),
+    };
+  });
+
+  const attempted = sum(progress, "questions_attempted");
+  const isNew = !progress.length && !lessons.length && !data.minutes;
+  const xp = profile?.xp || 0;
+  const totals = [
+    { label: "Study time", value: `${Math.round(data.minutes)} min` },
+    { label: "Lessons completed", value: new Set(lessons.filter((l) => l.status === "completed").map((l) => `${l.topic_id}:${l.lesson_key}`)).size },
+    { label: "Cards reviewed", value: sum(progress, "cards_reviewed") },
+    { label: "Questions correct", value: attempted ? `${sum(progress, "questions_correct")} of ${attempted}` : "None yet" },
+    { label: `Level ${Math.floor(xp / XP_PER_LEVEL) + 1}`, value: `${xp} XP` },
+  ];
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="order-1 overflow-hidden rounded-2xl border border-slate-200">
-        <div className="relative overflow-hidden bg-slate-900 px-6 py-7 sm:px-8">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary" aria-hidden="true" />
-          {/*
-            * The same two drifting glows, drawn as radial gradients instead of a
-            * 64px blur filter. A blurred layer has to be re-rasterised as it
-            * moves; a gradient is simply painted, so the drift costs nothing on
-            * a low-powered phone and the panel looks the same.
-            */}
-          <div
-            className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 animate-drift rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.22),transparent_70%)]"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-24 left-1/3 h-44 w-44 animate-float rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.12),transparent_70%)]"
-            aria-hidden="true"
-          />
-          <div className="relative flex flex-wrap items-start justify-between gap-4">
-            <div className="animate-rise">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" })}
-              </p>
-              <h1 className="mt-1 font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight text-white">
-                {greeting}, {name}
-              </h1>
-              <p className="mt-1.5 max-w-md text-[0.875rem] text-slate-300">{message}</p>
-            </div>
-            <Link
-              to="/progress"
-              aria-label="Open your full progress: XP, level, streak and study time"
-              className="block rounded-2xl transition-transform hover:-translate-y-0.5"
-            >
-              <HeroStats
-                xp={profile?.xp || 0}
-                streak={streak}
-                minutesToday={weekBars[weekBars.length - 1]?.minutes || 0}
-                goal={profile?.daily_minutes || 30}
-                week={weekBars}
-              />
-            </Link>
-          </div>
-        </div>
-      </section>
+    <div className="space-y-8 lg:space-y-10">
+      <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink">
+        {isNew ? `Welcome, ${name}` : `${greeting}, ${name}`}
+      </h1>
 
-      {/* Decoration: moved to the end on a phone so the study actions come first.
-          Deferred as well, so the dozen animations inside it do no work while it
-          is below the fold. */}
-      <section className="defer-render order-5 lg:order-2">
-        <LiveDiagramStrip variant="student" />
-      </section>
+      <div className="grid gap-5 md:grid-cols-[1.7fr_1fr]">
+        <NextUp step={next} isNew={isNew} hasOpenCourse={openCourses.length > 0} />
+        <WeekPanel streak={currentStreak(profile)} goal={profile?.daily_minutes || 30} week={week} />
+      </div>
 
-      {starters.length > 0 && (
-        <section className="order-2 rounded-lg border border-border bg-card p-5 lg:order-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-[1.0625rem] font-semibold text-ink">Start with</h2>
-            <span className="text-[11px] font-medium text-slate-600">
-              Chosen from your specifications and your progress so far
-            </span>
-          </div>
-          <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            {starters.map((s, i) => (
-              <Link
-                key={s.topic_id + s.activity}
-                {...ACTIVITY_HREF[s.activity](s.enrolment_id, s.topic_id)}
-                style={{ animationDelay: `${i * 80}ms` }}
-                className="group animate-rise rounded-md border border-border bg-surface/70 p-3 transition-all hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_40px_-28px_rgba(33,31,24,0.35)]"
-              >
-                <p className="label-meta">{s.subject_name}</p>
-                <p className="mt-1 text-[0.8125rem] font-semibold leading-snug text-ink">{s.topic_title}</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                  {s.reason} · {s.minutes} min
-                </p>
-                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-ink">
-                  Start
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
+      {openCourses.length > 0 && (
+        <StudyTools enrolmentId={(next?.enrolment || openEnrolments[0]).id} dueTopics={dueTopics} />
       )}
 
-      {/*
-        * On a phone the four cards stack in the order a student needs them —
-        * continue, today's plan, exams, subjects. `contents` removes the two
-        * column wrappers from the mobile flow only, and `lg:block` puts them
-        * back from lg up, so the desktop two-column layout is unchanged.
-        */}
-      <div className="order-3 grid gap-5 lg:order-4 lg:grid-cols-12">
-        <section className="contents lg:block lg:col-span-7 lg:space-y-5">
-          <div className="order-1 rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[1.0625rem] font-semibold text-slate-900">Continue revising</h2>
-              <Link to="/my-qualifications" className="text-[11.5px] font-semibold text-primary hover:underline">
-                All subjects
+      <div className="grid gap-10 md:grid-cols-[1.7fr_1fr] lg:gap-14">
+        <div className="min-w-0 space-y-10">
+          <CourseList courses={courses} />
+
+          {later.length > 0 && (
+            <section aria-labelledby="after-that">
+              <h2 id="after-that" className="text-[1.25rem] font-semibold tracking-[-0.02em] text-ink">
+                After that
+              </h2>
+              <ul className="mt-4 border-t border-border">
+                {later.map((step) => (
+                  <li key={step.key} className="border-b border-border">
+                    <Link {...step.link} className="group flex items-center justify-between gap-4 py-4">
+                      <span className="min-w-0">
+                        <span className="block text-[0.9375rem] font-semibold leading-snug text-ink underline-offset-4 group-hover:underline">
+                          {step.topic.title}
+                        </span>
+                        <span className="mt-1 block text-[0.8125rem] leading-relaxed text-slate-600">
+                          {step.action} · {step.reason}
+                        </span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <div className="min-w-0 space-y-10">
+          <section aria-labelledby="todays-plan">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 id="todays-plan" className="text-[1.0625rem] font-semibold text-ink">
+                Today&apos;s plan
+              </h2>
+              <Link to="/planner" className="text-[0.8125rem] font-semibold text-ink underline-offset-4 hover:underline">
+                {data.plan.length ? "Open planner" : "Plan my week"}
               </Link>
             </div>
-
-            {lastStudied ? (
-              <div className="mt-4">
-                <div className="flex items-center gap-1.5">
-                  <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
-                    {lastStudied.enrolment.awarding_body}
-                    {lastStudied.enrolment.spec_code ? ` ${lastStudied.enrolment.spec_code}` : ""}
-                  </span>
-                  <span className="text-[11px] text-slate-500">{lastStudied.enrolment.subject_name}</span>
-                </div>
-                <p className="mt-2 text-[1.0625rem] font-semibold text-slate-900">{lastStudied.topic.title}</p>
-                <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-slate-600">{lastStudied.topic.summary}</p>
-                {/* Stacked and full-width on a phone, so the two main actions are
-                    easy to hit and never sit cramped side by side. */}
-                <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:gap-2">
-                  <Button asChild className="h-11 w-full rounded-full px-5 text-[0.875rem] font-semibold sm:h-9 sm:w-auto sm:text-[0.8125rem]">
-                    <Link to="/topics/$topicId" params={{ topicId: lastStudied.topic.id }}>
-                      Resume topic
-                      <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline" className="h-11 w-full rounded-full px-5 text-[0.875rem] font-semibold sm:h-9 sm:w-auto sm:text-[0.8125rem]">
-                    <Link to="/flashcards" search={{ enrolment: lastStudied.enrolment.id, topic: lastStudied.topic.id }}>
-                      Active recall
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <p className="mt-4 rounded-xl bg-slate-50 p-4 text-[0.8125rem] text-slate-600">
-                Open a subject and start a topic — it will appear here so you can pick up where you left off.
-              </p>
-            )}
-          </div>
-
-          <div className="order-4">
-            <h2 className="text-[1.0625rem] font-semibold text-slate-900">Your subjects</h2>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {enrolments.map((e) => (
-                <SubjectCard key={e.id} enrolment={e} stats={statsByEnrolment[e.id]} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="contents lg:block lg:col-span-5 lg:space-y-5">
-          <div className="order-3 rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[1.0625rem] font-semibold text-slate-900">Upcoming exams</h2>
-              <Link to="/exams" className="text-[11.5px] font-semibold text-primary hover:underline">
-                Timetable
-              </Link>
-            </div>
-            <div className="mt-3 space-y-2">
-              {upcoming.length ? (
-                upcoming.map((exam) => <ExamCard key={exam.id} exam={exam} showSubject />)
+            <div className="mt-3">
+              {data.plan.length ? (
+                <PlanTaskList items={data.plan} onToggle={togglePlan} />
               ) : (
-                <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-[0.8125rem] text-slate-600">
-                  No exam entries have been recorded for your specifications yet. They appear here once an official timetable
-                  entry is added.
+                <p className="border-t border-border pt-3 text-[0.8125rem] leading-relaxed text-slate-600">
+                  Nothing planned for today. Add tasks in the planner and tick them off here.
                 </p>
               )}
             </div>
-          </div>
-
-          <div className="order-2 rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[1.0625rem] font-semibold text-slate-900">Today&apos;s plan</h2>
-              <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                <Timer className="h-3.5 w-3.5" aria-hidden="true" />
-                {plan.reduce((s, p) => s + (p.minutes || 0), 0)} min
-              </span>
-            </div>
-            <div className="mt-3">
-              <PlanTaskList items={plan} onToggle={togglePlan} emptyMessage="Nothing planned for today. Plan your week whenever you like." />
-            </div>
-            <Link to="/planner" className="mt-3 inline-block text-[11.5px] font-semibold text-primary hover:underline">
-              Open the planner
-            </Link>
-          </div>
-        </section>
+          </section>
+          <ExamList exams={exams} />
+        </div>
       </div>
 
-      <section className="order-4 rounded-2xl border border-slate-200 bg-white p-5 lg:order-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[1.0625rem] font-semibold text-slate-900">Progress overview</h2>
-          <Link to="/progress" className="text-[11.5px] font-semibold text-primary hover:underline">
-            Full progress
-          </Link>
-        </div>
-
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {[
-            { label: "Revision time", value: `${data?.stats?.minutes || 0} min`, icon: Timer },
-            { label: "Topics studied", value: data?.stats?.studied || 0, icon: Target },
-            { label: "Cards reviewed", value: data?.stats?.cards || 0, icon: Layers },
-            { label: "Questions done", value: data?.stats?.attempted || 0, icon: Sparkles },
-            { label: "Accuracy", value: data?.stats?.accuracy == null ? "—" : `${data.stats.accuracy}%`, icon: Target },
-          ].map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={s.label}
-                style={{ animationDelay: `${i * 60}ms` }}
-                className="animate-rise rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_40px_-30px_rgba(33,31,24,0.45)]"
-              >
-                <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                <p className="mt-2 font-display text-xl font-semibold text-slate-900">{s.value}</p>
-                <p className="text-[12px] text-slate-600">{s.label}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-5">
-          <p className="label-meta">This week</p>
-          {/* One accessible summary for the whole week, so the chart is not read
-              out bar by bar and its meaning does not depend on seeing colour. */}
-          <div
-            className="mt-2 flex items-end gap-2"
-            role="img"
-            aria-label={`Study minutes this week: ${weekBars.map((d) => `${d.label} ${d.minutes}`).join(", ")}`}
-          >
-            {weekBars.map((d) => (
-              <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
-                <div className="flex h-16 w-full items-end overflow-hidden rounded-md bg-slate-100">
-                  <motion.div
-                    initial={{ height: 0 }}
-                    animate={{ height: `${Math.round((d.minutes / maxMinutes) * 100)}%` }}
-                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full rounded-t-md bg-gradient-to-t from-primary/50 via-primary/80 to-primary"
-                    title={`${d.minutes} minutes`}
-                  />
-                </div>
-                <span className="text-[12px] text-slate-600">{d.label}</span>
+      {!isNew && (
+        <section aria-labelledby="so-far" className="border-t border-border pt-6">
+          <h2 id="so-far" className="text-[1.0625rem] font-semibold text-ink">
+            Your record so far
+          </h2>
+          <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+            {totals.map((item) => (
+              <div key={item.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-[0.8125rem] text-slate-600">{item.label}</dt>
+                <dd className="text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] text-ink">{item.value}</dd>
               </div>
             ))}
-          </div>
-        </div>
-
-        <p className="mt-4 text-[11px] text-slate-500">
-          Progress percentages describe how much of the specification you have studied. They are not a predicted grade.
-        </p>
-      </section>
+          </dl>
+        </section>
+      )}
     </div>
   );
 }

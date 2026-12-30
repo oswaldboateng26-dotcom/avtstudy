@@ -64,7 +64,7 @@ export default function AppShell() {
         <div className="mx-3 mb-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
           <div className="flex items-center gap-2">
             <Flame className="h-4 w-4 text-amber-500" aria-hidden="true" />
-            <p className="text-sm font-semibold text-slate-900">{currentStreak(profile)} day streak</p>
+            <p className="text-sm font-semibold text-slate-900">{currentStreak(profile) ? `${currentStreak(profile)}-day streak` : "No current streak"}</p>
           </div>
           <p className="mt-0.5 text-[11px] text-slate-500">{profile?.xp || 0} XP earned</p>
         </div>
@@ -119,9 +119,11 @@ export default function AppShell() {
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" })}
             </p>
-            <p className="text-[0.9375rem] font-semibold text-slate-900">
-              {profile?.first_name ? `Hi, ${profile.first_name}` : user?.full_name || "Student"}
-            </p>
+            {pathname !== "/dashboard" && (
+              <p className="text-[0.9375rem] font-semibold text-slate-900">
+                {profile?.first_name ? `Hi, ${profile.first_name}` : user?.full_name || "Student"}
+              </p>
+            )}
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle className="hidden sm:inline-flex" />

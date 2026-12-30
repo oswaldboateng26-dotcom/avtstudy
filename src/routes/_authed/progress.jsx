@@ -7,6 +7,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, currentStreak, formatDate, progressPercent } from "@/lib/study";
+import { filterBySpecialism } from "@/lib/specialisms";
 import ProgressBar from "@/components/app/ProgressBar";
 import UnitBadges from "@/components/app/UnitBadges";
 import { UNIT_BADGES, completedUnits } from "@/lib/unitBadges";
@@ -35,15 +36,16 @@ function ProgressPage() {
     queryKey: ["progress", user?.id, specKey],
     enabled: !!user && enrolments.length > 0,
     queryFn: async () => {
-      const [topicPage, progressPage, sessionPage, achievementPage, lessonPage] = await Promise.all([
-        base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { limit: 400 }),
+      const [specPage, topicPage, progressPage, sessionPage, achievementPage, lessonPage] = await Promise.all([
+        base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 50 }),
+        base44.entities.Topic.filter({ specification_id: { $in: specIds }, status: "published" }, { limit: 400 }),
         base44.entities.TopicProgress.filter({ user_id: user.id }, { limit: 500 }),
         base44.entities.StudySession.filter({ user_id: user.id }, { sort: "-created_date", limit: 300 }),
         base44.entities.Achievement.filter({ user_id: user.id }, { limit: 50 }),
         base44.entities.LessonProgress.filter({ user_id: user.id }, { limit: 500 }),
       ]);
       return {
-        topics: asItems(topicPage),
+        topics: filterBySpecialism(asItems(topicPage), asItems(specPage), enrolments),
         progress: asItems(progressPage),
         sessions: asItems(sessionPage),
         achievements: asItems(achievementPage),

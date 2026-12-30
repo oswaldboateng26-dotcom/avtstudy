@@ -35,44 +35,24 @@ function Shell({ label, children }) {
   );
 }
 
-/** Mirrors the dashboard: greeting panel, three starters, then two cards. */
+/** Mirrors the dashboard: greeting, next step beside the week, tools, then lists. */
 export function DashboardSkeleton() {
   return (
     <Shell label="Loading your dashboard">
-      <div className="rounded-2xl border border-slate-200 bg-ink p-6 sm:px-8">
-        <SkeletonBlock className="h-3 w-32 bg-white/20" />
-        <SkeletonBlock className="mt-3 h-7 w-2/3 max-w-xs bg-white/25" />
-        <SkeletonBlock className="mt-2.5 h-4 w-1/2 max-w-sm bg-white/15" />
-        <div className="mt-6 flex flex-wrap gap-2">
-          <SkeletonBlock className="h-16 w-40 rounded-xl bg-white/15" />
-          <SkeletonBlock className="h-16 w-20 rounded-xl bg-white/15" />
-          <SkeletonBlock className="h-16 w-24 rounded-xl bg-white/15" />
+      <SkeletonBlock className="h-10 w-72 max-w-full" />
+      <div className="grid gap-5 md:grid-cols-[1.7fr_1fr]">
+        <div className="rounded-xl bg-ink p-6 sm:p-8">
+          <SkeletonBlock className="h-4 w-24 bg-white/20" />
+          <SkeletonBlock className="mt-4 h-8 w-4/5 bg-white/25" />
+          <SkeletonBlock className="mt-4 h-4 w-2/3 bg-white/15" />
+          <SkeletonBlock className="mt-16 h-11 w-52 max-w-full bg-white/20" />
         </div>
+        <SkeletonBlock className="h-72 rounded-xl" />
       </div>
-
-      <div className="grid gap-2 sm:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="rounded-md border border-border bg-card p-3">
-            <SkeletonBlock className="h-3 w-20" />
-            <SkeletonBlock className="mt-2 h-4 w-4/5" />
-            <SkeletonBlock className="mt-1.5 h-3 w-1/2" />
-          </div>
-        ))}
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-2">
-        {[0, 1].map((i) => (
-          <div key={i} className="rounded-2xl border border-slate-200 bg-card p-5">
-            <SkeletonBlock className="h-4 w-40" />
-            <SkeletonBlock className="mt-4 h-5 w-3/4" />
-            <SkeletonBlock className="mt-2 h-3.5 w-full" />
-            <SkeletonBlock className="mt-1.5 h-3.5 w-2/3" />
-            <div className="mt-5 flex flex-wrap gap-2">
-              <SkeletonBlock className="h-10 w-32 rounded-full" />
-              <SkeletonBlock className="h-10 w-28 rounded-full" />
-            </div>
-          </div>
-        ))}
+      <SkeletonBlock className="h-16" />
+      <div className="grid gap-10 md:grid-cols-[1.7fr_1fr]">
+        <SkeletonBlock className="h-48" />
+        <SkeletonBlock className="h-48" />
       </div>
     </Shell>
   );

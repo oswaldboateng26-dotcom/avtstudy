@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarClock, Clock } from "lucide-react";
 import { ExamStatusBadge, Pill } from "@/components/app/Badges";
-import { daysUntil, formatDate } from "@/lib/study";
+import { daysUntil, formatDate, formatTime } from "@/lib/study";
 
 export default function ExamCard({ exam, showSubject = true }) {
   const days = daysUntil(exam.exam_date);
@@ -39,7 +39,7 @@ export default function ExamCard({ exam, showSubject = true }) {
         {exam.start_time && (
           <span className="flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            {exam.start_time}
+            {formatTime(exam.start_time)}
             {exam.duration_minutes ? ` · ${Math.floor(exam.duration_minutes / 60)}h ${exam.duration_minutes % 60 ? `${exam.duration_minutes % 60}m` : ""}` : ""}
           </span>
         )}

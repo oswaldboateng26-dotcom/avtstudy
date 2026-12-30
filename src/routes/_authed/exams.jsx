@@ -6,7 +6,7 @@ import { CalendarClock, ExternalLink, Loader2, RefreshCw } from "lucide-react";
 import { ExamListSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
-import { asItems, daysUntil, formatDate } from "@/lib/study";
+import { asItems, daysUntil, formatDate, formatTime } from "@/lib/study";
 import { syncExamDates } from "@/lib/exam-sync";
 import { timetableSources } from "@/lib/examSources";
 import ExamCard from "@/components/app/ExamCard";
@@ -133,7 +133,7 @@ function ExamsPage() {
               </p>
               <p className="mt-1 text-[0.8125rem] text-slate-300">
                 {formatDate(next.exam_date)}
-                {next.start_time ? ` · ${next.start_time}` : ""} · {next.awarding_body}
+                {next.start_time ? ` · ${formatTime(next.start_time)}` : ""} · {next.awarding_body}
                 {next.spec_code ? ` ${next.spec_code}` : ""}
               </p>
             </div>

@@ -26,7 +26,7 @@ function SubjectPage() {
       const specId = enrolment.specification_id;
       const [componentPage, topicPage, progressPage, examPage, resourcePage, specification] = await Promise.all([
         base44.entities.SpecComponent.filter({ specification_id: specId }, { sort: "sort_order", limit: 40 }),
-        base44.entities.Topic.filter({ specification_id: specId }, { sort: "sort_order", limit: 400 }),
+        base44.entities.Topic.filter({ specification_id: specId, status: "published" }, { sort: "sort_order", limit: 400 }),
         base44.entities.TopicProgress.filter({ enrolment_id: enrolmentId }, { limit: 400 }),
         base44.entities.ExamEntry.filter({ specification_id: specId }, { sort: "sort_order", limit: 40 }),
         base44.entities.OfficialResource.filter({ specification_id: specId }, { limit: 40 }),

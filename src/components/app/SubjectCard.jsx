@@ -13,7 +13,7 @@ export default function SubjectCard({ enrolment, stats }) {
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="truncate text-[1.0625rem] font-semibold text-slate-900">{enrolment.subject_name}</h3>
+          <h3 className="text-[1.0625rem] font-semibold text-slate-900">{enrolment.subject_name}</h3>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             <QualificationPill type={enrolment.qualification_type} />
             <SpecPill board={enrolment.awarding_body} code={enrolment.spec_code} />

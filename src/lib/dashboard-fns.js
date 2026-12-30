@@ -39,5 +39,7 @@ export const getDashboardTopics = createServerFn({ method: "POST" })
       summary: topic.summary,
       component_name: topic.component_name,
       sort_order: topic.sort_order,
+      // Outline only, for "next lesson" and completed-topic counts.
+      lessons: (topic.lessons || []).map(({ key, title, objective, minutes }) => ({ key, title, objective, minutes })),
     }));
   });

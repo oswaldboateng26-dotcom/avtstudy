@@ -67,7 +67,7 @@ export function buildPlan({ enrolments, topics, progress, dailyMinutes = 30 }) {
   let remaining = Math.max(10, dailyMinutes);
   for (const c of candidates) {
     if (remaining <= 0 || picked.length >= 4) break;
-    if (picked.some((p) => p.topic.id === c.topic.id)) continue;
+    if (picked.some((p) => p.topic_id === c.topic.id)) continue;
     const minutes = Math.min(remaining, c.activity === "learn" ? 15 : 10);
     picked.push(toPlanItem(c, minutes, today));
     remaining -= minutes;
