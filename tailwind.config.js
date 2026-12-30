@@ -4,21 +4,12 @@ import animate from "tailwindcss-animate";
  * AVT Study palette.
  *
  * `slate` is remapped to a neutral ramp tinted with the brand navy (#0B1F4D),
- * so every component that uses slate reads as on-brand.
+ * so every component that uses slate reads as on-brand. The values live in
+ * src/index.css and flip in dark mode, hover and focus variants included.
  */
-const navyNeutral = {
-  50: "hsl(220 30% 98%)",
-  100: "hsl(220 26% 95%)",
-  200: "hsl(220 20% 89%)",
-  300: "hsl(220 16% 80%)",
-  400: "hsl(221 14% 45%)",
-  500: "hsl(221 16% 36%)",
-  600: "hsl(222 20% 29%)",
-  700: "hsl(222 28% 23%)",
-  800: "hsl(222 45% 19%)",
-  900: "hsl(221.8 75% 17.3%)",
-  950: "hsl(222 75% 10%)",
-};
+const navyNeutral = Object.fromEntries(
+  [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => [step, `hsl(var(--slate-${step}) / <alpha-value>)`]),
+);
 
 /** @type {import('tailwindcss').Config} */
 export default {

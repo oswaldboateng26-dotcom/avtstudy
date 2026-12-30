@@ -17,7 +17,7 @@ export default function CourseCard({ name, spec, summary, note, specialisms = []
     <article
       className={cn(
         "flex h-full flex-col border p-5",
-        open ? "border-ink/15 bg-card shadow-[0_1px_0_0_rgba(33,31,24,0.04)]" : "border-border bg-card/60",
+        open ? "border-ink/15 bg-card shadow-[0_1px_0_0_rgba(11,31,77,0.04)]" : "border-border bg-card/60",
       )}
     >
       <div className="flex items-start justify-between gap-3">

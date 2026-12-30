@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Eraser, PenLine, Trash2, Type, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const COLOURS = ["#211F18", "#B42318", "#1F5FA8", "#287A55", "#A16207"];
+const COLOURS = ["#0B1F4D", "#B42318", "#1F5FA8", "#287A55", "#A16207"];
 const WIDTHS = [2, 4, 7];
 
 /**
@@ -174,7 +174,7 @@ export default function Notepad({ className }) {
       <div ref={boxRef} className="relative h-[280px] w-full overflow-hidden">
         <canvas
           ref={canvasRef}
-          className={cn("absolute inset-0 h-full w-full touch-none", tab === "draw" ? "cursor-crosshair" : "hidden")}
+          className={cn("absolute inset-0 h-full w-full touch-none dark:hue-rotate-180 dark:invert", tab === "draw" ? "cursor-crosshair" : "hidden")}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
@@ -208,7 +208,7 @@ export default function Notepad({ className }) {
                 aria-label={`Pen colour ${value}`}
                 aria-pressed={colour === value && tool === "pen"}
                 className={cn(
-                  "relative h-5 w-5 rounded-full ring-offset-1 transition-shadow after:absolute after:-inset-1.5 after:content-['']",
+                  "relative h-5 w-5 rounded-full dark:hue-rotate-180 dark:invert ring-offset-1 transition-shadow after:absolute after:-inset-1.5 after:content-['']",
                   colour === value && tool === "pen" ? "ring-2 ring-ink" : "ring-1 ring-border",
                 )}
                 style={{ backgroundColor: value }}
@@ -229,7 +229,7 @@ export default function Notepad({ className }) {
                     width === value ? "bg-secondary" : "hover:bg-secondary",
                   )}
                 >
-                  <span className="rounded-full bg-ink" style={{ width: value + 1, height: value + 1 }} />
+                  <span className="rounded-full bg-foreground" style={{ width: value + 1, height: value + 1 }} />
                 </button>
               ))}
             </div>

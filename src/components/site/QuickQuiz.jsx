@@ -47,7 +47,7 @@ export default function QuickQuiz() {
   };
 
   return (
-    <div className="rounded-lg border border-border bg-card p-5 shadow-[0_24px_50px_-40px_rgba(33,31,24,0.5)]">
+    <div className="rounded-lg border border-border bg-card p-5 shadow-[0_24px_50px_-40px_rgba(11,31,77,0.5)]">
       <div className="flex items-center justify-between">
         <p className="label-meta">Try a question</p>
         <span className="font-mono text-[11px] text-slate-400">

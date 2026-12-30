@@ -8,7 +8,7 @@ import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
 import { buildWeekPlan } from "@/lib/plan";
-import { logStudy } from "@/lib/session";
+import { filterBySpecialism } from "@/lib/specialisms";
 import WeekColumn from "@/components/app/planner/WeekColumn";
 import PlanItemDialog from "@/components/app/planner/PlanItemDialog";
 
@@ -48,15 +48,16 @@ function PlannerPage() {
     queryKey: ["planner", user && user.id, specKey, from],
     enabled: Boolean(user) && enrolments.length > 0,
     queryFn: async () => {
-      const [planPage, topicPage, progressPage, sessionPage] = await Promise.all([
+      const [specPage, planPage, topicPage, progressPage, sessionPage] = await Promise.all([
+        base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 50 }),
         base44.entities.PlanItem.filter({ user_id: user.id }, { limit: 200 }),
-        base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { limit: 400 }),
+        base44.entities.Topic.filter({ specification_id: { $in: specIds }, status: "published" }, { limit: 400 }),
         base44.entities.TopicProgress.filter({ user_id: user.id }, { limit: 500 }),
         base44.entities.StudySession.filter({ user_id: user.id }, { sort: "-created_date", limit: 20 }),
       ]);
       return {
         items: asItems(planPage),
-        topics: asItems(topicPage),
+        topics: filterBySpecialism(asItems(topicPage), asItems(specPage), enrolments),
         progress: asItems(progressPage),
         sessions: asItems(sessionPage),
       };
@@ -124,18 +125,7 @@ function PlannerPage() {
     const next = !item.done;
     await base44.entities.PlanItem.update(item.id, { done: next });
     refresh();
-    if (next) {
-      await logStudy({
-        userId: user.id,
-        profile,
-        enrolment: enrolments.find((e) => e.id === item.enrolment_id),
-        topic: { id: item.topic_id },
-        activity: item.activity,
-        minutes: 0,
-        xp: 10,
-      });
-      queryClient.invalidateQueries({ queryKey: ["study"] });
-    }
+    queryClient.invalidateQueries({ queryKey: ["dashboard"] });
   }
 
   async function acceptSuggestion(suggestion, dayIso) {
@@ -198,7 +188,7 @@ function PlannerPage() {
         </div>
         <p className="text-[11.5px] text-slate-500">
           {planned ? planned + " min planned" : "Nothing planned yet"}
-          {completed ? " · " + completed + " min done" : ""}
+          {completed ? " · " + completed + " min of it ticked off" : ""}
         </p>
       </div>
 

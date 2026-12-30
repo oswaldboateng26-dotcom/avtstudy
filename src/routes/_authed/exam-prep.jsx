@@ -133,7 +133,7 @@ function ExamPrepPage() {
         fetchQuestions({ data: { specificationIds: [specId], limit: 300 } }).then(
           (result) => result.questions,
         ),
-        base44.entities.Topic.filter({ specification_id: specId }, { sort: "sort_order", limit: 300 }),
+        base44.entities.Topic.filter({ specification_id: specId, status: "published" }, { sort: "sort_order", limit: 300 }),
         base44.entities.Specification.filter({ id: specId }, { limit: 1 }),
       ]);
       return {

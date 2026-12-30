@@ -6,7 +6,7 @@ import { specialismTopics } from "../src/lib/content/tlevel-management/specialis
 import { lessonsByRef } from "../src/lib/content/tlevel-management/lessons.js";
 import { peopleLessons } from "../src/lib/content/tlevel-management/lessons-core-people.js";
 import { coreCriteria } from "../src/lib/content/tlevel-management/criteria.js";
-import { PHASE1_CORRECTIONS, NEW_CONTENT_NOTE } from "../src/lib/content/tlevel-management/corrections-phase1.js";
+import { PHASE1_CORRECTIONS } from "../src/lib/content/tlevel-management/corrections-phase1.js";
 import { planCorrections, runCorrections, validateCorrections } from "../src/lib/contentCorrections.js";
 
 let failed = 0;
@@ -36,6 +36,8 @@ await check("every correction's old text is gone from the source and its new tex
   for (const c of PHASE1_CORRECTIONS) {
     const stale = c.exact ? everything.some((s) => s === c.find) : allText.includes(c.find);
     assert.ok(!stale, `${c.id}: old text still in source`);
+    // The description was rewritten again after phase 1; its current wording has its own check below.
+    if (c.id === "spec-content-note") continue;
     const fixed = c.exact ? everything.some((s) => s === c.replace) : allText.includes(c.replace);
     assert.ok(fixed, `${c.id}: corrected text missing from source`);
   }
@@ -96,12 +98,12 @@ await check("Quality Compliance 1 uses the specification's PDSA and explains PDC
 });
 
 await check("the course description names the seven verified sections and claims no full coverage", () => {
-  assert.equal(coreMeta.contentNote, NEW_CONTENT_NOTE);
   assert.ok(!/nine topics|four core content areas/.test(coreMeta.contentNote));
   const sections = [...new Set(coreCriteria.map((c) => c.section_name))];
   assert.equal(sections.length, 7);
   for (const name of sections) assert.ok(coreMeta.contentNote.includes(name), `missing section: ${name}`);
-  assert.ok(coreMeta.contentNote.includes("Not every section is fully covered yet"));
+  assert.ok(coreMeta.contentNote.includes("not every one of those lessons is open to students yet"));
+  assert.ok(coreMeta.contentNote.includes("not an awarding-body endorsement"));
 });
 
 console.log("— targeted update: safety and idempotence —");

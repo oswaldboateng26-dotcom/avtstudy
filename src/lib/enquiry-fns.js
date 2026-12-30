@@ -69,7 +69,7 @@ function buildEmail(data) {
   ].join("\n");
 
   const html = `
-      <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#211F18;line-height:1.55">
+      <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0B1F4D;line-height:1.55">
         <h2 style="margin:0 0 12px;font-size:17px">New enquiry from the website</h2>
         <table style="border-collapse:collapse;font-size:14px">
           ${rows

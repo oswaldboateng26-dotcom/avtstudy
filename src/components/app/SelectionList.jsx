@@ -1,9 +1,16 @@
 import { Trash2 } from "lucide-react";
 import { QualificationPill, SpecPill } from "@/components/app/Badges";
+import { useCatalogue } from "@/hooks/useStudy";
 
 const YEARS = ["2027", "2028", "2029", "2030"];
 
 export default function SelectionList({ selections, onChange }) {
+  const { data: catalogue } = useCatalogue();
+  // A saved enrolment does not carry the course's specialisms, so they are read
+  // from the catalogue. Without this the choice could never be changed later.
+  const specialismsOf = (spec) =>
+    catalogue?.specifications.find((s) => s.id === spec.id)?.occupational_specialisms || spec.occupational_specialisms || [];
+
   if (!selections.length) {
     return (
       <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-[0.8125rem] text-slate-600">
@@ -58,7 +65,7 @@ export default function SelectionList({ selections, onChange }) {
               </select>
             </label>
 
-            {spec.occupational_specialisms && spec.occupational_specialisms.length > 0 && (
+            {specialismsOf(spec).length > 0 && (
               <label className="block">
                 <span className="label-meta">Occupational specialism</span>
                 <select
@@ -67,12 +74,17 @@ export default function SelectionList({ selections, onChange }) {
                   className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[0.8125rem] text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 >
                   <option value="">Not chosen yet</option>
-                  {spec.occupational_specialisms.map((sp) => (
+                  {specialismsOf(spec).map((sp) => (
                     <option key={sp} value={sp}>
                       {sp}
                     </option>
                   ))}
                 </select>
+                {!specialism && (
+                  <span className="mt-1 block text-[0.75rem] text-slate-600">
+                    Choose yours to see its topics. Until then you see the core only.
+                  </span>
+                )}
               </label>
             )}
           </div>

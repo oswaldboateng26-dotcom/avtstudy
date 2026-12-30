@@ -85,13 +85,7 @@ export function buildWeekPlan({ enrolments, topics, progress, dailyMinutes = 30,
   const candidates = rankCandidates({ enrolments, topics, progress });
   if (!weekStart) return [];
 
-  const days = [];
-  const start = new Date(weekStart + "T00:00:00");
-  for (let i = 0; i < 6; i += 1) {
-    const d = new Date(start);
-    d.setDate(d.getDate() + i);
-    days.push(d.toISOString().slice(0, 10));
-  }
+  const days = Array.from({ length: 6 }, (_, i) => addDaysISO(i, weekStart));
 
   const perDay = dailyMinutes >= 45 ? 2 : 1;
   const minutes = dailyMinutes >= 45 ? 20 : 15;

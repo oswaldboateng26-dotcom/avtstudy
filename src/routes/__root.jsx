@@ -5,7 +5,7 @@ import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import CookieConsent from "@/components/site/CookieConsent";
 import { AuthProvider } from "@/lib/AuthContext";
-import { ThemeProvider } from "@/lib/theme";
+import { THEME_SCRIPT, ThemeProvider } from "@/lib/theme";
 import { Base44Scripts } from "base44:document";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, canonicalUrl } from "@/lib/seo";
 import appCss from "@/index.css?url";
@@ -69,8 +69,9 @@ function RootComponent() {
 // The document. There is no index.html: the server renders <html> from here.
 function RootDocument({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
       </head>
       {/* data-react-root: the builder's preview bridge looks for #root and falls back to this. */}

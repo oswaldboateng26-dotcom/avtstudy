@@ -99,8 +99,8 @@ export default function LeaderboardPage({ scope = "global" }) {
           )}
 
           <p className="text-[11px] leading-relaxed text-slate-500">
-            Ranked by XP from completed revision. You are included automatically; you can turn leaderboards off in account
-            settings, and only your first name, school and year are ever shown.
+            Ranked by XP from completed revision. You appear only if you turn leaderboards on in account settings.
+            Others then see your first name, surname initial, photo, school, year, XP and streak.
           </p>
         </>
       )}

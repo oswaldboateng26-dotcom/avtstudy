@@ -65,7 +65,7 @@ function PracticePage() {
         fetchQuestions({
           data: { specificationIds: specIds, topicId: topicId || undefined, limit: 200 },
         }).then((result) => result.questions),
-        base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { sort: "sort_order", limit: 300 }),
+        base44.entities.Topic.filter({ specification_id: { $in: specIds }, status: "published" }, { sort: "sort_order", limit: 300 }),
         base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 40 }),
       ]);
       return {

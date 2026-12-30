@@ -92,6 +92,12 @@ function OnboardingPage() {
     );
   }, [enrolments]);
 
+  // The saved profile arrives after the first render, so its details fill the form then.
+  useEffect(() => {
+    if (!profile) return;
+    setForm((f) => Object.fromEntries(Object.keys(f).map((key) => [key, profile[key] || f[key]])));
+  }, [profile]);
+
   const set = (patch) => setForm((f) => ({ ...f, ...patch }));
 
   const addSpec = (spec) => {
@@ -100,7 +106,7 @@ function OnboardingPage() {
       {
         spec,
         examYear: "2027",
-        specialism: spec.occupational_specialisms?.[0] || "",
+        specialism: spec.occupational_specialisms?.length === 1 ? spec.occupational_specialisms[0] : "",
       },
     ]);
   };

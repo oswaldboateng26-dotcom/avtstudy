@@ -63,12 +63,12 @@ export function AppleButton({ returnTo, onError }) {
 
 export function OrDivider() {
   return (
-    <div className="relative mb-6">
+    <div className="relative my-6">
       <div className="absolute inset-0 flex items-center">
         <div className="w-full border-t border-border" />
       </div>
       <div className="relative flex justify-center text-xs uppercase">
-        <span className="bg-card px-3 text-muted-foreground">or</span>
+        <span className="bg-background px-3 text-muted-foreground">or</span>
       </div>
     </div>
   );

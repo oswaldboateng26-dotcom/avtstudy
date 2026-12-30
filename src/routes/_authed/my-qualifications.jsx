@@ -166,7 +166,11 @@ function MyQualificationsPage() {
                 onPick={(spec) =>
                   setSelections((s) => [
                     ...s,
-                    { spec, examYear: "2027", specialism: spec.occupational_specialisms?.[0] || "" },
+                    {
+                      spec,
+                      examYear: "2027",
+                      specialism: spec.occupational_specialisms?.length === 1 ? spec.occupational_specialisms[0] : "",
+                    },
                   ])
                 }
               />

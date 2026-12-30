@@ -70,7 +70,7 @@ export function ForgettingCurve({ className = "" }) {
           transition={{ delay: 0.7 + i * 0.18, type: "spring", stiffness: 260, damping: 16 }}
           style={{ transformOrigin: `${point.x}px 32px` }}
         >
-          <circle cx={point.x} cy="32" cy-cy="34" r="4" fill="hsl(var(--ink))" />
+          <circle cx={point.x} cy="32" cy-cy="34" r="4" fill="hsl(var(--foreground))" />
           <text x={point.x} y="168" textAnchor="middle" fontSize="8" fill="hsl(var(--muted-foreground))">
             {point.label}
           </text>
@@ -177,7 +177,7 @@ export function SpacedSchedule({ className = "" }) {
       })}
       <motion.circle
         r="4"
-        fill="hsl(var(--ink))"
+        fill="hsl(var(--foreground))"
         initial={{ cx: 24, cy: 122, opacity: 0 }}
         whileInView={{ cx: [41, 99, 157, 215, 273], cy: [96, 76, 54, 32, 12], opacity: 1 }}
         viewport={{ once: true }}
@@ -194,7 +194,7 @@ function DiagramCard({ title, caption, children }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-[0_24px_60px_-40px_rgba(33,31,24,0.5)]"
+      className="rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-[0_24px_60px_-40px_rgba(11,31,77,0.5)]"
     >
       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{title}</p>
       <div className="mt-3">{children}</div>

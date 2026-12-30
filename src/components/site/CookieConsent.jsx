@@ -62,7 +62,7 @@ export default function CookieConsent() {
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-body"
       className="fixed inset-x-0 bottom-0 z-[9999] px-3 pt-3 pb-[calc(4rem_+_env(safe-area-inset-bottom,0px)_+_0.75rem)] sm:px-4 sm:pt-4 lg:pb-4">
-      <div className="mx-auto w-full max-w-3xl rounded-lg border border-border bg-card p-4 shadow-[0_24px_60px_-24px_rgba(33,31,24,0.45)] sm:p-5">
+      <div className="mx-auto w-full max-w-3xl rounded-lg border border-border bg-card p-4 shadow-[0_24px_60px_-24px_rgba(11,31,77,0.45)] sm:p-5">
         <div className="flex items-start gap-3">
           <Cookie className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
           <div>

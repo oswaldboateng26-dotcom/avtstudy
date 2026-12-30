@@ -10,7 +10,7 @@ import { filterBySpecialism } from "@/lib/specialisms";
 import { lessonCompletion } from "@/lib/lessons";
 import { buildNextSteps } from "@/lib/nextSteps";
 import { celebrate, celebrateBig } from "@/lib/celebrate";
-import { logStudy, XP_PER_LEVEL } from "@/lib/session";
+import { XP_PER_LEVEL } from "@/lib/session";
 import { getDashboardTopics } from "@/lib/dashboard-fns";
 import PlanTaskList from "@/components/app/PlanTaskList";
 import NextUp from "@/components/app/dashboard/NextUp";
@@ -83,17 +83,6 @@ function DashboardPage() {
 
     if (data.plan.every((other) => other.id === item.id || other.done)) celebrateBig();
     else celebrate({ particleCount: 50, spread: 62, origin: { y: 0.7 } });
-
-    // Zero minutes, as in the planner: study time only ever comes from the timer
-    // on the activity itself, never from a task's planned length.
-    await logStudy({
-      userId: user.id,
-      enrolment: enrolments.find((e) => e.id === item.enrolment_id),
-      topic: { id: item.topic_id },
-      activity: item.activity,
-      minutes: 0,
-    });
-    queryClient.invalidateQueries({ queryKey: ["study"] });
   };
 
   if (isLoading || dataLoading) return <DashboardSkeleton />;
@@ -144,8 +133,8 @@ function DashboardPage() {
     progress,
     lessonRows: lessons,
   });
-  const dueTopics = progress.filter(
-    (p) => p.review_due && p.review_due <= today && openTopics.some((t) => t.id === p.topic_id),
+  const dueTopics = openTopics.filter((t) =>
+    progress.some((p) => p.topic_id === t.id && p.review_due && p.review_due <= today),
   ).length;
 
   const exams = [

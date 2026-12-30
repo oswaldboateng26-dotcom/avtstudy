@@ -18,18 +18,24 @@ const ThemeContext = createContext({
 const STORAGE_KEY = "avt-theme";
 const CONTRAST_KEY = "avt-contrast";
 
+/** Runs in <head> before the first paint, so a dark page never flashes white. */
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("${STORAGE_KEY}"),r=document.documentElement,d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light";r.classList.toggle("contrast-high",localStorage.getItem("${CONTRAST_KEY}")==="high")}catch(e){}`;
+
 export function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState("system");
+  // null until the stored choice is read, so nothing overrides THEME_SCRIPT.
+  const [stored, setThemeState] = useState(null);
+  const theme = stored || "system";
   const [resolved, setResolved] = useState("light");
   const [contrast, setContrast] = useState("normal");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "light" || stored === "dark" || stored === "system") setThemeState(stored);
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    setThemeState(saved === "light" || saved === "dark" ? saved : "system");
     if (window.localStorage.getItem(CONTRAST_KEY) === "high") setContrast("high");
   }, []);
 
   useEffect(() => {
+    if (!stored) return undefined;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
       const next = theme === "system" ? (media.matches ? "dark" : "light") : theme;
@@ -41,7 +47,7 @@ export function ThemeProvider({ children }) {
     apply();
     media.addEventListener("change", apply);
     return () => media.removeEventListener("change", apply);
-  }, [theme, contrast]);
+  }, [stored, theme, contrast]);
 
   const setTheme = useCallback((next) => {
     setThemeState(next);

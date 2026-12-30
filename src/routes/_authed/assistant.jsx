@@ -52,7 +52,7 @@ function AssistantPage() {
     enabled: !!user && !!specId,
     queryFn: async () => {
       const [topicPage, conversationPage] = await Promise.all([
-        base44.entities.Topic.filter({ specification_id: specId }, { sort: "sort_order", limit: 300 }),
+        base44.entities.Topic.filter({ specification_id: specId, status: "published" }, { sort: "sort_order", limit: 300 }),
         base44.entities.AiConversation.filter({ user_id: user.id }, { sort: "-created_date", limit: 10 }),
       ]);
       return { topics: asItems(topicPage), conversations: asItems(conversationPage) };

@@ -173,7 +173,7 @@ export default function ScrollStory() {
           </div>
 
           <div className="hidden lg:block">
-            <div className="rounded-lg border border-border bg-background p-4 shadow-[0_30px_60px_-45px_rgba(33,31,24,0.5)]">
+            <div className="rounded-lg border border-border bg-background p-4 shadow-[0_30px_60px_-45px_rgba(11,31,77,0.5)]">
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">In the product</span>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">

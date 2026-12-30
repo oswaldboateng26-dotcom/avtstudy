@@ -48,13 +48,14 @@ export const ACTIVITY_LABELS = {
   assistant: "Study assistant",
 };
 
+/** Today in the UK, so a study day ends at midnight in summer time too. */
 export function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+  return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/London" });
 }
 
-export function addDaysISO(days) {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
+export function addDaysISO(days, from = todayISO()) {
+  const d = new Date(`${from}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
 

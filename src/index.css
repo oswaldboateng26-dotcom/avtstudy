@@ -10,6 +10,17 @@
  */
 @layer base {
   :root {
+    --slate-50: 220 30% 98%;
+    --slate-100: 220 26% 95%;
+    --slate-200: 220 20% 89%;
+    --slate-300: 220 16% 80%;
+    --slate-400: 221 14% 45%;
+    --slate-500: 221 16% 36%;
+    --slate-600: 222 20% 29%;
+    --slate-700: 222 28% 23%;
+    --slate-800: 222 45% 19%;
+    --slate-900: 221.8 75% 17.3%;
+    --slate-950: 222 75% 10%;
     --background: 40 20% 98%;
     --foreground: 221.8 75% 17.3%; /* Navy #0B1F4D */
     --card: 0 0% 100%;
@@ -55,45 +66,65 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 48 16% 11%;
-    --sidebar-primary: 47 91% 56%;
-    --sidebar-primary-foreground: 48 16% 11%;
-    --sidebar-accent: 39 41% 93%;
-    --sidebar-accent-foreground: 48 16% 11%;
-    --sidebar-border: 42 27% 88%;
-    --sidebar-ring: 47 91% 56%;
+    --sidebar-foreground: 221.8 75% 17.3%;
+    --sidebar-primary: 41.7 90.9% 56.9%;
+    --sidebar-primary-foreground: 221.8 75% 17.3%;
+    --sidebar-accent: 42 60% 93%;
+    --sidebar-accent-foreground: 221.8 75% 17.3%;
+    --sidebar-border: 220 18% 88%;
+    --sidebar-ring: 221.8 75% 17.3%;
   }
 
   .dark {
-    --background: 222 45% 8%;
+    --slate-50: 222 42% 17%;
+    --slate-100: 222 40% 19%;
+    --slate-200: 222 30% 27%;
+    --slate-300: 222 18% 36%;
+    --slate-400: 220 16% 66%;
+    --slate-500: 220 18% 74%;
+    --slate-600: 220 18% 78%;
+    --slate-700: 220 24% 86%;
+    --slate-800: 220 30% 93%;
+    --slate-900: 220 30% 96%;
+    --slate-950: 220 30% 98%;
+    --destructive: 0 80% 68%;
+    --destructive-foreground: 222 45% 8%;
+    --chart-2: 217 60% 74%;
+    --chart-3: 155 45% 52%;
+    --chart-4: 217 70% 62%;
+    --chart-5: 220 16% 70%;
+    --background: 222 60% 8%;
     --foreground: 220 30% 96%;
-    --card: 222 36% 12%;
+    --card: 222 48% 13%;
     --card-foreground: 220 30% 96%;
-    --popover: 222 36% 12%;
+    --popover: 222 48% 13%;
     --popover-foreground: 220 30% 96%;
     --primary: 41.7 90.9% 56.9%;
     --primary-foreground: 221.8 75% 17.3%;
     --action: 41.7 90.9% 56.9%;
     --action-foreground: 221.8 75% 17.3%;
-    --secondary: 222 28% 18%;
+    --secondary: 222 40% 19%;
     --secondary-foreground: 220 30% 96%;
-    --muted: 222 28% 17%;
+    --muted: 222 40% 18%;
     --muted-foreground: 220 18% 74%;
-    --accent: 222 28% 22%;
+    --accent: 222 38% 23%;
     --accent-foreground: 220 30% 96%;
-    --border: 222 22% 25%;
-    --input: 222 22% 28%;
+    --border: 222 30% 27%;
+    --input: 222 28% 34%;
     --ring: 41.7 90.9% 56.9%;
     --mastery: 155 45% 52%;
     --deadline: 28 90% 62%;
     --violet: 220 16% 70%;
-    --surface: 222 34% 10%;
-    --ink: 222 55% 15%;
+    --surface: 222 52% 10%;
+    --ink: 221.8 66% 21%;
     --gold: 41.7 90.9% 56.9%;
     --gold-bar: 41.7 90.9% 56.9%;
-    --sidebar-background: 45 14% 12%;
-    --sidebar-foreground: 45 30% 96%;
-    --sidebar-border: 45 14% 22%;
+    --sidebar-background: 222 36% 12%;
+    --sidebar-foreground: 220 30% 96%;
+    --sidebar-accent: 222 28% 22%;
+    --sidebar-accent-foreground: 220 30% 96%;
+    --sidebar-border: 222 22% 25%;
+    --sidebar-ring: 41.7 90.9% 56.9%;
   }
 
   /*
@@ -219,7 +250,7 @@
   }
 
   .card-lift {
-    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-28px_rgba(33,31,24,0.35)];
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-28px_rgba(11,31,77,0.35)];
   }
 
   .prose-notes {
@@ -451,8 +482,63 @@
     color: hsl(var(--foreground));
   }
   .dark .bg-ink .text-ink,
-  .dark .bg-slate-900 .text-ink {
-    color: hsl(45 30% 96%);
+  .dark .bg-slate-900 .text-ink,
+  .dark .bg-slate-900.text-slate-50 {
+    color: hsl(var(--foreground));
+  }
+
+  /* Navy outlines and underlines disappear on navy, so they lighten too. */
+  .dark .border-ink,
+  .dark .hover\:border-ink:hover {
+    border-color: hsl(var(--foreground) / 0.65);
+  }
+  .dark .border-ink\/15 {
+    border-color: hsl(var(--border));
+  }
+  .dark .ring-ink {
+    --tw-ring-color: hsl(var(--foreground) / 0.65);
+  }
+  .dark .hover\:decoration-ink:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+
+  .dark .bg-mastery.text-white {
+    color: hsl(var(--background));
+  }
+
+  /* Tinted hovers and the purple status tint. */
+  .dark .hover\:bg-red-50:hover,
+  .dark .hover\:bg-red-100:hover {
+    background-color: rgb(127 29 29 / 0.4);
+  }
+  .dark .hover\:text-red-600:hover {
+    color: rgb(254 202 202);
+  }
+  .dark .hover\:bg-amber-100:hover {
+    background-color: rgb(146 64 14 / 0.4);
+  }
+  .dark .hover\:bg-emerald-100:hover {
+    background-color: rgb(6 78 59 / 0.5);
+  }
+  .dark .hover\:bg-blue-100:hover {
+    background-color: rgb(30 58 138 / 0.5);
+  }
+  .dark .bg-purple-100 {
+    background-color: rgb(88 28 135 / 0.35);
+  }
+  .dark .text-purple-700,
+  .dark .text-purple-800 {
+    color: rgb(233 213 255);
+  }
+  .dark .ring-emerald-200,
+  .dark .ring-emerald-300 {
+    --tw-ring-color: rgb(52 211 153 / 0.4);
+  }
+  .dark .ring-red-200 {
+    --tw-ring-color: rgb(248 113 113 / 0.4);
+  }
+  .dark .ring-blue-200 {
+    --tw-ring-color: rgb(96 165 250 / 0.4);
   }
 
   /* Status colours: the tinted backgrounds darken, so their text must lighten. */

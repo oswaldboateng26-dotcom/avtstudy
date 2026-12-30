@@ -136,7 +136,7 @@ function HomePage() {
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
-              className="absolute inset-0 h-full w-full text-ink"
+              className="absolute inset-0 h-full w-full text-ink dark:opacity-10"
               aria-hidden="true">
               <path d="M0 100V78H25V54H50V30H75V6H100V100Z" fill="currentColor" />
             </svg>

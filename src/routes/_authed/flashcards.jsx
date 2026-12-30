@@ -62,7 +62,7 @@ function FlashcardsPage() {
           (result) => result.cards,
         ),
         base44.entities.CardReview.filter({ user_id: user.id }, { limit: 500 }),
-        base44.entities.Topic.filter({ specification_id: { $in: specIds } }, { sort: "sort_order", limit: 300 }),
+        base44.entities.Topic.filter({ specification_id: { $in: specIds }, status: "published" }, { sort: "sort_order", limit: 300 }),
         base44.entities.Specification.filter({ id: { $in: specIds } }, { limit: 40 }),
       ]);
       return {

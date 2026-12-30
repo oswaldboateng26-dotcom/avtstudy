@@ -6,7 +6,7 @@ import { ProgressSkeleton } from "@/components/app/Skeletons";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
-import { asItems, currentStreak, formatDate, progressPercent } from "@/lib/study";
+import { addDaysISO, asItems, currentStreak, formatDate, progressPercent, todayISO } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import ProgressBar from "@/components/app/ProgressBar";
 import UnitBadges from "@/components/app/UnitBadges";
@@ -62,7 +62,6 @@ function ProgressPage() {
     progress.forEach((p) => {
       byTopic[p.topic_id] = p;
     });
-    const studied = progress.filter((p) => p.status && p.status !== "not_started").length;
     const attempted = progress.reduce((s, p) => s + (p.questions_attempted || 0), 0);
     const correct = progress.reduce((s, p) => s + (p.questions_correct || 0), 0);
     const bySubject = enrolments.map((e) => {
@@ -74,7 +73,7 @@ function ProgressPage() {
     return {
       minutes: sessions.reduce((s, x) => s + (x.minutes || 0), 0),
       sessions: sessions.length,
-      studied,
+      studied: bySubject.reduce((s, b) => s + b.done, 0),
       cards: progress.reduce((s, p) => s + (p.cards_reviewed || 0), 0),
       attempted,
       accuracy: attempted ? Math.round((correct / attempted) * 100) : 0,
@@ -85,9 +84,8 @@ function ProgressPage() {
       courseComplete: bySubject.some((s) => s.total > 0 && s.done === s.total),
       bySubject,
       week: Array.from({ length: 7 }, (_, i) => {
-        const d = new Date();
-        d.setDate(d.getDate() - (6 - i));
-        const key = d.toISOString().slice(0, 10);
+        const key = addDaysISO(i - 6);
+        const d = new Date(`${key}T12:00:00Z`);
         return {
           date: key,
           label: d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "Europe/London" }),
@@ -107,7 +105,7 @@ function ProgressPage() {
       title: a.title,
       description: a.description,
       xp: a.xp,
-      unlocked_date: new Date().toISOString().slice(0, 10),
+      unlocked_date: todayISO(),
     }));
     if (toCreate.length) {
       base44.entities.Achievement.bulkCreate(toCreate).then(() => refetch());

@@ -94,6 +94,8 @@ function SettingsPage() {
       await Promise.all([
         base44.entities.Enrolment.deleteMany(filter),
         base44.entities.TopicProgress.deleteMany(filter),
+        base44.entities.LessonProgress.deleteMany(filter),
+        base44.entities.Flashcard.deleteMany({ created_by_id: user.id, is_custom: true }),
         base44.entities.CardReview.deleteMany(filter),
         base44.entities.StudySession.deleteMany(filter),
         base44.entities.PlanItem.deleteMany(filter),
@@ -197,7 +199,7 @@ function SettingsPage() {
         <h2 className="text-[0.9375rem] font-semibold text-slate-900">Study preferences</h2>
         <div className="mt-4 space-y-4">
           <div>
-            <Label htmlFor="daily_minutes">Daily revision time</Label>
+            <Label htmlFor="daily_minutes" className="block">Daily revision time</Label>
             <select
               id="daily_minutes"
               value={form.daily_minutes}
@@ -241,7 +243,7 @@ function SettingsPage() {
               <p className="text-[0.8125rem] font-semibold text-slate-900">Show me on leaderboards</p>
               <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-600">
                 Off unless you choose. When on, you appear on your school, year group and global boards with your first name,
-                surname initial and XP only. Turn it off at any time to disappear from all of them.
+                surname initial, photo, school, year, XP and streak. Turn it off at any time to disappear from all of them.
               </p>
             </div>
             <Switch

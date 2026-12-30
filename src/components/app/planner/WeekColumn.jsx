@@ -26,7 +26,7 @@ export default function WeekColumn({
   const done = items.filter((item) => item.done).length;
 
   return (
-    <div className={"flex min-h-[13rem] flex-col bg-card " + (isToday ? "bg-primary/[0.06]" : "")}>
+    <div className={"flex min-h-[13rem] flex-col " + (isToday ? "bg-accent" : "bg-card")}>
       <div
         className={
           "flex items-baseline justify-between gap-2 border-b border-border px-2.5 py-2 " +
