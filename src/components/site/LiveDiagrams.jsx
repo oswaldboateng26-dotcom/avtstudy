@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 
 function Card({ title, caption, children }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-[0_24px_60px_-40px_rgba(33,31,24,0.5)]">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{title}</p>
+    <div className="border-t-2 border-ink/15 pt-4">
+      <p className="text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink">{title}</p>
       <div className="mt-3">{children}</div>
       <p className="mt-3 text-[0.8125rem] leading-relaxed text-slate-600">{caption}</p>
     </div>
@@ -168,7 +168,7 @@ const SETS = {
 export default function LiveDiagramStrip({ variant = "home", className }) {
   const cards = SETS[variant] || SETS.home;
   return (
-    <div className={cn("grid gap-4 md:grid-cols-3", className)}>
+    <div className={cn("grid gap-8 md:grid-cols-3 lg:gap-12", className)}>
       {cards.map(({ title, caption, art: Art }) => (
         <Card key={title} title={title} caption={caption}>
           <Art />

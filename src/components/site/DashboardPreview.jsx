@@ -1,23 +1,19 @@
 import { ArrowRight } from "lucide-react";
 
 const EXAMS = [
-  { subject: "Mathematics", paper: "Paper 1 — Pure", board: "AQA 7357" },
-  { subject: "Economics", paper: "Paper 1 — Markets", board: "AQA 7136" },
+  { subject: "Core examination", paper: "Management and Administration", board: "City & Guilds 8715" },
+  { subject: "Employer-set project", paper: "Management and Administration", board: "City & Guilds 8715" },
 ];
 
 const PLAN = [
-  { title: "Active recall — Differentiation", meta: "12 flashcards due", tag: "Maths" },
-  { title: "Practice questions — Price elasticity", meta: "8 questions", tag: "Econ" },
-  { title: "Review — Core knowledge: projects", meta: "T Level core", tag: "T Level" },
+  { title: "Active recall — Business context", meta: "12 flashcards due", tag: "Cards" },
+  { title: "Practice questions — Finance", meta: "8 questions", tag: "Practice" },
+  { title: "Review — Project and change management", meta: "Core content", tag: "Lesson" },
 ];
 
 function DashboardPreview() {
   return (
     <div className="relative">
-      <div
-        className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/20 via-vlevel/10 to-transparent blur-2xl"
-        aria-hidden="true"
-      />
       <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_30px_70px_-30px_rgba(15,23,42,0.45)]">
         <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50/80 px-4 py-2.5">
           <span className="flex gap-1.5" aria-hidden="true">
@@ -27,7 +23,7 @@ function DashboardPreview() {
           </span>
           <p className="ml-1 text-[11px] font-medium text-slate-500">Student dashboard</p>
           <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 ring-1 ring-slate-200">
-            Preview
+            Example
           </span>
         </div>
 
@@ -65,14 +61,14 @@ function DashboardPreview() {
             <div className="flex items-center justify-between">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Continue revising</p>
               <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
-                AQA 7357
+                8715
               </span>
             </div>
-            <p className="mt-1 text-[13px] font-semibold text-slate-900">Differentiation — chain rule</p>
+            <p className="mt-1 text-[13px] font-semibold text-slate-900">Finance — budgets and variances</p>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
               <div className="h-full rounded-full bg-primary" style={{ width: "62%" }} />
             </div>
-            <p className="mt-1.5 text-[10px] text-slate-500">62% of Pure Mathematics topics studied</p>
+            <p className="mt-1.5 text-[10px] text-slate-500">62% of core topics studied</p>
           </div>
 
           <div className="space-y-1.5">

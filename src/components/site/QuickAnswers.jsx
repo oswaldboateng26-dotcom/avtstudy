@@ -35,11 +35,11 @@ const QUESTIONS = [
 
 export default function QuickAnswers() {
   return (
-    <section className="border-y border-border bg-surface">
+    <section>
       <div className="stage grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-20">
         <div>
           <p className="label-meta">Quick answers</p>
-          <h2 className="mt-3 font-display text-[clamp(1.6rem,2.6vw,2.15rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
+          <h2 className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
             The questions students ask before signing up
           </h2>
           <p className="mt-4 max-w-sm text-[0.875rem] leading-relaxed text-slate-600">

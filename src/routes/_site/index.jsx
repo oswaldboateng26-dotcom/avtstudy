@@ -10,12 +10,10 @@ import {
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import DashboardPreview from "@/components/site/DashboardPreview";
-import HeroMarquee from "@/components/site/HeroMarquee";
 import QuickQuiz from "@/components/site/QuickQuiz";
 import QuickAnswers from "@/components/site/QuickAnswers";
 import Reveal from "@/components/site/Reveal";
 import ScienceSection from "@/components/site/ScienceSection";
-import DiagramStrip from "@/components/site/Diagrams";
 import LiveDiagramStrip from "@/components/site/LiveDiagrams";
 import ScrollStory from "@/components/site/ScrollStory";
 import HomeFeatures from "@/components/site/HomeFeatures";
@@ -103,11 +101,7 @@ function HomePage() {
                 <span className="absolute -bottom-[0.14em] left-0 z-0 h-[0.09em] w-[2.4em] bg-primary" aria-hidden="true" />
               </span>
             </h1>
-            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it. T Level Accounting is recorded but not open for new enrolment in the beta, as are the other T Levels, A Levels and V Levels.
-
-
-
-            </p>
+            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it.</p>
             <div className="mt-8 flex animate-rise flex-col gap-2.5 [animation-delay:240ms] sm:flex-row">
               <Button asChild className="h-11 rounded-md px-6 text-[0.9375rem] font-semibold">
                 <Link to={isAuthenticated ? "/dashboard" : "/qualifications/t-level"}>
@@ -124,7 +118,7 @@ function HomePage() {
               </Button>
             </div>
 
-            <dl className="mt-8 grid gap-px border-t border-border pt-5 sm:grid-cols-3 lg:mt-10">
+            <dl className="mt-8 grid gap-4 border-t border-border pt-5 sm:grid-cols-3 lg:mt-10">
               {FACTS.map((fact) =>
               <div key={fact.value} className="pr-4">
                   <dt className="text-[0.8125rem] font-semibold text-ink">{fact.value}</dt>
@@ -152,13 +146,11 @@ function HomePage() {
 
       </section>
 
-      <HeroMarquee />
-
       {/* Try a question */}
       <section className="stage grid gap-8 py-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14 lg:py-16">
         <Reveal>
           <p className="label-meta">Feel it first</p>
-          <h2 className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
+          <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink">
             Answer one question. That is the whole idea.
           </h2>
           <p className="mt-3 max-w-md text-[0.875rem] leading-relaxed text-slate-600">
@@ -236,7 +228,7 @@ function HomePage() {
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
               <p className="label-meta">Qualifications</p>
-              <h2 className="mt-3 font-display text-[clamp(1.65rem,2.6vw,2.15rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
+              <h2 className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
                 Three qualification types. One account.
               </h2>
             </div>
@@ -283,9 +275,10 @@ function HomePage() {
       <HomeFeatures />
 
       {/* Science */}
-      <section className="defer-render stage pb-12 lg:pb-16">
-        <LiveDiagramStrip variant="home" className="mb-4" />
-        <DiagramStrip />
+      <section className="defer-render border-t border-border">
+        <div className="stage py-12 lg:py-16">
+          <LiveDiagramStrip variant="home" />
+        </div>
       </section>
 
       <ScienceSection />
@@ -414,10 +407,17 @@ function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="defer-render bg-ink">
-        <div className="stage flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center lg:py-14">
+      <section className="defer-render relative overflow-hidden bg-ink">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="absolute inset-y-0 right-0 h-full w-1/2 text-white/[0.05]"
+          aria-hidden="true">
+          <path d="M0 100V78H25V54H50V30H75V6H100V100Z" fill="currentColor" />
+        </svg>
+        <div className="stage relative flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-end lg:py-24">
           <div className="max-w-xl">
-            <h2 className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+            <h2 className="font-display text-[clamp(1.9rem,4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white">
               Start with the qualification you are actually sitting
             </h2>
             <p className="mt-3 text-[0.875rem] leading-relaxed text-slate-300">

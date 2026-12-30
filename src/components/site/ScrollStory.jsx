@@ -34,10 +34,10 @@ const STEPS = [
     panel: (
       <div className="space-y-2">
         {[
-          { ref: "Core A1", title: "Business contexts and structures", status: "Published" },
-          { ref: "Core A2", title: "Project management fundamentals", status: "Published" },
-          { ref: "Core B1", title: "Financial planning and control", status: "Published" },
-          { ref: "ESP", title: "Employer-set project", status: "In progress" },
+          { ref: "1", title: "Business context", status: "Core" },
+          { ref: "2", title: "People", status: "Core" },
+          { ref: "4", title: "Finance", status: "Core" },
+          { ref: "ESP", title: "Employer-set project", status: "Project" },
         ].map((t) => (
           <div key={t.ref} className="flex items-center gap-3 rounded-md border border-border bg-card px-3 py-2.5">
             <span className="font-mono text-[10.5px] font-semibold text-slate-500">{t.ref}</span>
@@ -124,7 +124,7 @@ export default function ScrollStory() {
         <div className="stage relative grid w-full gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-0">
           <div>
             <p className="label-meta">The process, as you scroll</p>
-            <h2 className="mt-3 font-display text-[clamp(1.6rem,2.8vw,2.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
+            <h2 className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
               From signing up to a plan that runs itself
             </h2>
 

@@ -91,11 +91,11 @@ function RetentionCurve() {
 
 export default function ScienceSection() {
   return (
-    <section className="border-b border-border bg-card">
+    <section className="border-t border-border bg-card">
       <div className="stage grid gap-10 py-16 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-20">
         <div>
           <p className="label-meta">Science-backed learning</p>
-          <h2 className="mt-3 font-display text-[clamp(1.6rem,2.8vw,2.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
+          <h2 className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
             Five techniques with real evidence, built into the product
           </h2>
           <p className="mt-4 max-w-lg text-[0.875rem] leading-relaxed text-slate-600">
@@ -129,7 +129,7 @@ export default function ScienceSection() {
               <div>
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <h3 className="text-[0.9375rem] font-semibold text-ink">{m.title}</h3>
-                  <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+                  <span className="text-[0.75rem] font-medium text-slate-500">
                     {m.tag}
                   </span>
                 </div>
