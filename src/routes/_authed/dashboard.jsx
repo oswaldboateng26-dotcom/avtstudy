@@ -6,7 +6,8 @@ import { base44 } from "@/api/base44Client";
 import { useStudy } from "@/hooks/useStudy";
 import { addDaysISO, asItems, currentStreak, progressPercent, todayISO } from "@/lib/study";
 import { isSpecSelectable } from "@/lib/catalogue";
-import { filterBySpecialism } from "@/lib/specialisms";
+import { filterBySpecialism, needsSpecialismCheck } from "@/lib/specialisms";
+import SpecialismPrompt from "@/components/app/dashboard/SpecialismPrompt";
 import { lessonCompletion } from "@/lib/lessons";
 import { buildNextSteps } from "@/lib/nextSteps";
 import { celebrate, celebrateBig } from "@/lib/celebrate";
@@ -170,6 +171,12 @@ function DashboardPage() {
       <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink">
         {isNew ? `Welcome, ${name}` : `${greeting}, ${name}`}
       </h1>
+
+      {courses
+        .filter(({ enrolment, spec }) => needsSpecialismCheck(enrolment, spec))
+        .map(({ enrolment, spec }) => (
+          <SpecialismPrompt key={enrolment.id} enrolment={enrolment} specialisms={spec.occupational_specialisms} />
+        ))}
 
       <div className="grid gap-5 md:grid-cols-[1.7fr_1fr]">
         <NextUp step={next} isNew={isNew} hasOpenCourse={openCourses.length > 0} />

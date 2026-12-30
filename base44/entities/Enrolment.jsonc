@@ -40,6 +40,11 @@
     "occupational_specialism": {
       "type": "string"
     },
+    "specialism_confirmed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the student actively chose or confirmed their specialism. Empty on enrolments from before the choice was required."
+    },
     "status": {
       "type": "string",
       "enum": [

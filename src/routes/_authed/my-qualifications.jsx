@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
 import { useCatalogue, useStudy } from "@/hooks/useStudy";
 import { asItems, progressPercent } from "@/lib/study";
-import { filterBySpecialism } from "@/lib/specialisms";
+import { filterBySpecialism, missingSpecialism } from "@/lib/specialisms";
 import { saveEnrolments } from "@/lib/enrolments";
 import SubjectCard from "@/components/app/SubjectCard";
 import SpecPicker from "@/components/app/SpecPicker";
@@ -189,7 +189,7 @@ function MyQualificationsPage() {
             <Button variant="ghost" onClick={() => setEditing(false)} className="h-10 rounded-full">
               Cancel
             </Button>
-            <Button onClick={save} disabled={saving} className="h-10 rounded-full px-5">
+            <Button onClick={save} disabled={saving || missingSpecialism(selections, catalogue)} className="h-10 rounded-full px-5">
               {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
               Save subjects
             </Button>

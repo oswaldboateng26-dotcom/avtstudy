@@ -51,6 +51,10 @@ export function planEnrolmentChanges(all, selection, userId) {
       occupational_specialism: s.specialism || "",
       status: "active",
     };
+    // Only a new or changed choice counts as the student confirming it.
+    if (s.specialism && s.specialism !== current?.occupational_specialism) {
+      payload.specialism_confirmed_at = new Date().toISOString();
+    }
 
     if (current) toUpdate.push({ id: current.id, ...payload });
     else toCreate.push(payload);

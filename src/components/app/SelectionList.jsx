@@ -82,7 +82,7 @@ export default function SelectionList({ selections, onChange }) {
                 </select>
                 {!specialism && (
                   <span className="mt-1 block text-[0.75rem] text-slate-600">
-                    Choose yours to see its topics. Until then you see the core only.
+                    Choose your specialism to continue. If you are not sure, ask your teacher.
                   </span>
                 )}
               </label>

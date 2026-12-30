@@ -1,28 +1,26 @@
 import { Link } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
 
 /**
- * AVT Study identity: the angular Solar Yellow "A" with a charcoal stepped base,
- * locked up with the two-line AVT / Study wordmark. Charcoal on yellow, never white.
+ * The supplied artwork, unaltered. Each file has a wide empty margin around the
+ * logo, so the frame shows the logo and leaves that margin outside. The dark
+ * version keeps its own navy background.
  */
+const ART = "absolute left-[-3px] top-[-60px] h-[163px] w-[163px] max-w-none";
+
 export default function BrandMark({ tone = "dark" }) {
-  const ink = tone === "light" ? "text-white" : "text-ink";
+  const onNavy = tone === "light";
 
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="AVT Study home">
-      {/* The artwork never changes: on dark surfaces it sits on a white tile so its dark steps stay visible. */}
-      <svg
-        viewBox="0 0 100 100"
-        className={`h-9 w-9 shrink-0 dark:rounded-md dark:bg-[#ffffff] dark:p-1 ${tone === "light" ? "rounded-md bg-[#ffffff] p-1" : ""}`}
-        role="img"
-        aria-hidden="true"
-      >
-        <path d="M6 94 40 6h20l34 88H66L50 44 34 94Z" fill="#F5C928" />
-        <path d="M4 94V80h13V66h13V52h12v42Z" fill="#211F18" />
-      </svg>
-      <span className="flex flex-col justify-center">
-        <span className={`text-[1.0625rem] font-bold leading-[0.86] tracking-[-0.03em] ${ink}`}>AVT</span>
-        <span className={`text-[1.0625rem] font-bold leading-[0.86] tracking-[-0.03em] ${ink}`}>Study</span>
-      </span>
+    <Link
+      to="/"
+      aria-label="AVT Study home"
+      className="relative -ml-[7px] block h-11 w-[148px] shrink-0 overflow-hidden rounded-lg dark:ml-0"
+    >
+      {!onNavy && (
+        <img src="/brand/avt-study-primary-horizontal.png" alt="" className={cn(ART, "mix-blend-multiply dark:hidden")} />
+      )}
+      <img src="/brand/avt-study-dark-background.png" alt="" className={cn(ART, !onNavy && "hidden dark:block")} />
     </Link>
   );
 }

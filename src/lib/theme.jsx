@@ -30,7 +30,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    setThemeState(saved === "light" || saved === "dark" ? saved : "system");
+    setThemeState(saved === "light" || saved === "dark" ? saved : "dark");
     if (window.localStorage.getItem(CONTRAST_KEY) === "high") setContrast("high");
   }, []);
 

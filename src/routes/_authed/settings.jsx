@@ -5,6 +5,7 @@ import { Camera, Loader2, LogOut, ShieldCheck, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
+import { getMyClasses, leaveClass } from "@/lib/class-fns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -90,6 +91,9 @@ function SettingsPage() {
   const deleteAccount = async () => {
     setDeleting(true);
     try {
+      // Leave classes first, so no teacher keeps access to this student.
+      const { classes } = await getMyClasses();
+      await Promise.all(classes.map((c) => leaveClass({ data: { class_id: c.class_id } })));
       const filter = { user_id: user.id };
       await Promise.all([
         base44.entities.Enrolment.deleteMany(filter),

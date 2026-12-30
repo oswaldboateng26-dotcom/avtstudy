@@ -12,6 +12,7 @@ import SelectionList from "@/components/app/SelectionList";
 import { useAuth } from "@/lib/AuthContext";
 import { useCatalogue, useStudy } from "@/hooks/useStudy";
 import { saveEnrolments } from "@/lib/enrolments";
+import { missingSpecialism } from "@/lib/specialisms";
 import { base44 } from "@/api/base44Client";
 
 export const Route = createFileRoute("/onboarding")({
@@ -331,7 +332,7 @@ function OnboardingPage() {
                 <Button variant="ghost" onClick={() => setStep(1)} className="h-11 rounded-full px-4">
                   Back
                 </Button>
-                <Button onClick={finish} disabled={saving || selections.length === 0} className="h-11 rounded-full px-6">
+                <Button onClick={finish} disabled={saving || selections.length === 0 || missingSpecialism(selections, catalogue)} className="h-11 rounded-full px-6">
                   {saving ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" /> : <GraduationCap className="mr-1.5 h-4 w-4" aria-hidden="true" />}
                   {saving ? "Setting up…" : "Go to my dashboard"}
                 </Button>
