@@ -1,0 +1,70 @@
+{
+  "name": "StudySessionAudit",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Id of the original StudySession record"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "session_created": {
+      "type": "string",
+      "description": "Creation time of the original record, UTC"
+    },
+    "minutes": {
+      "type": "number"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "original": {
+      "type": "object",
+      "description": "Untouched copy of the original record"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "awaiting_approval",
+        "corrected",
+        "kept"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "awaiting_approval"
+    }
+  },
+  "required": [
+    "session_id",
+    "user_id",
+    "minutes",
+    "reason",
+    "original"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
