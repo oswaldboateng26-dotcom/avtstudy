@@ -11,7 +11,7 @@ import { asItems, xpForResult } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import { recordAnswer } from "@/lib/practice";
 import { getQuestions } from "@/lib/question-fns";
-import { awardXp, logStudy } from "@/lib/session";
+import { logStudy } from "@/lib/session";
 import { trackEvent } from "@/lib/trackEvent";
 import { useActivityTimer } from "@/lib/timer";
 import QuestionRunner from "@/components/app/QuestionRunner";
@@ -153,10 +153,10 @@ function PracticePage() {
     queryClient.invalidateQueries({ queryKey: ["study"] });
   };
 
-  const onAnswered = async (question, correct) => {
+  const onAnswered = async (question, correct, award) => {
     answeredCount.current += 1;
     setAnswers((a) => [...a, { questionId: question.id, correct }]);
-    const award = await awardXp({ userId: user.id, correct });
+    // The award comes back with the server's own mark, so it cannot be chosen here.
     if (award) earnedXp.current += award.xp;
     const progressPage = await base44.entities.TopicProgress.filter(
       { user_id: user.id, topic_id: question.topic_id },

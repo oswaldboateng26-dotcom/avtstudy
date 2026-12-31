@@ -9,7 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
-import { awardXp, logStudy } from "@/lib/session";
+import { logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
 import { findLesson, lessonCompletion, lessonList, nextLesson } from "@/lib/lessons";
 import { topicProgressAfterLesson } from "@/lib/topicProgress";
@@ -144,8 +144,8 @@ function LessonPage() {
       minutes,
     });
 
-    // Each knowledge-check question earns XP: 10 when correct, 5 for the attempt.
-    if (total) await awardXp({ userId: user.id, xp: score * 10 + (total - score) * 5 });
+    // Each knowledge-check question is awarded by the server as it is answered:
+    // 10 for a correct option, 5 for the attempt.
 
     // Completing a lesson is evidence of study, not proof of understanding, so it
     // moves a topic to "learning" at most — practice and flashcards take it further.

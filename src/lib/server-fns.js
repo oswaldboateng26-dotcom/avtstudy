@@ -75,6 +75,12 @@ export const getLeaderboards = createServerFn({ method: "POST" })
     const rows = all
       // Opt-in only: a student appears here after choosing to, never by default.
       .filter(isLeaderboardVisible)
+      // A profile counts only when the student created it themselves. A row whose
+      // creator is someone else was written for another user, so it is ignored.
+      .filter((profile) => !profile.created_by_id || profile.created_by_id === profile.user_id)
+      // One row per student, keeping the oldest profile, so a duplicate cannot
+      // add a second entry to the board.
+      .filter((profile, index, list) => list.findIndex((other) => other.user_id === profile.user_id) === index)
       .map(toLeaderboardRow);
 
     const school = (profile?.school || "").trim().toLowerCase();

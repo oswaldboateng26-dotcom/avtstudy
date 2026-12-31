@@ -12,6 +12,7 @@ import SelectionList from "@/components/app/SelectionList";
 import { useAuth } from "@/lib/AuthContext";
 import { useCatalogue, useStudy } from "@/hooks/useStudy";
 import { saveEnrolments } from "@/lib/enrolments";
+import { saveMyProfile } from "@/lib/profile-fns";
 import { missingSpecialism } from "@/lib/specialisms";
 import { base44 } from "@/api/base44Client";
 
@@ -134,7 +135,10 @@ function OnboardingPage() {
         text_scale: profile?.text_scale || "default",
       };
 
-      if (profile?.id) await base44.entities.StudentProfile.update(profile.id, payload);
+      // An existing profile is saved through the server, which only accepts the
+      // fields a student may change. A new one is created by the student, so the
+      // record belongs to them.
+      if (profile?.id) await saveMyProfile({ data: payload });
       else await base44.entities.StudentProfile.create(payload);
 
       await saveEnrolments(user.id, selections);

@@ -115,6 +115,8 @@ export function currentStreak(profile) {
 
 export const XP_CORRECT = 10;
 export const XP_ATTEMPT = 5;
+export const XP_PER_LEVEL = 250;
+export const LEVEL_BONUS = 100;
 
 /**
  * XP is earned per completed item — a question, a flashcard, a knowledge check.

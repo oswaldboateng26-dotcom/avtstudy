@@ -6,6 +6,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useStudy } from "@/hooks/useStudy";
 import { getMyClasses, leaveClass } from "@/lib/class-fns";
+import { saveMyProfile } from "@/lib/profile-fns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -62,9 +63,8 @@ function SettingsPage() {
     setSaving(true);
     setSaved(false);
     try {
-      await base44.entities.StudentProfile.update(profile.id, {
-        ...form,
-        daily_minutes: Number(form.daily_minutes),
+      await saveMyProfile({
+        data: { ...form, daily_minutes: Number(form.daily_minutes) },
       });
       await queryClient.invalidateQueries({ queryKey: ["study"] });
       setSaved(true);
@@ -81,7 +81,7 @@ function SettingsPage() {
     try {
       const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
       setForm((f) => ({ ...f, avatar_url: file_url }));
-      await base44.entities.StudentProfile.update(profile.id, { avatar_url: file_url });
+      await saveMyProfile({ data: { avatar_url: file_url } });
       await queryClient.invalidateQueries({ queryKey: ["study"] });
     } finally {
       setUploading(false);
@@ -105,6 +105,8 @@ function SettingsPage() {
         base44.entities.PlanItem.deleteMany(filter),
         base44.entities.Achievement.deleteMany(filter),
         base44.entities.AiConversation.deleteMany(filter),
+        // Rate-limit counters: the student's own activity rows, so they go too.
+        base44.entities.MarkEvent.deleteMany(filter),
         base44.entities.StudentProfile.deleteMany(filter),
       ]);
       logout();

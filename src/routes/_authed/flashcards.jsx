@@ -10,7 +10,8 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems, todayISO } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import { buildQueue, recordReview } from "@/lib/practice";
-import { awardXp, logStudy } from "@/lib/session";
+import { logStudy } from "@/lib/session";
+import { awardCardXp } from "@/lib/xp-fns";
 import { useActivityTimer } from "@/lib/timer";
 import { getFlashcards } from "@/lib/card-fns";
 import FlashcardRunner from "@/components/app/FlashcardRunner";
@@ -105,7 +106,7 @@ function FlashcardsPage() {
 
     // Each card earns XP on its own rating — 10 for knowing it, 5 for needing it
     // again — and that is also what keeps the streak alive.
-    if (user) await awardXp({ userId: user.id, correct: rating === "good" || rating === "easy" });
+    if (user) await awardCardXp({ data: { known: rating === "good" || rating === "easy" } });
 
     // One study session per deck visit, timed from when the deck opened, so the
     // minutes recorded are the minutes actually spent here.

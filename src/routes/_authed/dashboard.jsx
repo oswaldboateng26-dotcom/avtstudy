@@ -11,7 +11,7 @@ import SpecialismPrompt from "@/components/app/dashboard/SpecialismPrompt";
 import { lessonCompletion } from "@/lib/lessons";
 import { buildNextSteps } from "@/lib/nextSteps";
 import { celebrate, celebrateBig } from "@/lib/celebrate";
-import { XP_PER_LEVEL } from "@/lib/session";
+import { XP_PER_LEVEL } from "@/lib/study";
 import { getDashboardTopics } from "@/lib/dashboard-fns";
 import PlanTaskList from "@/components/app/PlanTaskList";
 import NextUp from "@/components/app/dashboard/NextUp";

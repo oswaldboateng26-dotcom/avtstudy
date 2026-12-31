@@ -33,6 +33,8 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   const [marking, setMarking] = useState(false);
   const [markError, setMarkError] = useState("");
   const [showPad, setShowPad] = useState(true);
+  // The XP the server awarded for the answer just checked, handed to the page.
+  const [checkedAward, setCheckedAward] = useState(null);
   const runCheck = useServerFn(checkMultipleChoice);
   const runMark = useServerFn(markAnswer);
   const runReveal = useServerFn(revealAnswer);
@@ -69,12 +71,13 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
   const passed = result ? result.awarded * 2 >= result.total : false;
 
   const next = async (correct) => {
-    if (onAnswered) await onAnswered(q, correct);
+    if (onAnswered) await onAnswered(q, correct, checkedAward);
     setChoice(null);
     setWritten("");
     setMode("answer");
     setResult(null);
     setReveal(null);
+    setCheckedAward(null);
     setMarkError("");
     if (index + 1 >= questions.length) onFinished && onFinished();
     else setIndex(index + 1);
@@ -88,6 +91,7 @@ export default function QuestionRunner({ questions, onAnswered, onMarked, onFini
     try {
       const marked = await runCheck({ data: { questionId: q.id, choiceIndex: choice } });
       setReveal(marked.reveal);
+      setCheckedAward(marked.award || null);
       setMode("revealed");
     } catch (err) {
       setMarkError(err?.message || "That answer could not be checked just now. Please try again.");

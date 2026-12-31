@@ -5,6 +5,8 @@ import { requireUser } from "@/lib/auth-middleware";
 import { recordCall } from "@/lib/rateLimit.server";
 import { markCheckItem, practiseActivityAt, toPublicTopic } from "@/lib/lessonLogic";
 import { canOpenTopic } from "@/lib/topicAccess";
+import { xpForResult } from "@/lib/study";
+import { grantXp } from "@/lib/xp.server";
 
 /** A Base44 record id: never a path fragment, a wildcard or an operator. */
 const Id = z
@@ -135,7 +137,11 @@ export const checkLessonQuestion = createServerFn({ method: "POST" })
       throw fail(400, "That question could not be checked.");
     }
 
-    return { correct: marked.correct, answer: marked.answer, feedback: marked.feedback };
+    // The award is decided here, from the mark the server just made: 10 for a
+    // correct option, 5 for the attempt. The browser cannot name an amount.
+    const award = await grantXp(service, context.user.id, xpForResult(marked.correct));
+
+    return { correct: marked.correct, answer: marked.answer, feedback: marked.feedback, award };
   });
 
 /**

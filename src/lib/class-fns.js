@@ -294,8 +294,10 @@ export const getMemberProgress = createServerFn({ method: "POST" })
     const { user, klass } = await requireOwnedClass(context, data.class_id);
     const service = context.getBase44().asServiceRole;
 
+    // Active only: a student who left and rejoined can have an older inactive row,
+    // and reading that one would report a current member as "not in this class".
     const membershipPage = await service.entities.ClassMembership.filter(
-      { class_id: klass.id, student_user_id: data.student_user_id },
+      { class_id: klass.id, student_user_id: data.student_user_id, status: MEMBERSHIP_STATUS.ACTIVE },
       { limit: 1 },
     );
     const membership = asItems(membershipPage)[0] || null;
@@ -348,7 +350,7 @@ export const removeClassMember = createServerFn({ method: "POST" })
     const service = context.getBase44().asServiceRole;
 
     const membershipPage = await service.entities.ClassMembership.filter(
-      { class_id: klass.id, student_user_id: data.student_user_id },
+      { class_id: klass.id, student_user_id: data.student_user_id, status: MEMBERSHIP_STATUS.ACTIVE },
       { limit: 1 },
     );
     const membership = asItems(membershipPage)[0] || null;

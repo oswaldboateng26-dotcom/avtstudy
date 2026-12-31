@@ -10,7 +10,7 @@ import { useStudy } from "@/hooks/useStudy";
 import { asItems } from "@/lib/study";
 import { filterBySpecialism } from "@/lib/specialisms";
 import { pastPapersFor } from "@/lib/pastPapers";
-import { awardXp, logStudy } from "@/lib/session";
+import { logStudy } from "@/lib/session";
 import { useActivityTimer } from "@/lib/timer";
 import QuestionRunner from "@/components/app/QuestionRunner";
 import PaperRunner from "@/components/app/PaperRunner";
@@ -229,9 +229,8 @@ function ExamPrepPage() {
       });
       setAnswered(marked.current.size);
     }
-    const correct = result.total ? result.awarded * 2 >= result.total : false;
-    const award = await awardXp({ userId: user.id, correct });
-    if (award) earned.current += award.xp;
+    // Marked and awarded by the server; the response carries the award.
+    if (result?.award) earned.current += result.award.xp;
   };
 
   const toggleType = (key) => {

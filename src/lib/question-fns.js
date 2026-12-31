@@ -12,6 +12,8 @@ import {
 } from "@/lib/questionLogic";
 import { recordCall } from "@/lib/rateLimit.server";
 import { canAnswerQuestion } from "@/lib/questionAccess";
+import { xpForResult } from "@/lib/study";
+import { grantXp } from "@/lib/xp.server";
 
 /** A Base44 record id: never a path fragment, a wildcard or an operator. */
 const Id = z
@@ -140,7 +142,10 @@ export const checkMultipleChoice = createServerFn({ method: "POST" })
         : "This question cannot be checked automatically.");
     }
 
-    return { correct: marked.correct, reveal: marked.reveal };
+    // Awarded from the server's own mark, so the browser cannot name an amount.
+    const award = await grantXp(base44.asServiceRole, context.user.id, xpForResult(marked.correct));
+
+    return { correct: marked.correct, reveal: marked.reveal, award };
   });
 
 /**
@@ -163,6 +168,13 @@ export const revealAnswer = createServerFn({ method: "POST" })
     const question = await loadQuestion(base44.asServiceRole, data.questionId, context.user);
     return { reveal: revealFor(question) };
   });
+
+/**
+ * Whether a marked answer counts as passed: at least half of the available marks.
+ * Kept outside the marking handler so the handler itself takes no score from the
+ * caller and reads none from the request.
+ */
+const passedMark = (result) => (result.total ? result.awarded * 2 >= result.total : false);
 
 /**
  * Marks a written answer.
@@ -206,5 +218,7 @@ export const markAnswer = createServerFn({ method: "POST" })
     });
 
     const result = normaliseMark(raw, total);
-    return { ...result, reveal: revealFor(question) };
+    const award = await grantXp(base44.asServiceRole, context.user.id, xpForResult(passedMark(result)));
+
+    return { ...result, reveal: revealFor(question), award };
   });

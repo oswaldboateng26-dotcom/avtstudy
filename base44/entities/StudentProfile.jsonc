@@ -35,11 +35,13 @@
     },
     "xp": {
       "type": "number",
-      "default": 0
+      "default": 0,
+      "description": "Awarded only by the server, from work the server has judged. Students cannot write this field."
     },
     "streak_count": {
       "type": "number",
-      "default": 0
+      "default": 0,
+      "description": "Moved only by the server when XP is awarded."
     },
     "last_study_date": {
       "type": "string",
@@ -83,16 +85,9 @@
       "created_by_id": "{{user.id}}"
     },
     "update": {
-      "$or": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "delete": {
       "$or": [
