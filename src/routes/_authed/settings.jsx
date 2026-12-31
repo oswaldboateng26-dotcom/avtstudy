@@ -311,8 +311,32 @@ function SettingsPage() {
       <section className="rounded-2xl border border-red-200 bg-white p-5">
         <h2 className="text-[0.9375rem] font-semibold text-red-700">Delete my study data</h2>
         <p className="mt-1 max-w-xl text-[0.8125rem] leading-relaxed text-slate-600">
-          This permanently removes your profile, subjects, progress, flashcard history, plans, achievements and assistant
-          conversations, then signs you out. It cannot be undone.
+          This permanently deletes your profile, subjects, topic and lesson progress, flashcard history, plans,
+          achievements, assistant conversations and activity records, and removes you from every class before signing
+          you out. It cannot be undone.
+        </p>
+
+        <div className="mt-3 grid gap-2 text-[0.8125rem] leading-relaxed text-slate-600 sm:grid-cols-2">
+          <div className="rounded-xl bg-slate-50 p-3">
+            <p className="font-semibold text-slate-900">Deleted</p>
+            <p className="mt-1">
+              Everything you built in AVT Study: your profile, subjects, progress, cards, plans, achievements and your
+              place in any class.
+            </p>
+          </div>
+          <div className="rounded-xl bg-slate-50 p-3">
+            <p className="font-semibold text-slate-900">Kept</p>
+            <p className="mt-1">
+              Your sign-in account, so you can return. The class keeps a note that you were a member. AVT Study's own
+              quality-check copies of study records are held without your name. Your profile picture stays at its public
+              link.
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-3 max-w-xl text-[0.8125rem] leading-relaxed text-slate-600">
+          The sign-in account itself is deleted separately, from App Users, when you ask AVT Study to remove it. Contact
+          us through the website if you would also like the profile picture file removed.
         </p>
 
         <AlertDialog>
@@ -326,7 +350,8 @@ function SettingsPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Delete your study data?</AlertDialogTitle>
               <AlertDialogDescription>
-                Every record of your revision will be removed. This cannot be undone.
+                Your profile, subjects, progress, cards, plans and achievements will be deleted and you will be removed
+                from your classes. Your sign-in account stays. This cannot be undone.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
