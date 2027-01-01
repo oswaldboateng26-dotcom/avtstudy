@@ -134,17 +134,19 @@ function HomePage() {
             {[
               {
                 name: "T Level Accounting",
+                status: "Coming soon",
                 meta: "Pearson · 610/0007/9",
                 note: "A separate qualification with its own specification. Not open for enrolment in the beta.",
               },
               {
                 name: "T Level Finance",
-                meta: "Qualification details being verified",
-                note: "A separate qualification from Accounting. Not open for enrolment in the beta.",
+                status: "Closed to new students",
+                meta: "Last new students September 2026",
+                note: "A separate qualification from Accounting. Not offered on AVT Study.",
               },
             ].map((course) => (
               <div key={course.name} className="border-t border-slate-300 pt-5">
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-500">Coming soon</p>
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-500">{course.status}</p>
                 <p className="mt-2.5 text-[0.9375rem] font-semibold leading-snug text-ink">{course.name}</p>
                 <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">{course.meta}</p>
                 <p className="mt-2.5 text-[11.5px] leading-relaxed text-slate-600">{course.note}</p>
