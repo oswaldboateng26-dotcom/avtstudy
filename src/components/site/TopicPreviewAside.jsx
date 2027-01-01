@@ -40,8 +40,8 @@ export default function TopicPreviewAside({ course, topic, siblings, sharedWith 
         <div className="border border-border bg-secondary/60 p-5">
           <p className="label-meta">Shared core content</p>
           <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-700">
-            This core topic is taught identically on {sharedWith.join(" and ")}. The notes are the awarding
-            organisation&rsquo;s core content, so we publish them once.
+            This core topic is taught identically on {sharedWith.join(" and ")}. AVT Study wrote these notes for
+            the core content both courses share, so we publish them once.
           </p>
         </div>
       )}
