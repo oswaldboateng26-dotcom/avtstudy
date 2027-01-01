@@ -38,10 +38,10 @@ export const qualityVisuals = {
       howToRead: "Each row is a role and each column a step. The steps in one lane are the ones that role controls.",
       lanes: ["Requester", "Administrator", "Data protection lead", "Records owner"],
       steps: [
-        { label: "Makes the request", lane: "Requester", detail: "In writing, and it does not have to use the words 'subject access'." },
+        { label: "Makes the request", lane: "Requester", detail: "Verbally or in writing, including on social media, and it does not have to use the words 'subject access'." },
         { label: "Logs and acknowledges", lane: "Administrator", detail: "Dated on receipt, which starts the one-month clock." },
         { label: "Checks identity and scope", lane: "Data protection lead", detail: "Only the requester's own data, and any exemptions recorded." },
-        { label: "Gathers the records", lane: "Records owner", detail: "Every system searched, and the search recorded." },
+        { label: "Gathers the records", lane: "Records owner", detail: "A reasonable and proportionate search of every place the data may be held, and the search recorded." },
         { label: "Reviews and responds", lane: "Data protection lead", detail: "Third-party data redacted, the response sent and the file kept." },
       ],
     },

@@ -91,17 +91,17 @@ export const peopleVisuals = {
       howToRead: "Read left to right. The duties at each stage carry into the next: a contract agreed at recruitment sets the terms for the whole employment.",
       stages: [
         { label: "Recruitment", detail: "A lawful advert, consistent shortlisting and no unlawful questions at interview." },
-        { label: "Contract and induction", detail: "Written particulars within two months, plus the policies the person must follow." },
+        { label: "Contract and induction", detail: "The principal written statement on day one and the wider statement within two months, plus the policies the person must follow." },
         { label: "Employment", detail: "Pay, hours, leave, health and safety, and fair treatment throughout." },
         { label: "Change or concern", detail: "Any change to terms needs agreement; a concern needs a fair process and a hearing." },
-        { label: "Ending employment", detail: "Notice, a lawful reason, and the correct procedure, or the dismissal is unfair." },
+        { label: "Ending employment", detail: "Notice, a lawful reason, and the correct procedure, or the dismissal may be unfair." },
       ],
     },
     {
       type: "ladder",
       title: "Addressing conduct: the usual sequence",
       caption: "Read upwards. The formal stages are reached only when the earlier ones have not worked.",
-      howToRead: "Each rung is a stronger step. Skipping straight to the top is what makes a dismissal unfair.",
+      howToRead: "Each rung is a stronger step. Skipping the investigation and the hearing is what usually makes a dismissal unfair: gross misconduct can end employment without earlier warnings, but it still needs a fair procedure.",
       startLabel: "Earliest step",
       steps: [
         { label: "Informal conversation", detail: "Raise the concern, agree the standard expected, and record that it happened." },
@@ -135,7 +135,7 @@ export const peopleVisuals = {
       rows: [
         { criterion: "Guaranteed work", values: ["Yes, with notice", "For the term of the contract", "No hours are guaranteed", "Yes, for the apprenticeship term"] },
         { criterion: "Ends when", values: ["Notice is given or the role ends lawfully", "The term ends, or earlier by notice", "There is no work to offer", "The apprenticeship is completed"] },
-        { criterion: "Main legal point", values: ["Full employment rights after qualifying service", "Must not be treated less favourably than a comparable permanent employee", "Exclusivity terms are unenforceable", "Must combine work with off-the-job training"] },
+        { criterion: "Main legal point", values: ["Many rights from day one; some, such as ordinary unfair dismissal, need six months' service", "Must not be treated less favourably than a comparable permanent employee", "Exclusivity terms are unenforceable", "Must combine work with off-the-job training"] },
       ],
     },
   ],
@@ -148,8 +148,8 @@ export const peopleVisuals = {
       columns: ["Direct discrimination", "Indirect discrimination", "Harassment", "Victimisation"],
       rows: [
         { criterion: "What it is", values: ["Treating someone worse because of a protected characteristic", "A rule that applies to everyone but disadvantages one group", "Unwanted conduct that violates dignity or creates a hostile environment", "Treating someone badly because they complained or gave evidence"] },
-        { criterion: "Example", values: ["Rejecting a candidate because of their age", "Requiring full-time hours for a role that could be done part-time", "Repeated 'jokes' about a colleague's religion", "Excluding a colleague who raised a grievance"] },
-        { criterion: "Can it be justified?", values: ["Rarely, and only in narrow occupational cases", "Yes, if it is a proportionate means of achieving a legitimate aim", "No", "No"] },
+        { criterion: "Example", values: ["Rejecting a candidate because of their age", "Requiring full-time hours for a role that could be done part-time", "Repeated 'jokes' about a colleague's religion", "Excluding a colleague because they complained about discrimination"] },
+        { criterion: "Can it be justified?", values: ["Generally no, though age discrimination can be objectively justified and narrow occupational requirements exist", "Yes, if it is a proportionate means of achieving a legitimate aim", "No", "No"] },
       ],
     },
   ],

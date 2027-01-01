@@ -45,14 +45,14 @@ These results were the same for **all 50 lessons**, so they are not repeated per
 | 18 | People 1 l1 | comparison | none | live | reviewed |
 | 19 | People 2 l1 | quadrant, sorter, comparison | pass | live | corrected |
 | 20 | People 3 l1 | comparison | none | stored, unpublished | reviewed |
-| 21 | People 3 l2 | stage flow, ladder | none | missing | **legal corrections pending** |
-| 22 | People 3 l3 | stage flow, comparison | none | missing | **legal corrections pending** |
-| 23 | People 3 l4 | comparison | none | missing | **legal corrections pending** |
+| 21 | People 3 l2 | stage flow, ladder | none | missing | visuals corrected 1 Jan 2027; teaching text pending |
+| 22 | People 3 l3 | stage flow, comparison | none | missing | visuals corrected; one item source pending |
+| 23 | People 3 l4 | comparison | none | missing | visuals corrected 1 Jan 2027 |
 | 24 | People 3 l5 | ladder | none | missing | reviewed |
 | 25 | People 3 l6 | stage flow, cycle | none | missing | reviewed |
 | 26 | People 3 l7 | swimlane | none | missing | corrected |
 | 27 | Quality Compliance 1 l1 | cycle, stepper | pass | live | reviewed |
-| 28 | Quality Compliance 2 l1 | swimlane, document | none | live | **legal corrections pending** |
+| 28 | Quality Compliance 2 l1 | swimlane, document | none | live | visuals corrected; teaching text pending |
 | 29 | Quality Compliance 2 l2 | comparison | none | missing | corrected |
 | 30 | Quality Compliance 2 l3 | ladder, document | none | missing | corrected |
 | 31 | Employer-set project l1 | stage flow, document | none | live | corrected |
