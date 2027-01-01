@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Clock, FileText } from "lucide-react";
 import TopicPreviewAside from "@/components/site/TopicPreviewAside";
 import { getPublicTopicPreview } from "@/lib/preview-fns";
 import { metaDescription } from "@/lib/publicTopics";
+import { topicSearchTitle } from "@/lib/topicSearchTitles";
 import { SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/topics/$courseSlug/$topicSlug")({
@@ -20,14 +21,19 @@ export const Route = createFileRoute("/_site/topics/$courseSlug/$topicSlug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Free topic preview | AVT Study" }] };
     const { topic, course } = loaderData;
+    // Only the browser title changes: a short, searchable title ending in the
+    // qualification, so the page is found by T Level students. The heading,
+    // text, description and structured data keep their own wording.
+    const title = topicSearchTitle(course, topic);
     return {
       meta: [
-        { title: `${topic.title} — ${course.name} | AVT Study` },
+        { title },
         {
           name: "description",
           content: metaDescription(topic.summary),
         },
         { property: "og:type", content: "article" },
+        { property: "og:title", content: title },
       ],
     };
   },
