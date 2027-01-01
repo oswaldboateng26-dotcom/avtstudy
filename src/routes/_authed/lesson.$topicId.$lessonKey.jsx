@@ -17,6 +17,7 @@ import { getTopic } from "@/lib/lesson-fns";
 import { celebrate, celebrateUnit } from "@/lib/celebrate";
 import CourseGate from "@/components/app/CourseGate";
 import Notes from "@/components/app/Notes";
+import LessonVisuals from "@/components/app/LessonVisuals";
 import LessonCheck from "@/components/app/LessonCheck";
 import LessonPractise from "@/components/app/LessonPractise";
 import { Button } from "@/components/ui/button";
@@ -277,6 +278,8 @@ function LessonPage() {
           <div>
             <h2 className="mb-3 text-base font-semibold text-slate-900">What you need to know</h2>
             <Notes>{lesson.understand}</Notes>
+            {/* Declared in src/lib/lessonVisuals, so the stored lesson text is untouched. */}
+            <LessonVisuals topicRef={data.topic.spec_ref} lessonKey={lessonKey} step="understand" />
           </div>
         )}
 
@@ -284,6 +287,7 @@ function LessonPage() {
           <div>
             <h2 className="mb-3 text-base font-semibold text-slate-900">Worked example</h2>
             <Notes>{lesson.example}</Notes>
+            <LessonVisuals topicRef={data.topic.spec_ref} lessonKey={lessonKey} step="example" />
           </div>
         )}
 
