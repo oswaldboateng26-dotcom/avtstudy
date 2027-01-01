@@ -52,7 +52,7 @@ const PROMISES = ["Private by default", "Leaderboards off by default", "No schoo
 export default function HomeFeatures() {
   return (
     <section className="border-t border-border bg-card">
-      <div className="stage py-16 lg:py-24">
+      <div className="stage py-10 lg:py-14">
         <h2 className="max-w-3xl font-display text-[clamp(1.9rem,4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink">
           Everything that makes you produce an answer
         </h2>

@@ -92,7 +92,7 @@ function RetentionCurve() {
 export default function ScienceSection() {
   return (
     <section className="border-t border-border bg-card">
-      <div className="stage grid gap-10 py-16 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-20">
+      <div className="stage grid gap-10 py-10 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-14">
         <div>
           <p className="label-meta">Science-backed learning</p>
           <h2 className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">

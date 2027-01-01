@@ -121,7 +121,7 @@ export default function ScrollStory() {
           className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 animate-drift rounded-full bg-primary/20 blur-3xl"
           aria-hidden="true"
         />
-        <div className="stage relative grid w-full gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-0">
+        <div className="stage relative grid w-full gap-10 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-0">
           <div>
             <p className="label-meta">The process, as you scroll</p>
             <h2 className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">

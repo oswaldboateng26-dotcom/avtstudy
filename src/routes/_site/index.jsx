@@ -9,7 +9,7 @@ import {
 "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import DashboardPreview from "@/components/site/DashboardPreview";
+import HomeHero from "@/components/site/HomeHero";
 import QuickQuiz from "@/components/site/QuickQuiz";
 import QuickAnswers from "@/components/site/QuickAnswers";
 import Reveal from "@/components/site/Reveal";
@@ -49,12 +49,6 @@ const QUALIFICATIONS = [
 }];
 
 
-const FACTS = [
-{ value: "Specification-level", label: "Board, code and version, not a generic course" },
-{ value: "Per paper", label: "Exam countdowns from published timetables" },
-{ value: "Mixed routes", label: "A Levels, T Levels and V Levels in one account" }];
-
-
 const MIX = [
 { label: "A Level Mathematics", code: "AQA 7357" },
 { label: "T Level Management and Administration", code: "City & Guilds 8715" }];
@@ -85,69 +79,10 @@ function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-background">
-        <div className="stage relative grid gap-8 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-20">
-          <div>
-            <p className="flex animate-rise items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-              <span className="h-[3px] w-6 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-              Controlled beta · T Level Management and Administration open now
-            </p>
-            <h1 className="mt-4 animate-rise font-display text-[clamp(2.25rem,5.4vw,4.1rem)] font-semibold leading-[1] tracking-[-0.045em] text-ink [animation-delay:80ms] sm:mt-5">
-              Revision built around
-              <br />
-              <span className="relative inline-block">
-                <span className="relative z-10">the course you&rsquo;re actually studying.</span>
-                <span className="absolute -bottom-[0.14em] left-0 z-0 h-[0.09em] w-[2.4em] bg-primary" aria-hidden="true" />
-              </span>
-            </h1>
-            <p className="mt-6 max-w-xl animate-rise text-[0.9375rem] leading-relaxed text-slate-600 [animation-delay:160ms] sm:text-base">Learn your specification, practise what you remember and understand what to improve next. T Level Management and Administration is open now, with the topics, cards, questions and exam dates that belong to it.</p>
-            <div className="mt-8 flex animate-rise flex-col gap-2.5 [animation-delay:240ms] sm:flex-row">
-              <Button asChild className="h-11 rounded-md px-6 text-[0.9375rem] font-semibold">
-                <Link to={isAuthenticated ? "/dashboard" : "/qualifications/t-level"}>
-                  Explore Management &amp; Administration
-                  <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="h-11 rounded-md border-border bg-card px-6 text-[0.9375rem] font-semibold text-ink hover:bg-secondary">
-                
-                <Link to="/how-it-works">How it works</Link>
-              </Button>
-            </div>
-
-            <dl className="mt-8 grid gap-4 border-t border-border pt-5 sm:grid-cols-3 lg:mt-10">
-              {FACTS.map((fact) =>
-              <div key={fact.value} className="pr-4">
-                  <dt className="text-[0.8125rem] font-semibold text-ink">{fact.value}</dt>
-                  <dd className="mt-0.5 text-[11.5px] leading-snug text-slate-500">{fact.label}</dd>
-                </div>
-              )}
-            </dl>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative px-4 pb-6 pt-4 sm:px-10 sm:pb-12 sm:pt-6">
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="absolute inset-0 h-full w-full text-ink dark:opacity-10"
-              aria-hidden="true">
-              <path d="M0 100V78H25V54H50V30H75V6H100V100Z" fill="currentColor" />
-            </svg>
-            <DashboardPreview />
-          </motion.div>
-        </div>
-
-      </section>
+      <HomeHero isAuthenticated={isAuthenticated} />
 
       {/* Try a question */}
-      <section className="stage grid gap-8 py-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14 lg:py-16">
+      <section className="stage grid gap-8 py-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14 lg:py-12">
         <Reveal>
           <p className="label-meta">Feel it first</p>
           <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink">
@@ -165,7 +100,7 @@ function HomePage() {
 
       {/* Qualification availability */}
       <section className="border-b border-border bg-surface">
-        <div className="stage py-8 lg:py-10">
+        <div className="stage py-7 lg:py-9">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="label-meta">Qualification availability</p>
             <Link
@@ -223,7 +158,7 @@ function HomePage() {
       <ScrollStory />
 
       {/* Qualifications */}
-      <section className="defer-render stage py-12 lg:py-20">
+      <section className="defer-render stage py-9 lg:py-14">
         <Reveal>
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
@@ -276,7 +211,7 @@ function HomePage() {
 
       {/* Science */}
       <section className="defer-render border-t border-border">
-        <div className="stage py-12 lg:py-16">
+        <div className="stage py-9 lg:py-12">
           <LiveDiagramStrip variant="home" />
         </div>
       </section>
@@ -285,7 +220,7 @@ function HomePage() {
 
       {/* Mixed qualifications */}
       <section className="defer-render border-y border-border bg-surface">
-        <div className="stage grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-20">
+        <div className="stage grid gap-8 py-9 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-14">
           <Reveal>
             <p className="label-meta">Mixed qualifications</p>
             <h2 className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
@@ -350,7 +285,7 @@ function HomePage() {
       <QuickAnswers />
 
       {/* Schools */}
-      <section className="stage py-12">
+      <section className="stage py-9">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-5 border-l-2 border-primary py-2 pl-6 sm:flex-row sm:items-center">
             <div className="flex items-start gap-4">
@@ -372,7 +307,7 @@ function HomePage() {
 
       {/* Trust strip */}
       <section className="border-y border-border bg-surface">
-        <div className="stage grid gap-6 py-10 sm:grid-cols-3">
+        <div className="stage grid gap-6 py-8 sm:grid-cols-3">
           {[
           {
             icon: CalendarClock,
@@ -415,7 +350,7 @@ function HomePage() {
           aria-hidden="true">
           <path d="M0 100V78H25V54H50V30H75V6H100V100Z" fill="currentColor" />
         </svg>
-        <div className="stage relative flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-end lg:py-24">
+        <div className="stage relative flex flex-col items-start justify-between gap-8 py-12 md:flex-row md:items-end lg:py-16">
           <div className="max-w-xl">
             <h2 className="font-display text-[clamp(1.9rem,4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white">
               Start with the qualification you are actually sitting
