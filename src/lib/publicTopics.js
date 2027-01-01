@@ -92,6 +92,61 @@ export function sampleExcerpt(notes, limit = 1100) {
   return `${body.trimEnd()} …`;
 }
 
+/**
+ * TRIAL — the five topics whose whole teaching notes are published free.
+ *
+ * A trial approved for the Management and Administration course: these previews
+ * show the complete notes instead of an extract, so a visitor can judge the
+ * writing before creating an account. Every other topic keeps its extract.
+ *
+ * Removing a line closes that topic again: the server then sends only the
+ * extract, and nothing else in the app needs to change.
+ */
+export const TRIAL_FULL_NOTES = [
+  { course: "management-and-administration", topic: "change-management-models-and-leading-change" },
+  { course: "management-and-administration", topic: "people-teams-motivation-and-adapting-your-behaviour" },
+  { course: "management-and-administration", topic: "organisational-types-purposes-and-cultures" },
+  { course: "management-and-administration", topic: "project-planning-tools-and-risk" },
+  { course: "management-and-administration", topic: "policies-procedures-and-workplace-documentation" },
+];
+
+/** Whether this one topic is on the full-notes trial. */
+export function hasFullNotes(courseSlug, topicSlug) {
+  return TRIAL_FULL_NOTES.some((entry) => entry.course === courseSlug && entry.topic === topicSlug);
+}
+
+/**
+ * The public fields of one topic preview.
+ *
+ * Whitelisted field by field, so a field added to the Topic entity later cannot
+ * leak by accident: lessons, lesson checks, questions, answers, flashcards,
+ * record ids and student data are never copied here. A topic that is not
+ * published returns null even if it is on the trial list.
+ *
+ * The full notes leave the server only for a trial topic. Every other topic
+ * carries the bounded extract and no `notes` key at all.
+ */
+export function previewTopicFields(record, { courseSlug, topicSlug, component }) {
+  if (!record || record.status !== "published") return null;
+  const fullNotes = hasFullNotes(courseSlug, topicSlug);
+  return {
+    slug: topicSlug,
+    title: record.title,
+    component,
+    specRef: record.spec_ref || "",
+    summary: record.summary || "",
+    objectives: (record.learning_objectives || []).slice(0, 8),
+    keyTerms: (record.key_terms || []).slice(0, 12),
+    examTips: (record.exam_tips || []).slice(0, 5),
+    minutes: record.estimated_minutes || 0,
+    lastVerified: record.last_verified || "",
+    fullNotes,
+    ...(fullNotes
+      ? { notes: String(record.notes || "").trim() }
+      : { sample: sampleExcerpt(record.notes) }),
+  };
+}
+
 /** A search-result description that never stops mid-word. */
 export function metaDescription(text, limit = 155) {
   const clean = String(text || "").replace(/\s+/g, " ").trim();

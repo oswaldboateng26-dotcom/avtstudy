@@ -7,7 +7,7 @@ import {
   courseSlug,
   isPreviewReady,
   isPreviewableCourse,
-  sampleExcerpt,
+  previewTopicFields,
   topicSlug,
 } from "@/lib/publicTopics";
 
@@ -166,6 +166,15 @@ export const getPublicTopicPreview = createServerFn({ method: "GET" })
     });
     if (!record) return null;
 
+    // The topic fields are built by one whitelisting function, so the full
+    // notes can only leave the server for a topic on the trial list.
+    const topic = previewTopicFields(record, {
+      courseSlug: course.slug,
+      topicSlug: entry.slug,
+      component: entry.component,
+    });
+    if (!topic) return null;
+
     return {
       course: {
         slug: course.slug,
@@ -176,19 +185,7 @@ export const getPublicTopicPreview = createServerFn({ method: "GET" })
         open: course.open,
         topicCount: course.topics.length,
       },
-      topic: {
-        slug: entry.slug,
-        title: record.title,
-        component: entry.component,
-        specRef: record.spec_ref || "",
-        summary: record.summary || "",
-        objectives: (record.learning_objectives || []).slice(0, 8),
-        keyTerms: (record.key_terms || []).slice(0, 12),
-        examTips: (record.exam_tips || []).slice(0, 5),
-        minutes: record.estimated_minutes || 0,
-        lastVerified: record.last_verified || "",
-        sample: sampleExcerpt(record.notes),
-      },
+      topic,
       sharedWith: entry.sharedWith,
       siblings: course.topics
         .filter((topic) => topic.slug !== entry.slug && topic.component === entry.component)

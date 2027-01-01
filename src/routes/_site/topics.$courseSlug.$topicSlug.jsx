@@ -54,6 +54,8 @@ const markdownComponents = {
 function TopicPreviewPage() {
   const { course, topic, siblings, sharedWith } = Route.useLoaderData();
   const url = `${SITE_URL}/topics/${course.slug}/${topic.slug}`;
+  // A trial topic carries its whole notes; every other topic only its extract.
+  const explanation = topic.fullNotes ? topic.notes : topic.sample;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -155,22 +157,23 @@ function TopicPreviewPage() {
             </div>
           )}
 
-          {topic.sample && (
+          {explanation && (
             <div className="mt-9">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
                 <h2 className="font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-ink">
-                  A sample of the explanation
+                  {topic.fullNotes ? "The full explanation" : "A sample of the explanation"}
                 </h2>
                 <span className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
-                  Extract from our notes
+                  {topic.fullNotes ? "Our teaching notes" : "Extract from our notes"}
                 </span>
               </div>
               <div className="prose-notes mt-4">
-                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{topic.sample}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{explanation}</ReactMarkdown>
               </div>
               <p className="mt-4 border-l-2 border-primary pl-3 text-[0.8125rem] leading-relaxed text-slate-600">
-                This is the opening of the teaching notes for this topic. With an account you get the rest of them,
-                plus the guided lesson, flashcards and marked practice questions written for it.
+                {topic.fullNotes
+                  ? "These are the full teaching notes for this topic. With an account you also get the guided lessons, flashcards and marked practice questions written for it, and a study plan."
+                  : "This is the opening of the teaching notes for this topic. With an account you get the rest of them, plus the guided lesson, flashcards and marked practice questions written for it."}
               </p>
             </div>
           )}
