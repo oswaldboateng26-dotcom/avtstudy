@@ -1,4 +1,5 @@
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 // Renders the assistant's Markdown as real formatted text (bold, italics,
 // headings, lists, code) instead of showing the raw * and # characters.
@@ -38,7 +39,7 @@ const COMPONENTS = {
 export default function AssistantMessage({ content }) {
   return (
     <div className="text-[0.875rem] leading-relaxed text-slate-800">
-      <ReactMarkdown components={COMPONENTS}>{content || ""}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={COMPONENTS}>{content || ""}</ReactMarkdown>
     </div>
   );
 }

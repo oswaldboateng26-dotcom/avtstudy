@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { ArrowRight, CheckCircle2, Clock, FileText } from "lucide-react";
 import TopicPreviewAside from "@/components/site/TopicPreviewAside";
 import { getPublicTopicPreview } from "@/lib/preview-fns";
@@ -131,7 +132,7 @@ function TopicPreviewPage() {
       </section>
 
       <section className="stage grid gap-10 py-10 lg:grid-cols-[1.6fr_0.85fr] lg:gap-14 lg:py-12">
-        <div>
+        <div className="min-w-0">
           {topic.objectives.length > 0 && (
             <div>
               <h2 className="font-display text-[1.15rem] font-semibold tracking-[-0.01em] text-ink">
@@ -159,7 +160,7 @@ function TopicPreviewPage() {
                 </span>
               </div>
               <div className="prose-notes mt-4">
-                <ReactMarkdown components={markdownComponents}>{topic.sample}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{topic.sample}</ReactMarkdown>
               </div>
               <p className="mt-4 border-l-2 border-primary pl-3 text-[0.8125rem] leading-relaxed text-slate-600">
                 This is the opening of the teaching notes for this topic. With an account you get the rest of them,
