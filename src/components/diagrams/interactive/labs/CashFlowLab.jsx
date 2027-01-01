@@ -67,7 +67,8 @@ export default function CashFlowLab({
               display={formatMoney(payments[index])}
             />
             <div className="flex items-center gap-2">
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+              <span className="shrink-0 text-[0.7rem] font-medium text-muted-foreground">Closing balance</span>
+              <div aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                 <div
                   className={forecast.rows[index].closing < 0 ? "h-full bg-deadline" : "h-full bg-mastery"}
                   style={{ width: `${Math.min(100, (Math.abs(forecast.rows[index].closing) / scale) * 100)}%` }}

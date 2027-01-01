@@ -20,7 +20,8 @@ export default function Cycle({ title, caption, howToRead, steps = [], footnote 
             aria-hidden="true"
             className="absolute left-1/2 top-1/2 h-[62%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-border"
           />
-          <p className="absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2 text-center text-[0.7rem] font-semibold uppercase leading-tight tracking-wide text-muted-foreground">
+          {/* Narrow enough to clear the stage boxes that sit on the ring's left and right. */}
+          <p className="absolute left-1/2 top-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2 text-center text-[0.6rem] font-semibold uppercase leading-tight tracking-wide text-muted-foreground">
             {title || "Cycle"}
           </p>
           {steps.map((step, index) => {

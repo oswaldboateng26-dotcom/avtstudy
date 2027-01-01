@@ -25,7 +25,8 @@ export const REGISTERED_DIAGRAMS = [
     name: "organisation-structures",
     title: "Organisational structure explorer",
     kind: "interactive",
-    summary: "Choose functional, divisional, matrix or flat and inspect each role's responsibility.",
+    summary:
+      "Compare functional, divisional, matrix, flat and hierarchical (tall) structures, inspect each role's reporting line, adjust the span of control, and read the trade-offs side by side.",
   },
   {
     name: "budget-variance",

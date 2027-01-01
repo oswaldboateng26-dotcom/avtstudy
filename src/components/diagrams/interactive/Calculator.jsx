@@ -43,6 +43,7 @@ export function CalcSlider({ label, value, onChange, min, max, step = 1, display
         max={max}
         step={step}
         value={value}
+        aria-valuetext={String(display ?? value)}
         onChange={(event) => onChange(Number(event.target.value))}
         className="mt-1 h-9 w-full accent-[hsl(var(--action))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />
