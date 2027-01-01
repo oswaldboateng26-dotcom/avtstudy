@@ -1,12 +1,14 @@
 import { useState } from "react";
 import InteractiveShell from "@/components/diagrams/interactive/InteractiveShell";
 import Feedback from "@/components/diagrams/interactive/Feedback";
-import { formatMoney, formatNumber, ragStatus } from "@/lib/diagramModel";
+import { formatMoney, ragStatus } from "@/lib/diagramModel";
+
+const formatNumber = (value) => Number(value).toLocaleString("en-GB", { maximumFractionDigits: 1 });
 
 const TONES = {
   green: { chip: "bg-mastery/15 text-mastery", label: "On target" },
   amber: { chip: "bg-primary/25 text-foreground", label: "Watch" },
-  red: { chip: "bg-deadline/15 text-deadline", label: "Off target" },
+  red: { chip: "bg-deadline/15 text-foreground", label: "Off target" },
 };
 
 /**

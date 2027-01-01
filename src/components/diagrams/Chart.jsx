@@ -13,7 +13,7 @@ import { formatNumber } from "@/lib/diagramModel";
 
 const W = 640;
 const H = 280;
-const PAD = { left: 52, right: 16, top: 20, bottom: 44 };
+const PAD = { left: 84, right: 16, top: 20, bottom: 44 };
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 
@@ -22,7 +22,8 @@ function niceBounds(values) {
   const max = Math.max(...numbers, 0);
   const min = Math.min(...numbers, 0);
   const padded = max === min ? Math.abs(max) || 1 : (max - min) * 0.08;
-  return { top: max + padded, bottom: min - (min < 0 ? padded : 0) };
+  const step = 10 ** Math.floor(Math.log10(max + padded));
+  return { top: Math.ceil((max + padded) / step) * step, bottom: min - (min < 0 ? padded : 0) };
 }
 
 export default function Chart({

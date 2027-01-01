@@ -28,7 +28,7 @@ export const financeVisuals = {
       values: [1300, 1500, 1380],
       yLabel: "Cost (£)",
       format: (value) => `£${Number(value).toLocaleString("en-GB")}`,
-      highlightIndex: 2,
+      highlightIndex: 1,
     },
   ],
   "Core — Finance for business managers|l2": [
@@ -42,7 +42,7 @@ export const financeVisuals = {
     {
       type: "chart",
       title: "Closing cash balance, four months",
-      caption: "February is the tightest month even though the quarter ends strongly.",
+      caption: "February is the tightest month even though April ends strongly.",
       howToRead:
         "Each point is the cash left at the end of that month. The lowest point is the month that needs funding or a delay to payments.",
       kind: "line",
@@ -84,19 +84,19 @@ export const financeVisuals = {
       period: "Quarter 3 · Illustrative figures",
       metrics: [
         { label: "Gross margin", value: 32, target: 35, unit: "%", direction: "higher", note: "Down from 36% last quarter." },
-        { label: "Current ratio", value: 1.4, target: 1.5, unit: "", direction: "higher", note: "Just below the target set by the finance director." },
+        { label: "Cash balance", value: 18000, target: 30000, unit: "£", direction: "higher", note: "Sales were steady, but cash fell over the quarter." },
         { label: "Debtor days", value: 52, target: 40, unit: " days", direction: "lower", note: "Customers are paying more slowly than agreed terms." },
       ],
       questions: [
         {
           prompt: "Which two measures point to the same underlying problem, and what is it?",
           options: [
-            "Gross margin and current ratio: the business is buying too much stock",
-            "Debtor days and the current ratio: cash is tied up in unpaid invoices",
+            "Gross margin and cash balance: the business is buying too much stock",
+            "Debtor days and cash balance: cash is tied up in unpaid invoices",
             "Debtor days and gross margin: prices have been cut too far",
           ],
           correctIndex: 1,
-          why: "Slow payment delays the cash coming in, which pulls the current ratio below target. Gross margin is a separate pricing and cost question.",
+          why: "Customers are taking longer to pay, so sales have been made but the cash has not arrived. Unpaid invoices still count as current assets, so the current ratio alone could hide this. Gross margin is a separate pricing and cost question.",
         },
       ],
     },
@@ -104,7 +104,7 @@ export const financeVisuals = {
       type: "chart",
       title: "Gross margin against target, four quarters",
       caption: "The trend matters more than the single figure.",
-      howToRead: "The dashed target is 35%. Read the direction of the last three points before deciding what to do.",
+      howToRead: "The target is 35%. Margin fell slowly for three quarters while still above target, then dropped below it in Q3. Read that direction before deciding what to do.",
       kind: "line",
       labels: ["Q4", "Q1", "Q2", "Q3"],
       values: [38, 37, 36, 32],
@@ -129,9 +129,9 @@ export const financeVisuals = {
     },
     {
       type: "ladder",
-      title: "Raising money: least to most risk for the business",
-      caption: "Read upwards. Each rung adds a commitment the business must meet whatever happens.",
-      howToRead: "The higher the rung, the greater the obligation to pay or to give up control.",
+      title: "Raising money: how far outsiders become involved",
+      caption: "Read upwards. Each rung gives someone outside the business a longer-lasting claim on it.",
+      howToRead: "The middle rungs create a debt that must be repaid on time. The top rung has no repayment date, but ownership is shared permanently.",
       startLabel: "Lowest commitment",
       steps: [
         { label: "Retained profit", detail: "No outside party, no payment date, no interest. Limited by what the business has earned." },
@@ -157,20 +157,22 @@ export const financeVisuals = {
         { id: "fuel", label: "Diesel for that van", bucket: "revenue", why: "It is consumed in running the business now, so it is a cost of the period." },
         { id: "extension", label: "An extension to the warehouse", bucket: "capital", why: "It adds to the value and capacity of a long-term asset." },
         { id: "repaint", label: "Repainting the office each spring", bucket: "revenue", why: "It maintains the premises rather than adding a lasting asset." },
-        { id: "software", label: "A three-year software licence", bucket: "capital", why: "It gives benefit across several years, so it is treated as an asset." },
+        { id: "server", label: "A new server expected to last five years", bucket: "capital", why: "It gives benefit across several years, so it is recorded as an asset and depreciated." },
       ],
     },
     {
-      type: "chart",
+      type: "comparison-grid",
       title: "How three costs behave as volume rises",
       caption: "Total cost does not simply rise in a straight line: it depends which cost you are looking at.",
       howToRead:
-        "Fixed cost is flat. Variable cost rises steadily with each unit. Stepped cost stays flat until a new supervisor or machine is needed, then jumps.",
-      kind: "line",
-      labels: ["0", "250", "500", "750", "1,000 units"],
-      values: [300, 300, 300, 300, 300],
-      yLabel: "Fixed cost (£)",
-      format: (value) => `£${Number(value).toLocaleString("en-GB")}`,
+        "Read down each column. Fixed cost stays the same, variable cost rises by £2 for every unit, and stepped cost jumps when a second supervisor is needed above 500 units.",
+      columns: ["Fixed: rent", "Variable: £2 a unit", "Stepped: £400 a supervisor", "Total"],
+      rows: [
+        { criterion: "250 units", values: ["£300", "£500", "£400", "£1,200"] },
+        { criterion: "500 units", values: ["£300", "£1,000", "£400", "£1,700"] },
+        { criterion: "750 units", values: ["£300", "£1,500", "£800", "£2,600"] },
+        { criterion: "1,000 units", values: ["£300", "£2,000", "£800", "£3,100"] },
+      ],
     },
   ],
   "Core — Finance for business managers|l7": [
@@ -180,6 +182,10 @@ export const financeVisuals = {
       title: "Post two entries",
       instructions:
         "Post each journal entry and watch both accounts and the totals. Debits must always equal credits, so the trial balance stays level.",
+      entries: [
+        { id: "rent", label: "Rent paid for the month", debitAccount: "Rent expense", creditAccount: "Bank", amount: 1200 },
+        { id: "invoice", label: "Invoice sent to a client", debitAccount: "Trade receivables", creditAccount: "Sales income", amount: 3500 },
+      ],
     },
     {
       type: "artefact",
@@ -190,15 +196,16 @@ export const financeVisuals = {
       documentMeta: "Illustrative",
       fields: [
         { label: "Balance per bank statement", value: "£12,480 credit", callout: 1 },
-        { label: "Unpresented cheques", value: "£1,240 (cheque 1042)", callout: 2 },
-        { label: "Bank charges not yet in the cash book", value: "£36", callout: 3 },
-        { label: "Balance per cash book", value: "£11,204", callout: 4 },
+        { label: "Less unpresented cheque 1042", value: "£1,240, leaving £11,240", callout: 2 },
+        { label: "Cash book balance before update", value: "£11,276" },
+        { label: "Less bank charges not yet in the cash book", value: "£36", callout: 3 },
+        { label: "Updated cash book balance", value: "£11,240", callout: 4 },
       ],
       callouts: [
         { number: 1, label: "The bank's view", detail: "What the bank says is there, not what the business thinks is there." },
         { number: 2, label: "Timing difference", detail: "A cheque written and recorded but not yet cleared. No error — it will clear." },
-        { number: 3, label: "Error to correct", detail: "The business has not recorded the charge, so the cash book must be updated." },
-        { number: 4, label: "Reconciled balance", detail: "The two records now agree once timing differences are explained and errors corrected." },
+        { number: 3, label: "Item to record", detail: "The business has not recorded the charge yet, so the cash book must be updated." },
+        { number: 4, label: "Reconciled balance", detail: "Both records now give £11,240: £12,480 − £1,240 from the bank, and £11,276 − £36 from the cash book." },
       ],
     },
   ],

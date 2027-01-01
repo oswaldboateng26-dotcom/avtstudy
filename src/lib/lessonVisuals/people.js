@@ -25,8 +25,8 @@ export const peopleVisuals = {
       caption: "Motivation and dissatisfaction are not opposite ends of one scale: they are two different scales.",
       howToRead:
         "The horizontal axis is hygiene (the conditions around the work); the vertical is motivation (the work itself). Removing dissatisfaction does not create motivation.",
-      xLabel: "hygiene: poor to good",
-      yLabel: "motivation: low to high",
+      xLabel: "hygiene",
+      yLabel: "motivation",
       xEnds: ["poor", "good"],
       yEnds: ["low", "high"],
       cells: [
@@ -200,8 +200,8 @@ export const peopleVisuals = {
     {
       type: "swimlane",
       title: "Where team communication breaks down",
-      caption: "Most team failures are handover failures, not effort failures.",
-      howToRead: "Each row is a role and each column a step. A step shows who owns it; an empty gap is where information waits.",
+      caption: "Work can fail at the handover even when everyone is trying hard.",
+      howToRead: "Each row is a role and each column a step. Wherever the next step sits in a different row, information has to be passed on, and that is where it can be lost.",
       lanes: ["Team lead", "Team member", "Colleague on leave", "Customer"],
       steps: [
         { label: "Sets the week's priorities", lane: "Team lead", detail: "Monday briefing, in writing as well as spoken." },

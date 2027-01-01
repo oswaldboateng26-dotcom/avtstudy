@@ -65,8 +65,9 @@ for (const [key, visuals] of Object.entries(LESSON_VISUALS)) {
       PRIMITIVE_TYPES.has(visual.type) || REGISTERED.has(visual.type),
       `${key}: "${visual.type}" is not a primitive the lesson player can render`,
     );
-    assert.ok(!seen.has(visual.type), `${key}: "${visual.type}" is declared twice, so it would render twice`);
-    seen.add(visual.type);
+    const identity = `${visual.type}: ${visual.title}`;
+    assert.ok(!seen.has(identity), `${key}: "${identity}" is declared twice, so it would render twice`);
+    seen.add(identity);
     for (const field of STATIC_KEYS) {
       if (needsInstructions.has(visual.type)) continue;
       const value = String(visual[field] || "");

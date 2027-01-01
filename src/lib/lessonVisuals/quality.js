@@ -70,15 +70,15 @@ export const qualityVisuals = {
   "Quality Compliance 2|l2": [
     {
       type: "comparison-grid",
-      title: "Standards, accreditation and assurance",
-      caption: "A standard is a specification; accreditation is someone checking you meet it; assurance is what you do between checks.",
-      howToRead: "Read across a row to keep the three ideas separate — answers lose marks by treating them as synonyms.",
-      columns: ["Standard (e.g. ISO 9001)", "Accreditation", "Continuous assurance"],
+      title: "Standard, certification, accreditation and assurance",
+      caption: "A standard sets the requirements, certification checks an organisation against them, and accreditation checks the checker.",
+      howToRead: "Read across a row to keep the four ideas separate. Some sector schemes also use the word accreditation for approving an organisation directly.",
+      columns: ["Standard (e.g. ISO 9001)", "Certification", "Accreditation", "Continuous assurance"],
       rows: [
-        { criterion: "What it is", values: ["A published specification of requirements", "Independent confirmation that the requirements are met", "The organisation's own ongoing checking"] },
-        { criterion: "Who produces it", values: ["A standards body", "An accredited certification body or regulator", "The organisation itself"] },
-        { criterion: "How long it lasts", values: ["Until the standard is revised", "A certification cycle, with surveillance audits", "Continuous"] },
-        { criterion: "What it proves", values: ["What good practice looks like", "That the organisation met it at the time of audit", "That performance is being watched now"] },
+        { criterion: "What it is", values: ["A published set of requirements", "An independent assessment that an organisation meets the standard", "Formal recognition that a certification or inspection body is competent", "The organisation's own ongoing checking"] },
+        { criterion: "Who does it", values: ["A standards body such as ISO or BSI", "A certification body", "A national accreditation body: UKAS in the UK", "The organisation itself"] },
+        { criterion: "How long it lasts", values: ["Until the standard is revised", "For a set cycle, with surveillance audits", "While the body keeps passing its assessments", "Continuous"] },
+        { criterion: "What it shows", values: ["What is required", "The system met the standard when audited", "The certificate comes from a competent body", "Performance is being watched now"] },
       ],
     },
   ],
@@ -86,8 +86,8 @@ export const qualityVisuals = {
     {
       type: "ladder",
       title: "Regulatory enforcement powers",
-      caption: "Enforcement usually starts with support and escalates only when compliance does not follow.",
-      howToRead: "Read upwards. Each rung is a stronger intervention than the one below it.",
+      caption: "Enforcement often starts with support, but a regulator can act at a higher level straight away when the harm or risk is serious.",
+      howToRead: "Read upwards. Each rung is a stronger intervention than the one below it. Powers differ between regulators, and not every regulator has every power shown.",
       startLabel: "Earliest intervention",
       steps: [
         { label: "Advice and guidance", detail: "The regulator explains the duty and what compliance looks like." },
@@ -121,13 +121,12 @@ export const qualityVisuals = {
   ],
   "Core — Policies and procedures|l1": [
     {
-      type: "ladder",
+      type: "stage-flow",
       title: "From policy to form",
-      caption: "Read downwards: each level is more specific, and each must be consistent with the one above it.",
+      caption: "Read in order: each level is more specific, and each must be consistent with the one before it.",
       howToRead:
         "A policy states the position; a procedure says who does what; a work instruction says how one task is done; a form records that it happened.",
-      startLabel: "Broadest",
-      steps: [
+      stages: [
         { label: "Policy", detail: "The organisation's position and the principles it will follow, approved by the board." },
         { label: "Procedure", detail: "The steps, responsibilities and timescales that put the policy into practice." },
         { label: "Work instruction", detail: "How one task is carried out, in enough detail for a new starter to follow." },

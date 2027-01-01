@@ -11,7 +11,7 @@ export const businessVisuals = {
       howToRead: "Read across a row to compare the same question against every form, not down a column.",
       columns: ["Sole trader", "Partnership", "Private limited company", "Charity / company limited by guarantee"],
       rows: [
-        { criterion: "Who controls it", values: ["The owner alone", "The partners under the partnership agreement", "Directors, accountable to shareholders", "Trustees or a board of guarantors"] },
+        { criterion: "Who controls it", values: ["The owner alone", "The partners under the partnership agreement", "Directors, accountable to shareholders", "Trustees or directors; in a company limited by guarantee the guarantors are its members"] },
         { criterion: "Liability", values: ["Unlimited — personal assets at risk", "Usually unlimited for the partners", "Limited to what each shareholder invested", "Limited, but trustees can be personally liable for breach of duty"] },
         { criterion: "Where finance comes from", values: ["Owner's savings, retained profit", "Partners' capital, retained profit", "Share capital, retained profit, loans", "Grants, donations, trading surplus"] },
         { criterion: "What must be filed", values: ["Self-assessment tax return", "Partnership tax return", "Annual accounts and confirmation statement at Companies House", "Annual report and accounts to the Charity Commission where registered"] },
@@ -104,8 +104,8 @@ export const businessVisuals = {
       type: "ladder",
       title: "Corporate social responsibility: four levels of expectation",
       caption: "Read upwards. Each rung is a stronger claim on the organisation than the one below it.",
-      howToRead: "The bottom rung is the legal minimum. A business that stops there is lawful but not responsible.",
-      startLabel: "Legal minimum",
+      howToRead: "The bottom two rungs are required of any business that wants to survive and stay lawful. Responsibility beyond the minimum starts at the third rung.",
+      startLabel: "Foundation",
       steps: [
         { label: "Economic", detail: "Trade lawfully and make enough surplus to survive and pay people." },
         { label: "Legal", detail: "Meet every statutory duty: employment law, health and safety, data protection, tax." },
@@ -131,16 +131,16 @@ export const businessVisuals = {
   ],
   "Business Context 3|l4": [
     {
-      type: "tree",
+      type: "stage-flow",
       title: "From purpose to a measure you can manage",
       caption: "A KPI is only meaningful if it can be traced back to the objective it serves.",
-      howToRead: "Read downwards. Each level is more specific than the one above it, and the bottom level is the only one that can be measured weekly.",
-      root: "Purpose (why we exist)",
-      branches: [
-        { label: "Mission", children: ["What we do and for whom", "Stable over years"] },
-        { label: "Aims", children: ["The long-term outcomes", "Set by the board"] },
-        { label: "Objectives", children: ["Specific and time-bound", "Owned by a manager"] },
-        { label: "KPIs", children: ["Measured and reviewed", "Target plus trend"] },
+      howToRead: "Read in order. Each level is more specific than the one before it, and only the last is a measure you can check every week.",
+      stages: [
+        { label: "Purpose", detail: "Why the organisation exists." },
+        { label: "Mission", detail: "What it does and for whom. Stable over years." },
+        { label: "Aims", detail: "The long-term outcomes it wants to reach." },
+        { label: "Objectives", detail: "Specific, time-bound and owned by a manager." },
+        { label: "KPIs", detail: "Measures of each objective, read as a target plus a trend." },
       ],
     },
     {
@@ -159,11 +159,11 @@ export const businessVisuals = {
           prompt: "Which measure should the manager investigate first, and why?",
           options: [
             "Average handling time, because it is the only measure on target",
-            "Calls answered within 60 seconds, because it is furthest from target and customers wait",
+            "Calls answered within 60 seconds, because it is below target, falling and affects every caller",
             "Complaints reopened, because it is a count rather than a percentage",
           ],
           correctIndex: 1,
-          why: "Answer speed is seven points below target and has fallen, and it is the measure customers feel directly. Handling time looks healthy but may have been achieved by leaving calls waiting.",
+          why: "Answer speed is seven points below target and has fallen, and it is the measure customers feel directly. Handling time looks healthy but may have been achieved by leaving calls waiting. Reopened complaints also need attention, starting with the team behind four of the nine.",
         },
       ],
     },

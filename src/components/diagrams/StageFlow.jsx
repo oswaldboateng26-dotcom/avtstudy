@@ -3,8 +3,8 @@ import DiagramFrame from "@/components/diagrams/DiagramFrame";
 /**
  * Ordered stages — Lewin, Kotter, ADKAR, PDSA, DMAIC, a lifecycle.
  *
- * Vertical on a phone and horizontal from `sm` up, because five numbered stages
- * side by side are unreadable at 360px but read naturally as a column. Each
+ * Vertical on a phone; from `sm` up the stages sit side by side and wrap onto a
+ * second row when the lesson column is too narrow to hold them all. Each
  * stage's detail sits under its label so the diagram teaches, not just names.
  */
 export default function StageFlow({ title, caption, howToRead, stages = [], numbered = true, footnote }) {
@@ -12,9 +12,9 @@ export default function StageFlow({ title, caption, howToRead, stages = [], numb
 
   return (
     <DiagramFrame title={title} caption={caption} howToRead={howToRead} footnote={footnote}>
-      <ol className="flex flex-col gap-2 sm:flex-row sm:items-stretch sm:gap-1.5">
+      <ol className="grid gap-2 sm:grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]">
         {stages.map((stage, index) => (
-          <li key={stage.label} className="flex flex-1 items-stretch gap-1.5">
+          <li key={stage.label} className="flex min-w-0 items-stretch gap-1.5">
             <div className="flex-1 rounded-xl border border-border bg-background p-3">
               <div className="flex items-center gap-2">
                 {numbered && (

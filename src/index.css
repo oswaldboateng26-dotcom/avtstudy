@@ -183,6 +183,8 @@
     --action-foreground: 0 0% 0%;
     --gold: 43 100% 62%;
     --gold-bar: 43 100% 62%;
+    --mastery: 150 70% 62%;
+    --deadline: 32 100% 68%;
   }
 }
 
@@ -283,6 +285,14 @@
 
   .prose-notes code {
     @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800;
+  }
+
+  .prose-notes pre {
+    @apply my-4 whitespace-pre-wrap rounded-lg bg-secondary p-3;
+  }
+
+  .prose-notes code {
+    overflow-wrap: anywhere;
   }
 
   .prose-notes table {

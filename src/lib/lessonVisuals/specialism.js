@@ -54,8 +54,8 @@ export const specialismVisuals = {
       type: "swimlane",
       title: "Where a meeting's time actually goes",
       caption: "Most of the delay sits between the lanes, where the item waits for someone to act.",
-      howToRead: "Each row is a role and each column is a step. A step shows who owns it; the gaps between columns are the waiting.",
-      lanes: ["Chair", "Administrator", "Attendees", "Actions"],
+      howToRead: "Each row is a role and each column is a step. Each step sits in the row of the role that owns it; waiting builds up where the next step moves to a different row.",
+      lanes: ["Chair", "Administrator", "Attendees"],
       steps: [
         { label: "Sets the agenda", lane: "Chair", detail: "Circulated with the papers, with a time against each item." },
         { label: "Issues papers", lane: "Administrator", detail: "Three clear days before the meeting." },
@@ -85,7 +85,7 @@ export const specialismVisuals = {
       interactive: true,
       title: "Five whys from a symptom to a cause",
       instructions:
-        "Move one step at a time. Each answer must be checked against evidence, or the chain is a guess.",
+        "Move one step at a time. Each answer must be checked against evidence, or the chain is a guess. Five is a guide: stop when you reach a cause you can fix, which here takes three whys.",
       steps: [
         { label: "Symptom", detail: "Refunds take an average of eleven days.", why: "State the measurable symptom first: 'slow' cannot be tested." },
         { label: "Why 1", detail: "Because approval waits for the supervisor.", why: "The first answer is usually true but not yet the cause." },
@@ -112,8 +112,8 @@ export const specialismVisuals = {
     {
       type: "ladder",
       title: "Embedding a change: how improvements are lost",
-      caption: "Read upwards. An improvement only lasts when it reaches the top two rungs.",
-      howToRead: "Each rung is a stronger form of embedding. Most improvement projects fail between rungs two and three.",
+      caption: "Read upwards. The higher the rung, the more likely the improvement is to last.",
+      howToRead: "Each rung is a stronger form of embedding. At the first two rungs the old way is still available, so people can easily drift back to it.",
       startLabel: "Weakest embedding",
       steps: [
         { label: "Announced", detail: "People have been told. Nothing in the process has changed." },
@@ -132,9 +132,9 @@ export const specialismVisuals = {
       howToRead: "Read across a row to compare what each level means for the manager, the person and the risk.",
       columns: ["Tell", "Check", "Consult", "Hand over"],
       rows: [
-        { criterion: "What you give", values: ["A precise instruction and a deadline", "The task, with a checkpoint before it goes out", "The decision, after hearing their view", "The outcome and the authority to decide how"] },
+        { criterion: "What you give", values: ["A precise instruction and a deadline", "The task, with a checkpoint before it goes out", "A request for their view before you decide", "The outcome and the authority to decide how"] },
         { criterion: "Use when", values: ["Risk is high, time is short, the person is new", "The person is capable but inexperienced at this task", "You need their knowledge before deciding", "The person is experienced and the risk is recoverable"] },
-        { criterion: "Your responsibility", values: ["The work and the checking", "The standard and the review", "The decision, shared", "The brief, the support and the review point"] },
+        { criterion: "Your responsibility", values: ["The work and the checking", "The standard and the review", "The decision, which stays yours", "The brief, the support and the review point"] },
       ],
     },
     {
@@ -148,7 +148,7 @@ export const specialismVisuals = {
       ],
       items: [
         { id: "rota", label: "Building next month's staff rota from the agreed rules", bucket: "delegate", why: "The rules are set; the work is time-consuming and checkable." },
-        { id: "appraisal", label: "Appraising a team member you do not manage", bucket: "keep", why: "Appraisal needs the line manager's evidence and authority." },
+        { id: "appraisal", label: "Appraising a member of your own team", bucket: "keep", why: "Appraisal needs the line manager's evidence and authority." },
         { id: "data", label: "Cleaning the customer contact list", bucket: "delegate", why: "Low risk, easily checked, and it teaches the data standard." },
         { id: "grievance", label: "Hearing a formal grievance", bucket: "keep", why: "Confidential and procedurally binding: it must be handled by the authorised manager." },
         { id: "brief", label: "Drafting the brief for a supplier quotation", bucket: "delegate", why: "Drafting is delegable; approving the supplier is not." },
