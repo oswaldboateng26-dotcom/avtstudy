@@ -21,6 +21,7 @@ import BreakEvenLab from "@/components/diagrams/interactive/labs/BreakEvenLab";
 import VarianceLab from "@/components/diagrams/interactive/labs/VarianceLab";
 import CashFlowLab from "@/components/diagrams/interactive/labs/CashFlowLab";
 import RoiLab from "@/components/diagrams/interactive/labs/RoiLab";
+import InteractiveDiagram from "@/components/app/InteractiveDiagram";
 import { DIAGRAM_COMPONENTS, catalogMismatch } from "@/components/diagrams/registry";
 import { PRIMITIVES, REGISTERED_DIAGRAMS, extractDiagramTypes, unknownDiagramTypes } from "@/lib/diagramCatalog";
 import { STATIC_SAMPLES, INTERACTIVE_SAMPLES } from "@/lib/diagramSamples";
@@ -172,6 +173,15 @@ function DiagramGallery() {
             ))}
           </div>
         )}
+      </Section>
+
+      <Section
+        title="Fallback check"
+        description="What a student sees when a lesson marker names a visual nothing can render. This one is deliberately unknown, so it must always show a visible note — never a blank space."
+      >
+        <PrimitiveCard name="interactive-diagram:not-registered" kind="fallback" summary="Rendered with a name that has no component, to prove the warning is visible.">
+          <InteractiveDiagram type="not-registered" />
+        </PrimitiveCard>
       </Section>
 
       <Section title="Registered visuals" description="The visuals lesson content can reference today.">
